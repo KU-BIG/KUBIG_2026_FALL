@@ -218,3 +218,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# data / outputs
+data/
+outputs/
+manifests/
+*.pt
+*.pth
+*.parquet
+wandb/
+
+# env / secrets
+.venv/
+venv/
+.env
+
