@@ -1,0 +1,43 @@
+# 공통 레시피 정본. 팀 전원 합의 + decision log 없이 수정 금지 (H3)
+# 주석의 ID는 설계 문서 protocol.md의 항목 ID. "ID 없음"은 protocol에 별도 ID가 없는 키.
+# run 설정(configs/train/*.yaml)은 allow_override에 있는 키만 덮어쓸 수 있다.
+# 경로는 configs/paths.yaml, seed는 CLI --seed로 받는다.
+
+# model
+backbone: openai/clip-vit-large-patch14-336  # M3
+backbone_revision: null        # M3, pilot에서 HF 커밋 hash로 고정
+output_dim: 512                # ID 없음 (protocol 3절 head 출력 차원)
+train_projection: false        # M1, visual_projection 고정
+temperature: 0.07              # T1, 고정. 학습하지 않음
+grad_ckpt: true                # T12, 메모리 대책 (batch 축소·accumulation 대신)
+
+# data
+last_sat_only: true            # B1
+outdoor_only: true             # B1
+n_val: 1024                    # B2
+dataset_seed: 42               # B2
+img_size: 336                  # ID 없음 (protocol 2절 입력 336x336)
+drop_last: true                # T12
+
+# optimization
+epochs: 20                     # T10, early stopping 없음
+batch_size: 512                # T12, gradient accumulation 금지
+batch_size_val: 128            # T11, val 평가 batch
+lr_head: 1.0e-4                # T4
+backbone_lr: null              # T5, T6. LR sweep 후 확정값 기입 (3e-6 / 1e-5 / 3e-5 중)
+weight_decay: 5.0e-4           # T8, bias·LayerNorm 제외
+adam_betas: [0.9, 0.999]       # T3
+adam_eps: 1.0e-8               # T3
+warmup_epochs: 1               # T9
+schedule: cosine               # T9, step 단위
+clip_grad_norm: 1.0            # T14
+precision: bf16                # T13, forward autocast만. loss는 fp32
+select_metric: val_mrr         # T11, 동점이면 앞 epoch
+
+# probes / logging
+grad_probe_every: 8            # ID 없음 (exp2 분석 A2). shared이고 depth>0인 run에서만 동작. 0이면 끔
+train_probe: true              # ID 없음 (exp2 분석 A3)
+num_workers: 8                 # ID 없음
+wandb_project: g2s-geoloc      # ID 없음 (protocol 8절 기록)
+
+allow_override: [backbone_lr]  # H3, run 설정에서 덮어쓸 수 있는 유일한 키

@@ -1,0 +1,4 @@
+tower: shared
+g_depth: 4
+s_depth: 4
+backbone_lr: 3.0e-6

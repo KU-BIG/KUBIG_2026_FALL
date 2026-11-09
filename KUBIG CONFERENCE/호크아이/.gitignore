@@ -233,3 +233,12 @@ wandb/
 venv/
 .env
 
+
+# local-only / generated (repo skeleton)
+configs/paths.yaml
+CLAUDE.md
+.claude/
+docs/
+*.npz
+raw_tmp/
+.ipynb_checkpoints/

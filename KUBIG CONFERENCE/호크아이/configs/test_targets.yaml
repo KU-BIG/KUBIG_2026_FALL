@@ -1,0 +1,5 @@
+# test 평가 대상 run 목록. 여기 없는 run은 run_eval.py --split test가 거부한다.
+# decision log 항목과 함께 팀 전원 합의로만 추가 (A4, H8)
+# 항목 형식 예:
+#   - {run: exp2_separate_g4s4_seed427, checkpoint: ckpt_best.pt}
+targets: []
