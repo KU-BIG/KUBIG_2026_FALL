@@ -1,0 +1,1 @@
+run,date,owner,config,seed,git_commit,backbone_lr,best_epoch,val_mrr,test_R@1,test_R@5,test_R@10,test_mAP@1k,test_medR,full_R@1,full_R@10,trainable_params,peak_vram_gb,gpu_hours,clip_ratio,wandb_url

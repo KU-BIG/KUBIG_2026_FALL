@@ -1,0 +1,15 @@
+mmlandmarks @ git+https://github.com/Oshkr/mml-codebase@9c167ac4d2daf977cb2f0b38870071c62d1aa939
+torch==2.15.0          # 임시 고정, pilot에서 확정
+transformers==5.19.0
+numpy==2.3.5           # 2.4 이상 금지 (공식 평가 중단)
+albumentations==2.0.8
+opencv-python==5.0.0.93            # mmlandmarks가 요구
+opencv-python-headless==5.0.0.93   # albumentations가 요구. 두 패키지가 같은 cv2를 설치하므로 반드시 같은 버전, 하나만 지우지 말 것
+torchvision==0.29.2                # mmlandmarks 의존성. torch 2.15.0과 맞춰 고정
+pandas
+pyarrow
+scipy
+pyyaml
+tqdm
+wandb
+pytest
