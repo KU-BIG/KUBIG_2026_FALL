@@ -398,15 +398,15 @@ class Run:
             raise ValueError(f"which must be one of {list(CKPT_FILES)}, got {which!r}")
         return self.dir / CKPT_FILES[which]
 
-    def load_model(self, which: str = "best") -> Any:
-        """Return ``g2s.checkpoint.load_checkpoint(ckpt_path(which))`` = ``(model, meta)``.
+    def load_model(self, which: str = "best", **kwargs: Any) -> Any:
+        """Return ``g2s.checkpoint.load_checkpoint(ckpt_path(which), **kwargs)`` = ``(model, meta)``.
 
+        ``kwargs`` (build_fn, hf_cache, map_location) are passed through unchanged.
         Imports checkpoint lazily so this module stays torch-free. Only cka.py and
-        explain.py should need this. While ``g2s/checkpoint.py`` is still a skeleton,
-        this raises ``NotImplementedError``.
+        explain.py should need this.
         """
         from g2s.checkpoint import load_checkpoint
-        return load_checkpoint(self.ckpt_path(which))
+        return load_checkpoint(self.ckpt_path(which), **kwargs)
 
 
 def load_run(run_name: str, paths: str | Path | dict | None = None, output_dir: str | Path | None = None) -> Run:
