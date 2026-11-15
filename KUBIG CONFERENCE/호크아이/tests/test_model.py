@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import copy
 import math
+import os
+from pathlib import Path
 
 import pytest
 import torch
@@ -179,3 +181,88 @@ def test_state_dict_prefixes(tiny_clip):
     assert any(k.startswith("branches.ground.") for k in sp)
     assert any(k.startswith("branches.satellite.") for k in sp)
     assert not any(k.startswith("branches.shared.") for k in sp)
+
+
+# ---------------------------------------------------------------- real weights (Pod only)
+REAL = os.environ.get("G2S_REAL_WEIGHTS") == "1"
+REPO = Path(__file__).resolve().parents[1]
+
+
+@pytest.mark.skipif(not REAL, reason="real CLIP weights: set G2S_REAL_WEIGHTS=1 (Pod)")
+def test_t1_real_weights_matches_official():
+    """T1 with real ViT-L/14-336 weights: G2SModel(shared,0,0).encode == official CLIPImageEncoder.
+    hf_cache from configs/paths.yaml; CPU; 2 images; same atol as the tiny T1."""
+    from mmlandmarks.models.encoders import CLIPImageEncoder
+
+    from g2s.config import load_config
+    from g2s.model import build_model
+
+    cfg = load_config(REPO / "configs/train/e0_shared_g0s0.yaml", REPO / "configs/paths.yaml", seed=427)
+    torch.manual_seed(0)
+    x = torch.randn(2, 3, cfg.img_size, cfg.img_size)          # [2, 3, 336, 336]
+    ours = build_model(cfg).eval()
+    official = CLIPImageEncoder(cfg.backbone, cache_dir=cfg.hf_cache).eval()
+    with torch.no_grad():
+        a = ours.encode(x, "ground")                           # [2, 768]
+        b = official(x)
+    torch.testing.assert_close(a, b, atol=1e-5, rtol=0)
+
+
+# ---------------------------------------------------------------- run_layer (signature cache)
+class _Layer4x(torch.nn.Module):
+    """transformers 4.x style: (h, attention_mask, causal_attention_mask) -> tuple."""
+
+    def __init__(self):
+        super().__init__()
+        self.calls = []
+
+    def forward(self, hidden_states, attention_mask, causal_attention_mask, output_attentions=False):
+        self.calls.append((attention_mask, causal_attention_mask))
+        return (hidden_states * 2,)
+
+
+class _Layer5x(torch.nn.Module):
+    """transformers 5.x style: (h, attention_mask) -> tensor."""
+
+    def __init__(self):
+        super().__init__()
+        self.calls = []
+
+    def forward(self, hidden_states, attention_mask, **kwargs):
+        self.calls.append((attention_mask,))
+        return hidden_states + 1
+
+
+def test_run_layer_4x_and_5x_with_cache(monkeypatch):
+    from g2s import model as M
+    monkeypatch.setattr(M, "_HAS_CAUSAL_MASK", {})
+    sig_calls = []
+    real_signature = M.inspect.signature
+
+    def counting_signature(fn):
+        sig_calls.append(fn)
+        return real_signature(fn)
+
+    monkeypatch.setattr(M.inspect, "signature", counting_signature)
+    h = torch.ones(2, 3, 4)                                     # [B, T, hidden]
+    l4a, l4b, l5 = _Layer4x(), _Layer4x(), _Layer5x()
+    for _ in range(3):                                          # before and after caching
+        assert torch.equal(M.run_layer(l4a, h), h * 2)
+        assert torch.equal(M.run_layer(l4b, h), h * 2)
+        assert torch.equal(M.run_layer(l5, h), h + 1)
+    assert l4a.calls == [(None, None)] * 3 and l4b.calls == [(None, None)] * 3
+    assert l5.calls == [(None,)] * 3
+    assert len(sig_calls) == 2                                  # once per layer class
+    assert M._HAS_CAUSAL_MASK == {_Layer4x: True, _Layer5x: False}
+
+
+def test_run_layer_real_hf_layer(tiny_clip):
+    from g2s.model import run_layer
+    layer = tiny_clip.vision_model.encoder.layers[0]
+    torch.manual_seed(0)
+    h = torch.randn(2, 5, 32)                                   # [B, T, hidden]
+    with torch.no_grad():
+        ref = layer(h, None)
+        ref = ref[0] if isinstance(ref, tuple) else ref
+        for _ in range(2):
+            assert torch.equal(run_layer(layer, h), ref)

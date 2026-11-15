@@ -86,7 +86,6 @@ run 이름은 `<설정 파일 이름>_seed<seed>`로 자동 생성됩니다 (예
 - 매일 작업 시작 전 `git fetch origin && git merge origin/main`, 2~3일에 한 번 PR. 한 PR에는 한 가지 일만
 - commit 메시지와 PR 제목: `<종류>: <무엇을>`, 종류 = `feat | fix | docs | exp | analysis | data | test`
   - 예: `feat: add separate tower branch`, `exp: add exp3 g4s2 config`
-- PR 전에 `pytest tests -q`를 실행하고 결과를 PR 템플릿에 붙입니다
 
 ## run 결과 폴더 형식
 
