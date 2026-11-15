@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import os
 from pathlib import Path
 
 import pytest
@@ -150,3 +151,52 @@ def test_artifacts_load_model(tmp_path, base_cfg, build_fn, x):
     for a, b in zip(outputs(m, x), outputs(m2, x)):
         torch.testing.assert_close(a, b, atol=0, rtol=0)
     assert meta["epoch"] == 2
+
+
+# ---------------------------------------------------------------- real weights (Pod only)
+REAL = os.environ.get("G2S_REAL_WEIGHTS") == "1"
+
+
+@pytest.fixture
+def real_cfg() -> Config:
+    """lrsweep SH-L4 config with the real configs/paths.yaml (hf_cache)."""
+    cfg = load_config(REPO / "configs/train/lrsweep_shared_g4s4_lr1e-5.yaml", REPO / "configs/paths.yaml", seed=427)
+    return cfg.with_runtime(manifest_sha256="0" * 64, git_commit="test")
+
+
+@pytest.mark.skipif(not REAL, reason="real CLIP weights: set G2S_REAL_WEIGHTS=1 (Pod)")
+@pytest.mark.parametrize("tower", ["shared", "separate"])
+def test_t14_real_weights_round_trip(tmp_path, real_cfg, tower):
+    """T14 with real ViT-L: SH-L4 / SP-L4 save -> load_checkpoint (build_model) -> identical outputs."""
+    from g2s.model import build_model
+
+    cfg = make_cfg(real_cfg, tower, 4, 4)
+    torch.manual_seed(427)
+    m = build_model(cfg)
+    with torch.no_grad():
+        for p in m.parameters():
+            if p.requires_grad:
+                p.add_(0.01 * torch.randn_like(p))
+    m.eval()
+    save_checkpoint(tmp_path / "c.pt", m, cfg, epoch=1)
+    m2, meta = load_checkpoint(tmp_path / "c.pt")
+    m2.eval()
+    torch.manual_seed(0)
+    x = torch.randn(2, 3, cfg.img_size, cfg.img_size)          # [2, 3, 336, 336]
+    for a, b in zip(outputs(m, x), outputs(m2, x)):
+        torch.testing.assert_close(a, b, atol=0, rtol=0)
+    assert meta["tower"] == tower
+
+
+@pytest.mark.skipif(not REAL, reason="real CLIP weights: set G2S_REAL_WEIGHTS=1 (Pod)")
+def test_t14_real_weights_shared_into_separate_fails(tmp_path, real_cfg):
+    from g2s.model import build_model
+
+    cfg = make_cfg(real_cfg, "shared", 4, 4)
+    save_checkpoint(tmp_path / "c.pt", build_model(cfg), cfg, epoch=1)
+
+    def separate_fn(c):
+        return build_model(Config({**c.to_dict(), "tower": "separate"}))
+
+    with pytest.raises(RuntimeError, match="key mismatch"):
+        load_checkpoint(tmp_path / "c.pt", build_fn=separate_fn)

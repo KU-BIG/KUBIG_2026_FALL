@@ -123,3 +123,39 @@ def test_with_runtime(paths_file):
     assert "manifest_sha256" not in cfg
     with pytest.raises(ValueError, match="seed"):
         cfg.with_runtime(seed=1)
+
+
+def test_pilot_mode(paths_file):
+    cfg = load_config(TRAIN / "exp2_separate_g4s4.yaml", paths_file, seed=427, pilot=True)
+    assert cfg.backbone_lr == DEBUG_BACKBONE_LR                 # null filled
+    assert cfg.run_name == "pilot_exp2_separate_g4s4_seed427"
+    assert cfg.mode == "pilot" and cfg.debug is False
+    for k in ("batch_size", "batch_size_val", "epochs", "num_workers"):
+        assert cfg[k] == BASE[k]                                # base values kept (not DEBUG_OVERRIDES)
+    sweep = load_config(TRAIN / "lrsweep_shared_g4s4_lr3e-5.yaml", paths_file, seed=427, pilot=True)
+    assert sweep.backbone_lr == 3e-5                            # an explicit LR is not replaced
+
+
+def test_debug_and_pilot_together_rejected(paths_file):
+    with pytest.raises(ValueError, match="debug and pilot"):
+        load_config(TRAIN / "e0_shared_g0s0.yaml", paths_file, seed=427, debug=True, pilot=True)
+
+
+def test_mode_key(paths_file):
+    assert load_config(TRAIN / "e0_shared_g0s0.yaml", paths_file, seed=427).mode == "run"
+    dbg = load_config(TRAIN / "e0_shared_g0s0.yaml", paths_file, seed=427, debug=True)
+    assert dbg.mode == "debug" and dbg.debug is True
+
+
+@pytest.mark.parametrize("mode,debug", [("pilot", True), ("run", True), ("debug", False), ("fast", False)])
+def test_mode_inconsistent_rejected(paths_file, mode, debug):
+    d = load_config(TRAIN / "e0_shared_g0s0.yaml", paths_file, seed=427).to_dict()
+    d.update(mode=mode, debug=debug)
+    with pytest.raises(ValueError, match="mode"):
+        Config(d)
+
+
+def test_config_without_mode_still_valid(paths_file):
+    d = load_config(TRAIN / "e0_shared_g0s0.yaml", paths_file, seed=427).to_dict()
+    del d["mode"]                                               # configs of older checkpoints
+    assert "mode" not in Config(d)

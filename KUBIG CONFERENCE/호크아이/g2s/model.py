@@ -27,16 +27,28 @@ from torch.utils.checkpoint import checkpoint
 from transformers import CLIPVisionModelWithProjection
 
 
+_HAS_CAUSAL_MASK: dict[type, bool] = {}
+"""Per layer class: does ``forward`` take ``causal_attention_mask`` (transformers 4.x)?"""
+
+
+def _has_causal_mask(layer: nn.Module) -> bool:
+    # inspect.signature is slow and was called for every block on every forward; the answer
+    # depends only on the layer class, so check once per type
+    cls = type(layer)
+    if cls not in _HAS_CAUSAL_MASK:
+        _HAS_CAUSAL_MASK[cls] = "causal_attention_mask" in inspect.signature(layer.forward).parameters
+    return _HAS_CAUSAL_MASK[cls]
+
+
 def run_layer(layer: nn.Module, h: torch.Tensor) -> torch.Tensor:
     """Call one HF ``CLIPEncoderLayer`` and return the hidden state tensor.
 
     transformers 4.x: ``(h, mask, causal_mask) -> tuple``; 5.x: ``(h, mask) -> tensor``.
-    h: [B, T, hidden] -> [B, T, hidden].
+    The signature check is cached per layer class. h: [B, T, hidden] -> [B, T, hidden].
 
     Spec: exp2 design §7-2.
     """
-    params = inspect.signature(layer.forward).parameters
-    out = layer(h, None, None) if "causal_attention_mask" in params else layer(h, None)
+    out = layer(h, None, None) if _has_causal_mask(layer) else layer(h, None)
     return out[0] if isinstance(out, tuple) else out
 
 

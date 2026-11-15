@@ -1,7 +1,12 @@
 """Merge ``configs/base.yaml`` + a run config + ``configs/paths.yaml`` and validate.
 
 Merge order: base.yaml -> run config (tower, g_depth, s_depth, allow_override keys)
--> the 7 path keys of paths.yaml -> seed, run_name, debug.
+-> the 7 path keys of paths.yaml -> seed, run_name, debug, mode.
+
+Modes (``mode`` key): ``run`` (main runs), ``debug`` (``--debug``: short end-to-end check
+with ``DEBUG_OVERRIDES``), ``pilot`` (``--pilot``: base batch/epochs, a few steps to measure
+memory and time). debug and pilot runs are never used for result comparison and are not
+recorded in results.csv.
 
 Rules checked on the run file (``load_config`` only, because they need base and run
 config separately): a base key may be re-defined only if it is in ``allow_override``
@@ -25,7 +30,8 @@ import yaml
 
 AXIS_KEYS = ("tower", "g_depth", "s_depth")
 PATH_KEYS = ("data_root", "manifest_dir", "output_dir", "analysis_dir", "korea_data_root", "hf_cache", "raw_tmp")
-RUN_KEYS = ("seed", "run_name", "debug")
+RUN_KEYS = ("seed", "run_name", "debug", "mode")
+MODES = ("run", "debug", "pilot")
 TOWERS = ("shared", "separate")
 DEPTHS = (0, 2, 4, 8)
 RUNTIME_KEYS = ("manifest_sha256", "git_commit")   # the only keys with_runtime() may add
@@ -34,8 +40,8 @@ DEBUG_OVERRIDES: dict[str, Any] = {"epochs": 2, "batch_size": 32, "batch_size_va
 """Debug only (``--debug``): short end-to-end check. Never used for result comparison."""
 
 DEBUG_BACKBONE_LR = 1.0e-5
-"""Debug only: fills ``backbone_lr`` when it is still null. Middle value of the LR sweep.
-Never used for result comparison."""
+"""Debug and pilot only: fills ``backbone_lr`` when it is still null. Middle value of the
+LR sweep. Never used for result comparison."""
 
 DEFAULT_BASE = Path(__file__).resolve().parents[1] / "configs" / "base.yaml"
 
@@ -85,6 +91,8 @@ def validate(cfg: Mapping) -> None:
     - ``backbone_lr`` null while ``max(g_depth, s_depth) > 0`` (no main run before the LR sweep)
     - all 7 path keys present
     - values are plain YAML/JSON types
+    - ``mode`` (if present) in {run, debug, pilot} and consistent with ``debug``
+      (absent in configs of older checkpoints, which stay loadable)
 
     Spec: exp2 design §5-1, AGENTS H3.
     """
@@ -105,6 +113,12 @@ def validate(cfg: Mapping) -> None:
     missing = [k for k in PATH_KEYS if k not in cfg]
     if missing:
         raise ValueError(f"paths: missing keys {missing} (see configs/paths.example.yaml)")
+    if "mode" in cfg:
+        mode = cfg["mode"]
+        if mode not in MODES:
+            raise ValueError(f"mode: {mode!r} is not one of {list(MODES)}")
+        if bool(cfg.get("debug")) != (mode == "debug"):
+            raise ValueError(f"mode/debug: mode={mode!r} contradicts debug={cfg.get('debug')!r}")
     for k, v in cfg.items():
         check_plain(v, k)
 
@@ -177,16 +191,23 @@ def load_config(
     seed: int,
     debug: bool = False,
     base_path: str | Path | None = None,
+    pilot: bool = False,
 ) -> Config:
     """Load base.yaml, overlay the run config, attach paths and seed, then validate.
 
     - ``base_path`` defaults to the repo's ``configs/base.yaml``.
-    - Run name = ``<run config file stem>_seed<seed>``; ``debug_`` prefix if ``debug``.
+    - Run name = ``<run config file stem>_seed<seed>``; ``debug_`` / ``pilot_`` prefix.
     - With ``debug``: ``DEBUG_OVERRIDES`` are applied and a null ``backbone_lr`` becomes
-      ``DEBUG_BACKBONE_LR``. Without ``debug`` the base values are used as-is.
+      ``DEBUG_BACKBONE_LR``.
+    - With ``pilot``: base values (batch, epochs, ...) kept as-is; only a null
+      ``backbone_lr`` becomes ``DEBUG_BACKBONE_LR``. Not recorded in results.csv.
+    - Otherwise the base values are used as-is. ``debug`` and ``pilot`` together raise ``ValueError``.
+    - ``mode`` is ``"debug"``, ``"pilot"`` or ``"run"``.
 
     Spec: exp2 design §5-1, repo guide §1-3, §3-3, §4-3.
     """
+    if debug and pilot:
+        raise ValueError("debug and pilot cannot both be set")
     run_path = Path(run_config_path)
     base = _read_yaml(base_path if base_path is not None else DEFAULT_BASE, "base config")
     run = _read_yaml(run_path, "run config")
@@ -212,9 +233,11 @@ def load_config(
     merged.update(run)
     merged.update({k: paths[k] for k in PATH_KEYS})
     run_name = f"{run_path.stem}_seed{seed}"
-    merged.update(seed=seed, run_name=f"debug_{run_name}" if debug else run_name, debug=bool(debug))
+    mode = "debug" if debug else ("pilot" if pilot else "run")
+    prefix = "" if mode == "run" else f"{mode}_"
+    merged.update(seed=seed, run_name=f"{prefix}{run_name}", debug=bool(debug), mode=mode)
     if debug:
         merged.update(DEBUG_OVERRIDES)
-        if merged.get("backbone_lr") is None:
-            merged["backbone_lr"] = DEBUG_BACKBONE_LR
+    if mode != "run" and merged.get("backbone_lr") is None:
+        merged["backbone_lr"] = DEBUG_BACKBONE_LR
     return Config(merged)
