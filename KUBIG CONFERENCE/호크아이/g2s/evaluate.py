@@ -8,7 +8,9 @@ Spec: exp2 design §11.
 from __future__ import annotations
 
 import logging
+import warnings
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, Iterable, Sequence
 
 import numpy as np
@@ -16,8 +18,10 @@ import pandas as pd
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+import yaml
+from torch.utils.data import DataLoader
 
-from g2s.artifacts import RANKS_COLUMNS, Embeddings, RunWriter
+from g2s.artifacts import CKPT_FILES, RANKS_COLUMNS, Embeddings, RunWriter
 from g2s.train import Batch, autocast_ctx, info_nce
 
 logger = logging.getLogger(__name__)
@@ -207,19 +211,58 @@ def save_val_artifacts(
     logger.info("val artifacts written to %s (N=%d, val_r1=%.4f, val_mrr=%.4f)", writer.dir / "val", n, r1, mrr)
 
 
+# ---------------------------------------------------------------- official test
+TEST_TARGETS = Path(__file__).resolve().parents[1] / "configs" / "test_targets.yaml"
+N_TEST_QUERY, N_TEST_GALLERY = 18_688, 100_539      # exp2 design §11-2
+TEST_BATCH = 512                                     # exp2 design §11-2 DataLoader batch
+TEST_TOPK = 1000                                     # official mAP cutoff (protocol A1)
+TEST_IMG_SIZE = (336, 336)
+
+
 class OfficialEvalAdapter(nn.Module):
     """Wrap ``G2SModel`` for the official ``extract_features``.
 
     The official code calls ``model(img, None, None, None)`` and reads ``out[0]`` or
-    ``out[1]``; ``forward(ground, satellite, text, gps)`` returns ``(g, s, None, None)``.
-    autocast는 device.type에 맞춘다 (AGENTS 4-2): bf16 autocast on the input's
-    ``device.type`` inside forward, overriding the official fp16 autocast. Do not hard-code "cuda".
+    ``out[1]``; ``forward(ground, satellite, text, gps)`` returns ``(g, s, None, None)``
+    (head outputs before L2 normalization, the same path as ``G2SModel.forward``:
+    ``encode`` then ``<modality>_head``).
+    autocast는 device.type에 맞춘다 (AGENTS 4-2): ``precision="bf16"`` -> bf16 autocast on the
+    input's ``device.type``, overriding the official fp16 autocast; ``"fp32"`` -> autocast
+    disabled on that device type. "cuda" is not hard-coded.
 
-    Spec: exp2 design §11-2.
+    With ``record=True`` every call appends the CLIP-space output (``encode``) and the head
+    output, detached and moved to CPU in their original dtype, to ``self.records[modality]``
+    as one entry per call. The official loop calls the adapter once per batch in loader order,
+    so the concatenated records are in loader (= dataset, for a sequential sampler) order.
+    ``text`` / ``gps`` must be None.
+
+    Spec: exp2 design §11-2; decision_log 2026-11-17.
     """
 
-    def __init__(self, model: nn.Module) -> None:
-        raise NotImplementedError
+    def __init__(self, model: nn.Module, precision: str = "bf16", record: bool = True) -> None:
+        super().__init__()
+        if precision not in ("bf16", "fp32"):
+            raise ValueError(f"precision: {precision!r} is not one of ['bf16', 'fp32']")
+        self.m = model                                    # submodule: .eval() reaches the model
+        self.precision = precision
+        self.record = record
+        self.records: dict[str, dict[str, list[torch.Tensor]]] = {
+            m: {"clip": [], "head": []} for m in ("ground", "satellite")}
+
+    def _autocast(self, device: torch.device) -> Any:
+        if self.precision == "bf16":
+            return torch.autocast(device.type, dtype=torch.bfloat16)
+        return torch.autocast(device.type, enabled=False)   # also switches off an outer autocast
+
+    def _embed(self, x: torch.Tensor, modality: str) -> torch.Tensor:
+        head = self.m.ground_head if modality == "ground" else self.m.satellite_head
+        with self._autocast(x.device):
+            z = self.m.encode(x, modality)                # [B, clip_dim]
+            h = head(z)                                   # [B, head_dim]
+        if self.record:
+            self.records[modality]["clip"].append(z.detach().cpu())
+            self.records[modality]["head"].append(h.detach().cpu())
+        return h
 
     def forward(
         self,
@@ -228,25 +271,251 @@ class OfficialEvalAdapter(nn.Module):
         text: Any = None,
         gps: Any = None,
     ) -> tuple[Any, Any, None, None]:
-        raise NotImplementedError
-
-
-def evaluate_test(run_dir: str | Path, cfg: Any, device: torch.device) -> dict[str, float]:
-    """Official G2S test (query 18,688 -> gallery 100,539, topk 1000) for a run in ``test_targets.yaml``.
-
-    Refuses runs not listed in ``configs/test_targets.yaml`` (protocol A4, H8).
-    Writes ``test/metrics_official.json``, ``retrieval_official.csv``, ``ranks.csv``,
-    ``emb_query_ground.npz``, ``emb_gallery_satellite.npz`` (repo guide §2).
-
-    Spec: exp2 design §11-2.
-    """
-    raise NotImplementedError
+        if text is not None or gps is not None:
+            raise ValueError("OfficialEvalAdapter supports ground / satellite only")
+        g = self._embed(ground, "ground") if ground is not None else None
+        s = self._embed(satellite, "satellite") if satellite is not None else None
+        return g, s, None, None
 
 
 def full_gallery_recall(rank_full: Any, ks: tuple[int, ...] = (1, 10)) -> dict[str, float]:
-    """Auxiliary ``full_R@k = mean(rank_full <= k)`` using distractor-inclusive ranks
-    (official ``rank_of_first_correct``). Does not replace official metrics.
+    """Auxiliary ``full_R@k = 100 * mean(rank_full <= k)`` (percent, like the official
+    ``Recall@k``) using distractor-inclusive ranks (official ``rank_of_first_correct``).
+    Does not replace official metrics. Keys ``full_R@<k>``.
+
+    ``ValueError`` for empty input, non-integer ranks, ranks < 1 or k < 1.
 
     Spec: exp2 design §11-3; protocol A1, A2.
     """
-    raise NotImplementedError
+    r = np.asarray(rank_full)
+    if r.ndim != 1 or r.size == 0:
+        raise ValueError(f"rank_full must be a non-empty 1-D array, got shape {r.shape}")
+    if r.dtype.kind not in "iu":
+        if r.dtype.kind != "f" or not np.all(np.isfinite(r)) or not np.all(r == np.round(r)):
+            raise ValueError(f"rank_full must hold integers, got dtype {r.dtype}")
+    r = r.astype(np.int64)
+    if r.min() < 1:
+        raise ValueError(f"ranks are 1-based, got min {int(r.min())}")
+    out = {}
+    for k in ks:
+        if int(k) < 1:
+            raise ValueError(f"k must be >= 1, got {k}")
+        out[f"full_R@{int(k)}"] = float(np.mean(r <= int(k))) * 100
+    return out
+
+
+def _official_features(heads: list[torch.Tensor], device: torch.device) -> torch.Tensor:
+    """Repeat the official ``extract_features`` post-processing on recorded head outputs:
+    per batch, ``F.normalize`` inside ``autocast("cuda")`` then ``.to(float32)``, then concat.
+    Same dtype, batch split and ops as the official code, so the scores match it."""
+    feats = []
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message=".*CUDA is not available.*")
+        for h in heads:
+            with torch.amp.autocast("cuda"):              # literal copy of the official context
+                f = F.normalize(h.to(device), dim=-1)
+            feats.append(f.to(torch.float32))
+    return torch.cat(feats)
+
+
+def _official_ranking(
+    q_feats: torch.Tensor, ql: np.ndarray, g_feats: torch.Tensor, gl: np.ndarray, k: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Per query, the official ranked list ``np.argsort(scores)[::-1]`` (same score op as
+    ``_eval_single_query``; ties are NOT pessimistic, they follow numpy's order).
+
+    Returns ``rank_full`` [Nq] (1-based position of the first same-landmark item, distractors
+    included = official ``rank_of_first_correct``), ``rank_official`` [Nq] (same position with
+    label −1 junk removed = official CMC rank) and ``top`` [Nq, k] gallery indices.
+    """
+    rank_full = np.empty(len(ql), dtype=np.int64)
+    rank_off = np.empty(len(ql), dtype=np.int64)
+    top = np.empty((len(ql), k), dtype=np.int64)
+    for i in range(len(ql)):
+        scores = (g_feats @ q_feats[i].unsqueeze(-1)).squeeze().cpu().numpy()   # [M]
+        index = np.argsort(scores)[::-1]
+        labels = gl[index]
+        first = int(np.argwhere(labels == ql[i])[0][0])
+        rank_full[i] = first + 1
+        rank_off[i] = int(np.sum(labels[:first] != -1)) + 1
+        top[i] = index[:k]
+    return rank_full, rank_off, top
+
+
+def _image_id(path: str) -> str:
+    return Path(str(path)).stem
+
+
+def _plain(v: Any) -> Any:
+    """numpy scalars (also inside lists) -> Python scalars, so the CSV holds 5 not np.int64(5)."""
+    if isinstance(v, (list, tuple)):
+        return [_plain(x) for x in v]
+    return v.item() if isinstance(v, np.generic) else v
+
+
+def _check_sequential(loader: Any, name: str) -> None:
+    if not isinstance(getattr(loader, "sampler", None), torch.utils.data.SequentialSampler):
+        raise ValueError(f"{name} loader must iterate in dataset order (no shuffle / custom sampler)")
+
+
+def _run_official_test(
+    model: nn.Module,
+    query_loader: Any,
+    gallery_loader: Any,
+    writer: RunWriter,
+    device: torch.device,
+    precision: str = "bf16",
+    expected_counts: tuple[int, int] | None = (N_TEST_QUERY, N_TEST_GALLERY),
+    split: str = "test",
+    verbose: bool = True,
+) -> dict[str, float]:
+    """Run the official ``evaluate_retrieval`` (G -> S, topk 1000) and write the 5 test files.
+
+    Loaders: official ``MMLandmarksQuerySet`` / ``MMLandmarksIndexSet`` style (``.images``,
+    ``.sample_ids``, items ``(img, label, index)``), sequential order. Counts are checked
+    against ``expected_counts`` before anything runs (``None`` skips the check).
+
+    Order (one-shot evaluation, nothing may be lost):
+    1. official ``evaluate_retrieval`` through ``OfficialEvalAdapter`` (records embeddings)
+    2. write ``metrics_official.json`` (official ``metrics`` as-is) and
+       ``retrieval_official.csv`` (official ``results``; numpy scalars as plain values)
+    3. recompute the ranked lists from the recorded head outputs and compare ``rank_full``
+       with the official ``rank_of_first_correct``; a difference only logs a WARNING and is
+       counted in ``n_rank_mismatch``
+    4. write ``ranks.csv`` (``rank_full`` = recomputed; ``rank_official`` = junk-removed
+       position; ``top10_gallery_ids``) and the two npz files.
+
+    Returns official ``metrics`` + ``full_R@1`` / ``full_R@10`` (percent, from the official
+    ``rank_of_first_correct``) + ``n_rank_mismatch``. ``full_R@k`` is not written to a file.
+    """
+    from mmlandmarks import metrics as mml_metrics      # lazy: heavy import
+
+    q_ds, g_ds = query_loader.dataset, gallery_loader.dataset
+    _check_sequential(query_loader, "query")
+    _check_sequential(gallery_loader, "gallery")
+    if expected_counts is not None and (len(q_ds), len(g_ds)) != tuple(expected_counts):
+        raise ValueError(f"query/gallery counts {len(q_ds)}/{len(g_ds)} != expected "
+                         f"{expected_counts[0]}/{expected_counts[1]}")
+    if len(g_ds) < TOPK_GALLERY:
+        raise ValueError(f"gallery has {len(g_ds)} items, fewer than {TOPK_GALLERY}")
+
+    model.eval()
+    adapter = OfficialEvalAdapter(model, precision=precision, record=True)
+    conf = SimpleNamespace(device=device, normalize_features=True, verbose=verbose)
+    _, metrics, results = mml_metrics.evaluate_retrieval(
+        conf, adapter, query_loader, gallery_loader, "ground", "satellite", topk=TEST_TOPK)
+
+    # 2. official outputs first
+    writer.write_metrics_official(split, {k: _plain(v) for k, v in metrics.items()})
+    retrieval = pd.DataFrame({k: [_plain(v) for v in vals] for k, vals in results.items()})
+    writer.write_retrieval_official(split, retrieval)
+    official_full = np.asarray(results["rank_of_first_correct"], dtype=np.int64)
+
+    # 3. recompute and compare
+    rec = adapter.records
+    ql = np.asarray(q_ds.sample_ids, dtype=np.int64)
+    gl = np.asarray(g_ds.sample_ids, dtype=np.int64)
+    n_rec = (sum(len(t) for t in rec["ground"]["head"]), sum(len(t) for t in rec["satellite"]["head"]))
+    if n_rec != (len(ql), len(gl)):
+        raise RuntimeError(f"recorded {n_rec[0]}/{n_rec[1]} embeddings for {len(ql)}/{len(gl)} items")
+    if not np.array_equal(np.asarray(results["query_id"], dtype=np.int64), ql):
+        raise RuntimeError("official query order differs from query dataset sample_ids")
+    rank_full, rank_off, top = _official_ranking(
+        _official_features(rec["ground"]["head"], device), ql,
+        _official_features(rec["satellite"]["head"], device), gl, TOPK_GALLERY)
+    mismatch = int(np.sum(rank_full != official_full))
+    if mismatch:
+        logger.warning("%d / %d queries: recomputed rank_full differs from official "
+                       "rank_of_first_correct; ranks.csv uses the recomputed ranks", mismatch, len(ql))
+
+    # 4. ranks + embeddings
+    q_ids = [_image_id(p) for p in q_ds.images]
+    g_ids = [_image_id(p) for p in g_ds.images]
+    df = pd.DataFrame({
+        "query_image_id": q_ids,
+        "landmark_id": ql,
+        "rank_official": rank_off,
+        "rank_full": rank_full,
+        "top10_gallery_ids": [" ".join(g_ids[j] for j in row) for row in top],
+    }, columns=list(RANKS_COLUMNS))
+    writer.write_ranks(split, df)
+    for kind, modality, lids, ids in (("query_ground", "ground", ql, q_ids),
+                                      ("gallery_satellite", "satellite", gl, g_ids)):
+        emb = Embeddings(
+            feat_head=torch.cat(rec[modality]["head"]).float().numpy().astype(np.float16),
+            feat_clip=torch.cat(rec[modality]["clip"]).float().numpy().astype(np.float16),
+            landmark_id=lids.copy(),
+            image_id=np.array(ids, dtype=str),
+        )
+        writer.write_embeddings(split, kind, emb)
+
+    out: dict[str, float] = {k: _plain(v) for k, v in metrics.items()}
+    out.update(full_gallery_recall(official_full, (1, 10)))
+    out["n_rank_mismatch"] = mismatch
+    logger.info("%s written to %s: %s", split, writer.dir / split,
+                ", ".join(f"{k}={v:.4g}" for k, v in out.items()))
+    return out
+
+
+def _test_target_ckpt(run_dir: Path, checkpoint: str, targets_path: str | Path) -> Path:
+    """Path of ``checkpoint`` in ``run_dir`` if (run, checkpoint) is listed in
+    ``test_targets.yaml``; ``ValueError`` otherwise (protocol A4, H8)."""
+    with Path(targets_path).open(encoding="utf-8") as f:
+        targets = (yaml.safe_load(f) or {}).get("targets") or []
+    listed = [t for t in targets if isinstance(t, dict) and t.get("run") == run_dir.name]
+    if not listed:
+        raise ValueError(f"run {run_dir.name!r} is not in {targets_path}; test refused (protocol A4, H8)")
+    ckpts = [t.get("checkpoint", CKPT_FILES["best"]) for t in listed]
+    if checkpoint not in ckpts:
+        raise ValueError(f"run {run_dir.name!r} is listed with checkpoint {ckpts}, not {checkpoint!r}; "
+                         "test refused (protocol A4, H8)")
+    path = run_dir / checkpoint
+    if not path.is_file():
+        raise FileNotFoundError(f"listed checkpoint not found: {path}")
+    return path
+
+
+def _official_test_loaders(cfg: Any) -> tuple[DataLoader, DataLoader]:
+    """Official G2S query / gallery sets with the official val transforms (exp2 design §11-2)."""
+    from mmlandmarks.data import MMLandmarksIndexSet, MMLandmarksQuerySet, get_transforms
+
+    root = cfg.data_root
+    val_tf, _ = get_transforms(cfg.backbone, TEST_IMG_SIZE, split="val")
+    q = MMLandmarksQuerySet(f"{root}/query/ground", f"{root}/query/mml_query_ground.csv", val_tf)
+    gal = MMLandmarksIndexSet(f"{root}/index/satellite", f"{root}/index/mml_index_satellite.csv",
+                              f"{root}/query/satellite", f"{root}/query/mml_query_satellite.csv", val_tf)
+    nw = int(getattr(cfg, "num_workers", 8))
+    return (DataLoader(q, TEST_BATCH, shuffle=False, num_workers=nw),
+            DataLoader(gal, TEST_BATCH, shuffle=False, num_workers=nw))
+
+
+def evaluate_test(
+    run_dir: str | Path,
+    cfg: Any,
+    device: torch.device,
+    checkpoint: str = CKPT_FILES["best"],
+    targets_path: str | Path = TEST_TARGETS,
+) -> dict[str, float]:
+    """Official G2S test (query 18,688 -> gallery 100,539, topk 1000) for a run in ``test_targets.yaml``.
+
+    Refuses runs (or a checkpoint) not listed in ``configs/test_targets.yaml`` before loading
+    anything (protocol A4, H8). ``cfg`` needs ``data_root``, ``backbone``, optional
+    ``num_workers`` / ``hf_cache``. Precision comes from the checkpoint's stored config
+    (default bf16). Writes ``test/metrics_official.json``, ``retrieval_official.csv``,
+    ``ranks.csv``, ``emb_query_ground.npz``, ``emb_gallery_satellite.npz`` (repo guide §2)
+    via ``_run_official_test``, whose return value this returns.
+
+    Ties follow the official ``np.argsort(...)[::-1]`` order, not val's pessimistic rule
+    (decision_log 2026-11-17).
+
+    Spec: exp2 design §11-2, §11-3.
+    """
+    from g2s.checkpoint import load_checkpoint
+
+    run_dir = Path(run_dir)
+    ckpt = _test_target_ckpt(run_dir, checkpoint, targets_path)
+    model, meta = load_checkpoint(ckpt, hf_cache=getattr(cfg, "hf_cache", None))
+    model = model.to(device).eval()
+    precision = dict(meta.get("config", {})).get("precision", "bf16")
+    q_loader, g_loader = _official_test_loaders(cfg)
+    return _run_official_test(model, q_loader, g_loader, RunWriter(run_dir), device, precision=precision)

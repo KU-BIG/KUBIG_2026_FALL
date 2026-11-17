@@ -1,4 +1,8 @@
-"""Tests for g2s.evaluate val functions (evaluate_val, save_val_artifacts, rank helpers).
+"""Tests for g2s.evaluate: val functions (evaluate_val, save_val_artifacts, rank helpers) and the
+official test path (OfficialEvalAdapter, _run_official_test, evaluate_test, full_gallery_recall).
+
+The test path uses small fake datasets shaped like the official MMLandmarks query / index sets
+(``.images``, ``.sample_ids``, items ``(img, label, index)``, distractors first); no test data.
 
 Tiny 24-block CLIP on CPU, no data, no network. The CLIP here uses ``projection_dim=768`` and
 the heads ``output_dim=512`` so the saved embeddings pass ``Embeddings``' default width checks
@@ -12,6 +16,7 @@ import logging
 import math
 import random
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -25,7 +30,10 @@ from conftest import TINY_CLIP_CONFIG
 from g2s import artifacts as A
 from g2s.artifacts import RANKS_COLUMNS, Embeddings, RunWriter
 from g2s.config import PATH_KEYS, Config, load_config
-from g2s.evaluate import (_pessimistic_ranks, _rank_metrics, _similarity, evaluate_val,
+import g2s.checkpoint as g2s_checkpoint
+import g2s.evaluate as E
+from g2s.evaluate import (OfficialEvalAdapter, _pessimistic_ranks, _rank_metrics, _run_official_test,
+                          _similarity, evaluate_test, evaluate_val, full_gallery_recall,
                           save_val_artifacts)
 from g2s.model import G2SModel
 from g2s.train import (autocast_ctx, finalize_val_artifacts, info_nce, make_synthetic_data,
@@ -351,3 +359,397 @@ def test_finalize_with_save_val_artifacts(base_cfg, tiny_build):
     assert sorted(p.name for p in val_dir.iterdir()) == ["emb_ground.npz", "emb_satellite.npz", "ranks.csv"]
     assert len(Embeddings.load(val_dir / "emb_ground.npz")) == 20
     assert len(pd.read_csv(val_dir / "ranks.csv")) == 20
+
+
+# ================================================================ official test path
+NO_CUDA_WARN = pytest.mark.filterwarnings("ignore:.*CUDA is not available")
+
+
+class FakeEvalSet(torch.utils.data.Dataset):
+    """Official-style eval set: ``.images`` (paths), ``.sample_ids``, items (x, label, index)."""
+
+    def __init__(self, x: torch.Tensor, labels, prefix: str, ext: str) -> None:
+        self.x = x
+        self.sample_ids = [int(v) for v in labels]
+        self.images = [f"/fake/{prefix}/{prefix}{i:03d}{ext}" for i in range(len(x))]
+
+    def __len__(self) -> int:
+        return len(self.x)
+
+    def __getitem__(self, i):
+        return self.x[i], self.sample_ids[i], i
+
+
+class Take(torch.nn.Module):
+    def __init__(self, n: int) -> None:
+        super().__init__()
+        self.n = n
+
+    def forward(self, z):
+        return z[:, : self.n]
+
+
+class FeatModel(torch.nn.Module):
+    """G2SModel-shaped stub: ``encode`` = the input row itself ([B, 768]), heads = first 512 columns.
+    Lets a test place every embedding exactly."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.ground_head = Take(HEAD_DIM)
+        self.satellite_head = Take(HEAD_DIM)
+
+    def encode(self, x, modality):
+        return x.float()
+
+    def forward(self, ground=None, satellite=None):
+        return (None if ground is None else self.ground_head(self.encode(ground, "ground")),
+                None if satellite is None else self.satellite_head(self.encode(satellite, "satellite")))
+
+
+def vec(deg: float) -> torch.Tensor:
+    """[768] unit vector at angle ``deg`` in the first two dims."""
+    v = torch.zeros(CLIP_DIM)
+    v[0], v[1] = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return v
+
+
+def vec_set(degs, labels, prefix: str, ext: str) -> "FakeEvalSet":
+    return FakeEvalSet(torch.stack([vec(d) for d in degs]), labels, prefix, ext)
+
+
+def loaders(q, g, bs: int = 4, shuffle: bool = False):
+    return (torch.utils.data.DataLoader(q, bs, shuffle=shuffle),
+            torch.utils.data.DataLoader(g, bs, shuffle=shuffle))
+
+
+def official_direct(model, q, g, precision, bs=4):
+    """The official evaluate_retrieval with a non-recording adapter (reference)."""
+    from mmlandmarks import metrics as M
+    conf = SimpleNamespace(device=CPU, normalize_features=True, verbose=False)
+    return M.evaluate_retrieval(conf, OfficialEvalAdapter(model, precision, record=False),
+                                *loaders(q, g, bs), "ground", "satellite", topk=1000)
+
+
+def run_core(model, q, g, tmp_path, precision="fp32", name="run", bs=4, **kw):
+    run_dir = tmp_path / name
+    run_dir.mkdir()
+    writer = RunWriter(run_dir)
+    res = _run_official_test(model, *loaders(q, g, bs), writer, CPU, precision,
+                             expected_counts=(len(q), len(g)), verbose=False, **kw)
+    return res, run_dir / "test"
+
+
+TEST_FILES = ["emb_gallery_satellite.npz", "emb_query_ground.npz", "metrics_official.json",
+              "ranks.csv", "retrieval_official.csv"]
+
+
+def read_ranks(test_dir: Path) -> pd.DataFrame:
+    return pd.read_csv(test_dir / "ranks.csv", dtype={"query_image_id": str, "top10_gallery_ids": str})
+
+
+def tiny_clip_sets(n_dis: int = 12, q_labels=(1, 1, 2, 3, 4, 4), seed: int = 0):
+    """Random images: gallery = n_dis distractors (-1) then one positive per landmark 1..4."""
+    gen = torch.Generator().manual_seed(seed)
+    labels_g = [-1] * n_dis + [1, 2, 3, 4]
+    g = FakeEvalSet(torch.rand(len(labels_g), 3, IMG, IMG, generator=gen), labels_g, "s", ".png")
+    q = FakeEvalSet(torch.rand(len(q_labels), 3, IMG, IMG, generator=gen), q_labels, "g", ".jpg")
+    return q, g
+
+
+# ---------------------------------------------------------------- T1-2 full_gallery_recall
+def test_full_gallery_recall_values():
+    ranks = [1, 2, 7, 11, 1]
+    expected = {"full_R@1": 40.0, "full_R@10": 80.0}
+    for r in (ranks, np.array(ranks), pd.Series(ranks), np.array(ranks, dtype=float)):
+        out = full_gallery_recall(r)
+        assert out == pytest.approx(expected) and list(out) == ["full_R@1", "full_R@10"]
+        assert all(type(v) is float for v in out.values())
+    assert full_gallery_recall(ranks, ks=(1, 5, 20)) == pytest.approx(
+        {"full_R@1": 40.0, "full_R@5": 60.0, "full_R@20": 100.0})
+
+
+@pytest.mark.parametrize("bad,match", [([], "non-empty"), ([[1, 2]], "1-D"), ([0, 1], "1-based"),
+                                       ([-3], "1-based"), ([1.5, 2], "integers"),
+                                       ([1, float("nan")], "integers"), (["1"], "integers")])
+def test_full_gallery_recall_bad_input(bad, match):
+    with pytest.raises(ValueError, match=match):
+        full_gallery_recall(bad)
+    with pytest.raises(ValueError, match="k must be"):
+        full_gallery_recall([1, 2], ks=(0,))
+
+
+# ---------------------------------------------------------------- T3-4 OfficialEvalAdapter
+@pytest.mark.parametrize("precision", ["fp32", "bf16"])
+def test_adapter_matches_model(clip768, precision):
+    model = tiny_model(clip768).eval()
+    img = make_batches(4, 4)[0][0]                                        # [4, 3, H, W]
+    adapter = OfficialEvalAdapter(model, precision)
+    with torch.no_grad(), autocast_ctx(CPU, precision):
+        ref_g, ref_s = model(img, img)
+    with torch.no_grad():
+        out_g = adapter(img, None, None, None)
+        out_s = adapter(None, img, None, None)
+    assert len(out_g) == 4 and out_g[1:] == (None, None, None)
+    assert out_s[0] is None and out_s[2:] == (None, None)
+    assert torch.equal(out_g[0], ref_g) and torch.equal(out_s[1], ref_s)
+    for modality, ref in (("ground", ref_g), ("satellite", ref_s)):
+        rec = adapter.records[modality]
+        assert len(rec["head"]) == len(rec["clip"]) == 1
+        assert rec["head"][0].device.type == "cpu" and torch.equal(rec["head"][0], ref)
+        assert rec["clip"][0].shape == (4, CLIP_DIM)
+    with pytest.raises(ValueError, match="ground / satellite"):
+        adapter(None, None, {"ids": img}, None)
+    with pytest.raises(ValueError, match="precision"):
+        OfficialEvalAdapter(model, "fp16")
+    no_rec = OfficialEvalAdapter(model, precision, record=False)
+    with torch.no_grad():
+        no_rec(img, None, None, None)
+    assert no_rec.records["ground"]["head"] == []
+
+
+def test_adapter_module_and_autocast(clip768):
+    model = tiny_model(clip768)
+    adapter = OfficialEvalAdapter(model)
+    assert isinstance(adapter, torch.nn.Module) and adapter.m is model
+    adapter.eval()
+    assert model.training is False
+    adapter.train()
+    assert model.training is True
+    adapter.eval()
+    assert {id(p) for p in adapter.parameters()} == {id(p) for p in model.parameters()}
+    # autocast follows the input's device.type (cpu here) and overrides an outer autocast
+    img = make_batches(2, 2)[0][0]
+    with torch.no_grad(), torch.autocast("cpu", dtype=torch.float16):
+        g_bf16 = adapter(img)[0]
+        g_fp32 = OfficialEvalAdapter(model, "fp32")(img)[0]
+    assert g_bf16.dtype == torch.bfloat16 and g_fp32.dtype == torch.float32
+
+
+# ---------------------------------------------------------------- T5 official extract_features / buffer order
+@NO_CUDA_WARN
+def test_adapter_with_official_extract_features(clip768):
+    from mmlandmarks import metrics as M
+    model = tiny_model(clip768)
+    q, _ = tiny_clip_sets()
+    loader = torch.utils.data.DataLoader(q, 4)
+    adapter = OfficialEvalAdapter(model, "bf16")
+    conf = SimpleNamespace(device=CPU, normalize_features=True, verbose=False)
+    feats, labels, idx = M.extract_features(conf, adapter, loader, "ground")
+    assert feats.shape == (len(q), HEAD_DIM) and feats.dtype == torch.float32
+    assert labels.tolist() == q.sample_ids and idx.tolist() == list(range(len(q)))
+    ref = E._official_features(adapter.records["ground"]["head"], CPU)
+    assert torch.equal(feats, ref)                       # our replay == official post-processing
+    assert adapter.records["satellite"]["head"] == []
+
+
+@NO_CUDA_WARN
+def test_buffer_order_matches_sample_ids(tmp_path):
+    """Each embedding carries its own label in dim 2 -> recorded rows must follow sample_ids."""
+    def tagged(labels, degs):
+        x = torch.stack([vec(d) for d in degs])
+        x[:, 2] = torch.tensor(labels, dtype=torch.float32)
+        return x
+    g_labels = [-1] * 9 + [7, 3, 5]
+    q_labels = [5, 3, 7, 3, 5]
+    g = FakeEvalSet(tagged(g_labels, range(0, 60, 5)), g_labels, "s", ".png")
+    q = FakeEvalSet(tagged(q_labels, [1, 2, 3, 4, 6]), q_labels, "g", ".jpg")
+    run_core(FeatModel(), q, g, tmp_path, bs=5)                         # batches not aligned to sizes
+    test_dir = tmp_path / "run" / "test"
+    for kind, ds in (("query_ground", q), ("gallery_satellite", g)):
+        emb = Embeddings.load(test_dir / f"emb_{kind}.npz")
+        assert emb.landmark_id.tolist() == ds.sample_ids
+        assert emb.feat_head[:, 2].astype(np.int64).tolist() == ds.sample_ids   # recorded order
+        assert emb.feat_clip[:, 2].astype(np.int64).tolist() == ds.sample_ids
+        assert emb.image_id.tolist() == [Path(p).stem for p in ds.images]
+    # a shuffled loader is refused before anything runs
+    writer_dir = tmp_path / "shuffled"
+    writer_dir.mkdir()
+    with pytest.raises(ValueError, match="dataset order"):
+        _run_official_test(FeatModel(), *loaders(q, g, shuffle=True), RunWriter(writer_dir), CPU, "fp32",
+                           expected_counts=None, verbose=False)
+    assert not (writer_dir / "test").exists()
+
+
+# ---------------------------------------------------------------- T6 _run_official_test vs official
+@NO_CUDA_WARN
+def test_run_official_test_matches_official(clip768, tmp_path):
+    model = tiny_model(clip768)
+    q, g = tiny_clip_sets()
+    _, ref_metrics, ref_results = official_direct(model, q, g, "bf16")
+    res, test_dir = run_core(model, q, g, tmp_path, precision="bf16")
+
+    assert sorted(p.name for p in test_dir.iterdir()) == TEST_FILES
+    run = A.Run(test_dir.parent)
+    assert run.metrics_official("test") == ref_metrics                  # official metrics as-is
+    retrieval = run.retrieval_official("test")
+    assert list(retrieval.columns) == list(ref_results)
+    assert retrieval["rank_of_first_correct"].tolist() == [int(v) for v in ref_results["rank_of_first_correct"]]
+    assert retrieval["query_id"].tolist() == q.sample_ids
+
+    official_full = np.asarray(ref_results["rank_of_first_correct"])
+    df = read_ranks(test_dir)
+    assert tuple(df.columns) == RANKS_COLUMNS
+    assert df["rank_full"].tolist() == official_full.tolist()
+    assert res["n_rank_mismatch"] == 0
+    assert (df["rank_official"] <= df["rank_full"]).all()
+    for k in (1, 5, 10):
+        assert float(np.mean(df["rank_official"] <= k)) * 100 == pytest.approx(ref_metrics[f"Recall@{k}"])
+    assert float(np.median(df["rank_full"])) == ref_metrics["Median Rank"]
+    lab = dict(zip((Path(p).stem for p in g.images), g.sample_ids))
+    for cell, top5 in zip(df["top10_gallery_ids"], ref_results["top5_ids"]):
+        ids = cell.split(" ")
+        assert len(ids) == 10 and len(set(ids)) == 10
+        assert [lab[i] for i in ids[:5]] == [int(v) for v in top5]
+
+    for k, v in ref_metrics.items():
+        assert res[k] == v
+    assert {k: res[k] for k in ("full_R@1", "full_R@10")} == full_gallery_recall(official_full)
+
+    qe = run.embeddings("test", "query_ground")
+    ge = run.embeddings("test", "gallery_satellite")
+    assert len(qe) == len(q) and len(ge) == len(g)
+    assert qe.feat_head.dtype == np.float16 and ge.feat_clip.shape == (len(g), CLIP_DIM)
+    assert ge.landmark_id.tolist() == [-1] * 12 + [1, 2, 3, 4]
+    with torch.no_grad(), autocast_ctx(CPU, "bf16"):
+        ref_g = torch.cat([model(x, None)[0] for x, _, _ in torch.utils.data.DataLoader(q, 4)])
+    assert np.array_equal(qe.feat_head, ref_g.float().numpy().astype(np.float16))
+
+
+# ---------------------------------------------------------------- T7 distractor effect
+@NO_CUDA_WARN
+def test_distractor_effect_on_ranks(tmp_path):
+    """exp2 design §11-3: positive at full rank 7 with 5 distractors above -> official rank 2."""
+    g = vec_set([1, 2, 3, 4, 5, 60, 65, 70, 75, 80, 10, 7], [-1] * 10 + [1, 2], "s", ".png")  # posA 10°, posB 7°
+    q = vec_set([0, 7.5], [1, 2], "g", ".jpg")
+    _, _, ref_results = official_direct(FeatModel(), q, g, "fp32")
+    res, test_dir = run_core(FeatModel(), q, g, tmp_path)
+    df = read_ranks(test_dir)
+    assert df["rank_full"].tolist() == [7, 1] == [int(v) for v in ref_results["rank_of_first_correct"]]
+    assert df["rank_official"].tolist() == [2, 1]
+    assert res["Recall@1"] == pytest.approx(50.0) and res["Recall@5"] == pytest.approx(100.0)
+    assert res["full_R@1"] == pytest.approx(50.0) and res["full_R@10"] == pytest.approx(100.0)
+    assert df["top10_gallery_ids"][0].split(" ")[:7] == ["s000", "s001", "s002", "s003", "s004", "s011", "s010"]
+
+
+# ---------------------------------------------------------------- T8 ties, mismatch warning, write order
+@NO_CUDA_WARN
+def test_ties_follow_official_not_pessimistic(tmp_path):
+    g = vec_set([0] * 11 + [90], [-1] * 10 + [1, 2], "s", ".png")      # 10 distractors tie with posA
+    q = vec_set([0, 90], [1, 2], "g", ".jpg")
+    _, _, ref_results = official_direct(FeatModel(), q, g, "fp32")
+    res, test_dir = run_core(FeatModel(), q, g, tmp_path)
+    df = read_ranks(test_dir)
+    official = [int(v) for v in ref_results["rank_of_first_correct"]]
+    assert df["rank_full"].tolist() == official and res["n_rank_mismatch"] == 0
+    sim = _similarity(q.x[:, :HEAD_DIM], g.x[:, :HEAD_DIM])
+    pessimistic = int((sim[0] >= sim[0, 10]).sum())                  # 11 items share the top score
+    assert pessimistic == 11 and df["rank_full"][0] != pessimistic
+
+
+@NO_CUDA_WARN
+def test_rank_mismatch_warns_and_still_writes(tmp_path, monkeypatch, caplog):
+    from mmlandmarks import metrics as M
+    real = M.evaluate_retrieval
+
+    def tampered(*a, **kw):
+        r1, metrics, results = real(*a, **kw)
+        results["rank_of_first_correct"][0] += 1
+        return r1, metrics, results
+    monkeypatch.setattr(M, "evaluate_retrieval", tampered)
+    g = vec_set([3 * i + 0.5 for i in range(16)], [-1] * 12 + [1, 2, 3, 4], "s", ".png")
+    q = vec_set(range(6), [1, 1, 2, 3, 4, 4], "g", ".jpg")
+    caplog.set_level(logging.WARNING, logger="g2s.evaluate")
+    res, test_dir = run_core(FeatModel(), q, g, tmp_path)
+    assert res["n_rank_mismatch"] == 1
+    assert "1 / 6 queries" in caplog.text and "differs" in caplog.text
+    assert sorted(p.name for p in test_dir.iterdir()) == TEST_FILES
+    official = A.Run(test_dir.parent).retrieval_official("test")["rank_of_first_correct"]
+    df = read_ranks(test_dir)
+    assert official[0] == df["rank_full"][0] + 1                       # ranks.csv keeps the recomputed rank
+    assert (official[1:] == df["rank_full"][1:]).all()
+
+
+@NO_CUDA_WARN
+def test_official_files_written_before_recompute(tmp_path, monkeypatch):
+    def boom(*a, **kw):
+        raise RuntimeError("recompute failed")
+    monkeypatch.setattr(E, "_official_ranking", boom)
+    g = vec_set([5 * i for i in range(12)], [-1] * 10 + [1, 2], "s", ".png")
+    q = vec_set([1, 52], [1, 2], "g", ".jpg")
+    with pytest.raises(RuntimeError, match="recompute failed"):
+        run_core(FeatModel(), q, g, tmp_path)
+    assert sorted(p.name for p in (tmp_path / "run" / "test").iterdir()) == \
+        ["metrics_official.json", "retrieval_official.csv"]
+
+
+# ---------------------------------------------------------------- T9 test_targets.yaml
+def write_targets(tmp_path, targets) -> Path:
+    p = tmp_path / "test_targets.yaml"
+    p.write_text(yaml.safe_dump({"targets": targets}), encoding="utf-8")
+    return p
+
+
+def test_evaluate_test_refuses_unlisted(tmp_path, monkeypatch):
+    def must_not_load(*a, **kw):
+        raise AssertionError("load_checkpoint called for a refused run")
+    monkeypatch.setattr(g2s_checkpoint, "load_checkpoint", must_not_load)
+    run_dir = tmp_path / "exp2_shared_g4s4_seed427"
+    run_dir.mkdir()
+    (run_dir / "ckpt_best.pt").write_bytes(b"")
+    cfg = SimpleNamespace(data_root=str(tmp_path), backbone="x")
+    cases = [([], "not in"),
+             ([{"run": "exp2_separate_g4s4_seed427", "checkpoint": "ckpt_best.pt"}], "not in"),
+             ([{"run": run_dir.name, "checkpoint": "ckpt_last.pt"}], "checkpoint")]
+    for targets, match in cases:
+        with pytest.raises(ValueError, match=match):
+            evaluate_test(run_dir, cfg, CPU, targets_path=write_targets(tmp_path, targets))
+        assert not (run_dir / "test").exists()
+    with pytest.raises(ValueError, match="checkpoint"):                 # listed best, asked last
+        evaluate_test(run_dir, cfg, CPU, checkpoint="ckpt_last.pt",
+                      targets_path=write_targets(tmp_path, [{"run": run_dir.name, "checkpoint": "ckpt_best.pt"}]))
+    (run_dir / "ckpt_best.pt").unlink()
+    with pytest.raises(FileNotFoundError):                              # listed but file missing
+        evaluate_test(run_dir, cfg, CPU, targets_path=write_targets(tmp_path, [{"run": run_dir.name}]))
+    assert not (run_dir / "test").exists()
+    # the real file starts empty (no test until the team fixes targets)
+    assert yaml.safe_load((REPO / "configs" / "test_targets.yaml").read_text(encoding="utf-8"))["targets"] == []
+
+
+def test_evaluate_test_listed_run_wiring(tmp_path, monkeypatch):
+    run_dir = tmp_path / "exp2_shared_g4s4_seed427"
+    run_dir.mkdir()
+    (run_dir / "ckpt_best.pt").write_bytes(b"")
+    stub = FeatModel().train()
+    loaded, called = [], {}
+
+    def fake_load(path, **kw):
+        loaded.append((path, kw))
+        return stub, {"config": {"precision": "fp32"}}
+    monkeypatch.setattr(g2s_checkpoint, "load_checkpoint", fake_load)
+    monkeypatch.setattr(E, "_official_test_loaders", lambda cfg: ("QL", "GL"))
+
+    def spy(model, ql, gl, writer, device, precision="bf16", **kw):
+        called.update(model=model, ql=ql, gl=gl, dir=writer.dir, precision=precision, kw=kw)
+        return {"Recall@1": 1.0}
+    monkeypatch.setattr(E, "_run_official_test", spy)
+    cfg = SimpleNamespace(data_root=str(tmp_path), backbone="x", hf_cache="/hf")
+    targets = write_targets(tmp_path, [{"run": run_dir.name, "checkpoint": "ckpt_best.pt"}])
+    assert evaluate_test(run_dir, cfg, CPU, targets_path=targets) == {"Recall@1": 1.0}
+    assert loaded == [(run_dir / "ckpt_best.pt", {"hf_cache": "/hf"})]
+    assert called["model"] is stub and stub.training is False
+    assert (called["ql"], called["gl"], called["dir"], called["precision"]) == ("QL", "GL", run_dir, "fp32")
+    assert called["kw"] == {}                                           # default counts 18,688 / 100,539
+    assert (E.N_TEST_QUERY, E.N_TEST_GALLERY) == (18_688, 100_539)
+
+
+# ---------------------------------------------------------------- T10 counts
+def test_count_mismatch_refused_before_writing(tmp_path):
+    g = vec_set([5 * i for i in range(12)], [-1] * 10 + [1, 2], "s", ".png")
+    q = vec_set([1, 52], [1, 2], "g", ".jpg")
+    for i, counts in enumerate([(3, 12), (2, 13), (18_688, 100_539)]):
+        run_dir = tmp_path / f"r{i}"
+        run_dir.mkdir()
+        with pytest.raises(ValueError, match="counts"):
+            _run_official_test(FeatModel(), *loaders(q, g), RunWriter(run_dir), CPU, "fp32",
+                               expected_counts=counts, verbose=False)
+        assert not (run_dir / "test").exists()
