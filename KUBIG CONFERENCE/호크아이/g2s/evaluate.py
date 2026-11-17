@@ -457,14 +457,20 @@ def _run_official_test(
     return out
 
 
+def _listed_targets(run_name: str, targets_path: str | Path) -> list[dict]:
+    """Entries of ``test_targets.yaml`` for ``run_name``; ``ValueError`` if there are none."""
+    with Path(targets_path).open(encoding="utf-8") as f:
+        targets = (yaml.safe_load(f) or {}).get("targets") or []
+    listed = [t for t in targets if isinstance(t, dict) and t.get("run") == run_name]
+    if not listed:
+        raise ValueError(f"run {run_name!r} is not in {targets_path}; test refused (protocol A4, H8)")
+    return listed
+
+
 def _test_target_ckpt(run_dir: Path, checkpoint: str, targets_path: str | Path) -> Path:
     """Path of ``checkpoint`` in ``run_dir`` if (run, checkpoint) is listed in
     ``test_targets.yaml``; ``ValueError`` otherwise (protocol A4, H8)."""
-    with Path(targets_path).open(encoding="utf-8") as f:
-        targets = (yaml.safe_load(f) or {}).get("targets") or []
-    listed = [t for t in targets if isinstance(t, dict) and t.get("run") == run_dir.name]
-    if not listed:
-        raise ValueError(f"run {run_dir.name!r} is not in {targets_path}; test refused (protocol A4, H8)")
+    listed = _listed_targets(run_dir.name, targets_path)
     ckpts = [t.get("checkpoint", CKPT_FILES["best"]) for t in listed]
     if checkpoint not in ckpts:
         raise ValueError(f"run {run_dir.name!r} is listed with checkpoint {ckpts}, not {checkpoint!r}; "
@@ -475,12 +481,13 @@ def _test_target_ckpt(run_dir: Path, checkpoint: str, targets_path: str | Path) 
     return path
 
 
-def _official_test_loaders(cfg: Any) -> tuple[DataLoader, DataLoader]:
-    """Official G2S query / gallery sets with the official val transforms (exp2 design §11-2)."""
+def _official_test_loaders(cfg: Any, backbone: str | None = None) -> tuple[DataLoader, DataLoader]:
+    """Official G2S query / gallery sets with the official val transforms (exp2 design §11-2).
+    ``backbone`` (default ``cfg.backbone``) selects the transform normalization."""
     from mmlandmarks.data import MMLandmarksIndexSet, MMLandmarksQuerySet, get_transforms
 
     root = cfg.data_root
-    val_tf, _ = get_transforms(cfg.backbone, TEST_IMG_SIZE, split="val")
+    val_tf, _ = get_transforms(backbone or cfg.backbone, TEST_IMG_SIZE, split="val")
     q = MMLandmarksQuerySet(f"{root}/query/ground", f"{root}/query/mml_query_ground.csv", val_tf)
     gal = MMLandmarksIndexSet(f"{root}/index/satellite", f"{root}/index/mml_index_satellite.csv",
                               f"{root}/query/satellite", f"{root}/query/mml_query_satellite.csv", val_tf)
@@ -519,3 +526,207 @@ def evaluate_test(
     precision = dict(meta.get("config", {})).get("precision", "bf16")
     q_loader, g_loader = _official_test_loaders(cfg)
     return _run_official_test(model, q_loader, g_loader, RunWriter(run_dir), device, precision=precision)
+
+
+# ---------------------------------------------------------------- R0 (official pretrained checkpoint)
+# R0 = the official pretrained MmlCLIP checkpoint evaluated by our test path (protocol R0, T21).
+# How R0 is authorised is decided at the team meeting (2026-11-18); everything about it is in
+# R0_TARGET_RUN and _require_r0_target so it can change in one place.
+OFFICIAL_BACKBONE = "openai/clip-vit-large-patch14-336"
+R0_TARGET_RUN = "R0_official"                         # run name of the R0 entry in test_targets.yaml
+R0_README = {"Recall@1": 19.40, "mAP": 24.88}         # official README (protocol R0)
+R0_TOL = 0.3                                          # percentage points
+
+_OFF_VISION = "image_encoder.clip_model."             # official CLIPModel inside CLIPImageEncoder
+_OFF_HEADS = {"ground_projector.": "ground", "satellite_projector.": "satellite"}
+# official keys R0 does not use; each group is counted in meta["ignored"], nothing else may be left over
+_OFF_IGNORED = (
+    "image_encoder.clip_model.text_model.",
+    "image_encoder.clip_model.text_projection.",
+    "image_encoder.clip_model.logit_scale",
+    "text_encoder.",
+    "text_projector.",
+    "location_encoder.",
+    "logit_scale",
+)
+
+
+def _unwrap_official_state(obj: Any) -> tuple[dict[str, torch.Tensor], dict[str, Any]]:
+    """Accept a plain state_dict, ``{"state_dict": state_dict}`` and a ``module.`` prefix (DDP).
+
+    Returns the flat state and a description: ``format`` ("plain" / "state_dict"),
+    ``module_prefix`` (bool), ``top_level_keys`` (first 50, sorted), ``n_top_level_keys``.
+    ``RuntimeError`` for anything else (message lists the top-level keys).
+    """
+    if not isinstance(obj, dict):
+        raise RuntimeError(f"official checkpoint must be a dict, got {type(obj).__name__}")
+    top = sorted(str(k) for k in obj)
+    info: dict[str, Any] = {"top_level_keys": top[:50], "n_top_level_keys": len(top)}
+    if "state_dict" in obj and isinstance(obj["state_dict"], dict):
+        state, info["format"] = obj["state_dict"], "state_dict"
+    elif obj and all(isinstance(v, torch.Tensor) for v in obj.values()):
+        state, info["format"] = obj, "plain"
+    else:
+        raise RuntimeError(f"unknown official checkpoint layout; top-level keys: {top[:20]}")
+    if not all(isinstance(v, torch.Tensor) for v in state.values()):
+        raise RuntimeError("official state_dict holds non-tensor values")
+    prefixed = [k.startswith("module.") for k in state]
+    if any(prefixed) and not all(prefixed):
+        raise RuntimeError("only some keys start with 'module.'; refusing to guess")
+    info["module_prefix"] = bool(prefixed) and all(prefixed)
+    if info["module_prefix"]:
+        state = {k[len("module."):]: v for k, v in state.items()}
+    return dict(state), info
+
+
+def _pretrained_vision(backbone: str, revision: str | None, hf_cache: str | None) -> nn.Module:
+    """Pretrained CLIP vision tower, loaded exactly like ``g2s.model.build_model``."""
+    from transformers import CLIPVisionModelWithProjection
+    return CLIPVisionModelWithProjection.from_pretrained(
+        backbone, revision=revision, cache_dir=hf_cache, attn_implementation="sdpa", dtype=torch.float32)
+
+
+def load_official_checkpoint(
+    path: str | Path,
+    backbone: str = OFFICIAL_BACKBONE,
+    hf_cache: str | None = None,
+    revision: str | None = None,
+    output_dim: int = 512,
+    vision_fn: Any = None,
+) -> tuple[nn.Module, dict[str, Any]]:
+    """Official pretrained ``MmlCLIP`` checkpoint -> ``G2SModel("shared", 0, 0)`` (R0 only).
+
+    Key map (strict, no ``strict=False`` path; protocol A5):
+    ``image_encoder.clip_model.{vision_model.*, visual_projection.*}`` -> the CLIP vision tower,
+    ``{ground,satellite}_projector.{0,2}.*`` -> ``{ground,satellite}_head.{0,2}.*``.
+    Text tower, text projector, location encoder and ``logit_scale`` are ignored and counted;
+    ``*.position_ids`` buffers of older transformers are ignored too. Any other key, a missing
+    key or a shape difference raises ``RuntimeError`` before anything is loaded.
+
+    ``vision_fn()`` returns the pretrained vision tower (default: HF ``backbone`` like
+    ``build_model``); its weights before loading are only compared with the checkpoint
+    (``meta["backbone_max_abs_diff_vs_pretrained"]``; the official backbone is frozen, so ~0 is
+    expected). File: ``torch.load(weights_only=True)``; plain / ``{"state_dict": ...}`` /
+    ``module.`` accepted. All parameters frozen, model in eval mode.
+
+    ``meta``: source, sha256, format, module_prefix, top_level_keys, n_top_level_keys,
+    n_loaded, ignored (group -> count), official_logit_scale (log value or None),
+    backbone_max_abs_diff_vs_pretrained.
+
+    Spec: protocol R0, A5; exp2 design T21; decision_log 2026-11-17.
+    """
+    import hashlib
+
+    from g2s.model import G2SModel
+
+    path = Path(path)
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    state, info = _unwrap_official_state(torch.load(path, map_location="cpu", weights_only=True))
+
+    ignored: dict[str, int] = {}
+    vision_sd: dict[str, torch.Tensor] = {}
+    heads_sd: dict[str, dict[str, torch.Tensor]] = {"ground": {}, "satellite": {}}
+    unexpected: list[str] = []
+    for k, v in state.items():
+        group = next((p for p in _OFF_IGNORED if k == p or k.startswith(p)), None)
+        if group is None and k.endswith(".position_ids"):
+            group = "*.position_ids"
+        if group is not None:
+            ignored[group] = ignored.get(group, 0) + 1
+        elif k.startswith(_OFF_VISION):
+            vision_sd[k[len(_OFF_VISION):]] = v
+        elif any(k.startswith(p) for p in _OFF_HEADS):
+            p = next(p for p in _OFF_HEADS if k.startswith(p))
+            heads_sd[_OFF_HEADS[p]][k[len(p):]] = v
+        else:
+            unexpected.append(k)
+    if unexpected:
+        raise RuntimeError(f"unexpected keys in official checkpoint ({len(unexpected)}): {sorted(unexpected)[:20]}")
+
+    vision = vision_fn() if vision_fn is not None else _pretrained_vision(backbone, revision, hf_cache)
+    pre = vision.state_dict()
+    model = G2SModel(vision, "shared", 0, 0, output_dim=output_dim, grad_ckpt=False)
+    targets = {"vision": (vision, vision_sd)} | {
+        m: (model.ground_head if m == "ground" else model.satellite_head, sd) for m, sd in heads_sd.items()}
+    for name, (module, sd) in targets.items():
+        want = module.state_dict()
+        missing, extra = sorted(set(want) - set(sd)), sorted(set(sd) - set(want))
+        if missing or extra:
+            raise RuntimeError(f"{name}: missing keys {missing[:20]}, unexpected keys {extra[:20]}")
+        bad = [(k, list(sd[k].shape), list(want[k].shape)) for k in want if sd[k].shape != want[k].shape]
+        if bad:
+            raise RuntimeError(f"{name}: shape mismatch (key, checkpoint, model): {bad[:10]}")
+    diff = max(float((vision_sd[k].float() - pre[k].float()).abs().max()) for k in vision_sd) if vision_sd else 0.0
+    for module, sd in targets.values():
+        module.load_state_dict(sd, strict=True)
+    model.requires_grad_(False)
+    model.eval()
+
+    ls = state.get("logit_scale")
+    meta = {
+        "source": str(path), "sha256": sha, **info,
+        "n_loaded": len(vision_sd) + sum(len(sd) for sd in heads_sd.values()),
+        "ignored": ignored,
+        "official_logit_scale": float(ls) if isinstance(ls, torch.Tensor) and ls.numel() == 1 else None,
+        "backbone_max_abs_diff_vs_pretrained": diff,
+    }
+    logger.info("official checkpoint %s loaded: format=%s module_prefix=%s loaded=%d ignored=%s "
+                "backbone diff vs pretrained=%.3g", path.name, meta["format"], meta["module_prefix"],
+                meta["n_loaded"], ignored, diff)
+    return model, meta
+
+
+def _require_r0_target(ckpt_path: Path, targets_path: str | Path) -> None:
+    """R0 runs only if ``test_targets.yaml`` lists ``run: R0_official``; an optional
+    ``checkpoint`` field must equal the official file name. ``ValueError`` otherwise.
+    (Provisional rule until the team meeting; change only this function and ``R0_TARGET_RUN``.)"""
+    listed = _listed_targets(R0_TARGET_RUN, targets_path)
+    names = [t["checkpoint"] for t in listed if t.get("checkpoint") is not None]
+    if names and ckpt_path.name not in names:
+        raise ValueError(f"{R0_TARGET_RUN} is listed with checkpoint {names}, not {ckpt_path.name!r}; "
+                         "test refused (protocol A4, H8)")
+
+
+def evaluate_r0(
+    ckpt_path: str | Path,
+    cfg: Any,
+    device: torch.device,
+    targets_path: str | Path = TEST_TARGETS,
+    vision_fn: Any = None,
+) -> dict[str, Any]:
+    """R0: official pretrained checkpoint through our official test path (test only, bf16).
+
+    Refused before anything is loaded unless ``_require_r0_target`` passes. Loads with
+    ``load_official_checkpoint`` (backbone ``OFFICIAL_BACKBONE``; ``cfg.hf_cache`` /
+    ``cfg.backbone_revision`` if present), builds the official test loaders, and writes the
+    usual 5 files to ``<cfg.output_dir>/R0_official/test/`` via ``_run_official_test`` with
+    the 18,688 / 100,539 count check. No val (it is unknown whether the official checkpoint
+    saw our val landmarks).
+
+    Returns ``_run_official_test``'s dict plus ``r0_delta_Recall@1`` / ``r0_delta_mAP``
+    (ours − README, pp), ``r0_within_tol`` (both |delta| <= 0.3) and ``r0_load_meta``.
+    Outside the tolerance is a WARNING, not an error.
+
+    Spec: protocol R0; exp2 design T21, §11-2; decision_log 2026-10-07.
+    """
+    ckpt_path = Path(ckpt_path)
+    _require_r0_target(ckpt_path, targets_path)
+    model, meta = load_official_checkpoint(
+        ckpt_path, OFFICIAL_BACKBONE, hf_cache=getattr(cfg, "hf_cache", None),
+        revision=getattr(cfg, "backbone_revision", None), vision_fn=vision_fn)
+    model = model.to(device).eval()
+    out_dir = Path(cfg.output_dir) / R0_TARGET_RUN
+    out_dir.mkdir(parents=True, exist_ok=True)
+    q_loader, g_loader = _official_test_loaders(cfg, backbone=OFFICIAL_BACKBONE)
+    res: dict[str, Any] = dict(_run_official_test(
+        model, q_loader, g_loader, RunWriter(out_dir), device, precision="bf16",
+        expected_counts=(N_TEST_QUERY, N_TEST_GALLERY)))
+    deltas = {f"r0_delta_{k}": float(res[k]) - v for k, v in R0_README.items()}
+    ok = all(abs(d) <= R0_TOL for d in deltas.values())
+    res.update(deltas, r0_within_tol=ok, r0_load_meta=meta)
+    msg = ", ".join(f"{k} {float(res[k]):.2f} vs README {v:.2f}" for k, v in R0_README.items())
+    if ok:
+        logger.info("R0 within ±%.1f pp: %s", R0_TOL, msg)
+    else:
+        logger.warning("R0 outside ±%.1f pp: %s", R0_TOL, msg)
+    return res

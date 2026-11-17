@@ -753,3 +753,247 @@ def test_count_mismatch_refused_before_writing(tmp_path):
             _run_official_test(FeatModel(), *loaders(q, g), RunWriter(run_dir), CPU, "fp32",
                                expected_counts=counts, verbose=False)
         assert not (run_dir / "test").exists()
+
+
+# ================================================================ R0: official pretrained checkpoint
+def _tiny_full_clip_config():
+    from transformers import CLIPConfig
+    return CLIPConfig(vision_config={**TINY_CLIP_CONFIG, "projection_dim": CLIP_DIM},
+                      text_config=dict(hidden_size=32, intermediate_size=64, num_hidden_layers=2,
+                                       num_attention_heads=2, vocab_size=64, max_position_embeddings=16),
+                      projection_dim=CLIP_DIM)
+
+
+def _fake_pretrained_clip(*args, **kwargs):
+    """Stands in for CLIPModel.from_pretrained: the same tiny 'pretrained' CLIP every call."""
+    from transformers import CLIPModel
+    torch.manual_seed(5)
+    return CLIPModel(_tiny_full_clip_config()).eval()
+
+
+def pretrained_vision():
+    """vision_fn: our vision tower with the same 'pretrained' weights as the official backbone."""
+    v = CLIPVisionModelWithProjection(CLIPVisionConfig(**{**TINY_CLIP_CONFIG, "projection_dim": CLIP_DIM}))
+    full = _fake_pretrained_clip().state_dict()
+    v.load_state_dict({k: t for k, t in full.items() if k.startswith(("vision_model.", "visual_projection."))})
+    return v.eval()
+
+
+def other_vision():
+    """vision_fn whose weights differ from the official backbone."""
+    torch.manual_seed(99)
+    return CLIPVisionModelWithProjection(CLIPVisionConfig(**{**TINY_CLIP_CONFIG, "projection_dim": CLIP_DIM})).eval()
+
+
+@pytest.fixture
+def official_model(monkeypatch):
+    """Real official MmlCLIP (tiny CLIP inside), heads trained away from init so they matter."""
+    from mmlandmarks.models.encoders import CLIPModel
+    from mmlandmarks.models.mml_clip import MmlCLIP
+    monkeypatch.setattr(CLIPModel, "from_pretrained", staticmethod(_fake_pretrained_clip))
+    torch.manual_seed(6)
+    m = MmlCLIP("tiny-official", output_dim=HEAD_DIM)
+    with torch.no_grad():
+        for p in list(m.ground_projector.parameters()) + list(m.satellite_projector.parameters()):
+            p.add_(0.05 * torch.randn_like(p))
+        m.logit_scale.fill_(3.9)
+    return m.eval()
+
+
+def save_ckpt(tmp_path, obj, name="weights_best.pth") -> Path:
+    p = tmp_path / name
+    torch.save(obj, p)
+    return p
+
+
+def expected_ignored(sd) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for k in sd:
+        g = next((p for p in E._OFF_IGNORED if k == p or k.startswith(p)), None)
+        if g is not None:
+            out[g] = out.get(g, 0) + 1
+    return out
+
+
+# ---------------------------------------------------------------- R1 output equality (core)
+def test_official_load_matches_official_forward(official_model, tmp_path):
+    path = save_ckpt(tmp_path, official_model.state_dict())
+    model, meta = E.load_official_checkpoint(path, vision_fn=pretrained_vision)
+    x_g, x_s = make_batches(4, 4)[0][:2]
+    with torch.no_grad():
+        ref_g, ref_s, _, _ = official_model(x_g, x_s)
+        g, s = model(x_g, x_s)
+        z = model.encode(x_g, "ground")
+        ref_z = official_model.image_encoder(x_g)
+    torch.testing.assert_close(z, ref_z, atol=1e-5, rtol=0)
+    torch.testing.assert_close(g, ref_g, atol=1e-5, rtol=0)
+    torch.testing.assert_close(s, ref_s, atol=1e-5, rtol=0)
+    assert not torch.allclose(g, s)                                   # the two heads really differ
+    assert model.tower == "shared" and (model.g_depth, model.s_depth) == (0, 0)
+
+
+# ---------------------------------------------------------------- R2 strict key / shape checks
+@pytest.mark.parametrize("case,match", [
+    ("missing_head", "missing keys"),
+    ("missing_vision", "missing keys"),
+    ("unknown_top", "unexpected keys"),
+    ("unknown_vision", "unexpected keys"),
+    ("shape", "shape mismatch"),
+])
+def test_official_load_rejects_bad_keys(official_model, tmp_path, case, match):
+    sd = dict(official_model.state_dict())
+    if case == "missing_head":
+        del sd["ground_projector.2.bias"]
+    elif case == "missing_vision":
+        del sd["image_encoder.clip_model.vision_model.post_layernorm.weight"]
+    elif case == "unknown_top":
+        sd["extra_head.weight"] = torch.zeros(2)
+    elif case == "unknown_vision":
+        sd["image_encoder.clip_model.vision_model.extra.weight"] = torch.zeros(2)
+    else:
+        sd["satellite_projector.0.weight"] = torch.zeros(HEAD_DIM, CLIP_DIM + 1)
+    with pytest.raises(RuntimeError, match=match):
+        E.load_official_checkpoint(save_ckpt(tmp_path, sd), vision_fn=pretrained_vision)
+
+
+# ---------------------------------------------------------------- R3 ignored keys are recorded
+def test_official_load_meta_records_ignored(official_model, tmp_path):
+    import hashlib
+    sd = dict(official_model.state_dict())
+    sd["image_encoder.clip_model.vision_model.embeddings.position_ids"] = torch.arange(5)[None]   # old transformers
+    path = save_ckpt(tmp_path, sd)
+    _, meta = E.load_official_checkpoint(path, vision_fn=pretrained_vision)
+    ign = expected_ignored(sd)
+    assert {"text_encoder.", "text_projector.", "location_encoder.", "logit_scale",
+            "image_encoder.clip_model.text_model."} <= set(ign)
+    assert meta["ignored"] == {**ign, "*.position_ids": 1}
+    vision_keys = [k for k in sd if k.startswith(("image_encoder.clip_model.vision_model.",
+                                                  "image_encoder.clip_model.visual_projection."))
+                   and not k.endswith("position_ids")]
+    assert meta["n_loaded"] == len(vision_keys) + 8                    # 2 heads x 2 Linear x (w, b)
+    assert meta["n_loaded"] + sum(meta["ignored"].values()) == len(sd)
+    assert meta["official_logit_scale"] == pytest.approx(3.9)
+    assert meta["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    assert meta["source"] == str(path)
+
+
+# ---------------------------------------------------------------- R4 backbone vs pretrained
+def test_official_load_backbone_diff(official_model, tmp_path):
+    path = save_ckpt(tmp_path, official_model.state_dict())
+    _, same = E.load_official_checkpoint(path, vision_fn=pretrained_vision)
+    model, other = E.load_official_checkpoint(path, vision_fn=other_vision)
+    assert same["backbone_max_abs_diff_vs_pretrained"] == 0.0
+    assert other["backbone_max_abs_diff_vs_pretrained"] > 1e-3
+    x = make_batches(2, 2)[0][0]
+    with torch.no_grad():                                              # weights still come from the file
+        torch.testing.assert_close(model(x, None)[0], official_model(x)[0], atol=1e-5, rtol=0)
+
+
+# ---------------------------------------------------------------- R5 frozen, eval
+def test_official_load_frozen_eval(official_model, tmp_path):
+    model, _ = E.load_official_checkpoint(save_ckpt(tmp_path, official_model.state_dict()),
+                                          vision_fn=pretrained_vision)
+    assert all(not p.requires_grad for p in model.parameters())
+    assert not any(m.training for m in model.modules())
+
+
+# ---------------------------------------------------------------- R6 evaluate_val wiring (no R0 val in evaluate_r0)
+def test_official_model_runs_evaluate_val(official_model, tmp_path):
+    model, _ = E.load_official_checkpoint(save_ckpt(tmp_path, official_model.state_dict()),
+                                          vision_fn=pretrained_vision)
+    batches = make_batches(12, 8)
+    res = evaluate_val(model, batches, CPU, "bf16", model.logit_scale)
+    assert set(res) == RESULT_KEYS and math.isfinite(res["val_loss"])
+    g, s, _, _ = reference_outputs(model, batches, "bf16")
+    assert np.array_equal(res["ranks"], _pessimistic_ranks(_similarity(g, s)))
+
+
+# ---------------------------------------------------------------- R7 evaluate_r0
+def r0_setup(tmp_path, official_model, targets):
+    path = save_ckpt(tmp_path, official_model.state_dict())
+    cfg = SimpleNamespace(output_dir=str(tmp_path / "runs"), data_root=str(tmp_path / "data"),
+                          backbone="ours", num_workers=0)
+    return path, cfg, write_targets(tmp_path, targets)
+
+
+@NO_CUDA_WARN
+def test_evaluate_r0_writes_test_files(official_model, tmp_path, monkeypatch, caplog):
+    path, cfg, targets = r0_setup(tmp_path, official_model, [{"run": "R0_official", "checkpoint": "weights_best.pth"}])
+    q, g = tiny_clip_sets()
+    seen = {}
+
+    def fake_loaders(c, backbone=None):
+        seen["backbone"] = backbone
+        return loaders(q, g)
+    monkeypatch.setattr(E, "_official_test_loaders", fake_loaders)
+    monkeypatch.setattr(E, "N_TEST_QUERY", len(q))
+    monkeypatch.setattr(E, "N_TEST_GALLERY", len(g))
+    caplog.set_level(logging.INFO, logger="g2s.evaluate")
+    res = E.evaluate_r0(path, cfg, CPU, targets_path=targets, vision_fn=pretrained_vision)
+
+    test_dir = tmp_path / "runs" / "R0_official" / "test"
+    assert sorted(p.name for p in test_dir.iterdir()) == TEST_FILES
+    assert seen["backbone"] == E.OFFICIAL_BACKBONE
+    assert res["r0_delta_Recall@1"] == pytest.approx(res["Recall@1"] - 19.40)
+    assert res["r0_delta_mAP"] == pytest.approx(res["mAP"] - 24.88)
+    assert res["r0_within_tol"] is False and "R0 outside" in caplog.text   # random tiny model
+    assert res["r0_load_meta"]["format"] == "plain" and res["n_rank_mismatch"] == 0
+    assert not (tmp_path / "runs" / "R0_official" / "val").exists()       # test only
+
+
+def test_evaluate_r0_within_tolerance(official_model, tmp_path, monkeypatch, caplog):
+    path, cfg, targets = r0_setup(tmp_path, official_model, [{"run": "R0_official"}])
+    monkeypatch.setattr(E, "_official_test_loaders", lambda c, backbone=None: ("QL", "GL"))
+    seen = {}
+
+    def spy(model, ql, gl, writer, device, precision="bf16", **kw):
+        seen.update(precision=precision, kw=kw, dir=writer.dir)
+        return {"Recall@1": 19.55, "mAP": 24.70, "n_rank_mismatch": 0}
+    monkeypatch.setattr(E, "_run_official_test", spy)
+    caplog.set_level(logging.INFO, logger="g2s.evaluate")
+    res = E.evaluate_r0(path, cfg, CPU, targets_path=targets, vision_fn=pretrained_vision)
+    assert res["r0_within_tol"] is True and "R0 within" in caplog.text
+    assert seen["precision"] == "bf16" and seen["kw"] == {"expected_counts": (18_688, 100_539)}
+    assert seen["dir"] == tmp_path / "runs" / "R0_official"
+
+
+def test_evaluate_r0_refused_without_target(official_model, tmp_path, monkeypatch):
+    def must_not_load(*a, **kw):
+        raise AssertionError("checkpoint loaded for a refused R0")
+    monkeypatch.setattr(E, "load_official_checkpoint", must_not_load)
+    for targets, match in [([], "not in"),
+                           ([{"run": "exp2_shared_g4s4_seed427"}], "not in"),
+                           ([{"run": "R0_official", "checkpoint": "other.pth"}], "checkpoint")]:
+        path, cfg, tpath = r0_setup(tmp_path, official_model, targets)
+        with pytest.raises(ValueError, match=match):
+            E.evaluate_r0(path, cfg, CPU, targets_path=tpath)
+        assert not (tmp_path / "runs").exists()
+
+
+# ---------------------------------------------------------------- R8 checkpoint layouts
+@pytest.mark.parametrize("layout", ["plain", "state_dict", "module", "state_dict_module"])
+def test_official_load_layouts(official_model, tmp_path, layout):
+    sd = dict(official_model.state_dict())
+    mod = {f"module.{k}": v for k, v in sd.items()}
+    obj = {"plain": sd, "state_dict": {"state_dict": sd, "epoch": 7},
+           "module": mod, "state_dict_module": {"state_dict": mod}}[layout]
+    model, meta = E.load_official_checkpoint(save_ckpt(tmp_path, obj), vision_fn=pretrained_vision)
+    assert meta["format"] == ("plain" if layout in ("plain", "module") else "state_dict")
+    assert meta["module_prefix"] is layout.endswith("module")
+    top = sorted(obj)
+    assert meta["top_level_keys"] == top[:50] and meta["n_top_level_keys"] == len(top)
+    if layout == "state_dict":
+        assert meta["top_level_keys"] == ["epoch", "state_dict"]
+    x = make_batches(2, 2)[0][0]
+    with torch.no_grad():
+        torch.testing.assert_close(model(None, x)[1], official_model(None, x)[1], atol=1e-5, rtol=0)
+
+
+@pytest.mark.parametrize("obj,match", [
+    ([1, 2], "must be a dict"),
+    ({"model": {"a": torch.zeros(1)}, "epoch": 1}, "unknown official checkpoint layout"),
+    ({"module.a": torch.zeros(1), "b": torch.zeros(1)}, "only some keys"),
+])
+def test_official_load_bad_layouts(tmp_path, obj, match):
+    with pytest.raises(RuntimeError, match=match):
+        E.load_official_checkpoint(save_ckpt(tmp_path, obj), vision_fn=pretrained_vision)
