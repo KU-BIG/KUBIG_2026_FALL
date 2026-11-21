@@ -1,0 +1,12 @@
+{
+  "n_rows": 128,
+  "score_rows": 128,
+  "updates": 12,
+  "initial_parameter_sha": "1d7044d23ea99e9f6761e2fc140d47e863ac9e515fef285a4e9b28318706eb8f",
+  "parameter_sha": "d2c6a7034ceeeef571d3fbcaddb0002496e019f436f839f0ecbc6d5f74ad42a6",
+  "data_sha": "2eefaa61cfebf2d8e68b9fa337088d9440f377a0c35811e087abbaf7a75bdd35",
+  "scorer_R_sha": "5d939433eabc27d35b9bd61e6b48f7e6471c2ca1c74f3d4faee00d47a6fd86e5",
+  "seconds": 9.202787083922885,
+  "loss_first": 49.040924072265625,
+  "loss_last": 18.117929458618164
+}
