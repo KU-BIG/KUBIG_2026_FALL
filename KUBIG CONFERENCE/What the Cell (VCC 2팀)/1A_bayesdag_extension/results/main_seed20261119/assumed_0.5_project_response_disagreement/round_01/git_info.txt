@@ -1,0 +1,4 @@
+sys.argv: ['1A_bayesdag_extension/scripts/audit_artifacts.py']
+Git commit: c2fe869dabfc5e95faa77d30cf2f74b5eb499a43
+Active branch: 1a-author-reproduction
+Git diff:

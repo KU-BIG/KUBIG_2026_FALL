@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/scripts/validate_extension.py", line 6, in <module>
+    from bayesdag_extension import *
+  File "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/scripts/bayesdag_extension.py", line 34, in <module>
+    from causica.datasets.dataset import Dataset
+  File "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/vendor/causica/datasets/dataset.py", line 10, in <module>
+    from .variables import Variables
+  File "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/vendor/causica/datasets/variables.py", line 7, in <module>
+    from distutils.util import strtobool
+ModuleNotFoundError: No module named 'distutils'
