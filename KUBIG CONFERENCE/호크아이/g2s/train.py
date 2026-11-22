@@ -553,15 +553,19 @@ def finalize_val_artifacts(
     device: torch.device,
     precision: str,
     save_fn: Callable,
+    hf_cache: str | None = None,
 ) -> bool:
     """Reload ``ckpt_best.pt`` and write ``val/`` embeddings and ranks via ``save_fn``.
 
     Calls ``save_fn(model, data.val_batches(), data.val_ids, writer, device, precision)``.
     Returns True on success; if ``save_fn`` raises ``NotImplementedError`` logs a warning and
     returns False (run ``run_eval.py --split val`` later). Other exceptions propagate.
+
+    hf_cache: this machine's HF cache, needed when the training and evaluating machines
+    differ. None uses the path stored in the checkpoint.
     """
     run_dir = Path(run_dir)
-    model, _ = ckpt_lib.load_checkpoint(run_dir / CKPT_FILES["best"])
+    model, _ = ckpt_lib.load_checkpoint(run_dir / CKPT_FILES["best"], hf_cache=hf_cache)
     model = model.to(device)
     try:
         save_fn(model, data.val_batches(), data.val_ids, RunWriter(run_dir), device, precision)

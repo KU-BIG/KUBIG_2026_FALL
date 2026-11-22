@@ -170,16 +170,19 @@ def test_test_dispatch_uses_this_machines_paths(cfg, tmp_path, monkeypatch):
 
 def test_val_dispatch_uses_this_machines_paths(cfg, tmp_path, monkeypatch):
     run_dir = make_run(cfg)
-    other = write_paths(tmp_path, "other.yaml", output_dir=cfg.output_dir, manifest_dir="/elsewhere/manifests")
+    other = write_paths(tmp_path, "other.yaml", output_dir=cfg.output_dir, manifest_dir="/elsewhere/manifests",
+                        hf_cache="/elsewhere/hf")
     seen = {}
 
     def fake_data(c, device):
         seen["manifest_dir"] = c.manifest_dir
         return synthetic(c)
     monkeypatch.setattr(T, "make_train_data", fake_data)
-    monkeypatch.setattr(T, "finalize_val_artifacts", lambda rd, d, dev, prec, fn: seen.update(fn=fn, prec=prec) or True)
+    monkeypatch.setattr(T, "finalize_val_artifacts",
+                        lambda rd, d, dev, prec, fn, hf_cache=None: seen.update(fn=fn, prec=prec, hf_cache=hf_cache) or True)
     RE.main(["--run", cfg.run_name, "--split", "val", "--paths", str(other), "--device", "cpu"])
-    assert seen == {"manifest_dir": "/elsewhere/manifests", "fn": E.save_val_artifacts, "prec": cfg.precision}
+    assert seen == {"manifest_dir": "/elsewhere/manifests", "fn": E.save_val_artifacts, "prec": cfg.precision,
+                    "hf_cache": "/elsewhere/hf"}
 
 
 # ---------------------------------------------------------------- 6 T23: unlisted run refused
