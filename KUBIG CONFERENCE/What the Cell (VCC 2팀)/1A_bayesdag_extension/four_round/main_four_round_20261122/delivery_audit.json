@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "requirements": {
+    "four_rounds_both_strategies": true,
+    "original_BayesDAG_and_SCM_reused": true,
+    "project_criterion_correctly_identified": true,
+    "replacement_with_fresh_samples": true,
+    "shared_target_occurrence_random_rule": true,
+    "A_C_D_uniform_random_pool_each_round": true,
+    "assumed_100_actual_50_masked_learning": true,
+    "initial_128_then_32_per_round": true,
+    "initial_states_and_learning_budgets_equal": true,
+    "B_intervention_training_leakage_absent": true,
+    "B_100_only_A_C_D_mean_change_RMSE_rounds_0_to_4": true,
+    "fixed_evaluation_conditions_and_random_innovations": true,
+    "saved_selections_predictions_and_metrics_recomputed": true,
+    "previous_results_and_code_preserved": true,
+    "no_commit_or_push": true
+  },
+  "epoch_loss_checks": [
+    {
+      "stage": "initial",
+      "finite_epochs": 128
+    },
+    {
+      "stage": "initial_recreated",
+      "finite_epochs": 128
+    },
+    {
+      "stage": "project_response_disagreement/round_01",
+      "finite_epochs": 128
+    },
+    {
+      "stage": "project_response_disagreement/round_02",
+      "finite_epochs": 128
+    },
+    {
+      "stage": "project_response_disagreement/round_03",
+      "finite_epochs": 128
+    },
+    {
+      "stage": "project_response_disagreement/round_04",
+      "finite_epochs": 128
+    },
+    {
+      "stage": "random/round_01",
+      "finite_epochs": 128
+    },
+    {
+      "stage": "random/round_02",
+      "finite_epochs": 128
+    },
+    {
+      "stage": "random/round_03",
+      "finite_epochs": 128
+    },
+    {
+      "stage": "random/round_04",
+      "finite_epochs": 128
+    }
+  ],
+  "paired_seed_protocol_verified_for_all_12_target_occurrence_pairs": true,
+  "actual_shared_target_occurrence_pairs": [],
+  "vendor_files_verified": 77,
+  "tracked_changes": [
+    "1A_bayesdag_extension/.gitignore",
+    "1A_bayesdag_extension/HANDOFF_1B.md",
+    "1A_bayesdag_extension/README.md"
+  ],
+  "experiment_sources_unchanged": true
+}

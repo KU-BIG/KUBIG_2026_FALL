@@ -4,3 +4,5 @@ results/**/model/
 results/**/checkpoint*.pt
 results/cache/
 results/mplconfig/
+
+four_round/**/model/

@@ -1,5 +1,9 @@
 # BayesDAG 기반 부분 억제 확장 실험
 
+## 2026-11-22: 재선택을 허용한 4라운드 실행
+
+새 실행은 A/C/D 재선택을 허용하고 **B의 100% 억제만 평가**한다. 아래 기존 2라운드 예비 실행의 혼합 RMSE와 구분한다. 설계·재실행은 [four_round/README.md](four_round/README.md), 실제 수치·검증은 [four_round/RESULTS.md](four_round/RESULTS.md), 전달 안내는 [HANDOFF_1B.md](HANDOFF_1B.md)의 추가 절을 참고한다. 기존 코드와 결과는 보존하며 새 진입점 `scripts/execute_four_round.py`를 사용한다.
+
 기존 저자 코드 연결 재현은 `../1A_author_reproduction`에 보존되어 있다. 이 폴더는 저자 BayesDAGNonLinear를 이용해 부분 억제 예측과 실험 선택을 확인하는 **프로젝트 확장**이다. 자체 회귀 모델로 대체하지 않으며, 논문 자체가 이 기능을 구현했다는 의미는 아니다.
 
 ## 이번에 구현한 범위
@@ -40,7 +44,7 @@
 1A_bayesdag_extension/.venv/bin/python -B 1A_bayesdag_extension/scripts/execute.py --name new_experiment --seconds 600 --seed 20261119 --epochs 16 --rounds 2
 ```
 
-추천 후보는 A/C/D이므로 최대 3라운드이다. 회당 32행, 초기 128행, 4개 체인, 8개 구조/기전 표본, 표본당 128개 모의 세포를 사용한다. 모든 방법은 같은 초기 모델에서 시작하고, 같은 표적에는 같은 실험 자료가 제공된다. 재학습은 같은 seed로 누적 자료를 처음부터 학습하는 방식이다. 무작위 선택 RNG는 별도로 고정한다.
+기존 `run_extension.py` 경로는 후보 A/C/D를 소진하므로 최대 3라운드이다. 새 `execute_four_round.py` 경로는 재선택으로 4라운드를 실행한다. 기존 경로는 회당 32행, 초기 128행, 4개 체인, 8개 구조/기전 표본, 표본당 128개 모의 세포를 사용한다. 모든 방법은 같은 초기 모델에서 시작하고, 같은 표적에는 같은 실험 자료가 제공된다. 재학습은 같은 seed로 누적 자료를 처음부터 학습하는 방식이다. 무작위 선택 RNG는 별도로 고정한다.
 
 현재 별도 `.venv`는 기존 `1A_author_reproduction/.venv`의 패키지를 읽기만 하고, 부족한 패키지는 새 환경에 설치하였다. 기존 설치를 바꾸지 않았다. 실제 import된 경로와 버전은 `logs/environment.json`, 재설치용 주요 버전은 `requirements-runtime.txt`이다. 기존 환경 경로가 없으면 Python 3.12 환경에 이 의존성을 별도로 설치한다. 다른 기기의 독립 설치는 미검증이다.
 

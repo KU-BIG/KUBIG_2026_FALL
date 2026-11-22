@@ -1,0 +1,29 @@
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/four_round/smoke_four_round_20261122/initial/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 10.45, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.02735406532883644
+New best model found. Saving Checkpoint
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/four_round/smoke_four_round_20261122/initial_recreated/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 10.45, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.02735406532883644
+New best model found. Saving Checkpoint
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/four_round/smoke_four_round_20261122/project_response_disagreement/round_01/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 8.32, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.10832846164703369
+New best model found. Saving Checkpoint
+{"strategy": "project_response_disagreement", "round": 1, "selected": "A", "occurrence": 1, "n_rows": 160, "B_full_non_target_response_rmse": 0.5107708510504702, "zero_change_rmse": 0.511682534168679}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/four_round/smoke_four_round_20261122/random/round_01/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 8.64, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.11407938599586487
+New best model found. Saving Checkpoint
+{"strategy": "random", "round": 1, "selected": "D", "occurrence": 1, "n_rows": 160, "B_full_non_target_response_rmse": 0.5109746040153712, "zero_change_rmse": 0.511682534168679}
+COMPLETE 5.09932670800481
