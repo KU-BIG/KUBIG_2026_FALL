@@ -1,0 +1,124 @@
+{
+  "backend": "synthetic",
+  "development_only": true,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "strengths": [
+    0.2,
+    0.5,
+    0.8,
+    1.0
+  ],
+  "n_new": 32,
+  "python": "3.11.9",
+  "numpy": "1.26.4",
+  "git_revision": "11291c484fe9137de76179f10101f51b096fa841",
+  "git_dirty": false,
+  "backend_details": [
+    {
+      "development_only": true,
+      "genes": 12,
+      "n_initial": 256,
+      "members": 8,
+      "mc": 256,
+      "candidates": [
+        "G04",
+        "G11",
+        "G00",
+        "G01",
+        "G08",
+        "G03",
+        "G02",
+        "G09"
+      ],
+      "evaluation_targets": [
+        "G06",
+        "G05",
+        "G10",
+        "G07"
+      ],
+      "evaluation": "Standardized non-target response MSE; evaluation alpha=1"
+    },
+    {
+      "development_only": true,
+      "genes": 12,
+      "n_initial": 256,
+      "members": 8,
+      "mc": 256,
+      "candidates": [
+        "G04",
+        "G11",
+        "G01",
+        "G05",
+        "G08",
+        "G10",
+        "G06",
+        "G03"
+      ],
+      "evaluation_targets": [
+        "G02",
+        "G00",
+        "G09",
+        "G07"
+      ],
+      "evaluation": "Standardized non-target response MSE; evaluation alpha=1"
+    },
+    {
+      "development_only": true,
+      "genes": 12,
+      "n_initial": 256,
+      "members": 8,
+      "mc": 256,
+      "candidates": [
+        "G05",
+        "G00",
+        "G08",
+        "G10",
+        "G02",
+        "G03",
+        "G01",
+        "G06"
+      ],
+      "evaluation_targets": [
+        "G07",
+        "G11",
+        "G04",
+        "G09"
+      ],
+      "evaluation": "Standardized non-target response MSE; evaluation alpha=1"
+    }
+  ],
+  "source_sha256": {
+    "one_b/__init__.py": "ee147d57549dddc0a64fa26220684d1133e7feab1e1caed80b1b2cb11137c6d2",
+    "one_b/__main__.py": "18914b00edaf2a009d82d9402130e2810ea9055682e52f73b651083d0571b0e9",
+    "one_b/experiment.py": "bd58eb74505901e69842709b08aed1934a8b99d15cad6363c4272ad9894d8c74",
+    "one_b/synthetic.py": "6a90b4fbdc8fc87c1d55989a6576d7f45acd1b08090514c0af4a62b80216bb43",
+    "one_b/team_one_a.py": "81a266da546748bd39404b099a3662becdcfaadb66fe3c5bbb9c6de61b53018a"
+  },
+  "argv": [
+    "C:\\Users\\kahyu\\Desktop\\KUBIG\\KUBIG_conference_26-2\\one_b\\__main__.py",
+    "--seeds",
+    "42",
+    "43",
+    "44",
+    "--strengths",
+    "0.2",
+    "0.5",
+    "0.8",
+    "1.0",
+    "--out",
+    "results/development_verified_11291c4"
+  ],
+  "platform": "Windows-10-10.0.26300-SP0",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "torch": "2.2.2"
+  },
+  "evaluation": "See backend_details; evaluation targets and manipulated outputs excluded from training/metric respectively",
+  "selection_rule": "max score, tie broken by ascending target ID",
+  "comparison": "Only selection-time strength assumption differs; acquired actual strength and update are matched"
+}
