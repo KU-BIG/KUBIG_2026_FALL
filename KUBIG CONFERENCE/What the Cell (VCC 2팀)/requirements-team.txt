@@ -1,0 +1,12 @@
+# Tested Windows/Python 3.11 environment; team source is preserved verbatim.
+-r requirements.txt
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.5.2
+torch==2.2.2
+pyro-ppl==1.9.1
+tensorboard==2.18.0
+GitPython==3.1.43
+networkx==3.3
+setuptools==75.1.0
