@@ -273,3 +273,7 @@ result = {'source_commit': PIN, 'source_root': str(SOURCE), 'one_b_code_commit':
 print(json.dumps({k: v for k, v in result.items() if k not in ('source_inputs_sha256','source_code_git_blob_sha256')}, indent=2, ensure_ascii=False))
 ```
 <!-- PYTHON_END -->
+
+## 후속: 2~4라운드 선택 직전 상태 확인
+
+이 문서의 1라운드 점수는 그대로 재사용했다. 원래 100% 추천 경로의 다음 세 저장 상태까지 검사한 결과와 수치 재현의 제한은 [ONE_B_ROUNDS_F57CF47.md](ONE_B_ROUNDS_F57CF47.md)에 추가했다. 최상위 선택은 네 라운드 모두 A/C/A/C로 같고, 하위 순위는 2·4라운드에서 달랐다.
