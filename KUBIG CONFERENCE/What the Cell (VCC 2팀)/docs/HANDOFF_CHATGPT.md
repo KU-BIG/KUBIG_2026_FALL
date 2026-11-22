@@ -105,7 +105,12 @@ ZIP SHA256: `400ca8e830b2279b7229f5a6ff3ce02d643d9086f7f08792d2f314185632b6b7`.
 - 작업 branch: `kahyun/1b`.
 - 팀 기반 commit: `7bd139f` (`origin/1a-author-reproduction`).
 - 실제 실행 코드 commit: `11291c484fe9137de76179f10101f51b096fa841` — `Add paired 1B comparison and team BayesDAG adapter`.
-- 이번 결과/인계 문서는 위 코드 실행 후 별도 commit한다. 원격 push와 SHA 확인 결과는 검증 후 이 절에 추가한다.
+- 결과/인계 commit: `bd5f194e19423dc13b34dd4a3b505e24cb042502` — `Record verified 1B development and team-model comparisons`.
+- **push 성공**: `git push -u origin kahyun/1b`가 exit 0으로 원격 브랜치를 생성했다. 기존 환경의 인증 실패는 이번 환경에서 재현되지 않았다.
+- `git ls-remote --heads origin refs/heads/kahyun/1b refs/heads/main`으로 1B 원격 SHA가 위 결과 commit과 일치하고 main은 `cd912abb75bcb95a9ebad34a7d4b2e34626d9dc9` 그대로임을 확인했다.
+- `git rev-list --left-right --count HEAD...origin/kahyun/1b`는 `0 0`, upstream은 `origin/kahyun/1b`, 작업 트리는 clean이었다.
+- 이 push 확인 기록은 결과 commit 뒤에 별도 문서 commit으로 추가하고 같은 브랜치에 푸시한다. 구현/실험 코드는 바뀌지 않는다.
+- 원격 브랜치: [GitHub kahyun/1b](https://github.com/eunha-oh/KUBIG_conference_26-2/tree/kahyun/1b). PR 생성이나 main 병합은 수행하지 않았다.
 - 최종 문서 자체의 SHA를 같은 문서 안에 넣으면 순환하므로 최종 checkout SHA는 `git rev-parse HEAD`, 동기화는 `git rev-list --left-right --count HEAD...origin/kahyun/1b`로 확인한다.
 
 ## 7. 다음 ChatGPT와 논의할 질문
