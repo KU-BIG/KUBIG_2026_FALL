@@ -1,0 +1,1481 @@
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261126/A/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 10.91, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.16267216205596924
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 9.21, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04255462810397148
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 8.62, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.05477649345993996
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 8.28, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0052253142930567265
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 8.03, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.011244374327361584
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 7.82, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.046222202479839325
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 7.63, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0365961529314518
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 7.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.021398188546299934
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 7.31, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.006727198138833046
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 7.17, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.36633744835853577
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 7.03, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04714781790971756
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 6.89, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.01303284615278244
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 48, loss: 6.77, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04994267597794533
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 52, loss: 6.67, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0351010337471962
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 56, loss: 6.56, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.028139982372522354
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 60, loss: 6.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.029110878705978394
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 64, loss: 6.36, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.026346394792199135
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 68, loss: 6.28, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.11084584146738052
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 72, loss: 6.20, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.09262491762638092
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 76, loss: 6.14, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.05171634629368782
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 80, loss: 6.07, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.044200796633958817
+Step: 84, loss: 6.02, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.600982129573822
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 88, loss: 5.96, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.07519175857305527
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 92, loss: 5.91, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.20820248126983643
+New best model found. Saving Checkpoint
+Step: 96, loss: 5.86, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6055984497070312
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 100, loss: 5.76, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.4821263551712036
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 104, loss: 5.59, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.29368719458580017
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 108, loss: 5.45, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4129333794116974
+New best model found. Saving Checkpoint
+Step: 112, loss: 5.34, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.2845021486282349
+New best model found. Saving Checkpoint
+Step: 116, loss: 5.24, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6702890396118164
+Step: 120, loss: 5.14, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.8871089816093445
+New best model found. Saving Checkpoint
+Step: 124, loss: 5.05, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.38124915957450867
+New best model found. Saving Checkpoint
+FIT_COMPLETE 20261126 A {'seed': 20261126, 'condition': 'A', 'rows': 128, 'epochs': 128, 'minibatches': 512, 'p_updates': 513, 'weight_updates': 513, 'helper_updates': 512, 'initial_digest': 'e9646ad098730c6961e8d651eaa133c9e5ed3682413e05d740dc43cb6a2bedac', 'prefix512_digest': '5d4bb143e3177afccc0808b0b5d6d8864f7df06ac0cce24b2d1788edbdc6f021', 'seconds': 23.59717737499159, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 128}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261126/B/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 10.91, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.16267216205596924
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 9.21, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04255462810397148
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 8.62, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.05477649345993996
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 8.28, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0052253142930567265
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 8.03, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.011244374327361584
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 7.82, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.046222202479839325
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 7.63, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0365961529314518
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 7.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.021398188546299934
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 7.31, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.006727198138833046
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 7.17, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.36633744835853577
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 7.03, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04714781790971756
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 6.89, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.01303284615278244
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 48, loss: 6.77, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04994267597794533
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 52, loss: 6.67, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0351010337471962
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 56, loss: 6.56, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.028139982372522354
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 60, loss: 6.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.029110878705978394
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 64, loss: 6.36, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.026346394792199135
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 68, loss: 6.28, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.11084584146738052
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 72, loss: 6.20, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.09262491762638092
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 76, loss: 6.14, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.05171634629368782
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 80, loss: 6.07, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.044200796633958817
+Step: 84, loss: 6.02, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.600982129573822
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 88, loss: 5.96, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.07519175857305527
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 92, loss: 5.91, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.20820248126983643
+New best model found. Saving Checkpoint
+Step: 96, loss: 5.86, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6055984497070312
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 100, loss: 5.76, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.4821263551712036
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 104, loss: 5.59, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.29368719458580017
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 108, loss: 5.45, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4129333794116974
+New best model found. Saving Checkpoint
+Step: 112, loss: 5.34, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.2845021486282349
+New best model found. Saving Checkpoint
+Step: 116, loss: 5.24, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6702890396118164
+Step: 120, loss: 5.14, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.8871089816093445
+New best model found. Saving Checkpoint
+Step: 124, loss: 5.05, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.38124915957450867
+New best model found. Saving Checkpoint
+Step: 128, loss: 4.98, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.2614596486091614
+Step: 132, loss: 4.90, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6794019341468811
+Step: 136, loss: 4.85, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.289071261882782
+Step: 140, loss: 4.80, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.35780760645866394
+New best model found. Saving Checkpoint
+Step: 144, loss: 4.75, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.21860234439373016
+Step: 148, loss: 4.72, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.5368489623069763
+Step: 152, loss: 4.68, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.8474880456924438
+Step: 156, loss: 4.66, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.9566656351089478
+Step: 160, loss: 4.63, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7001029253005981
+Step: 164, loss: 4.62, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.30466970801353455
+New best model found. Saving Checkpoint
+Step: 168, loss: 4.61, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.9061304330825806
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 172, loss: 4.59, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.5917456150054932
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 176, loss: 4.57, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.25988346338272095
+Step: 180, loss: 4.55, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.32926908135414124
+Step: 184, loss: 4.53, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.2669585049152374
+Step: 188, loss: 4.52, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7134685516357422
+Step: 192, loss: 4.51, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4755367338657379
+Step: 196, loss: 4.50, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.344618320465088
+Step: 200, loss: 4.50, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.0353918075561523
+Step: 204, loss: 4.50, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.9367687702178955
+Step: 208, loss: 4.49, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.953643798828125
+Step: 212, loss: 4.48, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.1974066495895386
+Step: 216, loss: 4.47, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0058790445327759
+Step: 220, loss: 4.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.1945581436157227
+FIT_COMPLETE 20261126 B {'seed': 20261126, 'condition': 'B', 'rows': 128, 'epochs': 224, 'minibatches': 896, 'p_updates': 897, 'weight_updates': 897, 'helper_updates': 896, 'initial_digest': 'e9646ad098730c6961e8d651eaa133c9e5ed3682413e05d740dc43cb6a2bedac', 'prefix512_digest': '5d4bb143e3177afccc0808b0b5d6d8864f7df06ac0cce24b2d1788edbdc6f021', 'seconds': 41.412490291986614, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 128}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261126/C/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 8.35, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.06650359183549881
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 6.70, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.016586152836680412
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 6.21, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.029453560709953308
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 5.86, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.03147491067647934
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 5.57, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.002293367637321353
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 5.33, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0008329348056577146
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 5.10, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.07045555114746094
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 4.90, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.03288108482956886
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 4.73, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.023761864751577377
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 4.58, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.20248791575431824
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 4.44, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.05644725635647774
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 4.31, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4427933096885681
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 48, loss: 4.20, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.5572517514228821
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 52, loss: 4.09, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.2910386621952057
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 56, loss: 4.00, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.23160701990127563
+New best model found. Saving Checkpoint
+Step: 60, loss: 3.92, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.11046306788921356
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 64, loss: 3.84, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.41108623147010803
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 68, loss: 3.78, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.26933956146240234
+New best model found. Saving Checkpoint
+Step: 72, loss: 3.73, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.1723104566335678
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 76, loss: 3.68, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4757506251335144
+Step: 80, loss: 3.65, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.472821444272995
+Step: 84, loss: 3.61, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.48890629410743713
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 88, loss: 3.57, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.645305335521698
+Step: 92, loss: 3.54, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.22804249823093414
+Step: 96, loss: 3.51, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.090456008911133
+Step: 100, loss: 3.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.9276998043060303
+Step: 104, loss: 3.29, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.9036672115325928
+Step: 108, loss: 3.17, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.7509866952896118
+Step: 112, loss: 3.09, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.3012309074401855
+Step: 116, loss: 3.01, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:3.636413812637329
+Step: 120, loss: 2.96, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.3716089725494385
+Step: 124, loss: 2.93, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:3.847059726715088
+FIT_COMPLETE 20261126 C {'seed': 20261126, 'condition': 'C', 'rows': 224, 'epochs': 128, 'minibatches': 896, 'p_updates': 897, 'weight_updates': 897, 'helper_updates': 896, 'initial_digest': 'e9646ad098730c6961e8d651eaa133c9e5ed3682413e05d740dc43cb6a2bedac', 'prefix512_digest': 'd84424caccb25d44469d9b6791404abe14139d50981e01ebeac899317c6638df', 'seconds': 39.95504112506751, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 224}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261126/D/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 7.31, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0567171648144722
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 6.11, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.02203482761979103
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 5.73, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.048346806317567825
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 5.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.02851932868361473
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 5.23, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0027573194820433855
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 5.04, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.014742747880518436
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 4.85, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0184322502464056
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 4.68, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.034635648131370544
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 4.53, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.11269918829202652
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 4.39, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.5919119715690613
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 4.28, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.531019389629364
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 4.16, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4106438457965851
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 48, loss: 4.04, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.3206899166107178
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 52, loss: 3.93, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.38967615365982056
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 56, loss: 3.84, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0307265520095825
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 60, loss: 3.76, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.7046267986297607
+Step: 64, loss: 3.70, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.934506356716156
+New best model found. Saving Checkpoint
+Step: 68, loss: 3.63, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:3.3466861248016357
+Step: 72, loss: 3.58, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.1775776147842407
+New best model found. Saving Checkpoint
+Step: 76, loss: 3.53, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.4183526039123535
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 80, loss: 3.49, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.46145331859588623
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 84, loss: 3.45, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7585285902023315
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 88, loss: 3.41, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.7946903705596924
+Step: 92, loss: 3.37, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.9113240838050842
+New best model found. Saving Checkpoint
+Step: 96, loss: 3.34, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.8083445429801941
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 100, loss: 3.27, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.5043120384216309
+Step: 104, loss: 3.14, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.7591593265533447
+Step: 108, loss: 3.03, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0307804346084595
+Step: 112, loss: 2.93, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.535233199596405
+New best model found. Saving Checkpoint
+Step: 116, loss: 2.86, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.9015555381774902
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 120, loss: 2.79, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.945949137210846
+New best model found. Saving Checkpoint
+Step: 124, loss: 2.74, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.4039227962493896
+New best model found. Saving Checkpoint
+FIT_COMPLETE 20261126 D {'seed': 20261126, 'condition': 'D', 'rows': 224, 'epochs': 128, 'minibatches': 896, 'p_updates': 897, 'weight_updates': 897, 'helper_updates': 896, 'initial_digest': 'e9646ad098730c6961e8d651eaa133c9e5ed3682413e05d740dc43cb6a2bedac', 'prefix512_digest': 'c1e0f430de6beb3c9b063d854d254c74634e1a0de89d901718612581ef1029a9', 'seconds': 40.136937833041884, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 224}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261127/A/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 10.69, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.023917773738503456
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 9.00, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0006207991973496974
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 8.49, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.08709201961755753
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 8.18, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.015411755070090294
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 7.96, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.025302303954958916
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 7.75, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.030240265652537346
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 7.56, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.043138839304447174
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 7.40, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.006735763978213072
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 7.25, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.023170191794633865
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 7.11, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.061112355440855026
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 6.97, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.007366619538515806
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 6.84, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.05391095578670502
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 48, loss: 6.73, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04562072828412056
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 52, loss: 6.62, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.008565053343772888
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 56, loss: 6.53, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.07405150681734085
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 60, loss: 6.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.06469416618347168
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 64, loss: 6.34, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.046444159001111984
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 68, loss: 6.25, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.23712368309497833
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 72, loss: 6.17, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6303700804710388
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 76, loss: 6.09, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0141462087631226
+New best model found. Saving Checkpoint
+Step: 80, loss: 6.01, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.6993422508239746
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 84, loss: 5.95, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.1668931543827057
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 88, loss: 5.88, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3957822918891907
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 92, loss: 5.81, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3067648410797119
+Step: 96, loss: 5.75, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.11796046793460846
+Step: 100, loss: 5.65, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.14012986421585083
+Step: 104, loss: 5.47, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.17790277302265167
+Step: 108, loss: 5.34, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6553874015808105
+Step: 112, loss: 5.22, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.9081354737281799
+New best model found. Saving Checkpoint
+Step: 116, loss: 5.11, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.46948373317718506
+New best model found. Saving Checkpoint
+Step: 120, loss: 5.01, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.07220078259706497
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 124, loss: 4.91, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.10471071302890778
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+FIT_COMPLETE 20261127 A {'seed': 20261127, 'condition': 'A', 'rows': 128, 'epochs': 128, 'minibatches': 512, 'p_updates': 513, 'weight_updates': 513, 'helper_updates': 512, 'initial_digest': 'c1bb103fd2df281b61eb5800d4a1d45a10d4c31d7402286855f33a8b68425d56', 'prefix512_digest': '17d906dc19407bf9e0c0dbb82dcca6c47c8d22065abdf01a6d2b8e51aa844946', 'seconds': 23.582155875046737, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 128}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261127/B/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 10.69, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.023917773738503456
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 9.00, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0006207991973496974
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 8.49, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.08709201961755753
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 8.18, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.015411755070090294
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 7.96, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.025302303954958916
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 7.75, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.030240265652537346
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 7.56, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.043138839304447174
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 7.40, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.006735763978213072
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 7.25, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.023170191794633865
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 7.11, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.061112355440855026
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 6.97, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.007366619538515806
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 6.84, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.05391095578670502
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 48, loss: 6.73, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04562072828412056
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 52, loss: 6.62, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.008565053343772888
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 56, loss: 6.53, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.07405150681734085
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 60, loss: 6.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.06469416618347168
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 64, loss: 6.34, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.046444159001111984
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 68, loss: 6.25, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.23712368309497833
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 72, loss: 6.17, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6303700804710388
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 76, loss: 6.09, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0141462087631226
+New best model found. Saving Checkpoint
+Step: 80, loss: 6.01, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.6993422508239746
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 84, loss: 5.95, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.1668931543827057
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 88, loss: 5.88, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3957822918891907
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 92, loss: 5.81, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3067648410797119
+Step: 96, loss: 5.75, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.11796046793460846
+Step: 100, loss: 5.65, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.14012986421585083
+Step: 104, loss: 5.47, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.17790277302265167
+Step: 108, loss: 5.34, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6553874015808105
+Step: 112, loss: 5.22, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.9081354737281799
+New best model found. Saving Checkpoint
+Step: 116, loss: 5.11, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.46948373317718506
+New best model found. Saving Checkpoint
+Step: 120, loss: 5.01, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.07220078259706497
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 124, loss: 4.91, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.10471071302890778
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 128, loss: 4.83, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3137500584125519
+New best model found. Saving Checkpoint
+Step: 132, loss: 4.77, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6056442260742188
+Step: 136, loss: 4.70, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.1406817436218262
+Step: 140, loss: 4.66, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6018615961074829
+New best model found. Saving Checkpoint
+Step: 144, loss: 4.62, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4727385342121124
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 148, loss: 4.58, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.29441478848457336
+New best model found. Saving Checkpoint
+Step: 152, loss: 4.54, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4736829698085785
+Step: 156, loss: 4.51, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.39349061250686646
+Step: 160, loss: 4.48, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.12680628895759583
+Step: 164, loss: 4.45, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6379624009132385
+Step: 168, loss: 4.45, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0232326984405518
+Step: 172, loss: 4.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.36722993850708
+Step: 176, loss: 4.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.8488348722457886
+Step: 180, loss: 4.42, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0706120729446411
+Step: 184, loss: 4.42, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7581072449684143
+Step: 188, loss: 4.42, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.6634355783462524
+Step: 192, loss: 4.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7186432480812073
+Step: 196, loss: 4.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.930387556552887
+Step: 200, loss: 4.42, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.49354904890060425
+Step: 204, loss: 4.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.575361967086792
+Step: 208, loss: 4.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.775603711605072
+Step: 212, loss: 4.41, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3490484654903412
+Step: 216, loss: 4.42, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.23461057245731354
+Step: 220, loss: 4.41, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.28188106417655945
+FIT_COMPLETE 20261127 B {'seed': 20261127, 'condition': 'B', 'rows': 128, 'epochs': 224, 'minibatches': 896, 'p_updates': 897, 'weight_updates': 897, 'helper_updates': 896, 'initial_digest': 'c1bb103fd2df281b61eb5800d4a1d45a10d4c31d7402286855f33a8b68425d56', 'prefix512_digest': '17d906dc19407bf9e0c0dbb82dcca6c47c8d22065abdf01a6d2b8e51aa844946', 'seconds': 40.561862832983024, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 128}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261127/C/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 7.95, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.06802378594875336
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 6.55, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.07755446434020996
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 6.14, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.010932608507573605
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 5.81, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.08752980828285217
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 5.52, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.010593905113637447
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 5.26, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.019524989649653435
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 5.05, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.02687353640794754
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 4.84, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.016967687755823135
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 4.65, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.009583442471921444
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 4.49, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.05398209020495415
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 4.37, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.18947623670101166
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 4.23, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7104846835136414
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 48, loss: 4.13, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.372056245803833
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 52, loss: 4.03, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.12218847125768661
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 56, loss: 3.92, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.26524654030799866
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 60, loss: 3.84, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0996871218085289
+New best model found. Saving Checkpoint
+Step: 64, loss: 3.78, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4871337413787842
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 68, loss: 3.71, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6077351570129395
+New best model found. Saving Checkpoint
+Step: 72, loss: 3.64, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3080669045448303
+Step: 76, loss: 3.58, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.35835960507392883
+New best model found. Saving Checkpoint
+Step: 80, loss: 3.55, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.2355278730392456
+Step: 84, loss: 3.50, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4730335772037506
+New best model found. Saving Checkpoint
+Step: 88, loss: 3.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.5610729455947876
+Step: 92, loss: 3.42, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.1777307242155075
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 96, loss: 3.38, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0147700309753418
+Step: 100, loss: 3.30, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.5093610286712646
+Step: 104, loss: 3.16, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6908891797065735
+Step: 108, loss: 3.03, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.474281668663025
+Step: 112, loss: 2.94, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.911924123764038
+Step: 116, loss: 2.86, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.1223390102386475
+Step: 120, loss: 2.79, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6427856087684631
+Step: 124, loss: 2.73, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.5314161777496338
+FIT_COMPLETE 20261127 C {'seed': 20261127, 'condition': 'C', 'rows': 224, 'epochs': 128, 'minibatches': 896, 'p_updates': 897, 'weight_updates': 897, 'helper_updates': 896, 'initial_digest': 'c1bb103fd2df281b61eb5800d4a1d45a10d4c31d7402286855f33a8b68425d56', 'prefix512_digest': '029e216b59e88ac1ae7ec2b492cac3f451134ae57d11cb9539914a43b3d507f9', 'seconds': 39.773765666992404, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 224}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261127/D/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 7.51, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.06749080866575241
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 6.10, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0527181550860405
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 5.74, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.000949682726059109
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 5.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.024485528469085693
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 5.22, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.06172133982181549
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 5.00, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.022346872836351395
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 4.81, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04141637310385704
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 4.62, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.042454060167074203
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 4.44, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.2985706329345703
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 4.28, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6625010371208191
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 4.16, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.33891332149505615
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 4.04, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:4.802423477172852
+Step: 48, loss: 3.95, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.3363624811172485
+Step: 52, loss: 3.85, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.2515099346637726
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 56, loss: 3.76, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.32557961344718933
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 60, loss: 3.70, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.18932583928108215
+Step: 64, loss: 3.65, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.49820712208747864
+New best model found. Saving Checkpoint
+Step: 68, loss: 3.60, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.375430166721344
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 72, loss: 3.55, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3820771276950836
+New best model found. Saving Checkpoint
+Step: 76, loss: 3.49, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.8655260801315308
+Step: 80, loss: 3.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.9847068786621094
+Step: 84, loss: 3.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.461967796087265
+Step: 88, loss: 3.40, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.40961870551109314
+Step: 92, loss: 3.38, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3033905327320099
+Step: 96, loss: 3.35, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.5128503441810608
+Step: 100, loss: 3.28, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.5462541580200195
+Step: 104, loss: 3.17, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6512279510498047
+Step: 108, loss: 3.06, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.8745847344398499
+New best model found. Saving Checkpoint
+Step: 112, loss: 2.98, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.088726282119751
+Step: 116, loss: 2.91, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4792868494987488
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 120, loss: 2.84, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.423639714717865
+New best model found. Saving Checkpoint
+Step: 124, loss: 2.79, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.7917760610580444
+FIT_COMPLETE 20261127 D {'seed': 20261127, 'condition': 'D', 'rows': 224, 'epochs': 128, 'minibatches': 896, 'p_updates': 897, 'weight_updates': 897, 'helper_updates': 896, 'initial_digest': 'c1bb103fd2df281b61eb5800d4a1d45a10d4c31d7402286855f33a8b68425d56', 'prefix512_digest': '8ea1845b7fe65bcf3283c0d709960955c293db1946704ff14e6b35f517e08361', 'seconds': 40.33914783305954, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 224}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261128/A/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 10.42, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.02885870635509491
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 8.97, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0832282304763794
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 8.47, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.018719635903835297
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 8.18, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.03642093017697334
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 7.94, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0009783213026821613
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 7.74, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.004077020566910505
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 7.56, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.002421917160972953
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 7.41, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.022930126637220383
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 7.26, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.09562955796718597
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 7.11, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04701362922787666
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 6.98, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.03354724869132042
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 6.84, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.03622610867023468
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 48, loss: 6.72, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.029593205079436302
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 52, loss: 6.62, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0007362972828559577
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 56, loss: 6.53, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.018003001809120178
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 60, loss: 6.44, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.1833420693874359
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 64, loss: 6.35, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.006159902550280094
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 68, loss: 6.26, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.06706484407186508
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 72, loss: 6.19, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.15105800330638885
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 76, loss: 6.12, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0373830683529377
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 80, loss: 6.06, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.08593783527612686
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 84, loss: 5.99, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04491988942027092
+Step: 88, loss: 5.94, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.08186022192239761
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 92, loss: 5.88, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.8636183142662048
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 96, loss: 5.83, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.1637016385793686
+New best model found. Saving Checkpoint
+Step: 100, loss: 5.75, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.08776296675205231
+New best model found. Saving Checkpoint
+Step: 104, loss: 5.60, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4504314064979553
+New best model found. Saving Checkpoint
+Step: 108, loss: 5.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.20851731300354
+New best model found. Saving Checkpoint
+Step: 112, loss: 5.34, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.38855406641960144
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 116, loss: 5.23, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.18310688436031342
+Step: 120, loss: 5.13, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.27500119805336
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 124, loss: 5.05, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4262658655643463
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+FIT_COMPLETE 20261128 A {'seed': 20261128, 'condition': 'A', 'rows': 128, 'epochs': 128, 'minibatches': 512, 'p_updates': 513, 'weight_updates': 513, 'helper_updates': 512, 'initial_digest': 'e733e51d0eac37cb42e7ddc7a9f7fa90537a36e107144b948922ee5c64b5b581', 'prefix512_digest': '410496b7a13d13798f3943920f1cc1cf9ed88766f2925357e74152acd612aa1a', 'seconds': 23.199089833069593, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 128}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261128/B/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 10.42, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.02885870635509491
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 8.97, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0832282304763794
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 8.47, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.018719635903835297
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 8.18, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.03642093017697334
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 7.94, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0009783213026821613
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 7.74, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.004077020566910505
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 7.56, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.002421917160972953
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 7.41, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.022930126637220383
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 7.26, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.09562955796718597
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 7.11, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04701362922787666
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 6.98, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.03354724869132042
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 6.84, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.03622610867023468
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 48, loss: 6.72, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.029593205079436302
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 52, loss: 6.62, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0007362972828559577
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 56, loss: 6.53, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.018003001809120178
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 60, loss: 6.44, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.1833420693874359
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 64, loss: 6.35, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.006159902550280094
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 68, loss: 6.26, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.06706484407186508
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 72, loss: 6.19, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.15105800330638885
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 76, loss: 6.12, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0373830683529377
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 80, loss: 6.06, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.08593783527612686
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 84, loss: 5.99, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04491988942027092
+Step: 88, loss: 5.94, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.08186022192239761
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 92, loss: 5.88, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.8636183142662048
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 96, loss: 5.83, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.1637016385793686
+New best model found. Saving Checkpoint
+Step: 100, loss: 5.75, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.08776296675205231
+New best model found. Saving Checkpoint
+Step: 104, loss: 5.60, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4504314064979553
+New best model found. Saving Checkpoint
+Step: 108, loss: 5.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.20851731300354
+New best model found. Saving Checkpoint
+Step: 112, loss: 5.34, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.38855406641960144
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 116, loss: 5.23, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.18310688436031342
+Step: 120, loss: 5.13, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.27500119805336
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 124, loss: 5.05, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4262658655643463
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 128, loss: 4.96, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.5030801296234131
+Step: 132, loss: 4.89, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3589773178100586
+Step: 136, loss: 4.83, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.309013694524765
+Step: 140, loss: 4.78, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.2680296301841736
+Step: 144, loss: 4.74, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0994164943695068
+Step: 148, loss: 4.70, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3221837878227234
+Step: 152, loss: 4.66, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.821744680404663
+Step: 156, loss: 4.62, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.16597002744674683
+Step: 160, loss: 4.60, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.19308127462863922
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 164, loss: 4.58, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4807758927345276
+Step: 168, loss: 4.56, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4405113160610199
+Step: 172, loss: 4.55, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7741884589195251
+Step: 176, loss: 4.54, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7002896666526794
+Step: 180, loss: 4.52, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0081945657730103
+Step: 184, loss: 4.52, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0817850828170776
+Step: 188, loss: 4.51, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7317718267440796
+Step: 192, loss: 4.52, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.023675799369812
+Step: 196, loss: 4.50, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.2624061405658722
+Step: 200, loss: 4.49, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0233172178268433
+Step: 204, loss: 4.47, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.2888418138027191
+Step: 208, loss: 4.49, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.9949485063552856
+New best model found. Saving Checkpoint
+Step: 212, loss: 4.48, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6076487898826599
+New best model found. Saving Checkpoint
+Step: 216, loss: 4.48, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.46065860986709595
+New best model found. Saving Checkpoint
+Step: 220, loss: 4.47, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7732588648796082
+FIT_COMPLETE 20261128 B {'seed': 20261128, 'condition': 'B', 'rows': 128, 'epochs': 224, 'minibatches': 896, 'p_updates': 897, 'weight_updates': 897, 'helper_updates': 896, 'initial_digest': 'e733e51d0eac37cb42e7ddc7a9f7fa90537a36e107144b948922ee5c64b5b581', 'prefix512_digest': '410496b7a13d13798f3943920f1cc1cf9ed88766f2925357e74152acd612aa1a', 'seconds': 46.34534574998543, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 128}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261128/C/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 8.27, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.059412628412246704
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 6.61, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.01908189430832863
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 6.15, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.015258586034178734
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 5.82, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.010553974658250809
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 5.53, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0376921109855175
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 5.27, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.016309965401887894
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 5.05, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.009175767190754414
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 4.85, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.03793446719646454
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 4.65, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.02564704790711403
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 4.50, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.0025156610645353794
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 4.36, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.05361158400774002
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 4.26, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.012321843765676022
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 48, loss: 4.14, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.3705386519432068
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 52, loss: 4.03, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.23919253051280975
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 56, loss: 3.93, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.1994178146123886
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 60, loss: 3.84, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6181445717811584
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 64, loss: 3.76, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.5766976475715637
+New best model found. Saving Checkpoint
+Step: 68, loss: 3.69, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6490278244018555
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 72, loss: 3.66, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.2757684886455536
+New best model found. Saving Checkpoint
+Step: 76, loss: 3.59, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.3015497922897339
+Step: 80, loss: 3.54, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.770277500152588
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 84, loss: 3.51, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.569313645362854
+Step: 88, loss: 3.47, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.5338367223739624
+Step: 92, loss: 3.44, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.282435417175293
+Step: 96, loss: 3.40, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.437008261680603
+New best model found. Saving Checkpoint
+Step: 100, loss: 3.32, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0933854579925537
+Step: 104, loss: 3.17, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0820033550262451
+New best model found. Saving Checkpoint
+Step: 108, loss: 3.07, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.9689764976501465
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 112, loss: 2.97, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.2111546993255615
+Step: 116, loss: 2.88, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.4672168493270874
+Step: 120, loss: 2.83, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.3152894973754883
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 124, loss: 2.78, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.3894072771072388
+FIT_COMPLETE 20261128 C {'seed': 20261128, 'condition': 'C', 'rows': 224, 'epochs': 128, 'minibatches': 896, 'p_updates': 897, 'weight_updates': 897, 'helper_updates': 896, 'initial_digest': 'e733e51d0eac37cb42e7ddc7a9f7fa90537a36e107144b948922ee5c64b5b581', 'prefix512_digest': '77354e0d49917f30c4d712fb99a9fc36bc86a13e2e6e060d22c9a11ce68112bb', 'seconds': 41.29594620806165, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 224}
+Saving logs to /Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/results/matched_budget_v1/seed_20261128/D/model/train_output/summary
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+New best model found. Saving Checkpoint
+Step: 0, loss: 7.27, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.04129333421587944
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 4, loss: 6.07, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.02868502214550972
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 8, loss: 5.70, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.013044620864093304
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 12, loss: 5.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.019050920382142067
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 16, loss: 5.19, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.010302637703716755
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 20, loss: 4.97, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.02702026441693306
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 24, loss: 4.78, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.337285578250885
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 28, loss: 4.61, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.27682170271873474
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 32, loss: 4.43, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.2869929373264313
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 36, loss: 4.29, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.06860719621181488
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 40, loss: 4.15, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.5525808930397034
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 44, loss: 4.03, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6746127009391785
+New best model found. Saving Checkpoint
+Step: 48, loss: 3.91, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.1375741958618164
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 52, loss: 3.79, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.0131253004074097
+New best model found. Saving Checkpoint
+Step: 56, loss: 3.69, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.15962441265583038
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 60, loss: 3.61, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.8533533215522766
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 64, loss: 3.54, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7751593589782715
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 68, loss: 3.46, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.82871013879776
+New best model found. Saving Checkpoint
+Step: 72, loss: 3.42, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.2853049337863922
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+New best model found. Saving Checkpoint
+Step: 76, loss: 3.36, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.1783490777015686
+New best model found. Saving Checkpoint
+Step: 80, loss: 3.32, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:9.298567771911621
+Step: 84, loss: 3.28, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6484624743461609
+Step: 88, loss: 3.25, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.4907318353652954
+Step: 92, loss: 3.21, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6693445444107056
+Step: 96, loss: 3.18, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6246352791786194
+Step: 100, loss: 3.09, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:1.7295196056365967
+Step: 104, loss: 2.96, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.4759318232536316
+Step: 108, loss: 2.85, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:2.0830743312835693
+Step: 112, loss: 2.75, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.9122623801231384
+New best model found. Saving Checkpoint
+Step: 116, loss: 2.67, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.7786682844161987
+Step: 120, loss: 2.61, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.36205992102622986
+Step: 124, loss: 2.56, shd: nan, o_fscore:nan, cpdag-shd: nan nnz: nan NLL-Validation: nan NLL-Train: nan MMD-TP: nan P_grad_norm:0.6580239534378052
+FIT_COMPLETE 20261128 D {'seed': 20261128, 'condition': 'D', 'rows': 224, 'epochs': 128, 'minibatches': 896, 'p_updates': 897, 'weight_updates': 897, 'helper_updates': 896, 'initial_digest': 'e733e51d0eac37cb42e7ddc7a9f7fa90537a36e107144b948922ee5c64b5b581', 'prefix512_digest': '853cabbb08c0c2f2e72bc05a544291df1f5ce1dcc11a7c98b8112d3d9174ceb7', 'seconds': 40.75522816705052, 'posterior_p_updates': 2, 'posterior_weight_updates': 2, 'posterior_helper_updates': 0, 'posterior_rows_per_update': 224}

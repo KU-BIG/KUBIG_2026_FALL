@@ -1,0 +1,12 @@
+{
+  "n_rows": 128,
+  "epochs": 2,
+  "chains": 4,
+  "seed": 9011,
+  "before_sha256": "76d0e5c16c99bfa629bf80e49eca7fae7f73f52d98fba5ffa12774324ce89b9e",
+  "after_sha256": "063229d03c041526189378691639249ea79dfd35c44f7687fcd95eda9b19436d",
+  "seconds": 0.5347629999741912,
+  "likelihood_mode": "masked",
+  "alpha_in_likelihood": false,
+  "conditional_target_mask": true
+}

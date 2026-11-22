@@ -1,0 +1,4 @@
+sys.argv: ['/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_additional_diagnostics/scripts/run.py', 'evaluate', '--name', 'matched_budget_v1']
+Git commit: f57cf4781892603b2961ebc1c22b4bdd513fb3dc
+Active branch: 1a-author-reproduction
+Git diff:

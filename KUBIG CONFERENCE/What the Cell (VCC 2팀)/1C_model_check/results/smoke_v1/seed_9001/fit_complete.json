@@ -1,0 +1,15 @@
+{
+  "seed": 9001,
+  "seconds": 1.4681819999823347,
+  "train_rows": 32,
+  "validation_rows": 16,
+  "selected_graph_id": "G427",
+  "selected_edges": "D→A, D→B, D→C",
+  "graph_count": 443,
+  "near_optimal_graph_count": 1,
+  "bayesdag_unique_graphs": 8,
+  "selection_uses_observations_only": true,
+  "all_intervention_masks_zero": true,
+  "training_p_updates": 3,
+  "training_weight_updates": 3
+}

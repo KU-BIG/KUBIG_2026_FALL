@@ -1,0 +1,17 @@
+split,model,gene,conditional_mean_rmse
+train,bayesdag,A,0.288995498952115
+train,bayesdag,B,0.25115712043790694
+train,bayesdag,C,0.19037486952477226
+train,bayesdag,D,0.39865164618572463
+train,rbf_ridge_dag,A,0.2611821236749216
+train,rbf_ridge_dag,B,0.25285937496918914
+train,rbf_ridge_dag,C,0.21502565266938273
+train,rbf_ridge_dag,D,0.3403749206526284
+validation,bayesdag,A,0.2988032794036661
+validation,bayesdag,B,0.24207307204315553
+validation,bayesdag,C,0.19227656361219284
+validation,bayesdag,D,0.33566931270428196
+validation,rbf_ridge_dag,A,0.2717645540774923
+validation,rbf_ridge_dag,B,0.2646294006014012
+validation,rbf_ridge_dag,C,0.2035394915503953
+validation,rbf_ridge_dag,D,0.3255293702539739
