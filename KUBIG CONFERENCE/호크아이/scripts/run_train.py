@@ -69,7 +69,7 @@ def main(argv: list[str] | None = None) -> None:
         if save_fn is None:
             logging.getLogger(__name__).warning("val 결과 파일 미생성: 나중에 run_eval.py --split val 실행")
         else:
-            finalize_val_artifacts(run_dir, data, device, cfg.precision, save_fn)
+            finalize_val_artifacts(run_dir, data, device, cfg.precision, save_fn, hf_cache=cfg.hf_cache)
 
 
 if __name__ == "__main__":

@@ -356,6 +356,27 @@ def test_finalize_val_artifacts(base_cfg, tiny_build):
     assert isinstance(got["model"], G2SModel)
 
 
+def test_finalize_hf_cache(base_cfg, tiny_build, monkeypatch):
+    """hf_cache replaces the checkpoint's stored cache path; None keeps the stored one."""
+    cfg = make_cfg(base_cfg, epochs=1)
+    data = synth(cfg)
+    _, run_dir = run_train(cfg, data, eval_fn=FakeEval())
+    built = []
+
+    def spy(c):
+        built.append(c.hf_cache)
+        return tiny_build(c)
+    monkeypatch.setattr(g2s_model, "build_model", spy)
+
+    def save_fn(*args):
+        pass
+
+    assert finalize_val_artifacts(run_dir, data, CPU, cfg.precision, save_fn, hf_cache="/other/hf") is True
+    assert built == ["/other/hf"]
+    assert finalize_val_artifacts(run_dir, data, CPU, cfg.precision, save_fn) is True
+    assert built == ["/other/hf", cfg.hf_cache] and cfg.hf_cache != "/other/hf"
+
+
 def test_finalize_not_implemented(base_cfg, tiny_build, caplog):
     cfg = make_cfg(base_cfg, epochs=1)
     data = synth(cfg)

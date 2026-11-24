@@ -143,7 +143,8 @@ def _run_val(run_dir: Path, paths: dict[str, Any], device: torch.device) -> dict
     if val_dir.is_dir() and any(val_dir.iterdir()):
         logger.warning("val results already exist and will be overwritten: %s", val_dir)
     data = train_lib.make_train_data(cfg, device)
-    if not train_lib.finalize_val_artifacts(run_dir, data, device, cfg.precision, evaluate.save_val_artifacts):
+    if not train_lib.finalize_val_artifacts(run_dir, data, device, cfg.precision, evaluate.save_val_artifacts,
+                                            hf_cache=cfg.hf_cache):
         raise RuntimeError("save_val_artifacts is not implemented; val results were not written")
     return {"val_dir": str(val_dir), "n_val": len(data.val_ids)}
 
