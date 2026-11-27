@@ -3,6 +3,7 @@
   python experiments/golf/run_b_p2.py tune                 # MPPI 설정 고르기: λ × 잡음 9개 × 모델 4개 (시드 0)
   python experiments/golf/run_b_p2.py main                 # 고른 설정으로 모델 × 시드 0·1·2
   python experiments/golf/run_b_p2.py report               # → results/mppi_p2_<방식><계획 스텝>.md (개루프 1초 RMSE 와 나란히)
+  [11/27] B_OFF body|fail (이탈 벌점선), B_STEER_RATE data (조향 속도 한계), B_GRADE vu|osm (시뮬레이터 경사) → 결과 파일 이름에 붙음
   (환경 변수 B_MODELS="R5" 로 이 프로세스가 돌릴 모델 고르기 → 모델별로 동시에 돌릴 수 있음, 결과 results/mppi_p2_<방식><계획 스텝>_<모델>.json. B_MODE A|B (기본 A), B_N 계획 스텝 (기본 25).
    B_MAXT 로 최대 주행 시간 s)
 
@@ -38,15 +39,26 @@ MODE = os.environ.get("B_MODE", "A")  # [11/25] A 기본: 팀원도 B·1초는 5
 TUNE_RUN = "2023-10_5"
 REC = 108.20 if MODE == "A" else 107.28  # A: 튜닝 랩 2023-10_5 기록, B: 검증 랩 2023-10_8 기록
 WORLD = os.environ.get("B_WORLD", "p2")  # [11/26] 정답 세계: p2 (기본, 사용자 결정) | p1 (비교용)
-PREFIX = f"mppi_{WORLD}_{MODE}{N}"
+# [11/27 ablation] 이탈 벌점선 B_OFF: body = 방식 기본 (B: 경계 안쪽 0.9 m, 차체가 닿기 시작) | fail = 실제 이탈 판정과 같은 선 (경계 밖 0.9 m)
+#                  조향 속도 한계 B_STEER_RATE: 없음(기본) | data (vehicle.STEER_RATE_DATA)
+#                  시뮬레이터 경사 B_GRADE: vu (기본, 팀 원본) | osm
+OFF = os.environ.get("B_OFF", "body")
+STEER = os.environ.get("B_STEER_RATE", "")
+GRADE = os.environ.get("B_GRADE", "vu")
+assert OFF in ("body", "fail") and STEER in ("", "data") and GRADE in ("vu", "osm")
+PREFIX = f"mppi_{WORLD}_{MODE}{N}" + ("" if OFF == "body" else "_offfail") + ("_sr" if STEER else "") + ("" if GRADE == "vu" else "_osm")
 MINE = os.path.join(RES, f"{PREFIX}_{'_'.join(RUNGS)}.json")  # 이 프로세스가 쓰는 파일 (모델별로 나눠 동시에 돌려도 안 겹침)
 
 
-def load():
-    """같은 (방식, 계획 길이) 의 파일을 모두 합쳐 읽음."""
+BASE = f"mppi_{WORLD}_{MODE}{N}"  # [11/27] 기준 설정 (body·한계 없음·vu). 변형 설정의 λ·잡음은 이 튜닝 결과를 씀 (변수 하나만 바꾸려고)
+
+
+def load(prefix=None):
+    """같은 (방식, 계획 길이, 설정) 의 파일을 모두 합쳐 읽음. 모델 이름이 붙은 파일만 (변형 설정 파일과 섞이지 않게)."""
     import glob
+    prefix = prefix or PREFIX
     runs = []
-    for p in sorted(glob.glob(os.path.join(RES, f"{PREFIX}_*.json"))):
+    for p in sorted(glob.glob(os.path.join(RES, f"{prefix}_[RN][0-9]*.json"))):
         runs += json.load(open(p))["runs"]
     return {"runs": runs}
 
@@ -64,15 +76,18 @@ def lap(rung, seed, lam, noise, tag):
     import validate_sim as V
     from deep_dynamics.golf.configs import GOLF_THUNDERHILL_G as CFG
     from deep_dynamics.golf.ladder import load_model
-    V.WORLD = WORLD
+    from deep_dynamics.golf import vehicle
+    V.WORLD, V.GRADE = WORLD, GRADE
+    V.STEER_RATE = vehicle.STEER_RATE_DATA if STEER else None
     # A: 기록선 + 튜닝 랩 2023-10_5 의 위치별 기록 속도, 그 랩 출발 위치 (팀원 tune_mppi.py 와 같음). B: 검증 랩, 목표 속도 안 씀
-    tr, grade, info = V.recorded_track(V.lap_info(TUNE_RUN)) if MODE == "A" else V.recorded_track()
+    tr, grade, info = V.recorded_track(V.lap_info(TUNE_RUN), GRADE) if MODE == "A" else V.recorded_track(grade_src=GRADE)
     model = load_model(os.path.join(MODELS, f"{rung}_s{seed}_roll25.pt"), CFG, mppi.DEV)
     w = V.make_world(delays=dict(steer=0.0), grade_by_idx=grade)
     maxt = float(os.environ.get("B_MAXT", 0)) or None
     res, log = mppi.episode(model, w, tr, N=N, seed=seed, i0=info["start_idx"], v_armed=10.0, mode=MODE, lam=lam,
-                            sigma=tuple(noise * s for s in mppi.SIGMA_FORCE), max_time=maxt)
-    row = dict(kind=tag, rung=rung, seed=seed, lam=lam, noise=noise,
+                            sigma=tuple(noise * s for s in mppi.SIGMA_FORCE), max_time=maxt,
+                            off_margin=None if OFF == "body" else -mppi.OFF_TRACK_M)
+    row = dict(kind=tag, rung=rung, seed=seed, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, steer_rate=V.STEER_RATE, grade=GRADE,
                fail_track_m=None if res["finished"] else (float(log["idx"][-1]) if log["idx"] else None),
                ms_per_step=1000.0 * res["wall_s"] / max(len(log["vx"]), 1),
                **{k: res[k] for k in ("status", "finished", "progress_m", "progress_frac", "lap_time", "time_s", "ey_mean", "ey_max", "wall_s")})
@@ -102,7 +117,7 @@ TUNE_RUNGS = ("R1", "R4", "R2", "R5")  # 설정 고르기에 쓰는 모델 (고�
 
 
 def chosen():
-    d = load()
+    d = load(BASE)
     rows = []
     for lam, nz in itertools.product(LAMS, NOISE):
         R = [r for r in d["runs"] if r["kind"] == "tune" and r["lam"] == lam and r["noise"] == nz and r["rung"] in TUNE_RUNGS]
