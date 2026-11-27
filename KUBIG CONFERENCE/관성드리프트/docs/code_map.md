@@ -1,0 +1,107 @@
+# Golf 파이프라인 코드 맵 (11/27 다시 씀 — 팀 공유 병합, 브랜치 `team-share-1126` 기준)
+
+목적: **어떤 값이 어디서 만들어져 어디로 흘러가는지**를 한눈에 본다. 값 하나를 바꿀 때 무엇을 다시 돌려야 하는지(변인 통제)를 이 맵으로 판단한다.
+코드·데이터 흐름을 바꾸면 이 파일도 함께 고친다 (CLAUDE.md 규칙).
+
+표기: 파일 경로는 저장소 기준. `results/` = `experiments/golf/results/`. 🔶 = 결정 대기·선택 항목 (4절).
+
+[11/27 사용자 결정] 팀 공유(shinyoung, `team_share_1126`)를 정식으로: 제원 = 11/20 제원(`vehicle.py` 한 곳), 기본 세계 = P2 자전거,
+모델·평가·P2 계수 = 공유 파일. st·다물체 시뮬레이터, main 제원 추정(`specs.json`, `estimate_specs`) 코드와 결과는 삭제
+(다물체·이중 궤도 코드는 원격 `archive/sim-multibody-4wheel-1122`, st 는 main `7247770` 이력).
+
+## 1. 전체 흐름
+
+```mermaid
+flowchart LR
+  subgraph SRC["원천 데이터·외부 자료"]
+    CSV[("주행 CSV 20개<br/>deep_dynamics/data/golf<br/>200 Hz")]
+    SPLIT[("split.json<br/>학습 14 · 검증 3 · 시험 3")]
+    OSM[("OSM 노면선<br/>results/tracks/thunderhill_osm.json (커밋)")]
+    WID[("실측 폭 14곳<br/>thunderhill_width_points.csv")]
+  end
+
+  VEH["deep_dynamics/golf/vehicle.py (커밋, 11/20 제원)<br/>m 1496.9 · lf/lr 1.026/1.604 · 앞 제동 몫 0.75 · η 0.699<br/>바퀴 0.319 m · 감속비 · 저항 176/0.40 · 제동 하한 −6000<br/>구동력 상한표 · 지연 35+20 ms · STEER_RATE_DATA 0.5365"]
+
+  TRK["track.py → track_osm.py (팀 판)"]
+  TRKF[("results/tracks/thunderhill_*.npz<br/>recorded · center · mincurv<br/>boundary = OSM 경사 지도")]
+
+  subgraph CORE["deep_dynamics/golf"]
+    DATA["data.py<br/>Fxf = η·구동력 − 앞 제동력<br/>load_run(road='grade') → OSM 경사"]
+    CFG["configs.GOLF_THUNDERHILL(_G)<br/>m · lf/lr · 앞 제동 몫 · Cr0/Cr2 ← vehicle<br/>타이어·Iz 초기값 (shinyoung 값)"]
+    LAD["ladder.py · hybrid.py · train.py · run_train.py<br/>R1–R6, N1·N2 (P2 물리 기반), N5"]
+    P2["p2.py (+ p1.py 비교용)<br/>P2World: RK4 0.01 s, 하중 이동·마찰원<br/>Actuator(지연) · 힘 범위 ← vehicle<br/>steer_rate (기본 없음) 🔶"]
+    MPPI["mppi.py<br/>힘 범위 ← vehicle, 모델 입력 경사 = 트랙 npz (OSM)<br/>실제 이탈 0.9 m (경계 밖)<br/>B 벌점선 off_margin (기본 경계 안 0.9 m) 🔶"]
+    EVAL["evaluate.py · eval_ensemble.py"]
+  end
+
+  FIT["experiments/golf/fit_p2.py<br/>학습 파일 1초 롤아웃, OSM 경사"]
+  P2F[("results/sim/p2_fit.json (공유)")]
+  MOD[("results/models/*.pt + .json (공유 54개)")]
+  EVJ[("results/eval_roll25.* · ensemble_roll25.* (공유)")]
+
+  subgraph EXP["시뮬레이터·MPPI 실험"]
+    VAL["validate_sim.py closed_free p2<br/>recorded_track: 출발 이음매 수정 (팀)<br/>시뮬레이터 경사 --grade vu|osm 🔶<br/>--steer-rate data"]
+    RUNB["run_b_p2.py (A·B 방식, 계획 N)<br/>B_OFF · B_STEER_RATE · B_GRADE"]
+  end
+  VALJ[("results/sim/validation.json")]
+  BJ[("results/mppi_p2_<방식><N>[_변형]_<모델>.json")]
+
+  VEH --> DATA & CFG & P2 & MPPI
+  CSV --> DATA
+  SPLIT --> DATA
+  OSM & WID --> TRK --> TRKF
+  TRKF -->|"경사 지도"| DATA
+  CFG --> LAD
+  DATA --> LAD --> MOD --> EVAL --> EVJ
+  DATA --> EVAL
+  DATA --> FIT --> P2F --> P2
+  TRKF --> MPPI
+  P2 & TRKF --> VAL --> VALJ
+  P2 & MPPI & TRKF & MOD --> RUNB --> BJ
+  EVJ -->|"보고서에 개루프 오차 나란히"| RUNB
+  CSV -->|"Vu/속력 (경사 vu 일 때)"| VAL
+```
+
+## 2. 경사(노면 기울기) 원천
+
+```mermaid
+flowchart LR
+  G2["② 관성 센서 Vu / 속력<br/>validate_sim.slope_of (그 랩, 위치별 평균)"]
+  G3["③ OSM 경사 지도<br/>track_osm → boundary.npz → data.grade_at / 경로 npz grade"]
+  G3 --> M1["학습 데이터 입력 (R1–R6, N)"]
+  G3 --> M2["MPPI 가 모델에 넣는 경사"]
+  G3 --> M3["evaluate"]
+  G3 --> F1["fit_p2 (P2 계수 맞춤)"]
+  G2 -->|"기본 vu (팀 원본)"| S1["시뮬레이터 경사: validate_sim · run_b_p2"]
+  G3 -->|"--grade osm / B_GRADE=osm"| S1
+```
+
+- 🔶 [11/27] 팀 원본은 시뮬레이터 경사를 ②로 둔다 (모델·MPPI 는 ③). 11/21 main 은 시뮬레이터도 ③으로 바꿨었다.
+  두 경우를 모두 실험해 차이를 본 뒤 결정 (사용자 결정 11/27). 모델 없는 운전자 검증에서는 랩타임 차이 0.04 s (+0.82% vs +0.78%).
+
+## 3. 값을 바꾸면 다시 돌려야 하는 것
+
+모든 차량 값은 `deep_dynamics/golf/vehicle.py` 한 곳이다 (11/27).
+
+| 바꾸는 값 | 직접 쓰는 곳 | 다시 돌릴 것 (순서대로) |
+|---|---|---|
+| MASS, LF/LR, BRAKE_FRONT, CR0/CR2 | `configs` (모델 물리 식·초기값), P2 고정값, 운전자 앞먹임 | fit_p2 → 재학습 54개 → evaluate → validate_sim → run_b_p2 |
+| DRIVE_EFF, WHEEL_R, GEARS | `data` 의 모든 Fxf (학습·fit_p2 입력) | (구동력 상한표 다시 추정) → fit_p2 → 재학습 → evaluate → validate_sim → run_b_p2 |
+| F_BRAKE_MIN, FORCE_CAP, DEFAULT_DELAYS | P2 세계 힘 범위·지연, MPPI 후보 힘 범위 | validate_sim → run_b_p2 |
+| P2 `steer_rate` (기본 없음) | P2 세계만 (모델·fit_p2 는 기록된 바퀴각을 써서 영향 없음) | validate_sim → run_b_p2 |
+| 시뮬레이터 경사 (`--grade`, `B_GRADE`) | validate_sim · run_b_p2 의 세계 | validate_sim → run_b_p2 |
+| MPPI `off_margin` (`B_OFF`) | MPPI 계획 벌점만 | run_b_p2 |
+| 이탈 판정 `mppi.OFF_TRACK_M` | episode, 모델 없는 운전자 | validate_sim → run_b_p2 |
+| 트랙 (경계·경사 지도·경로) | 학습 입력 경사, fit_p2, MPPI, 이탈 판정 | 재학습 → evaluate → fit_p2 → validate_sim → run_b_p2 |
+| p2_fit.json | P2 세계 | validate_sim → run_b_p2 |
+| split.json | 모든 것 | 전부 |
+
+## 4. 결정 대기·선택 항목 (11/27)
+
+| # | 내용 | 상태 |
+|---|---|---|
+| 1 | 시뮬레이터 경사: 팀 원본 vu vs OSM (모델 입력과 같은 원천) | 기본 vu. 두 경우 실험 중 → 결정 |
+| 2 | P2 조향 속도 한계 (데이터 99.9% 0.5365 rad/s) | ablation. 기본 없음 (팀 원본). 모델 없는 운전자는 스스로 0.5 rad/s (dd_max 0.02 / 0.04 s) 로 제한해 검증 결과에 차이 없음 |
+| 3 | MPPI B 벌점선(경계 안 0.9 m)과 실제 이탈(경계 밖 0.9 m)이 다름 (팀원 우려) | ablation (`B_OFF=fail`), 계획 1·2·4초 |
+| 4 | 조향 지연 0 (P2 원본, exp_1125_p2_validation.md 4절) | B 방식에서 0.04 s 민감도 확인 제안 (팀 문서) |
+| 5 | N1·N2 는 P2 와 같은 물리 식 기반 → P2 세계에서 구조적으로 유리할 수 있음 | 결과 해석 시 조건으로 표기 |
