@@ -1,6 +1,6 @@
 """[11/25 N4] 시드 앙상블 평가: 같은 모델의 시드 0·1·2 를 매 스텝 평균 (hybrid.Ensemble). evaluate.py 와 같은 시험·지표.
 
-  python experiments/golf/eval_ensemble.py --tag roll25 --models experiments/golf/results/models_1125 --out experiments/golf/results/eval_1125
+  python experiments/golf/eval_ensemble.py --tag roll25 --models experiments/golf/results/models --out experiments/golf/results
 출력: <out>/ensemble_{tag}.json, .md  (E_<모델> = 앙상블, <모델> = 시드 하나씩의 평균, 비교용)
 """
 import argparse
@@ -24,8 +24,8 @@ from deep_dynamics.golf.train import windows  # noqa: E402
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", default="roll25")
-    ap.add_argument("--models", default="experiments/golf/results/models_1125")
-    ap.add_argument("--out", default="experiments/golf/results/eval_1125")
+    ap.add_argument("--models", default="experiments/golf/results/models")
+    ap.add_argument("--out", default="experiments/golf/results")
     ap.add_argument("--cfg", default="GOLF_THUNDERHILL_G")
     a = ap.parse_args()
     cfg = ALL[a.cfg]

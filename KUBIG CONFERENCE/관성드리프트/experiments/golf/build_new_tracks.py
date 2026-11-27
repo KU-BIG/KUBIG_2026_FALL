@@ -102,12 +102,12 @@ def elevation_profile(center, step=10):
 # ---------------------------------------------------------------- 공통
 def speed_profile_power(kappa, ds=1.0, mu=MU0, ax_acc=AX_ACC0, ax_dec=AX_DEC0):
     """track.speed_profile 과 같고, 가속 한계만 속도별 (P2 구동력 상한 − 저항) / m 과 ax_acc 중 작은 값."""
-    from deep_dynamics.golf import p2
+    from deep_dynamics.golf import p2, vehicle
     P = p2.load_fit()
     v = np.tile(np.sqrt(mu * G / np.maximum(np.abs(kappa), 1e-6)), 3)
     for i in range(1, len(v)):
         u = v[i - 1]
-        cap = float(p2.force_cap(u)) if hasattr(p2, "force_cap") else float(__import__("deep_dynamics.golf.sim", fromlist=["sim"]).force_cap(u))
+        cap = float(vehicle.force_cap(u))
         a = min(ax_acc, (cap - P.c0 - P.c2 * u * u) / P.m)
         v[i] = min(v[i], np.sqrt(max(u * u + 2 * a * ds, 0.0)))
     for i in range(len(v) - 2, -1, -1):

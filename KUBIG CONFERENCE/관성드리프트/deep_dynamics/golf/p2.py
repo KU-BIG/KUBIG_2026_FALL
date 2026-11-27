@@ -16,6 +16,7 @@ R1(사다리 순수 물리)과 다른 점 — 세계가 R1 식과 같으면 R1 �
 측정 vy 는 무게중심보다 ds 앞에서 잰 값: vy_측정 = uy + ds·r (D7 데이터와 같은 기준으로 내보낸다).
 타이어 부호: 슬립각이 양수면 옆 힘은 음수 (Spielberg 코드와 같음). B 는 코너링 강성이 c·Fz 가 되도록 B = c/(C·μ).
 """
+import collections
 import json
 import math
 import os
@@ -23,22 +24,54 @@ from dataclasses import asdict, dataclass
 
 import torch
 
-from .configs import GOLF_THUNDERHILL as CFG
+from . import vehicle as V
 
-G = 9.81
-DT = CFG.dt
+G = V.G
+DT = V.DT
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FIT = os.path.join(REPO, "experiments", "golf", "results", "sim", "p2_fit.json")
 DELTA_MAX = 0.61                     # D7 최대 조향각 [rad]
-# 액추에이터 지연 기본값 = 팀원 fit_delays.py 결과 (브레이크 순수 지연 35 ms + 1차 지연 20 ms, 엔진 0). results/sim/delays.json 이 있으면 그것을 씀
-DEFAULT_DELAYS = dict(brake=(0.035, 0.02), engine=(0.0, 0.0))
+# 액추에이터 지연 기본값 = fit_delays.py 결과 (브레이크 순수 지연 35 ms + 1차 지연 20 ms, 엔진 0). [11/27] 값은 vehicle.py 한 곳
+DEFAULT_DELAYS = V.DEFAULT_DELAYS
+
+
+class Actuator:
+    """명령 → 실제 조향각 목표·앞바퀴 힘 (11/27 sim.py 에서 옮김, 코드 같음). 지연은 순수 지연 + 1차 지연.
+    delays = dict(steer=s, brake=(d, tau), engine=(d, tau)) 초 단위. 조향 지연은 0.04 의 배수만.
+    힘은 두 경로: 엔진 = 명령의 양수 부분, 브레이크 = 음수 부분. 각자의 지연을 거친 뒤 더한다."""
+
+    def __init__(self, delays, h):
+        d = delays or {}
+        self.n_steer = int(round(d.get("steer", 0.0) / DT))
+        lag = lambda dt: (int(round(dt[0] / h)), 1.0 if dt[1] <= h else h / dt[1])
+        self.lag_engine, self.lag_brake = lag(d.get("engine", (0.0, 0.0))), lag(d.get("brake", (0.0, 0.0)))
+        self.n_hist = max(self.lag_engine[0], self.lag_brake[0]) + 1
+        self.reset()
+
+    def reset(self, F0=0.0, delta0=0.0):
+        self.Fq = collections.deque([F0] * self.n_hist, maxlen=self.n_hist)
+        self.dq = collections.deque([delta0] * (self.n_steer + 1), maxlen=self.n_steer + 1)
+        self.Fe, self.Fb = max(F0, 0.0), min(F0, 0.0)
+
+    def steer_target(self, delta_cmd):
+        target = self.dq[0]
+        self.dq.append(delta_cmd)
+        return target
+
+    def force_step(self, F_cmd):
+        """한 적분 간격 h 만큼 진행 → 실제 앞바퀴 힘. F_cmd 는 이미 범위 안으로 자른 값."""
+        self.Fq.append(F_cmd)
+        (ne, ke), (nb, kb) = self.lag_engine, self.lag_brake
+        self.Fe += (max(self.Fq[-1 - ne], 0.0) - self.Fe) * ke
+        self.Fb += (min(self.Fq[-1 - nb], 0.0) - self.Fb) * kb
+        return self.Fe + self.Fb
 
 
 @dataclass
 class P2Params:
-    m: float = CFG.m                 # 질량 [kg] (팀 기준 configs.GOLF_THUNDERHILL)
-    L: float = CFG.lf + CFG.lr       # 축거 [m]
-    a: float = CFG.lf                # 무게중심 ~ 앞 차축 [m]
+    m: float = V.MASS                # 질량 [kg] (vehicle.py, 11/20 제원)
+    L: float = V.LF + V.LR           # 축거 [m]
+    a: float = V.LF                  # 무게중심 ~ 앞 차축 [m]
     Iz: float = 2500.0               # 요 관성 [kg m²]
     h: float = 0.5                   # 무게중심 높이 [m]
     cf: float = 12.0                 # 앞 코너링 강성 / 수직 하중 [1/rad]
@@ -49,7 +82,7 @@ class P2Params:
     c0: float = 200.0                # 굴림 저항 [N]
     c2: float = 0.5                  # 공기 저항 [N/(m/s)²]
     ds: float = 0.3                  # 측정 vy 위치 (무게중심 앞) [m]
-    brake_front: float = CFG.brake_front_share   # 제동 중 앞바퀴 몫 (0.75)
+    brake_front: float = V.BRAKE_FRONT   # 제동 중 앞바퀴 몫 (0.75)
     drive_front: float = 1.0         # 앞바퀴굴림
     p1: bool = False                 # [11/26] True = P1: 앞뒤 하중 이동·마찰원 끔 (deep_dynamics/golf/p1.py). h 는 안 씀
 
@@ -124,16 +157,15 @@ def load_fit(path=FIT):
 
 
 class P2World:
-    """mppi.episode() 의 world (sim.World 와 같은 형식). world(h) → 다음 [vx, vy_측정, r].
+    """mppi.episode() 의 world. world(h) → 다음 [vx, vy_측정, r].
     h[0, -1] = [vx, vy, r, Fxf 명령, 조향 명령, bank(, grade)]. pose = (X, Y, psi). 경사는 set_grade / set_pos 로.
-    지연(delays)·구동력 상한·제동 하한은 sim.World 와 같은 코드(sim.Actuator, sim.force_cap, sim.F_BRAKE_MIN)."""
+    지연(delays)은 Actuator, 구동력 상한·제동 하한은 vehicle.py (11/20 제원).
+    steer_rate: [11/27 ablation] 조향 속도 한계 rad/s (None = 한계 없음, shinyoung 원본. vehicle.STEER_RATE_DATA = 데이터 99.9%)."""
 
-    def __init__(self, params=None, delays=None, h=0.01, grade_by_idx=None, cap=True):
-        from . import sim
-        self._sim = sim
+    def __init__(self, params=None, delays=None, h=0.01, grade_by_idx=None, cap=True, steer_rate=None):
         self.p = params or P2Params()
-        self.act = sim.Actuator(delays, h)
-        self.h, self.cap = h, cap
+        self.act = Actuator(delays, h)
+        self.h, self.cap, self.steer_rate = h, cap, steer_rate
         self.n_sub = int(round(DT / h))
         self.grade_by_idx = grade_by_idx
         self.grade = 0.0
@@ -141,9 +173,7 @@ class P2World:
 
     @classmethod
     def from_fit(cls, path=FIT, **kw):
-        if "delays" not in kw:
-            from . import sim
-            kw["delays"] = sim.load_delays() or DEFAULT_DELAYS
+        kw.setdefault("delays", DEFAULT_DELAYS)
         return cls(params=load_fit(path), **kw)
 
     def reset(self, X, Y, psi, vx, vy=0.0, r=0.0, delta=0.0, F0=0.0):
@@ -157,7 +187,7 @@ class P2World:
 
     @property
     def g_slope(self):
-        """g·sin(경사) (sim.World 와 같은 이름, 운전자 앞먹임용)."""
+        """g·sin(경사) (운전자 앞먹임용)."""
         return G * math.sin(self.grade)
 
     def lin_stiffness(self):
@@ -179,12 +209,13 @@ class P2World:
         return ux, uy + self.p.ds * r, r
 
     def step(self, F_cmd, delta_cmd):
-        """한 제어 간격 (0.04 s). 조향은 지연된 목표에 0.04 s 동안 일정한 속도로 도달 (sim.World 와 같음)."""
-        sim = self._sim
+        """한 제어 간격 (0.04 s). 조향은 지연된 목표에 0.04 s 동안 일정한 속도로 도달 (steer_rate 가 있으면 그 속도 이하)."""
         if self.cap:
-            F_cmd = min(max(F_cmd, sim.F_BRAKE_MIN), float(sim.force_cap(float(self.x[3]))))
+            F_cmd = min(max(F_cmd, V.F_BRAKE_MIN), float(V.force_cap(float(self.x[3]))))
         target = max(-DELTA_MAX, min(DELTA_MAX, self.act.steer_target(delta_cmd)))
         dv = (target - self.delta) / DT
+        if self.steer_rate is not None:
+            dv = max(-self.steer_rate, min(self.steer_rate, dv))
         g = torch.tensor(self.grade, dtype=torch.float64)
         x = self.x
         for _ in range(self.n_sub):

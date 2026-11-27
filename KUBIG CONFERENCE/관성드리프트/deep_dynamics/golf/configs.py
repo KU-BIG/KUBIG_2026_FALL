@@ -2,10 +2,11 @@
 
 AV21_IAC         : 11/12 IAC 실험에 쓴 값 그대로 (참조용)
 GTI_THUNDERHILL  : 썬더힐 Stanford VW GTI 용 초안 (참조용. 제원 추정 검증에 알려진 값으로 씀)
-GOLF_THUNDERHILL : 본 실험 차량. 제원은 데이터로 추정 (specs.py, experiments/golf/results/specs.json)
+GOLF_THUNDERHILL : 본 실험 차량. [11/27] 차량 값(질량·축거·앞 제동 몫·저항 초기값)은 vehicle.py 한 곳에서 읽는다 (11/20 제원)
 """
 from dataclasses import replace
 
+from . import vehicle as V
 from .ladder import VehicleConfig
 
 # ------------------------------------------------------------ IAC AV-21 (Deep Dynamics 공개 데이터)
@@ -43,7 +44,7 @@ GTI_THUNDERHILL = VehicleConfig(
 )
 
 # ------------------------------------------------------------ VW Golf (Stanford hh613qz0317, Thunderhill West) — 본 실험
-# 제원: experiments/golf/estimate_specs.py → experiments/golf/results/specs.json (11/18)
+# 제원 (vehicle.py 에 값, 근거는 아래): 11/18 estimate_specs 추정
 #   m 1496.9 kg, 구동계 효율 0.699 : 직진 제동·구동 구간 2단계 회귀 (같은 방법이 GTI 질량을 +5.3% 로 맞춤)
 #   [변경 11/19] 클러치 신호 수정(data.drive_force)과 엔진 브레이크 포함(estimate_specs.two_stage) 뒤 다시 추정. 이전 1444.5 kg, 0.697
 #   축거 2.63 m, 앞 무게 몫 0.61 → lf 1.026, lr 1.604 : 가정 (lf 는 데이터로 정해지지 않음. GTI −20%, AV-21 −52%)
@@ -54,15 +55,15 @@ GTI_THUNDERHILL = VehicleConfig(
 # 앞 제동 몫 0.75 [변경 11/19, 이전 0.658]: 20개 파일, 속도 > 5 m/s·네 바퀴 제동력 합 ≥ 2 kN 표본의 중앙값 0.749
 #   (파일별 0.744~0.754). 이전 0.658 은 정차 중(앞뒤 압력이 같음) 표본이 섞인 값이었다 (문서 5-5). lon = Fxf = 0.699·구동력 − 앞 제동력 (N), golf/data.py
 GOLF_THUNDERHILL = VehicleConfig(
-    name="GOLF_THUNDERHILL", m=1496.9, lf=1.026, lr=1.604, dt=0.04, hist=8, lon_input="force",
-    brake_front_share=0.75, axle_fmax0=(10750.0, 6870.0),
+    name="GOLF_THUNDERHILL", m=V.MASS, lf=V.LF, lr=V.LR, dt=0.04, hist=8, lon_input="force",
+    brake_front_share=V.BRAKE_FRONT, axle_fmax0=(10750.0, 6870.0),
     phys=[
         ("Bf", 6.1, 2.0, 30.0), ("Cf", 1.3, 0.5, 2.0), ("Df", 10750.0, 100.0, 25000.0), ("Ef", -0.5, -2.0, 0.0),
         ("Br", 8.4, 2.0, 30.0), ("Cr", 1.3, 0.5, 2.0), ("Dr", 6870.0, 100.0, 25000.0), ("Er", -0.5, -2.0, 0.0),
-        ("Cr0", 176.0, 0.0, 2000.0), ("Cr2", 0.40, 0.0, 3.0), ("Iz", 1797.0, 800.0, 4000.0),
+        ("Cr0", V.CR0, 0.0, 2000.0), ("Cr2", V.CR2, 0.0, 3.0), ("Iz", 1797.0, 800.0, 4000.0),
         ("kb", 0.0, -1.5, 1.5),   # 뱅크 중력 성분 이득 (Golf 데이터 bank_rad 사용)
         ("ds", 0.0, -1.0, 1.0)],
-    note="lon = Fxf (N). 200 Hz → 10 Hz 저역 통과 → 8개마다 1개 (dt 0.04). 제원 추정 근거는 specs.md",
+    note="lon = Fxf (N). 200 Hz → 10 Hz 저역 통과 → 8개마다 1개 (dt 0.04). 차량 값은 vehicle.py",
 )
 
 # [11/19 팀 결정] 경사 입력 (우리 방식): 같은 차량 값 + use_grade. 학습 데이터 u = [Fxf, delta, bank=0, grade]

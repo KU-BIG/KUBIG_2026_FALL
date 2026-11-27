@@ -3,7 +3,7 @@
 옮기면서 바꾼 것은 아래뿐이고 MPPI 계산(시간 상관 잡음, 가중 평균, 조향 변화 제한)은 원본 그대로다.
   - iac_lib 대신 golf 모듈 사용. 트랙 파일은 경로로 받음 (golf/track.py 출력 npz)
   - [결정 11/18, 문서 9-2절] 입력 = [앞바퀴 힘 Fxf (N), 조향 (rad)]
-      범위: 힘 −6 kN ~ 속도별 구동력 상한(sim.force_cap_table, 굴리는 매 스텝의 vx 로 보간), 조향 ±0.3 rad
+      범위: 힘 −6 kN ~ 속도별 구동력 상한(vehicle.force_cap_table, 굴리는 매 스텝의 vx 로 보간), 조향 ±0.3 rad
       잡음: 힘 1000 N, 조향 0.06 rad (빠를수록 줄임, 원본과 같음)
       힘 변화 비용 가중치: 원본 5 (스로틀 범위 1.7 기준) → 5·(1.7/13000)² (힘 범위 13 kN 기준, 같은 상대 크기)
   - mode="B": 경로·목표 속도 없이 전진 거리 보상 + 경계 이탈 벌점 (문서 9-4절)
@@ -23,16 +23,16 @@ import time
 import numpy as np
 import torch
 
-from . import sim
+from . import vehicle as V
 
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 DT = 0.04
 H = 8
-U_LO_FORCE = (sim.F_BRAKE_MIN, -0.30)  # Golf: [앞바퀴 힘 N, 조향 rad]. 힘 상한은 속도별 표 (U_HI 의 힘 칸은 표의 최댓값)
+U_LO_FORCE = (V.F_BRAKE_MIN, -0.30)  # Golf: [앞바퀴 힘 N, 조향 rad]. 힘 상한은 속도별 표 (U_HI 의 힘 칸은 표의 최댓값)
 DELTA_MAX = 0.30
 SIGMA_FORCE = (1000.0, 0.06)
 W_DU_FORCE = 5.0 * (1.7 / 13000.0) ** 2
-F_CRUISE = sim.road_load(20.0)  # 20 m/s 정속 주행 저항 — 첫 계획의 힘 초기값
+F_CRUISE = V.road_load(20.0)  # 20 m/s 정속 주행 저항 — 첫 계획의 힘 초기값
 OFF_TRACK_M = 0.9  # [11/19 팀 결정] 이탈 판정: 차 중심이 경계 밖으로 이만큼 넘으면 (Golf 폭 약 1.79 m 의 절반 = 차 전체가 밖)
 
 
@@ -115,11 +115,13 @@ def kin(pose, s):
 
 class MPPI:
     def __init__(self, model, track, K=1024, N=25, sigma=SIGMA_FORCE, lam=0.3, seed=0, w=None, use_graph=True, corr=0.85,
-                 u_init=F_CRUISE, mode="A", rew=None):
+                 u_init=F_CRUISE, mode="A", rew=None, off_margin=None):
         """rew: [11/23 B 보상 ablation] 추가 보상 항목 하나 (기본 None = 없음, A·B 원래 그대로). B_REWARDS 참고.
-        dict(kind="vlim"|"term"|"slip"|"wall", ay_max=…, a_brk=…, beta_max=…)."""
+        dict(kind="vlim"|"term"|"slip"|"wall", ay_max=…, a_brk=…, beta_max=…).
+        off_margin: [11/27 ablation] 이탈 벌점선 = 경계에서 이만큼 안쪽 (m). None = 방식 기본 (A 1.5, B 0.9 = 차체가 경계에 닿기 시작).
+        −OFF_TRACK_M (−0.9) = 실제 이탈 판정(episode)과 같은 선 (차 중심이 경계 밖 0.9 m = 차 전체가 밖)."""
         self.corr = corr
-        vg, fg = sim.force_cap_table()
+        vg, fg = V.force_cap_table()
         self.cap_v = torch.tensor(vg, dtype=torch.float32, device=DEV)
         self.cap_f = torch.tensor(fg, dtype=torch.float32, device=DEV)
         self.u_lo = torch.tensor(U_LO_FORCE, device=DEV)
@@ -141,6 +143,8 @@ class MPPI:
             #   이탈 판정: 차 중심이 경계에서 차 폭 절반(0.9 m, Golf 폭 약 1.8 m [가정: 일반 제원]) 안쪽을 넘을 때 = 차체가 경계 밖
             self.w.update(ey=0.0, epsi=0.0, v=0.0, prog=2.0 / DT, off=1e6)
             self.off_margin = 0.9
+        if off_margin is not None:
+            self.off_margin = off_margin
         if w:
             self.w.update(w)
         self.rew = rew

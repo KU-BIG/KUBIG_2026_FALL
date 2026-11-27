@@ -10,7 +10,7 @@
   세계   : p2.P2World.from_fit() (results/sim/p2_fit.json), 브레이크 지연 (fit_delays), 조향 지연 0 (exp_1125_p2_validation.md 4절)
   트랙   : validate_sim.recorded_track() (검증 랩 2023-10_8 기록선, 경계 폭, 위치별 경사), 그 랩의 출발 위치에서 정지 출발
   MPPI   : mode B (경로·목표 속도 없이 경계 안 전진 보상), 후보 1024, 계획 1초 (25스텝), 이탈 0.9 m
-  모델   : results/models_1125/<모델>_s<시드>_roll25.pt (11/25 재학습, GOLF_THUNDERHILL_G)
+  모델   : results/models/<모델>_s<시드>_roll25.pt (11/25 재학습, GOLF_THUNDERHILL_G)
   튜닝   : 모델 하나에 맞추지 않도록 4개 모델 합산 (완주 수 → 랩타임 중앙값 → 진행률 중앙값, tune_mppi.py 와 같은 순위)
 이미 끝난 조합은 건너뛴다 → 중단돼도 다시 실행하면 이어서 함.
 """
@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from deep_dynamics.golf import mppi  # noqa: E402
 
 RES = os.path.join(HERE, "results")
-MODELS = os.path.join(RES, "models_1125")
+MODELS = os.path.join(RES, "models")  # [11/27] 공유 모델을 우리 기본 위치로 (shinyoung: models_1125)
 OUT = os.path.join(RES, "b_p2.json")
 LAMS = (0.1, 0.3, 1.0)
 NOISE = (0.5, 1.0, 2.0)
@@ -115,7 +115,7 @@ def chosen():
 def report():
     d = load()
     best, rows = chosen()
-    ol = json.load(open(os.path.join(RES, "eval_1125", "eval_roll25.json")))["openloop"]["all"]
+    ol = json.load(open(os.path.join(RES, "eval_roll25.json")))["openloop"]["all"]
     L = [f"# MPPI 랩 비교 ({MODE} 방식, {WORLD.upper()} 세계)", "", f"{'튜닝 랩 2023-10_5 기록선·기록 속도' if MODE == 'A' else '검증 랩 2023-10_8'} 출발 위치에서 정지 출발, 계획 {N * mppi.DT:g}초, 후보 1024, 조향 지연 0. 기록 랩타임 {REC} s.", "",
          "## MPPI 설정 고르기 (시드 0, 모델 4개 합산)", "", "| λ | 잡음 배수 | 완주 | 랩타임 중앙값 (s) | 진행률 중앙값 |", "|---|---|---|---|---|"]
     for z in rows:
