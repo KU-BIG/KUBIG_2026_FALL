@@ -8,10 +8,10 @@
 
 재생: 기록된 상태(vx, vy, r, 조향, 위치·방향)로 시작해 기록된 Fxf·조향을 넣는다. 지연·구동력 상한은 넣지 않는다
 (기록값은 이미 실제로 작용한 값). 조향은 0.04초 동안 다음 기록값까지 일정한 속도로 움직인다.
-경사: [변경 11/21 사용자 결정] OSM 경사 지도 (data.grade_at, 경로는 트랙 npz 의 grade) — 학습 데이터·MPPI 와 같은 원천.
-      이전(11/18~11/20)은 관성 센서 Vu / 속력이었다. 데이터의 grade_rad 는 고도 변화와 맞지 않아 쓰지 않음 (sim.py).
+경사: 관성 센서 고도 변화율 Vu / 속력 (0.5 Hz 저역 통과). 데이터의 grade_rad 는 고도 변화와 맞지 않아 쓰지 않음 (sim.py).
 출력: experiments/golf/results/sim/validation.json (단계별 키), validation.md, validation_*.png
 """
+import functools
 import json
 import math
 import os
@@ -33,7 +33,7 @@ HORIZONS = {"1s": 25, "2s": 50}
 
 
 def load_json():
-    return json.load(open(JS)) if os.path.exists(JS) else {}
+    return json.load(open(JS, encoding="utf-8")) if os.path.exists(JS) else {}
 
 
 def save_json(d):
@@ -41,13 +41,23 @@ def save_json(d):
     json.dump(d, open(JS, "w"), indent=1)
 
 
+@functools.lru_cache(maxsize=None)
+def slope_of(name):
+    """파일 → (시각, 경사 rad). 관성 센서 Vu / 속력 (0.5 Hz 2차 저역 통과)."""
+    df = D.read_raw(name)
+    vu = D.lowpass(df["Vu_mps"].to_numpy(), cutoff=0.5, order=2)
+    sp = np.hypot(df["Ve_mps"].to_numpy(), df["Vn_mps"].to_numpy())
+    return df["t_s"].to_numpy(), np.arctan2(vu, np.maximum(sp, 1.0))
+
+
 def windows(names, horizon, stride=25):
     """(파일 단위로 나눈) 구간에서 재생 시작점. 각 항목: 시작 상태, 입력열, 정답열, 경사열."""
     W = []
     for n in names:
+        ts, sl = slope_of(n)
         for sg in D.load_run(n):
-            s, u, x, y = sg["s"], sg["u"], sg["x"], sg["y"]
-            g = D.grade_at(x, y)  # [11/21] OSM 경사 지도 (모델 입력과 같은 원천)
+            s, u, t, x, y = sg["s"], sg["u"], sg["t"], sg["x"], sg["y"]
+            g = np.interp(t, ts, sl)
             for k in range(0, len(s) - horizon - 1, stride):
                 hd = math.atan2(y[k + 1] - y[k], x[k + 1] - x[k])  # 진행 방향 → 차 방향 = 진행 방향 − 옆미끄럼각
                 psi = hd - math.atan2(s[k, 1], s[k, 0])
@@ -105,7 +115,7 @@ def stage_mu(res):
 
 def stage_replay(res):
     sp = D.get_split()
-    mu = None  # [11/23] 기본 시뮬레이터 st 는 보정 마찰 배율 없음 (이전: 다물체 calibration.json 의 mu_scale 을 그대로 넣음)
+    mu = sim.load_calibration()["mu_scale"]
     out = {}
     for key, K in HORIZONS.items():
         W = windows(sp["test"], K)
@@ -113,31 +123,30 @@ def stage_replay(res):
         out[key] = metrics(W, replay(W, mu))
         print(key, json.dumps({k: v for k, v in out[key].items()}, ensure_ascii=False)[:400], f"{time.time() - t0:.0f}s", flush=True)
     ev = json.load(open(os.path.join(os.path.dirname(OUT), "eval_roll25.json")))
-    res["replay"] = dict(files=sp["test"], sim_model=sim.calibrated_world().model, **out, models_1s=ev.get("openloop", {}).get("all"))
+    res["replay"] = dict(files=sp["test"], mu=mu, **out, models_1s=ev.get("openloop", {}).get("all"))
 
 
 def lap_info(run=None):
     """run=None: 트랙 기준선을 만든 가장 빠른 랩 (2023-10_8, 검증용). run 을 주면 그 파일에서 가장 빠른 완전한 랩."""
     if run is None:
-        return json.load(open(TRACK.replace("_recorded.npz", "_info.json")))["best_lap"]
+        return json.load(open(TRACK.replace("_recorded.npz", "_info.json"), encoding="utf-8"))["best_lap"]
     from deep_dynamics.golf.track import best_lap
     b = best_lap([run])
     return dict(run=run, v_mean=b["v_mean"], lap_time=b["lap_time"], t0=b["t0"])
 
 
 def recorded_track(info=None):
-    """그 랩의 기록 주행선 트랙 + 그 랩의 기록 속도를 위치별로 + 위치별 경사 (랩 info, 기본은 2023-10_8 가장 빠른 랩).
-    [변경 11/20] 경로와 목표 속도를 같은 랩에서: 검증 랩은 thunderhill_recorded.npz, 다른 랩은 thunderhill_recorded_<랩>.npz
-    (track_osm.build_all 이 만듦, 경로 0번 = 랩 출발점)."""
+    """기록 주행선 트랙 + 기록 속도(랩 info, 기본은 2023-10_8 가장 빠른 랩)를 위치별로 + 위치별 경사."""
     from deep_dynamics.golf import mppi
     import torch
     info = info or lap_info()
     df = D.read_raw(info["run"])
     t = df["t_s"].to_numpy()
     m = (t >= info["t0"]) & (t <= info["t0"] + info["lap_time"])
+    ts, sl = slope_of(info["run"])
     px, py = df["posE_m"].to_numpy()[m], df["posN_m"].to_numpy()[m]
     v = np.hypot(df["Vx_mps"].to_numpy()[m], df["Vy_mps"].to_numpy()[m])
-    tr = mppi.Track(TRACK if info["run"] == lap_info()["run"] else TRACK.replace(".npz", f"_{info['run']}.npz"))
+    tr = mppi.Track(TRACK)
     from deep_dynamics.golf.track import project
     # 표본마다 트랙 위치를 찾고 위치별 평균. 출발선 근처는 랩 처음(출발 중)과 끝(달리는 중)이 같은 위치에 겹치므로,
     # 랩 앞쪽 절반의 표본은 트랙 앞쪽 절반에만, 뒤쪽 절반은 뒤쪽 절반에만 쓴다 (11/19: 이전처럼 트랙 점마다 가장 가까운 표본을
@@ -145,13 +154,16 @@ def recorded_track(info=None):
     n = len(tr.np["x"])
     idx = project(np.c_[tr.np["x"], tr.np["y"]], np.c_[px, py])[0]
     frac = np.linspace(0.0, 1.0, len(idx))
-    keep = ~(((frac < 0.5) & (idx > n / 2)) | ((frac >= 0.5) & (idx < n / 2)))
+    # [11/25] 절반은 트랙 번호(0 기준)가 아니라 실제 출발 위치에서 잰 거리로 나눈다. 출발이 이음매 직전(2023-10_5 는 2614/2620,
+    # 10_8 은 2602/2620)이면 이전 기준은 출발 지점 몇 m 를 랩 끝(32 m/s) 표본으로 채워 정지 출발이 '달리며 출발'이 됐다
+    s = (idx - idx[0]) % n
+    keep = ~(((frac < 0.5) & (s > n / 2)) | ((frac >= 0.5) & (s < n / 2)))
     cnt = np.bincount(idx[keep], minlength=n)
     has = cnt > 0
     pos = np.arange(n)
     per = lambda val: np.interp(pos, pos[has], (np.bincount(idx[keep], weights=val[keep], minlength=n)[has] / cnt[has]))
     tr.vref = torch.tensor(per(v), dtype=torch.float32, device=mppi.DEV)
-    grade = tr.np["grade"]  # [11/21] OSM 경사 지도를 이 경로에 투영한 값 (track_osm.make_path). 이전: 이 랩의 Vu 경사 위치별 평균
+    grade = per(sl[m])
     info = dict(info, start_idx=int(idx[0]))  # 이 랩이 실제로 출발한 트랙 위치 (주행도 여기서 시작)
     return tr, grade, info
 
@@ -159,7 +171,7 @@ def recorded_track(info=None):
 # ---------------------------------------------------------------- 모델 없는 운전자 (11/19 사용자 결정)
 # 시뮬레이터 검증이 학습 모델(R1–R6)에 기대지 않도록, 고전 제어기로 기록 주행선·기록 속도를 따라간다.
 #   조향: pure pursuit (앞쪽 경로 한 점을 겨눔) + 언더스티어 보정 + 횡오차 PI.
-#         언더스티어 계수 K_us = m/L·(lr/Cf − lf/Cr) 는 축별 코너링 강성(deep_dynamics/golf/specs.json, 11/21 Fiala)에서 — 학습 모델이 아님
+#         언더스티어 계수 K_us = m/L·(lr/Cf − lf/Cr) 는 제원 추정의 축별 코너링 강성(specs.json)에서 — 학습 모델이 아님
 #   속도: 앞쪽(0.3초 뒤 도달할 지점)의 기록 속도를 목표로 PI + 목표 속도 변화·저항·경사를 미리 보상
 # 운전 실력이 실제 Stanford 제어기와 다르므로 랩타임 외에 속도·횡오차 추종도 함께 기록한다 (계획서 8-3절의 한계)
 FREE = dict(look_t=0.8, look_min=6.0, look_max=30.0, k_ey=0.02, ki_ey=0.01, kp_v=1.0, ki_v=0.1, prev_t=0.3,
@@ -173,10 +185,14 @@ def drive_free(world, tr, v_armed=10.0, v_stall=3.0, gains=FREE, i0=0):
     P = np.c_[tr.np["x"], tr.np["y"]]
     psi_t, vref, n = tr.np["psi"], tr.vref.detach().cpu().numpy().astype(float), len(P)
     wl, wr = tr.np["width_l"], tr.np["width_r"]
-    from deep_dynamics.golf.golf_specs import value
     p = world.p
+    if hasattr(world, "lin_stiffness"):  # [11/25] P2 세계: 세계 자신의 선형 강성
+        Cf_lin, Cr_lin = world.lin_stiffness()
+    else:
+        spec = json.load(open(sim.SPECS))["GOLF"]["final"]
+        Cf_lin, Cr_lin = spec["Cf_lin"], spec["Cr_lin"]
     L = p.a + p.b
-    K_us = p.m / L * (p.b / value("tire_stiffness_f") - p.a / value("tire_stiffness_r"))
+    K_us = p.m / L * (p.b / Cf_lin - p.a / Cr_lin)
     g = gains
     world.reset(P[i0, 0], P[i0, 1], float(psi_t[i0]), max(float(vref[i0]), 0.5), F0=0.0)
     i, prog, last, delta, ie_y, ie_v = i0, 0, i0, 0.0, 0.0, 0.0
@@ -196,7 +212,7 @@ def drive_free(world, tr, v_armed=10.0, v_stall=3.0, gains=FREE, i0=0):
         if d < n / 2:
             prog += d
         last = i
-        if abs(ey) > (wl[i] if ey > 0 else wr[i]) + mppi.OFF_TRACK_M:  # [11/21] 팀 기준 0.9 m (이전 2.0 m), mppi.episode 와 같음
+        if abs(ey) > (wl[i] if ey > 0 else wr[i]) + mppi.OFF_TRACK_M:  # [11/19 팀 결정] 차 반폭 0.9 m (이전 2.0)
             status = "off_track"
             break
         armed = armed or vx >= v_armed
@@ -234,6 +250,18 @@ def drive_free(world, tr, v_armed=10.0, v_stall=3.0, gains=FREE, i0=0):
                 v_err_rms=float(np.sqrt(np.mean(ev_a ** 2))))
 
 
+WORLD = "cr"  # [11/25] 세계: "cr" = CommonRoad(sim.calibrated_world), "p2" = P2 자전거(p2.P2World.from_fit), "p1" = P1 자전거 [11/26]. 명령줄 두 번째 인자
+
+
+def make_world(**kw):
+    if WORLD in ("p1", "p2"):  # [11/26] p1 = P1 자전거 (p1.P1World, results/sim/p1_fit.json)
+        from deep_dynamics.golf import p1, p2
+        d = dict(p2.DEFAULT_DELAYS if sim.load_delays() is None else sim.load_delays())
+        d.update(kw.pop("delays", None) or {})
+        return (p1.P1World if WORLD == "p1" else p2.P2World).from_fit(delays=d, **kw)
+    return sim.calibrated_world(**kw)
+
+
 TUNE_LAP_RUN = "2023-10_5"  # 운전자 설정을 고르는 랩: 두 번째로 빠른 실제 랩 (108.2 s). 검증 랩(2023-10_8)과 다른 파일
 FREE_GRID = dict(prev_t=(0.1, 0.2, 0.3), kp_v=(0.5, 1.0, 2.0))
 
@@ -248,30 +276,24 @@ def stage_closed_free(res):
     for pt in FREE_GRID["prev_t"]:
         for kp in FREE_GRID["kp_v"]:
             gains = dict(FREE, prev_t=pt, kp_v=kp)
-            r = drive_free(sim.calibrated_world(grade_by_idx=grade_t), tr_t, gains=gains, i0=info_t["start_idx"])
+            r = drive_free(make_world(grade_by_idx=grade_t), tr_t, gains=gains, i0=info_t["start_idx"])
             r = dict(prev_t=pt, kp_v=kp, **r, rel_err=((r["lap_time"] - info_t["lap_time"]) / info_t["lap_time"]) if r["finished"] else None)
             grid.append(r)
             print("tune", json.dumps(r, ensure_ascii=False), flush=True)
-    fin_t = [r for r in grid if r["finished"]]
-    if not fin_t:  # [11/22] 튜닝 랩에서 완주한 설정이 없으면 검증 랩은 돌리지 않고 미달로 기록 (이전에는 여기서 멈춤)
-        res["closed_free"] = dict(sim_model=sim.calibrated_world().model, lap_record=None, gains=None, runs=[], tune_lap=dict(info_t, grid=grid),
-                                  steer_delay=None, passed=False, note="튜닝 랩에서 완주한 운전자 설정 없음")
-        print("튜닝 랩 완주 없음 → 미달", flush=True)
-        return
-    best = min(fin_t, key=lambda r: abs(r["rel_err"]))
+    best = min((r for r in grid if r["finished"]), key=lambda r: abs(r["rel_err"]))
     gains = dict(FREE, prev_t=best["prev_t"], kp_v=best["kp_v"])
     tr, grade, info = recorded_track()
     lap_rec = info["lap_time"]
     rows = []
     for sd in STEER_DELAYS:
-        w = sim.calibrated_world(delays=dict(steer=sd), grade_by_idx=grade)
+        w = make_world(delays=dict(steer=sd), grade_by_idx=grade)
         r = drive_free(w, tr, gains=gains, i0=info["start_idx"])
         r = dict(steer_delay=sd, **r, rel_err=((r["lap_time"] - lap_rec) / lap_rec) if r["finished"] else None)
         rows.append(r)
         print(json.dumps(r, ensure_ascii=False), flush=True)
     fin = [r for r in rows if r["finished"]]
     pick = min(fin, key=lambda r: abs(r["rel_err"])) if fin else None
-    res["closed_free"] = dict(sim_model=sim.calibrated_world().model, lap_record=lap_rec, gains=gains, runs=rows,
+    res["closed_free" + ("" if WORLD == "cr" else f"_{WORLD}")] = dict(world=WORLD, mu=sim.load_calibration().get("mu_scale"), lap_record=lap_rec, gains=gains, runs=rows,
                               tune_lap=dict(info_t, grid=grid),
                               steer_delay=pick["steer_delay"] if pick else None,
                               passed=bool(pick and abs(pick["rel_err"]) <= 0.02))
@@ -287,6 +309,7 @@ def stage_closed(res, key="closed", mppi_kw=None):
     from deep_dynamics.golf.configs import GOLF_THUNDERHILL as CFG, cfg_of_model
     from deep_dynamics.golf.ladder import load_model
     tr, grade, info = recorded_track()
+    mu = sim.load_calibration()["mu_scale"]
     lap_rec = info["lap_time"]
     mdir = os.path.join(os.path.dirname(OUT), "models")
     mppi_kw = mppi_kw or {}
@@ -304,7 +327,7 @@ def stage_closed(res, key="closed", mppi_kw=None):
                                                                      "ey_max", "v_err_mean", "wall_s")})
             rows.append(row)
             print(json.dumps(row, ensure_ascii=False), flush=True)
-            res[key] = dict(sim_model=sim.calibrated_world().model, lap_record=lap_rec, track=TRACK, mppi=mppi_kw, runs=rows)
+            res[key] = dict(mu=mu, lap_record=lap_rec, track=TRACK, mppi=mppi_kw, runs=rows)
             save_json(res)
             del model
             torch.cuda.empty_cache()
@@ -348,7 +371,7 @@ def stage_report(res):
         L += ["", "![](validation_mu.png)", ""]
     if "replay" in res:
         r = res["replay"]
-        L += [f"## 2. 개루프 재생 (시험 파일 {', '.join(r['files'])}, 시뮬레이터 {r.get('sim_model', 'mb')})", "",
+        L += [f"## 2. 개루프 재생 (시험 파일 {', '.join(r['files'])}, mu_scale {r['mu']:.2f})", "",
               "| 구간 | 시작점 | 발산 | vx 최대 / RMSE (m/s) | 옆미끄럼각 (rad) | r (rad/s) | 위치 (m) |", "|---|---|---|---|---|---|---|"]
         for key in HORIZONS:
             q = r[key]
@@ -361,7 +384,7 @@ def stage_report(res):
         if key not in res or "summary" not in res[key]:
             continue
         c = res[key]
-        L += [f"## {title} (기록 주행선 + 기록 속도, 기록 랩타임 {c['lap_record']:.2f} s, 시뮬레이터 {c.get('sim_model', 'mb')}, MPPI {c.get('mppi', {})})", "",
+        L += [f"## {title} (기록 주행선 + 기록 속도, 기록 랩타임 {c['lap_record']:.2f} s, mu_scale {c['mu']:.3f}, MPPI {c.get('mppi', {})})", "",
               "| 조향 지연 (s) | 완주 | 완주 모델 랩타임 중앙값 (s) | 기록 대비 | 6개 중앙값 기록 대비 |", "|---|---|---|---|---|"]
         for k, s in c["summary"].items():
             L.append(f"| {k} | {s['finished']}/6 | {s.get('median_lap_finished', math.inf):.2f} | {100 * s.get('rel_err_finished', math.inf):+.1f}% | "
@@ -372,14 +395,9 @@ def stage_report(res):
         for q in c["runs"]:
             L.append(f"| {q['rung']} | {q['steer_delay']} | {q['status']} | {q['progress_frac']:.2f} | "
                      f"{q['lap_time'] if q['lap_time'] else '-'} | {q['ey_mean']:.2f} / {q['ey_max']:.2f} | {q['v_err_mean'] or float('nan'):.2f} |")
-    if "closed_free" in res and res["closed_free"].get("gains") is None:
+    if "closed_free" in res:
         c = res["closed_free"]
-        L += ["", "## 5. 폐루프 근사 — 모델 없는 운전자", "", f"**미달: {c['note']}** (튜닝 랩 {c['tune_lap']['run']}, 기록 {c['tune_lap']['lap_time']:.2f} s)", "",
-              "| 미리보기 (s) | 비례 이득 | 결과 | 진행률 | 횡오차 평균 / 최대 (m) |", "|---|---|---|---|---|"]
-        L += [f"| {q['prev_t']} | {q['kp_v']} | {q['status']} | {q['progress_frac']:.3f} | {q['ey_mean']:.2f} / {q['ey_max']:.2f} |" for q in c["tune_lap"]["grid"]]
-    elif "closed_free" in res:
-        c = res["closed_free"]
-        L += ["", f"## 5. 폐루프 근사 — 모델 없는 운전자 (기록 랩타임 {c['lap_record']:.2f} s, 시뮬레이터 {c.get('sim_model', 'mb')})", "",
+        L += ["", f"## 5. 폐루프 근사 — 모델 없는 운전자 (기록 랩타임 {c['lap_record']:.2f} s, mu_scale {c['mu']:.3f})", "",
               "학습 모델을 쓰지 않는 고전 제어기(pure pursuit + 언더스티어 보정 + 속도 PI)로 기록 주행선·기록 속도를 따라감.",
               f"운전자 설정은 다른 랩({c['tune_lap']['run']}, 기록 {c['tune_lap']['lap_time']:.2f} s)에서 고름: 속도 미리보기 {c['gains']['prev_t']} s, 속도 비례 이득 {c['gains']['kp_v']}", "",
               "| 미리보기 (s) | 비례 이득 | 결과 | 랩타임 (s) | 그 랩 기록 대비 |", "|---|---|---|---|---|"]
@@ -398,6 +416,7 @@ def stage_report(res):
 
 if __name__ == "__main__":
     stage = sys.argv[1]
+    WORLD = sys.argv[2] if len(sys.argv) > 2 else "cr"
     res = load_json()
     {"mu": stage_mu, "replay": stage_replay, "closed": stage_closed, "closed_tuned": stage_closed_tuned, "closed_free": stage_closed_free,
      "report": stage_report}[stage](res)

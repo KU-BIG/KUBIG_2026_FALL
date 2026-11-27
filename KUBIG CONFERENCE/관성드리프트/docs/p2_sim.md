@@ -1,12 +1,4 @@
-# P2 자전거 시뮬레이터 (11/25–26, 우리 쪽 정답 세계)
-
-> **main 판 안내 (11/26).** 이 파일과 `deep_dynamics/golf/p2.py`, `experiments/golf/fit_p2.py`, `tests/golf/test_p2.py` 는 shinyoung 에서 옮긴 것이다.
-> - **차량 값은 11/20 제원으로 `p2.py` 에 고정**: 질량 1496.9 kg, lf/lr 1.026/1.604 m, 앞 제동 몫 0.75, 구동 효율 0.699, 바퀴 반지름 0.319 m,
->   감속비 [8.8, 5.65, 3.93, 3.0], 제동 하한 −6000 N, 구동력 상한 표, 브레이크 지연 35 ms + 20 ms. main 의 `specs.json` (m 1777, η 0.852) 을 읽지 않는다.
-> - main 에서 shinyoung 과 같은 결과가 나오는 것을 확인함: 데이터 구동력·Fxf 합, 구동력 상한, 300 스텝 주행 궤적이 같고, 시험 1초 RMSE 도 같음 (아래 표).
-> - 모델 없는 운전자 검증(3절)은 shinyoung 의 `validate_sim.py closed_free p2` 로 돌렸다 (main 의 validate_sim 에는 세계 선택이 없고, 3절의 출발 이음매 수정도 없음). 재현은 shinyoung 에서.
-> - 이 제원으로 학습한 R1–R6·N 모델과 평가, MPPI 결과는 shinyoung `docs/exp_1125_summary.md`.
-> - 시험: `python -c "import tests.golf.test_p2 as t; [getattr(t, n)() for n in dir(t) if n.startswith('test_')]"`
+# P2 자전거 시뮬레이터 (11/25, `shinyoung` 브랜치)
 
 CommonRoad·GTI 두 바퀴 줄 시뮬레이터를 접은 뒤(`archive/sim-multibody-4wheel-1122`), 우리 쪽 실험의 정답 세계로 P2 를 쓴다.
 팀원의 자전거 모델이 올라오면 두 번째 세계로 같은 검증을 돌려 비교할 예정.
@@ -25,12 +17,12 @@ R1(사다리 순수 물리)과 같은 식이면 R1 이 구조적으로 유리해
 
 입력은 팀 정의 그대로: 앞바퀴 힘 Fxf (구동 0.699·구동력, 제동은 앞 몫 0.75 → 전체 Fx = Fxf/0.75), 조향각.
 `P2World` 는 `sim.World` 와 같은 형식(`reset`, `set_pos`, `set_grade`, `pose`, `state`, `step`, `world(hist)`, `g_slope`)이고,
-지연은 `sim.Actuator` 를 그대로 쓰고, 구동력 상한·제동 하한은 `p2.force_cap`, `p2.F_BRAKE_MIN` (11/20 제원 값, shinyoung `sim` 과 같은 값) 을 쓴다.
+지연·구동력 상한·제동 하한은 `sim.Actuator`, `sim.force_cap`, `sim.F_BRAKE_MIN` 을 그대로 쓴다.
 
 ## 2. 계수 맞추기 (`experiments/golf/fit_p2.py`)
 
 팀 분할의 학습 파일, 기록 입력으로 1초(100 스텝) 굴린 [r, vy, vx] 오차 (표준편차로 나눔), Adam 400회, 검증으로 가장 좋은 상태.
-고정: m 1496.9 kg, 축거 2.63 m, 앞 제동 몫 0.75 (`p2.MASS`, `p2.LF + p2.LR`, `p2.BRAKE_FRONT`).
+고정: m 1496.9 kg, 축거, 앞 제동 몫 0.75 (configs.GOLF_THUNDERHILL).
 
 | a | Iz | cf | cr | Cf | Cr | μ | h | c0 | c2 | ds |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -63,4 +55,4 @@ python experiments/golf/validate_sim.py closed_free p2  # → validation.json �
 info.json 을 읽을 때 `encoding="utf-8"` (윈도우 cp949 오류).
 
 ## 4. 시험
-`tests/golf/test_p2.py` (shinyoung 에서는 run_all.py 에 포함, main 에서는 따로 실행): 오르막 감속 = g·sin, 제동하면 회전 응답이 바뀜, 마찰원, World 형식 + MPPI 한 판.
+`tests/golf/test_p2.py` (run_all.py 에 포함): 오르막 감속 = g·sin, 제동하면 회전 응답이 바뀜, 마찰원, World 형식 + MPPI 한 판.

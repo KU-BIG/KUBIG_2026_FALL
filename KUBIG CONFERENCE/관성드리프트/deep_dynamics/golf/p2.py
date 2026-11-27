@@ -1,13 +1,8 @@
-"""P2 자전거 시뮬레이터 (shinyoung 11/25–26, 우리 쪽 정답 세계). main 에서도 혼자 돌도록 차량 값을 이 파일에 고정했다.
+"""P2 자전거 시뮬레이터 (11/25 결정: 정답 세계로 쓴다). 우리 저장소 physics/bicycle.py P2 를 옮김.
 
   from deep_dynamics.golf import p2
-  w = p2.P2World.from_fit()        # experiments/golf/results/sim/p2_fit.json (python experiments/golf/fit_p2.py)
-
-[중요] 차량 값은 11/20 제원 (shinyoung 학습 모델과 같은 정의). main 의 specs.json (11/21~, m 1777, η 0.852) 을 읽지 않는다.
-  질량 1496.9 kg, lf 1.026 / lr 1.604 m (축거 2.63), 앞 제동 몫 0.75, 구동 효율 0.699, 바퀴 반지름 0.319 m,
-  전체 감속비 [8.8, 5.65, 3.93, 3.0], 제동 하한 −6000 N, 구동력 상한 표 (아래 FORCE_CAP, 이 제원의 데이터 상위 1%),
-  액추에이터 지연 = 브레이크 순수 35 ms + 1차 20 ms, 엔진 0 (fit_delays.py 11/19 값).
-  이 값들로 맞춘 계수(p2_fit.json)와 학습 모델은 shinyoung 브랜치 docs/exp_1125_summary.md 참고.
+  w = p2.P2World(grade_by_idx=grade)           # mppi.episode(model, w, track, ...) 의 world
+  w = p2.P2World.from_fit()                     # experiments/golf/results/sim/p2_fit.json (fit_p2.py) 값
 
 R1(사다리 순수 물리)과 다른 점 — 세계가 R1 식과 같으면 R1 이 구조적으로 유리해지므로:
   - 타이어 최대 힘 = μ·수직 하중 (R1 은 축마다 고정 D)
@@ -26,52 +21,24 @@ import math
 import os
 from dataclasses import asdict, dataclass
 
-import numpy as np
 import torch
 
+from .configs import GOLF_THUNDERHILL as CFG
+
 G = 9.81
-DT = 0.04
+DT = CFG.dt
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FIT = os.path.join(REPO, "experiments", "golf", "results", "sim", "p2_fit.json")
 DELTA_MAX = 0.61                     # D7 최대 조향각 [rad]
-
-# ---- 11/20 제원 (shinyoung configs.GOLF_THUNDERHILL, data.py, sim.py 와 같은 값) ----
-MASS = 1496.9
-LF, LR = 1.026, 1.604
-BRAKE_FRONT = 0.75
-DRIVE_EFF = 0.699
-WHEEL_R = 0.319
-GEARS = [8.8, 5.65, 3.93, 3.0]
-F_BRAKE_MIN = -6000.0
+# 액추에이터 지연 기본값 = 팀원 fit_delays.py 결과 (브레이크 순수 지연 35 ms + 1차 지연 20 ms, 엔진 0). results/sim/delays.json 이 있으면 그것을 씀
 DEFAULT_DELAYS = dict(brake=(0.035, 0.02), engine=(0.0, 0.0))
-# 속도 구간 [v_lo, v_hi) 별 구동력 상위 1% (N, 효율 0.699 포함). shinyoung experiments/golf/drive_force_limit.py 출력
-FORCE_CAP = [(0, 2, 2565), (2, 4, 3664), (4, 6, 4840), (6, 8, 6616), (8, 10, 7154), (10, 12, 7096), (12, 14, 6788),
-             (14, 16, 6691), (16, 18, 6730), (18, 20, 6421), (20, 22, 5669), (22, 24, 5148), (24, 26, 4556),
-             (26, 28, 4482), (28, 30, 4308), (30, 32, 3962), (32, 34, 2984)]
-POWER_BINS = (28.0, 32.0)  # 이 구간 평균 출력으로 32 m/s 이상을 F = P / v 로 이어 씀 (shinyoung sim.force_cap_table 과 같음)
-
-
-def force_cap_table():
-    t = np.asarray(FORCE_CAP, dtype=float)
-    vc = 0.5 * (t[:, 0] + t[:, 1])
-    keep = t[:, 1] <= POWER_BINS[1]
-    pw = (t[:, 2] * vc)[(t[:, 0] >= POWER_BINS[0]) & keep].mean()
-    v_ext = np.arange(POWER_BINS[1] + 1.0, 80.0, 2.0)
-    return np.r_[vc[keep], v_ext], np.r_[t[keep, 2], pw / v_ext]
-
-
-_CAP = force_cap_table()
-
-
-def force_cap(v):
-    return float(np.interp(v, *_CAP))
 
 
 @dataclass
 class P2Params:
-    m: float = MASS                  # 질량 [kg]
-    L: float = LF + LR               # 축거 [m]
-    a: float = LF                    # 무게중심 ~ 앞 차축 [m]
+    m: float = CFG.m                 # 질량 [kg] (팀 기준 configs.GOLF_THUNDERHILL)
+    L: float = CFG.lf + CFG.lr       # 축거 [m]
+    a: float = CFG.lf                # 무게중심 ~ 앞 차축 [m]
     Iz: float = 2500.0               # 요 관성 [kg m²]
     h: float = 0.5                   # 무게중심 높이 [m]
     cf: float = 12.0                 # 앞 코너링 강성 / 수직 하중 [1/rad]
@@ -82,8 +49,9 @@ class P2Params:
     c0: float = 200.0                # 굴림 저항 [N]
     c2: float = 0.5                  # 공기 저항 [N/(m/s)²]
     ds: float = 0.3                  # 측정 vy 위치 (무게중심 앞) [m]
-    brake_front: float = BRAKE_FRONT # 제동 중 앞바퀴 몫 (0.75)
+    brake_front: float = CFG.brake_front_share   # 제동 중 앞바퀴 몫 (0.75)
     drive_front: float = 1.0         # 앞바퀴굴림
+    p1: bool = False                 # [11/26] True = P1: 앞뒤 하중 이동·마찰원 끔 (deep_dynamics/golf/p1.py). h 는 안 씀
 
     @property
     def b(self):
@@ -110,14 +78,19 @@ def derivatives(x, delta, fx, p, grade=None):
     b = L - a
     fxf = torch.where(fx > 0, p.drive_front * fx, p.brake_front * fx)
     fxr = fx - fxf
-    ax = fx / m                                          # 하중 이동 (앞뒤)
-    fzf = torch.clamp(m * G * b / L - p.h * m * ax / L, min=0.05 * m * G)
-    fzr = torch.clamp(m * G * a / L + p.h * m * ax / L, min=0.05 * m * G)
     uxs = torch.clamp(ux, min=1.0)
     alpha_f = torch.atan((uy + a * r) / uxs) - delta
     alpha_r = torch.atan((uy - b * r) / uxs)
-    fxf, muf = _derate(fxf, fzf, p.mu)                   # 결합 슬립
-    fxr, mur = _derate(fxr, fzr, p.mu)
+    if getattr(p, "p1", False):                          # P1: 정지 하중 고정, 옆 마찰 μ 그대로 (마찰원 없음)
+        fzf = (m * G * b / L) * torch.ones_like(ux)
+        fzr = (m * G * a / L) * torch.ones_like(ux)
+        muf = mur = p.mu
+    else:
+        ax = fx / m                                      # 하중 이동 (앞뒤)
+        fzf = torch.clamp(m * G * b / L - p.h * m * ax / L, min=0.05 * m * G)
+        fzr = torch.clamp(m * G * a / L + p.h * m * ax / L, min=0.05 * m * G)
+        fxf, muf = _derate(fxf, fzf, p.mu)               # 결합 슬립
+        fxr, mur = _derate(fxr, fzr, p.mu)
     fyf = _pacejka(alpha_f, fzf, muf, p.cf, p.Cf)
     fyr = _pacejka(alpha_r, fzr, mur, p.cr, p.Cr)
     cd, sd = torch.cos(delta), torch.sin(delta)
@@ -153,12 +126,13 @@ def load_fit(path=FIT):
 class P2World:
     """mppi.episode() 의 world (sim.World 와 같은 형식). world(h) → 다음 [vx, vy_측정, r].
     h[0, -1] = [vx, vy, r, Fxf 명령, 조향 명령, bank(, grade)]. pose = (X, Y, psi). 경사는 set_grade / set_pos 로.
-    지연은 sim.Actuator (같은 코드), 구동력 상한·제동 하한은 이 파일의 11/20 값."""
+    지연(delays)·구동력 상한·제동 하한은 sim.World 와 같은 코드(sim.Actuator, sim.force_cap, sim.F_BRAKE_MIN)."""
 
     def __init__(self, params=None, delays=None, h=0.01, grade_by_idx=None, cap=True):
-        from .sim import Actuator
+        from . import sim
+        self._sim = sim
         self.p = params or P2Params()
-        self.act = Actuator(DEFAULT_DELAYS if delays is None else delays, h)
+        self.act = sim.Actuator(delays, h)
         self.h, self.cap = h, cap
         self.n_sub = int(round(DT / h))
         self.grade_by_idx = grade_by_idx
@@ -167,6 +141,9 @@ class P2World:
 
     @classmethod
     def from_fit(cls, path=FIT, **kw):
+        if "delays" not in kw:
+            from . import sim
+            kw["delays"] = sim.load_delays() or DEFAULT_DELAYS
         return cls(params=load_fit(path), **kw)
 
     def reset(self, X, Y, psi, vx, vy=0.0, r=0.0, delta=0.0, F0=0.0):
@@ -203,8 +180,9 @@ class P2World:
 
     def step(self, F_cmd, delta_cmd):
         """한 제어 간격 (0.04 s). 조향은 지연된 목표에 0.04 s 동안 일정한 속도로 도달 (sim.World 와 같음)."""
+        sim = self._sim
         if self.cap:
-            F_cmd = min(max(F_cmd, F_BRAKE_MIN), force_cap(float(self.x[3])))
+            F_cmd = min(max(F_cmd, sim.F_BRAKE_MIN), float(sim.force_cap(float(self.x[3]))))
         target = max(-DELTA_MAX, min(DELTA_MAX, self.act.steer_target(delta_cmd)))
         dv = (target - self.delta) / DT
         g = torch.tensor(self.grade, dtype=torch.float64)
