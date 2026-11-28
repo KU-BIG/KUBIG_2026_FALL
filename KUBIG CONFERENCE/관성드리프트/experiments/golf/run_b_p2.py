@@ -3,7 +3,7 @@
   python experiments/golf/run_b_p2.py tune                 # MPPI 설정 고르기: λ × 잡음 9개 × 모델 4개 (시드 0)
   python experiments/golf/run_b_p2.py main                 # 고른 설정으로 모델 × 시드 0·1·2
   python experiments/golf/run_b_p2.py report               # → results/mppi_p2_<방식><계획 스텝>.md (개루프 1초 RMSE 와 나란히)
-  [11/27] B_OFF body|fail (이탈 벌점선), B_STEER_RATE data (조향 속도 한계), B_GRADE vu|osm (시뮬레이터 경사) → 결과 파일 이름에 붙음
+  [11/27] B_OFF body|fail (이탈 벌점선), B_STEER_RATE data (조향 속도 한계), B_GRADE vu|osm (시뮬레이터 경사), B_REW vlim|term (B 보상 항목) → 결과 파일 이름에 붙음
   (환경 변수 B_MODELS="R5" 로 이 프로세스가 돌릴 모델 고르기 → 모델별로 동시에 돌릴 수 있음, 결과 results/mppi_p2_<방식><계획 스텝>_<모델>.json. B_MODE A|B (기본 A), B_N 계획 스텝 (기본 25).
    B_MAXT 로 최대 주행 시간 s)
 
@@ -45,8 +45,35 @@ WORLD = os.environ.get("B_WORLD", "p2")  # [11/26] 정답 세계: p2 (기본, �
 OFF = os.environ.get("B_OFF", "body")
 STEER = os.environ.get("B_STEER_RATE", "")
 GRADE = os.environ.get("B_GRADE", "vu")
-assert OFF in ("body", "fail") and STEER in ("", "data") and GRADE in ("vu", "osm")
-PREFIX = f"mppi_{WORLD}_{MODE}{N}" + ("" if OFF == "body" else "_offfail") + ("_sr" if STEER else "") + ("" if GRADE == "vu" else "_osm")
+# [11/27] B 보상 항목 B_REW (11/23 ablation 을 P2 에서): "" 없음 | vlim ① 곡률 속도 상한 | term ② 계획 끝 제동 가능 속도 (mppi.B_REWARDS)
+REW = os.environ.get("B_REW", "")
+assert OFF in ("body", "fail") and STEER in ("", "data") and GRADE in ("vu", "osm") and REW in ("", "vlim", "term")
+PREFIX = (f"mppi_{WORLD}_{MODE}{N}" + ("" if OFF == "body" else "_offfail") + ("_sr" if STEER else "") + ("" if GRADE == "vu" else "_osm")
+          + (f"_{REW}" if REW else ""))
+THRESH = os.path.join(RES, "b_thresholds.json")
+
+
+def thresholds():
+    """B 보상 문턱 (데이터 20개 파일, 11/23 과 같은 계산. 질량·효율과 무관한 측정값). 한 번 계산해 results/b_thresholds.json 에 둠.
+    ay_max: 실제 옆 가속도 dvy/dt + vx·r 의 |값| 상위 1% (10 Hz 저역 통과 → 25 Hz, 정지 제외; 이전 estimate_specs.est_ay_target)
+    a_brk : 앞뒤 가속도 dvx/dt − r·vy 의 하위 1% 크기 (10 Hz 저역 통과 200 Hz, vx > 5 m/s; 이전 run_b_reward.thresholds)"""
+    if os.path.exists(THRESH):
+        return json.load(open(THRESH))
+    from deep_dynamics.golf import data as D
+    AY, AX = [], []
+    for n in D.available():
+        df = D.read_csv(n)
+        f = D.lowpass(df[["Vx_mps", "Vy_mps", "yawRate_radps"]].to_numpy(float))
+        g = f[::D.EVERY]
+        k = g[:, 0] >= D.V_STOP
+        AY.append((np.gradient(g[:, 1], D.DT) + g[:, 0] * g[:, 2])[k])
+        vx, vy, r = (f[400:-400, i] for i in range(3))
+        k = vx > 5
+        AX.append((np.gradient(vx, 1.0 / D.FS) - r * vy)[k])
+    th = dict(ay_max=float(np.percentile(np.abs(np.concatenate(AY)), 99)), a_brk=float(-np.percentile(np.concatenate(AX), 1)),
+              n_files=len(D.available()))
+    json.dump(th, open(THRESH, "w"), indent=1)
+    return th
 MINE = os.path.join(RES, f"{PREFIX}_{'_'.join(RUNGS)}.json")  # 이 프로세스가 쓰는 파일 (모델별로 나눠 동시에 돌려도 안 겹침)
 
 
@@ -86,8 +113,9 @@ def lap(rung, seed, lam, noise, tag):
     maxt = float(os.environ.get("B_MAXT", 0)) or None
     res, log = mppi.episode(model, w, tr, N=N, seed=seed, i0=info["start_idx"], v_armed=10.0, mode=MODE, lam=lam,
                             sigma=tuple(noise * s for s in mppi.SIGMA_FORCE), max_time=maxt,
-                            off_margin=None if OFF == "body" else -mppi.OFF_TRACK_M)
-    row = dict(kind=tag, rung=rung, seed=seed, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, steer_rate=V.STEER_RATE, grade=GRADE,
+                            off_margin=None if OFF == "body" else -mppi.OFF_TRACK_M,
+                            rew=dict(kind=REW, **{k: v for k, v in thresholds().items() if k != "n_files"}) if REW else None)
+    row = dict(kind=tag, rung=rung, seed=seed, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, steer_rate=V.STEER_RATE, grade=GRADE, rew=REW or None,
                fail_track_m=None if res["finished"] else (float(log["idx"][-1]) if log["idx"] else None),
                ms_per_step=1000.0 * res["wall_s"] / max(len(log["vx"]), 1),
                **{k: res[k] for k in ("status", "finished", "progress_m", "progress_frac", "lap_time", "time_s", "ey_mean", "ey_max", "wall_s")})
