@@ -162,6 +162,7 @@ class MPPI:
         hist = self.bhist
         s, P, ix, up = self.bs, self.bP, self.bix, self.bup
         cost = torch.zeros(K, device=DEV)
+        noff = torch.zeros(K, device=DEV)  # [11/29 진단] 후보별 이탈 벌점 받은 스텝 수 (비용에는 안 씀)
         for k in range(N):
             # 힘 상한: 지금 굴리는 상태의 vx 로 구동력 표 보간 (엔진은 빠를수록 낼 수 있는 힘이 작음)
             j = torch.clamp(torch.searchsorted(self.cap_v, s[:, 0].contiguous()), 1, len(self.cap_v) - 1)
@@ -181,6 +182,7 @@ class MPPI:
             epsi = wrap(P[:, 2] - self.tr.psi[ix])
             half = torch.where(ey > 0, self.tr.wl[ix], self.tr.wr[ix])
             off = (ey.abs() > half - self.off_margin).float()
+            noff = noff + off
             du = u - up
             if self.rew:
                 cost = cost + self._extra(s_next, ey, half, ix, k == N - 1)
@@ -192,6 +194,7 @@ class MPPI:
             s = s_next
         self.bUc.copy_(U)  # 속도별 힘 상한까지 적용한 조작 (가중 평균에 씀)
         self.bcost.copy_(cost)
+        self.boff.copy_(noff)
 
     def _extra(self, s, ey, half, ix, last):
         """[11/23] B 보상 ablation 항목 (모두 '진행 1 m 보상 = W_PROG_M' 단위로 미리 정한 가중치, 결과로 맞추지 않음)."""
@@ -219,6 +222,7 @@ class MPPI:
         self.bix = torch.zeros(K, dtype=torch.long, device=DEV)
         self.bup = torch.zeros(K, 2, device=DEV)
         self.bcost = torch.zeros(K, device=DEV)
+        self.boff = torch.zeros(K, device=DEV)
         self.graph = None
         if DEV.type == "cuda" and self.use_graph:
             st = torch.cuda.Stream()
@@ -263,6 +267,11 @@ class MPPI:
         c = cost - cost.min()
         lam = self.lam * (c.median() + 1e-6)
         wts = torch.softmax(-c / lam, 0)
+        if getattr(self, "stats", None) is not None:  # [11/29 진단] 가중 폭 λ·중앙값 가설: 기본 꺼짐 (stats=None), 계산 결과에는 영향 없음
+            pen = self.boff > 0
+            self.stats.append(dict(pen_frac=float(pen.float().mean()), c_median=float(c.median()), lam_eff=float(lam),
+                                   w_pen=float(wts[pen].sum()), ess=float(1.0 / (wts ** 2).sum()),
+                                   best_pen=bool(pen[int(torch.argmin(cost))]), nominal_pen=bool(pen[0])))
         self.U = (wts[:, None, None] * U).sum(0)
         u0 = self.U[0].clone()
         # 조향 변화율 제한 (0.5 rad/s → 스텝당 0.02 rad)

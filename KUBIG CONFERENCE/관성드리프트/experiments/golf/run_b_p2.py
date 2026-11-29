@@ -98,7 +98,8 @@ def append(row):
     os.replace(tmp, MINE)
 
 
-def lap(rung, seed, lam, noise, tag):
+def lap(rung, seed, lam, noise, tag, mppi_seed=None):
+    """seed: 모델 파일 시드이자 MPPI 후보 난수 시드. mppi_seed 를 주면 후보 난수만 그 값 ([11/29] 튜닝용 100, 평가 시드와 겹치지 않게)."""
     import torch
     import validate_sim as V
     from deep_dynamics.golf.configs import GOLF_THUNDERHILL_G as CFG
@@ -111,11 +112,11 @@ def lap(rung, seed, lam, noise, tag):
     model = load_model(os.path.join(MODELS, f"{rung}_s{seed}_roll25.pt"), CFG, mppi.DEV)
     w = V.make_world(delays=dict(steer=0.0), grade_by_idx=grade)
     maxt = float(os.environ.get("B_MAXT", 0)) or None
-    res, log = mppi.episode(model, w, tr, N=N, seed=seed, i0=info["start_idx"], v_armed=10.0, mode=MODE, lam=lam,
+    res, log = mppi.episode(model, w, tr, N=N, seed=seed if mppi_seed is None else mppi_seed, i0=info["start_idx"], v_armed=10.0, mode=MODE, lam=lam,
                             sigma=tuple(noise * s for s in mppi.SIGMA_FORCE), max_time=maxt,
                             off_margin=None if OFF == "body" else -mppi.OFF_TRACK_M,
                             rew=dict(kind=REW, **{k: v for k, v in thresholds().items() if k != "n_files"}) if REW else None)
-    row = dict(kind=tag, rung=rung, seed=seed, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, steer_rate=V.STEER_RATE, grade=GRADE, rew=REW or None,
+    row = dict(kind=tag, rung=rung, seed=seed, mppi_seed=mppi_seed, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, steer_rate=V.STEER_RATE, grade=GRADE, rew=REW or None,
                fail_track_m=None if res["finished"] else (float(log["idx"][-1]) if log["idx"] else None),
                ms_per_step=1000.0 * res["wall_s"] / max(len(log["vx"]), 1),
                **{k: res[k] for k in ("status", "finished", "progress_m", "progress_frac", "lap_time", "time_s", "ey_mean", "ey_max", "wall_s")})
@@ -155,6 +156,44 @@ def chosen():
     return best, rows
 
 
+# [11/29 사용자 결정] 조건별 재튜닝 (tune2 → main2): 조건(벌점선·보상·계획 길이)마다 자기 λ·잡음을 고른다.
+#   후보 난수 = TUNE_MPPI_SEED (평가 시드 0·1·2 와 겹치지 않음), 모델 = 시드 0, 모델 TUNE_RUNGS 합산, 순위 = 완주 수 → 랩타임 중앙값 → 진행률 중앙값.
+#   범위: 가운데 3×3 (λ 0.1·0.3·1.0 × 잡음 0.5·1·2) 에서 시작. 가장 좋은 설정의 이웃(아래 단계에서 ±1)이 다 시험되지 않았으면 더 시험한다
+#   (가장 좋은 설정이 범위 가장자리면 범위를 넓힘). 단계 끝(λ 0.03·3.0, 잡음 0.25·4.0)에서 멈춤.
+TUNE_MPPI_SEED = 100
+LAM_LEVELS = (0.03, 0.1, 0.3, 1.0, 3.0)
+NOISE_LEVELS = (0.25, 0.5, 1.0, 2.0, 4.0)
+
+
+def chosen2():
+    d = load()
+    rows = []
+    for lam, nz in itertools.product(LAM_LEVELS, NOISE_LEVELS):
+        R = [r for r in d["runs"] if r["kind"] == "tune2" and r["lam"] == lam and r["noise"] == nz and r["rung"] in TUNE_RUNGS]
+        if len(R) == len(TUNE_RUNGS):
+            rows.append(dict(lam=lam, noise=nz, **summarize(R)))
+    best = min(rows, key=lambda z: (-z["finished"], z["median_lap"], -z["median_progress"])) if rows else None
+    return best, rows
+
+
+def tune2():
+    todo = list(itertools.product(LAM_LEVELS[1:4], NOISE_LEVELS[1:4]))
+    while True:
+        for lam, nz in todo:
+            for R in TUNE_RUNGS:
+                if not done(load(), kind="tune2", rung=R, seed=0, lam=lam, noise=nz):
+                    append(lap(R, 0, lam, nz, "tune2", mppi_seed=TUNE_MPPI_SEED))
+        best, rows = chosen2()
+        i, j = LAM_LEVELS.index(best["lam"]), NOISE_LEVELS.index(best["noise"])
+        tested = {(z["lam"], z["noise"]) for z in rows}
+        nb = [(LAM_LEVELS[a], NOISE_LEVELS[b]) for a in range(max(0, i - 1), min(len(LAM_LEVELS), i + 2))
+              for b in range(max(0, j - 1), min(len(NOISE_LEVELS), j + 2))]
+        todo = [x for x in nb if x not in tested]
+        print("tune2 best", best, "더 시험", todo, flush=True)
+        if not todo:
+            return best
+
+
 def report():
     d = load()
     best, rows = chosen()
@@ -188,6 +227,12 @@ if __name__ == "__main__":
     elif cmd == "main":
         best, rows = chosen()
         assert best and len(rows) == len(LAMS) * len(NOISE), "튜닝이 아직 다 안 끝남"
+        run("main", [(R, s, best["lam"], best["noise"]) for s in (0, 1, 2) for R in RUNGS])
+    elif cmd == "tune2":  # [11/29] 이 조건(B_OFF·B_REW·B_N)의 λ·잡음 고르기, B_MODELS 는 무시하고 TUNE_RUNGS
+        tune2()
+    elif cmd == "main2":  # 이 조건에서 고른 설정으로 B_MODELS × 시드 0·1·2 (같은 조건·설정의 이전 main 결과가 있으면 재사용: 같은 주행)
+        best, rows = chosen2()
+        assert best, "tune2 가 아직 없음"
         run("main", [(R, s, best["lam"], best["noise"]) for s in (0, 1, 2) for R in RUNGS])
     elif cmd == "check":  # [11/26] 팀원 11/19 A 방식 선택 설정(λ 0.3, 잡음 ×0.5)으로 시드 0 한 랩씩: 완주하는지
         run("check", [(R, 0, 0.3, 0.5) for R in RUNGS])
