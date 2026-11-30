@@ -1,0 +1,1869 @@
+{
+  "status": "complete",
+  "archive_bytes_read": 10299113472,
+  "files_scanned": 365189,
+  "images": [
+    {
+      "SAMPLE_KEY": "BR00117011_P02_7_32",
+      "BROAD_SAMPLE": "BRD-K91543828-001-02-0",
+      "CPD_NAME": "pentostatin",
+      "PLATE": "BR00117011",
+      "WELL": "P02",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117011/P02_7/P02_7_32.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117011/P02_7/P02_7_32.npy",
+      "bytes": 46208,
+      "sha256": "553ae6cde1bb17643428388e61e006352f3295a019f5df9cc74aff01c4d5335d",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 1.0,
+      "max": 227.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 2.0,
+          "max": 131.0,
+          "mean": 37.01616753472222,
+          "std": 19.235989306967433,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 1,
+          "min": 2.0,
+          "max": 205.0,
+          "mean": 38.774631076388886,
+          "std": 25.80413527356276,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 2,
+          "min": 2.0,
+          "max": 200.0,
+          "mean": 28.73654513888889,
+          "std": 17.28043790661829,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 12.0,
+          "max": 227.0,
+          "mean": 40.45008680555556,
+          "std": 20.465882008390295,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 144.0,
+          "mean": 20.236436631944443,
+          "std": 32.17284220690587,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117011_L07_1_62",
+      "BROAD_SAMPLE": "BRD-K37355418-236-01-6",
+      "CPD_NAME": "efaproxiral",
+      "PLATE": "BR00117011",
+      "WELL": "L07",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117011/L07_1/L07_1_62.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117011/L07_1/L07_1_62.npy",
+      "bytes": 46208,
+      "sha256": "f077a9d5e03f1a57d5b45cb26387b11bd3edf8a515a021c3fae07c18f7d8ac5c",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 193.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 101.0,
+          "mean": 22.29123263888889,
+          "std": 17.785342148960794,
+          "zero_fraction": 0.04286024305555555
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 77.0,
+          "mean": 12.566080729166666,
+          "std": 11.362963702358716,
+          "zero_fraction": 0.11024305555555555
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 193.0,
+          "mean": 23.98122829861111,
+          "std": 19.256564966904556,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 3.0,
+          "max": 127.0,
+          "mean": 27.974934895833332,
+          "std": 17.422064834419594,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 177.0,
+          "mean": 18.633463541666668,
+          "std": 35.09911536333361,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117011_M08_7_32",
+      "BROAD_SAMPLE": "BRD-K30177383-001-01-0",
+      "CPD_NAME": "dalbavancin",
+      "PLATE": "BR00117011",
+      "WELL": "M08",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117011/M08_7/M08_7_32.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117011/M08_7/M08_7_32.npy",
+      "bytes": 46208,
+      "sha256": "af9be5963b58a561638ac586e457789a30335a2da8563ca60dd16bcf34179a18",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 255.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 254.0,
+          "mean": 5.825629340277778,
+          "std": 19.961651565967273,
+          "zero_fraction": 0.7401258680555556
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 254.0,
+          "mean": 5.881618923611111,
+          "std": 18.984551028692533,
+          "zero_fraction": 0.7237413194444444
+        },
+        {
+          "index": 2,
+          "min": 0.0,
+          "max": 254.0,
+          "mean": 8.71213107638889,
+          "std": 22.084338822789405,
+          "zero_fraction": 0.001953125
+        },
+        {
+          "index": 3,
+          "min": 10.0,
+          "max": 254.0,
+          "mean": 21.77322048611111,
+          "std": 20.463620622185775,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 4.0078125,
+          "std": 18.407442064008887,
+          "zero_fraction": 0.03591579861111111
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117011_I01_5_67",
+      "BROAD_SAMPLE": "BRD-A84687895-001-03-2",
+      "CPD_NAME": "nilvadipine",
+      "PLATE": "BR00117011",
+      "WELL": "I01",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117011/I01_5/I01_5_67.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117011/I01_5/I01_5_67.npy",
+      "bytes": 46208,
+      "sha256": "318f4d2422b25965538b60a51f271327352c0ade1441c61d2a30837e8015be4f",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 149.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 91.0,
+          "mean": 13.572374131944445,
+          "std": 14.49978196096689,
+          "zero_fraction": 0.2628038194444444
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 130.0,
+          "mean": 14.75314670138889,
+          "std": 17.862130567607064,
+          "zero_fraction": 0.244140625
+        },
+        {
+          "index": 2,
+          "min": 0.0,
+          "max": 149.0,
+          "mean": 15.467447916666666,
+          "std": 16.93601442072759,
+          "zero_fraction": 0.1361762152777778
+        },
+        {
+          "index": 3,
+          "min": 3.0,
+          "max": 85.0,
+          "mean": 11.200846354166666,
+          "std": 8.829949930590782,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 0.0,
+          "max": 93.0,
+          "mean": 9.32052951388889,
+          "std": 19.450003670312526,
+          "zero_fraction": 0.3168402777777778
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117011_N11_1_54",
+      "BROAD_SAMPLE": "BRD-K55966568-001-09-6",
+      "CPD_NAME": "orantinib",
+      "PLATE": "BR00117011",
+      "WELL": "N11",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117011/N11_1/N11_1_54.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117011/N11_1/N11_1_54.npy",
+      "bytes": 46208,
+      "sha256": "3f4de796c3b1f28c98795a3fddedeeb954831cf443a66268869137d0bd3fae8c",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 253.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 144.0,
+          "mean": 44.319661458333336,
+          "std": 25.207580647646687,
+          "zero_fraction": 0.037760416666666664
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 226.0,
+          "mean": 46.31401909722222,
+          "std": 32.5942830279146,
+          "zero_fraction": 0.018880208333333332
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 211.0,
+          "mean": 42.19878472222222,
+          "std": 26.084085923291532,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 1.0,
+          "max": 253.0,
+          "mean": 13.88400607638889,
+          "std": 24.495790017254137,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 0.0,
+          "max": 202.0,
+          "mean": 31.118489583333332,
+          "std": 47.91732179055662,
+          "zero_fraction": 0.027126736111111112
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117011_G10_6_31",
+      "BROAD_SAMPLE": "DMSO",
+      "CPD_NAME": "DMSO",
+      "PLATE": "BR00117011",
+      "WELL": "G10",
+      "STATE": "control",
+      "SPLIT": "test",
+      "path": "images/BR00117011/G10_6/G10_6_31.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117011/G10_6/G10_6_31.npy",
+      "bytes": 46208,
+      "sha256": "1c2232c4e0709aaea9627187b8f849c5ae140d95de6cb2ad03fda50ddcc31c72",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 183.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 131.0,
+          "mean": 9.40407986111111,
+          "std": 16.833962468251826,
+          "zero_fraction": 0.4411892361111111
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 162.0,
+          "mean": 10.41677517361111,
+          "std": 19.47200783826035,
+          "zero_fraction": 0.3396267361111111
+        },
+        {
+          "index": 2,
+          "min": 0.0,
+          "max": 183.0,
+          "mean": 12.812825520833334,
+          "std": 20.913279222360234,
+          "zero_fraction": 0.031792534722222224
+        },
+        {
+          "index": 3,
+          "min": 12.0,
+          "max": 156.0,
+          "mean": 24.770182291666668,
+          "std": 15.180587011554621,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 0.0,
+          "max": 150.0,
+          "mean": 6.8369140625,
+          "std": 21.02348606547081,
+          "zero_fraction": 0.10384114583333333
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117010_I01_2_38",
+      "BROAD_SAMPLE": "BRD-A84687895-001-03-2",
+      "CPD_NAME": "nilvadipine",
+      "PLATE": "BR00117010",
+      "WELL": "I01",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117010/I01_2/I01_2_38.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117010/I01_2/I01_2_38.npy",
+      "bytes": 46208,
+      "sha256": "11d3fc9487c8d2e834138039e5fb362c17d6862c6d1aa67b2c6459acd7fb3fab",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 254.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 242.0,
+          "mean": 29.412217881944443,
+          "std": 26.050438073353746,
+          "zero_fraction": 0.0048828125
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 251.0,
+          "mean": 32.002712673611114,
+          "std": 29.238451342576873,
+          "zero_fraction": 0.00390625
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 211.0,
+          "mean": 31.983506944444443,
+          "std": 26.215675916195778,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 3.0,
+          "max": 123.0,
+          "mean": 14.0712890625,
+          "std": 9.825949310307607,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 0.0,
+          "max": 254.0,
+          "mean": 15.826280381944445,
+          "std": 31.178249008744015,
+          "zero_fraction": 0.004123263888888889
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117010_N11_3_80",
+      "BROAD_SAMPLE": "BRD-K55966568-001-09-6",
+      "CPD_NAME": "orantinib",
+      "PLATE": "BR00117010",
+      "WELL": "N11",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117010/N11_3/N11_3_80.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117010/N11_3/N11_3_80.npy",
+      "bytes": 46208,
+      "sha256": "fedacee733a5d88f84cc295f1a921713b68058b147686fd0e9ff208ba8344bc2",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 248.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 1.0,
+          "max": 195.0,
+          "mean": 25.36892361111111,
+          "std": 31.08884777750783,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 248.0,
+          "mean": 21.97124565972222,
+          "std": 30.075976889562977,
+          "zero_fraction": 0.004014756944444444
+        },
+        {
+          "index": 2,
+          "min": 2.0,
+          "max": 226.0,
+          "mean": 23.262369791666668,
+          "std": 26.88532099509112,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 9.0,
+          "max": 100.0,
+          "mean": 21.967122395833332,
+          "std": 14.337076478316238,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 174.0,
+          "mean": 13.003580729166666,
+          "std": 29.551488291939823,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117010_P02_8_66",
+      "BROAD_SAMPLE": "BRD-K91543828-001-02-0",
+      "CPD_NAME": "pentostatin",
+      "PLATE": "BR00117010",
+      "WELL": "P02",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117010/P02_8/P02_8_66.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117010/P02_8/P02_8_66.npy",
+      "bytes": 46208,
+      "sha256": "456357e6516fa836a1223b48b446e46e3dd59a4f372e3e119a16571bb81a4b29",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 254.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 205.0,
+          "mean": 27.175889756944443,
+          "std": 20.078653615782326,
+          "zero_fraction": 0.0009765625
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 254.0,
+          "mean": 28.091796875,
+          "std": 25.5386934525691,
+          "zero_fraction": 0.0013020833333333333
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 254.0,
+          "mean": 32.8876953125,
+          "std": 25.42792775774304,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 2.0,
+          "max": 244.0,
+          "mean": 12.43478732638889,
+          "std": 16.612433923085057,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 219.0,
+          "mean": 25.603515625,
+          "std": 44.587389377040516,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117010_M08_8_32",
+      "BROAD_SAMPLE": "BRD-K30177383-001-01-0",
+      "CPD_NAME": "dalbavancin",
+      "PLATE": "BR00117010",
+      "WELL": "M08",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117010/M08_8/M08_8_32.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117010/M08_8/M08_8_32.npy",
+      "bytes": 46208,
+      "sha256": "c6c9ba24c9114f43aa0fc7844aab879657c7d861f6c103cfffbff300a85a8ec1",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 223.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 128.0,
+          "mean": 25.91091579861111,
+          "std": 21.057228831298623,
+          "zero_fraction": 0.0009765625
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 223.0,
+          "mean": 26.54546440972222,
+          "std": 26.568694029475612,
+          "zero_fraction": 0.007269965277777778
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 169.0,
+          "mean": 24.899305555555557,
+          "std": 20.309712831097237,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 5.0,
+          "max": 82.0,
+          "mean": 15.896592881944445,
+          "std": 7.3625457829092955,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 0.0,
+          "max": 147.0,
+          "mean": 15.699869791666666,
+          "std": 30.088638295824136,
+          "zero_fraction": 0.0016276041666666667
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117010_E17_7_19",
+      "BROAD_SAMPLE": "DMSO",
+      "CPD_NAME": "DMSO",
+      "PLATE": "BR00117010",
+      "WELL": "E17",
+      "STATE": "control",
+      "SPLIT": "test",
+      "path": "images/BR00117010/E17_7/E17_7_19.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117010/E17_7/E17_7_19.npy",
+      "bytes": 46208,
+      "sha256": "0cf96b0b6c0a8eda99dcb54620a2bdb7814878c0646a8ab43d74598440b835e4",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 207.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 140.0,
+          "mean": 22.36990017361111,
+          "std": 22.863612855040508,
+          "zero_fraction": 0.08387586805555555
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 169.0,
+          "mean": 22.16189236111111,
+          "std": 25.131275250661773,
+          "zero_fraction": 0.048285590277777776
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 207.0,
+          "mean": 22.83908420138889,
+          "std": 23.774088574104546,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 13.0,
+          "max": 134.0,
+          "mean": 30.53862847222222,
+          "std": 13.565236892083972,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 0.0,
+          "max": 136.0,
+          "mean": 11.6513671875,
+          "std": 25.486568925876178,
+          "zero_fraction": 0.005533854166666667
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117010_L07_9_47",
+      "BROAD_SAMPLE": "BRD-K37355418-236-01-6",
+      "CPD_NAME": "efaproxiral",
+      "PLATE": "BR00117010",
+      "WELL": "L07",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117010/L07_9/L07_9_47.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117010/L07_9/L07_9_47.npy",
+      "bytes": 46208,
+      "sha256": "87043118b2c11db67d3e4ea5e19291ce1c9401d20cd4632ad66550c6bb146c3e",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 1.0,
+      "max": 200.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 1.0,
+          "max": 114.0,
+          "mean": 25.76019965277778,
+          "std": 13.88265414361569,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 1,
+          "min": 1.0,
+          "max": 200.0,
+          "mean": 24.02951388888889,
+          "std": 18.903733109048606,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 2,
+          "min": 4.0,
+          "max": 191.0,
+          "mean": 34.04090711805556,
+          "std": 18.44438306671869,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 4.0,
+          "max": 162.0,
+          "mean": 16.877604166666668,
+          "std": 10.305668704864672,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 148.0,
+          "mean": 20.425889756944443,
+          "std": 31.56430031771454,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117012_M08_8_9",
+      "BROAD_SAMPLE": "BRD-K30177383-001-01-0",
+      "CPD_NAME": "dalbavancin",
+      "PLATE": "BR00117012",
+      "WELL": "M08",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117012/M08_8/M08_8_9.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117012/M08_8/M08_8_9.npy",
+      "bytes": 46208,
+      "sha256": "324fbf7e8d0150eab6b25afa1e8f062656d13aaf817f1cd7c4bbabfc63586905",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 251.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 188.0,
+          "mean": 37.851345486111114,
+          "std": 32.34385289723966,
+          "zero_fraction": 0.00010850694444444444
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 231.0,
+          "mean": 31.240342881944443,
+          "std": 30.45689876444596,
+          "zero_fraction": 0.0013020833333333333
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 251.0,
+          "mean": 31.046006944444443,
+          "std": 27.639632274144887,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 7.0,
+          "max": 69.0,
+          "mean": 22.11968315972222,
+          "std": 9.567565093028344,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 248.0,
+          "mean": 22.098524305555557,
+          "std": 45.16742885937577,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117012_C03_1_23",
+      "BROAD_SAMPLE": "DMSO",
+      "CPD_NAME": "DMSO",
+      "PLATE": "BR00117012",
+      "WELL": "C03",
+      "STATE": "control",
+      "SPLIT": "test",
+      "path": "images/BR00117012/C03_1/C03_1_23.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117012/C03_1/C03_1_23.npy",
+      "bytes": 46208,
+      "sha256": "a79fbed11756a847c4b9d7a36170f5df48e3d89dd855c7b3b848edbcc98e6fe9",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 1.0,
+      "max": 254.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 2.0,
+          "max": 252.0,
+          "mean": 60.44780815972222,
+          "std": 45.420554707100365,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 1,
+          "min": 1.0,
+          "max": 254.0,
+          "mean": 46.27625868055556,
+          "std": 39.16742109950388,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 2,
+          "min": 3.0,
+          "max": 251.0,
+          "mean": 46.132052951388886,
+          "std": 41.655316542062415,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 11.0,
+          "max": 254.0,
+          "mean": 25.5791015625,
+          "std": 14.15584886818594,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 245.0,
+          "mean": 26.35915798611111,
+          "std": 49.399039492314365,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117012_L07_2_26",
+      "BROAD_SAMPLE": "BRD-K37355418-236-01-6",
+      "CPD_NAME": "efaproxiral",
+      "PLATE": "BR00117012",
+      "WELL": "L07",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117012/L07_2/L07_2_26.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117012/L07_2/L07_2_26.npy",
+      "bytes": 46208,
+      "sha256": "e2103565d3ec89590ec3202aa7d2475d030d1875dce36f3c205555dc24f3c66d",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 254.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 115.0,
+          "mean": 21.348307291666668,
+          "std": 17.58744254164237,
+          "zero_fraction": 0.001953125
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 150.0,
+          "mean": 17.72905815972222,
+          "std": 17.666637364315893,
+          "zero_fraction": 0.03211805555555555
+        },
+        {
+          "index": 2,
+          "min": 2.0,
+          "max": 254.0,
+          "mean": 26.59320746527778,
+          "std": 23.654096240728343,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 9.0,
+          "max": 98.0,
+          "mean": 21.307942708333332,
+          "std": 10.498450089155801,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 189.0,
+          "mean": 16.409288194444443,
+          "std": 30.14505255001777,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117012_I01_3_13",
+      "BROAD_SAMPLE": "BRD-A84687895-001-03-2",
+      "CPD_NAME": "nilvadipine",
+      "PLATE": "BR00117012",
+      "WELL": "I01",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117012/I01_3/I01_3_13.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117012/I01_3/I01_3_13.npy",
+      "bytes": 46208,
+      "sha256": "c6fda7c4b73f5a43a1bb9f56974dd4f874372b8868f63ddc3ae5cabc6fda1097",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 255.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 255.0,
+          "mean": 21.12847222222222,
+          "std": 41.71314580659869,
+          "zero_fraction": 0.0006510416666666666
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 254.0,
+          "mean": 18.51681857638889,
+          "std": 37.88895993351918,
+          "zero_fraction": 0.001953125
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 254.0,
+          "mean": 15.888020833333334,
+          "std": 30.960840027042572,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 0.0,
+          "max": 253.0,
+          "mean": 1.3093532986111112,
+          "std": 9.009694297546922,
+          "zero_fraction": 0.22330729166666666
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 254.0,
+          "mean": 10.773546006944445,
+          "std": 32.51870186820494,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117012_N11_4_14",
+      "BROAD_SAMPLE": "BRD-K55966568-001-09-6",
+      "CPD_NAME": "orantinib",
+      "PLATE": "BR00117012",
+      "WELL": "N11",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117012/N11_4/N11_4_14.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117012/N11_4/N11_4_14.npy",
+      "bytes": 46208,
+      "sha256": "7145a3a6fb43cd169a3c200a23470f8a4256aa81cb8962ab0e7344433d0668f3",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 200.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 84.0,
+          "mean": 12.91015625,
+          "std": 15.308395174635654,
+          "zero_fraction": 0.021484375
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 159.0,
+          "mean": 14.815972222222221,
+          "std": 19.661214509770964,
+          "zero_fraction": 0.006293402777777778
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 170.0,
+          "mean": 18.730360243055557,
+          "std": 21.106462078000806,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 14.0,
+          "max": 138.0,
+          "mean": 31.170789930555557,
+          "std": 15.970890867612125,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 200.0,
+          "mean": 12.488389756944445,
+          "std": 28.707786713364616,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117012_P02_3_10",
+      "BROAD_SAMPLE": "BRD-K91543828-001-02-0",
+      "CPD_NAME": "pentostatin",
+      "PLATE": "BR00117012",
+      "WELL": "P02",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117012/P02_3/P02_3_10.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117012/P02_3/P02_3_10.npy",
+      "bytes": 46208,
+      "sha256": "f7cde6e57b6cdf48cac0c0931433985554ed089d639b9bbad3957262fd494679",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 251.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 1.0,
+          "max": 205.0,
+          "mean": 46.640950520833336,
+          "std": 40.05449156348149,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 241.0,
+          "mean": 33.99034288194444,
+          "std": 33.00179876679811,
+          "zero_fraction": 0.00010850694444444444
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 213.0,
+          "mean": 34.014322916666664,
+          "std": 29.91340241116666,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 3.0,
+          "max": 235.0,
+          "mean": 13.976128472222221,
+          "std": 13.490274066388446,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 2.0,
+          "max": 251.0,
+          "mean": 25.3310546875,
+          "std": 48.37618537718792,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117013_K19_8_31",
+      "BROAD_SAMPLE": "DMSO",
+      "CPD_NAME": "DMSO",
+      "PLATE": "BR00117013",
+      "WELL": "K19",
+      "STATE": "control",
+      "SPLIT": "test",
+      "path": "images/BR00117013/K19_8/K19_8_31.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117013/K19_8/K19_8_31.npy",
+      "bytes": 46208,
+      "sha256": "2c55f41301e2ec16be135825ee5ab53c77144c3690ed6b03b4d52d854f9b1673",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 235.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 141.0,
+          "mean": 16.89377170138889,
+          "std": 23.70472430263326,
+          "zero_fraction": 0.3738064236111111
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 195.0,
+          "mean": 13.515950520833334,
+          "std": 21.77312003359996,
+          "zero_fraction": 0.3949652777777778
+        },
+        {
+          "index": 2,
+          "min": 0.0,
+          "max": 235.0,
+          "mean": 16.903971354166668,
+          "std": 22.193558480959975,
+          "zero_fraction": 0.041666666666666664
+        },
+        {
+          "index": 3,
+          "min": 1.0,
+          "max": 234.0,
+          "mean": 8.442274305555555,
+          "std": 8.72141467849115,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 0.0,
+          "max": 136.0,
+          "mean": 7.820095486111111,
+          "std": 21.88439212637359,
+          "zero_fraction": 0.2566189236111111
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117013_M08_2_112",
+      "BROAD_SAMPLE": "BRD-K30177383-001-01-0",
+      "CPD_NAME": "dalbavancin",
+      "PLATE": "BR00117013",
+      "WELL": "M08",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117013/M08_2/M08_2_112.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117013/M08_2/M08_2_112.npy",
+      "bytes": 46208,
+      "sha256": "b8d2506bf3ba37023b5d335179913804fed3eaad77efae38bd75d2d9b67243f6",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 254.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 134.0,
+          "mean": 28.250325520833332,
+          "std": 20.748314803095255,
+          "zero_fraction": 0.011827256944444444
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 203.0,
+          "mean": 28.915907118055557,
+          "std": 26.256819195311184,
+          "zero_fraction": 0.05067274305555555
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 254.0,
+          "mean": 33.35145399305556,
+          "std": 26.734939946536855,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 7.0,
+          "max": 181.0,
+          "mean": 19.8896484375,
+          "std": 10.515751518457042,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 0.0,
+          "max": 160.0,
+          "mean": 18.428385416666668,
+          "std": 31.820256528163323,
+          "zero_fraction": 0.003363715277777778
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117013_L07_4_33",
+      "BROAD_SAMPLE": "BRD-K37355418-236-01-6",
+      "CPD_NAME": "efaproxiral",
+      "PLATE": "BR00117013",
+      "WELL": "L07",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117013/L07_4/L07_4_33.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117013/L07_4/L07_4_33.npy",
+      "bytes": 46208,
+      "sha256": "a2cea61fca23caa945da188ae67b1bb1e4a04c6901f6da1144696489a38f003d",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 254.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 122.0,
+          "mean": 21.36187065972222,
+          "std": 22.03238068746945,
+          "zero_fraction": 0.2570529513888889
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 177.0,
+          "mean": 24.047960069444443,
+          "std": 27.082409442673814,
+          "zero_fraction": 0.2001953125
+        },
+        {
+          "index": 2,
+          "min": 0.0,
+          "max": 242.0,
+          "mean": 29.134440104166668,
+          "std": 30.533004592322396,
+          "zero_fraction": 0.00010850694444444444
+        },
+        {
+          "index": 3,
+          "min": 13.0,
+          "max": 254.0,
+          "mean": 38.68999565972222,
+          "std": 22.825194616654983,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 0.0,
+          "max": 217.0,
+          "mean": 15.928819444444445,
+          "std": 31.20459080244372,
+          "zero_fraction": 0.0035807291666666665
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117013_P02_1_68",
+      "BROAD_SAMPLE": "BRD-K91543828-001-02-0",
+      "CPD_NAME": "pentostatin",
+      "PLATE": "BR00117013",
+      "WELL": "P02",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117013/P02_1/P02_1_68.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117013/P02_1/P02_1_68.npy",
+      "bytes": 46208,
+      "sha256": "9ea09a9ae0fcb521a6afa5ef4fff98f64753e3ffe84222f07e1f2ef6cb81bb60",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 1.0,
+      "max": 230.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 1.0,
+          "max": 176.0,
+          "mean": 40.64659288194444,
+          "std": 18.18079878758744,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 1,
+          "min": 1.0,
+          "max": 200.0,
+          "mean": 44.38335503472222,
+          "std": 25.909009215626302,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 2,
+          "min": 2.0,
+          "max": 227.0,
+          "mean": 43.307834201388886,
+          "std": 23.785991721325292,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 6.0,
+          "max": 73.0,
+          "mean": 18.87261284722222,
+          "std": 7.9121317019411865,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 230.0,
+          "mean": 21.42632378472222,
+          "std": 28.07054522654133,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117013_N11_2_30",
+      "BROAD_SAMPLE": "BRD-K55966568-001-09-6",
+      "CPD_NAME": "orantinib",
+      "PLATE": "BR00117013",
+      "WELL": "N11",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117013/N11_2/N11_2_30.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117013/N11_2/N11_2_30.npy",
+      "bytes": 46208,
+      "sha256": "47d01b822ef00d56f609d71ebd60d94c5de67cb7d6ca5930179de465805f9f07",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 230.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 123.0,
+          "mean": 25.13129340277778,
+          "std": 21.322581150121067,
+          "zero_fraction": 0.002387152777777778
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 164.0,
+          "mean": 24.26508246527778,
+          "std": 23.480925981154055,
+          "zero_fraction": 0.041666666666666664
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 222.0,
+          "mean": 27.79730902777778,
+          "std": 23.33335047726279,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 15.0,
+          "max": 110.0,
+          "mean": 33.72743055555556,
+          "std": 12.63813993030443,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 1.0,
+          "max": 230.0,
+          "mean": 24.02094184027778,
+          "std": 45.44739136355161,
+          "zero_fraction": 0.0
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    },
+    {
+      "SAMPLE_KEY": "BR00117013_I01_4_10",
+      "BROAD_SAMPLE": "BRD-A84687895-001-03-2",
+      "CPD_NAME": "nilvadipine",
+      "PLATE": "BR00117013",
+      "WELL": "I01",
+      "STATE": "trt",
+      "SPLIT": "test",
+      "path": "images/BR00117013/I01_4/I01_4_10.npy",
+      "archive_path": "cpg0000_u2os_normalized_segmented_large/BR00117013/I01_4/I01_4_10.npy",
+      "bytes": 46208,
+      "sha256": "91c089e0e3548f7e9856cc330c455feabe5bccf72383e45b75c61e703bf9bde9",
+      "shape": [
+        96,
+        96,
+        5
+      ],
+      "dtype": "uint8",
+      "finite": true,
+      "min": 0.0,
+      "max": 199.0,
+      "channels": [
+        {
+          "index": 0,
+          "min": 0.0,
+          "max": 108.0,
+          "mean": 17.558702256944443,
+          "std": 17.800642502153515,
+          "zero_fraction": 0.08072916666666667
+        },
+        {
+          "index": 1,
+          "min": 0.0,
+          "max": 166.0,
+          "mean": 18.492838541666668,
+          "std": 21.234081883513042,
+          "zero_fraction": 0.028645833333333332
+        },
+        {
+          "index": 2,
+          "min": 1.0,
+          "max": 199.0,
+          "mean": 25.332682291666668,
+          "std": 22.189793494758657,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 3,
+          "min": 4.0,
+          "max": 126.0,
+          "mean": 13.80099826388889,
+          "std": 8.914287496649054,
+          "zero_fraction": 0.0
+        },
+        {
+          "index": 4,
+          "min": 0.0,
+          "max": 130.0,
+          "mean": 8.594835069444445,
+          "std": 19.84685046357463,
+          "zero_fraction": 0.004448784722222222
+        }
+      ],
+      "expected_shape": true,
+      "in_0_255_range": true
+    }
+  ],
+  "errors": [],
+  "numpy_version": "2.5.5",
+  "python_version": "3.14.7 | packaged by Anaconda, Inc. | (main, Aug 14 2026, 10:21:40) [GCC 14.3.0]",
+  "source_url": "https://zenodo.org/records/14618599/files/IMPA_source.zip?download=1",
+  "manifest": [
+    {
+      "relative_image_path": "BR00117010/P02_8/P02_8_66.npy",
+      "SAMPLE_KEY": "BR00117010_P02_8_66",
+      "BROAD_SAMPLE": "BRD-K91543828-001-02-0",
+      "CPD_NAME": "pentostatin",
+      "PLATE": "BR00117010",
+      "WELL": "P02",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117011/P02_7/P02_7_32.npy",
+      "SAMPLE_KEY": "BR00117011_P02_7_32",
+      "BROAD_SAMPLE": "BRD-K91543828-001-02-0",
+      "CPD_NAME": "pentostatin",
+      "PLATE": "BR00117011",
+      "WELL": "P02",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117012/P02_3/P02_3_10.npy",
+      "SAMPLE_KEY": "BR00117012_P02_3_10",
+      "BROAD_SAMPLE": "BRD-K91543828-001-02-0",
+      "CPD_NAME": "pentostatin",
+      "PLATE": "BR00117012",
+      "WELL": "P02",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117013/P02_1/P02_1_68.npy",
+      "SAMPLE_KEY": "BR00117013_P02_1_68",
+      "BROAD_SAMPLE": "BRD-K91543828-001-02-0",
+      "CPD_NAME": "pentostatin",
+      "PLATE": "BR00117013",
+      "WELL": "P02",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117010/L07_9/L07_9_47.npy",
+      "SAMPLE_KEY": "BR00117010_L07_9_47",
+      "BROAD_SAMPLE": "BRD-K37355418-236-01-6",
+      "CPD_NAME": "efaproxiral",
+      "PLATE": "BR00117010",
+      "WELL": "L07",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117011/L07_1/L07_1_62.npy",
+      "SAMPLE_KEY": "BR00117011_L07_1_62",
+      "BROAD_SAMPLE": "BRD-K37355418-236-01-6",
+      "CPD_NAME": "efaproxiral",
+      "PLATE": "BR00117011",
+      "WELL": "L07",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117012/L07_2/L07_2_26.npy",
+      "SAMPLE_KEY": "BR00117012_L07_2_26",
+      "BROAD_SAMPLE": "BRD-K37355418-236-01-6",
+      "CPD_NAME": "efaproxiral",
+      "PLATE": "BR00117012",
+      "WELL": "L07",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117013/L07_4/L07_4_33.npy",
+      "SAMPLE_KEY": "BR00117013_L07_4_33",
+      "BROAD_SAMPLE": "BRD-K37355418-236-01-6",
+      "CPD_NAME": "efaproxiral",
+      "PLATE": "BR00117013",
+      "WELL": "L07",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117010/M08_8/M08_8_32.npy",
+      "SAMPLE_KEY": "BR00117010_M08_8_32",
+      "BROAD_SAMPLE": "BRD-K30177383-001-01-0",
+      "CPD_NAME": "dalbavancin",
+      "PLATE": "BR00117010",
+      "WELL": "M08",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117011/M08_7/M08_7_32.npy",
+      "SAMPLE_KEY": "BR00117011_M08_7_32",
+      "BROAD_SAMPLE": "BRD-K30177383-001-01-0",
+      "CPD_NAME": "dalbavancin",
+      "PLATE": "BR00117011",
+      "WELL": "M08",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117012/M08_8/M08_8_9.npy",
+      "SAMPLE_KEY": "BR00117012_M08_8_9",
+      "BROAD_SAMPLE": "BRD-K30177383-001-01-0",
+      "CPD_NAME": "dalbavancin",
+      "PLATE": "BR00117012",
+      "WELL": "M08",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117013/M08_2/M08_2_112.npy",
+      "SAMPLE_KEY": "BR00117013_M08_2_112",
+      "BROAD_SAMPLE": "BRD-K30177383-001-01-0",
+      "CPD_NAME": "dalbavancin",
+      "PLATE": "BR00117013",
+      "WELL": "M08",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117010/I01_2/I01_2_38.npy",
+      "SAMPLE_KEY": "BR00117010_I01_2_38",
+      "BROAD_SAMPLE": "BRD-A84687895-001-03-2",
+      "CPD_NAME": "nilvadipine",
+      "PLATE": "BR00117010",
+      "WELL": "I01",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117011/I01_5/I01_5_67.npy",
+      "SAMPLE_KEY": "BR00117011_I01_5_67",
+      "BROAD_SAMPLE": "BRD-A84687895-001-03-2",
+      "CPD_NAME": "nilvadipine",
+      "PLATE": "BR00117011",
+      "WELL": "I01",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117012/I01_3/I01_3_13.npy",
+      "SAMPLE_KEY": "BR00117012_I01_3_13",
+      "BROAD_SAMPLE": "BRD-A84687895-001-03-2",
+      "CPD_NAME": "nilvadipine",
+      "PLATE": "BR00117012",
+      "WELL": "I01",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117013/I01_4/I01_4_10.npy",
+      "SAMPLE_KEY": "BR00117013_I01_4_10",
+      "BROAD_SAMPLE": "BRD-A84687895-001-03-2",
+      "CPD_NAME": "nilvadipine",
+      "PLATE": "BR00117013",
+      "WELL": "I01",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117010/N11_3/N11_3_80.npy",
+      "SAMPLE_KEY": "BR00117010_N11_3_80",
+      "BROAD_SAMPLE": "BRD-K55966568-001-09-6",
+      "CPD_NAME": "orantinib",
+      "PLATE": "BR00117010",
+      "WELL": "N11",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117011/N11_1/N11_1_54.npy",
+      "SAMPLE_KEY": "BR00117011_N11_1_54",
+      "BROAD_SAMPLE": "BRD-K55966568-001-09-6",
+      "CPD_NAME": "orantinib",
+      "PLATE": "BR00117011",
+      "WELL": "N11",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117012/N11_4/N11_4_14.npy",
+      "SAMPLE_KEY": "BR00117012_N11_4_14",
+      "BROAD_SAMPLE": "BRD-K55966568-001-09-6",
+      "CPD_NAME": "orantinib",
+      "PLATE": "BR00117012",
+      "WELL": "N11",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117013/N11_2/N11_2_30.npy",
+      "SAMPLE_KEY": "BR00117013_N11_2_30",
+      "BROAD_SAMPLE": "BRD-K55966568-001-09-6",
+      "CPD_NAME": "orantinib",
+      "PLATE": "BR00117013",
+      "WELL": "N11",
+      "STATE": "trt",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117010/E17_7/E17_7_19.npy",
+      "SAMPLE_KEY": "BR00117010_E17_7_19",
+      "BROAD_SAMPLE": "DMSO",
+      "CPD_NAME": "DMSO",
+      "PLATE": "BR00117010",
+      "WELL": "E17",
+      "STATE": "control",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117011/G10_6/G10_6_31.npy",
+      "SAMPLE_KEY": "BR00117011_G10_6_31",
+      "BROAD_SAMPLE": "DMSO",
+      "CPD_NAME": "DMSO",
+      "PLATE": "BR00117011",
+      "WELL": "G10",
+      "STATE": "control",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117012/C03_1/C03_1_23.npy",
+      "SAMPLE_KEY": "BR00117012_C03_1_23",
+      "BROAD_SAMPLE": "DMSO",
+      "CPD_NAME": "DMSO",
+      "PLATE": "BR00117012",
+      "WELL": "C03",
+      "STATE": "control",
+      "SPLIT": "test"
+    },
+    {
+      "relative_image_path": "BR00117013/K19_8/K19_8_31.npy",
+      "SAMPLE_KEY": "BR00117013_K19_8_31",
+      "BROAD_SAMPLE": "DMSO",
+      "CPD_NAME": "DMSO",
+      "PLATE": "BR00117013",
+      "WELL": "K19",
+      "STATE": "control",
+      "SPLIT": "test"
+    }
+  ],
+  "metadata_sha256": "e74e516d3189a009761b3a0bf8f0286040e99fc18cb22a60b1597a793da1618d",
+  "member_name": "IMPA_sources/datasets/cpg0000_u2os_normalized_segmented_large.tar.gz",
+  "member_start": 1799,
+  "member_compressed_bytes": 13211524076,
+  "archive_integrity_note": "Only requested images retained; full archive CRC not verified when stopping early. Per-image SHA256 recorded.",
+  "first_archive_members": [
+    "cpg0000_u2os_normalized_segmented_large",
+    "cpg0000_u2os_normalized_segmented_large/BR00116998",
+    "cpg0000_u2os_normalized_segmented_large/BR00116998/E02_3",
+    "cpg0000_u2os_normalized_segmented_large/BR00116998/E02_3/E02_3_24.npy",
+    "cpg0000_u2os_normalized_segmented_large/BR00116998/E02_3/E02_3_38.npy",
+    "cpg0000_u2os_normalized_segmented_large/BR00116998/E02_3/E02_3_29.npy",
+    "cpg0000_u2os_normalized_segmented_large/BR00116998/E02_3/E02_3_40.npy",
+    "cpg0000_u2os_normalized_segmented_large/BR00116998/E02_3/E02_3_34.npy",
+    "cpg0000_u2os_normalized_segmented_large/BR00116998/I15_2",
+    "cpg0000_u2os_normalized_segmented_large/BR00116998/I15_2/I15_2_23.npy",
+    "cpg0000_u2os_normalized_segmented_large/BR00116998/I15_2/I15_2_25.npy",
+    "cpg0000_u2os_normalized_segmented_large/BR00116998/I15_2/I15_2_82.npy"
+  ],
+  "missing_paths": [],
+  "shape_check_passed": true,
+  "range_check_passed": true,
+  "biological_channel_order": "Not established from array alone",
+  "final_disk_verification": {
+    "passed": true,
+    "images": 24,
+    "treated": 20,
+    "control": 4,
+    "plates": 4,
+    "unique_sha256": 24,
+    "constant_channels": 0
+  }
+}

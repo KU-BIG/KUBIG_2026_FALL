@@ -3,6 +3,10 @@
 확인일: 2026-11-30. 범위: JUMP 데이터 구성 확인, CellFlux 생성 파이프라인 조사, 평가 데이터 검증과 재현 환경 준비.
 **모델 생성, 학습, FID/KID 계산은 실행하지 않았다.**
 
+## 진행 상태 업데이트 — 2026-11-30
+
+Chemical 5개 기술 파일럿 선정 및 Lightning 이미지 24개 입력 검증 완료. [선정 기준](reports/chemical_selection.md), [검증 결과와 재현](input_validation/README.md)를 참고한다. 모델 생성은 아직 실행하지 않았다. 아래 초기 메타데이터 환경과 입력 검증 환경은 별개다.
+
 ## VSCode에서 시작
 
 VSCode → File → Open Folder에서 이 `cellflux_jump` 폴더를 연다.
@@ -49,7 +53,7 @@ DNA는 핵, RNA는 핵소체/세포질 RNA, ER은 소포체, AGP는 actin/Golgi/
 Mito는 미토콘드리아를 나타낸다. **이 나열은 `.npy`의 채널 순서 선언이 아니다.**
 CellFlux loader는 채널을 재배열하지 않는다. 공개 코드와 CSV만으로 전처리 배열의
 0–4번 생물학적 채널 순서는 확정하지 못했다. 원본 TIFF 채널 번호를 임의로 적용하지 말고,
-이미지 확보 시 전처리 설명/원본과 확인해야 한다. 실제 `.npy` shape·dtype·범위도 아직 미검증이다.
+이미지 확보 시 전처리 설명/원본과 확인해야 한다. 선정한 24개 .npy의 shape (96,96,5), uint8, 0–255를 확인했다. 전체 데이터는 미검증이다.
 loader에는 resize가 없으므로 96 × 96로 전처리된 입력이 필요하다.
 
 ### 실제 공식 평가 CSV 집계
@@ -124,7 +128,7 @@ cellflux_jump/
 |---|---|
 | 평가 index | data/metadata/metadata_large_gene2vec_subset.csv — 확보/해시 검증 |
 | 조건 embedding | data/embeddings/cpg0000_combined_embeddings.csv — 확보/해시 검증, 763 × 1224 |
-| 전처리 이미지 | data/images/ — 미다운로드 |
+| 전처리 이미지 | Lightning에서 24개 입력 검증 완료. input_validation/README.md 참고 |
 | pretrained checkpoint | checkpoints/checkpoint.pth — 미다운로드/미로딩 |
 
 checkpoint의 **현재 확인된 실제 경로**:
@@ -141,7 +145,7 @@ README의 구버전 8307629는 12.5 GB archive이고 설명에 CPG0000가 없다
 최신 [레코드 14618599](https://zenodo.org/records/14618599)는 U2OS CPG0000와
 IMPA로 plate-corrected한 transported 데이터를 구분하며 `IMPA_source.zip`(33.76 GB)을 제공한다.
 CellFlux 기본 config에는 **transported가 아닌** `cpg0000_u2os_normalized_segmented_large`가 적혀 있다.
-archive는 받거나 열지 않았으므로 내부 정확한 경로와 CSV SAMPLE_KEY 일치는 아직 미확인이다.
+archive에서 24개를 추출하여 CSV SAMPLE_KEY와 경로 일치를 확인했다. 전체 archive는 저장하지 않았다.
 원본 CPG0000 전체 다운로드보다 이 전처리 데이터의 적합성을 먼저 확인해야 한다.
 
 ### CSV와 이미지의 연결 예
@@ -189,13 +193,12 @@ well-level CellProfiler 수치표를 직접 받지 않는다. 모델 입력은 b
 train/test 각 plate의 control 존재, embedding 1224차원, test 조건의 train 포함,
 SAMPLE_KEY의 train/test 교집합 0. 메타데이터 점검 정상 종료.
 
-아직 검증하지 않은 것: 실제 이미지의 shape/dtype/채널 순서/픽셀 범위,
-archive 내부 경로, checkpoint 내부 epoch·가중치 호환성, 모델 runtime, 생물학적 control 주석.
+아직 검증하지 않은 것: 전체 이미지 일관성, 생물학적 채널 순서, checkpoint 내부 epoch·가중치 호환성, 모델 runtime, 생물학적 control 주석.
 따라서 **데이터 구성 조사와 재현 환경은 준비되었지만, 모델 생성 파이프라인의 실제 실행은 아직 검증하지 않았다.**
 
 ## 다음 단계 — 입력 검증과 파일럿 생성
 
-1. 먼저 전처리 이미지 일부를 확보하고 shape `(96,96,5)`, 채널 의미, 경로와 픽셀 범위를 확인한다.
+1. 24개 입력 shape/dtype/경로/범위 확인 완료. 생물학적 채널 순서와 dose/timepoint를 추가 확인한다.
    이 작업과 checkpoint 다운로드 자체에는 GPU가 필요 없다.
 2. GPU 서버에 모델 환경을 구성하고 checkpoint를 로딩한다. 원본 가중치와 config 호환성을 확인한다.
 3. control을 보존한 5개 perturbation 파일럿을 작은 batch로 생성하고 VRAM과 실행 시간을 측정한다.
