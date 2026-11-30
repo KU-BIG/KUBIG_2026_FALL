@@ -711,8 +711,9 @@ def test_evaluate_test_refuses_unlisted(tmp_path, monkeypatch):
     with pytest.raises(FileNotFoundError):                              # listed but file missing
         evaluate_test(run_dir, cfg, CPU, targets_path=write_targets(tmp_path, [{"run": run_dir.name}]))
     assert not (run_dir / "test").exists()
-    # the real file starts empty (no test until the team fixes targets)
-    assert yaml.safe_load((REPO / "configs" / "test_targets.yaml").read_text(encoding="utf-8"))["targets"] == []
+    # the real file lists only R0 (no regular run is tested until the team fixes targets)
+    real = yaml.safe_load((REPO / "configs" / "test_targets.yaml").read_text(encoding="utf-8"))["targets"]
+    assert [t["run"] for t in real] == [E.R0_TARGET_RUN]
 
 
 def test_evaluate_test_listed_run_wiring(tmp_path, monkeypatch):
