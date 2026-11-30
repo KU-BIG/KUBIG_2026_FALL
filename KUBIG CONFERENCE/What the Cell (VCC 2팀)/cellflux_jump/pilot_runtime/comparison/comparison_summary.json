@@ -1,0 +1,263 @@
+{
+  "n_generated": 10,
+  "n_unique_generated": 10,
+  "n_unique_controls": 2,
+  "constant_channel_count": 0,
+  "exact_control_copies": 0,
+  "max_raw_clipped_fraction": 0.0990234375,
+  "channel_summary": [
+    {
+      "kind": "control",
+      "channel": 0,
+      "median_mean": 34.925944010416664,
+      "median_std": 31.12725858767609,
+      "median_zero_fraction": 0.22059461805555555,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "control",
+      "channel": 1,
+      "median_mean": 28.346516927083336,
+      "median_std": 29.31971446888212,
+      "median_zero_fraction": 0.16981336805555555,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "control",
+      "channel": 2,
+      "median_mean": 29.47243923611111,
+      "median_std": 31.284297882211327,
+      "median_zero_fraction": 0.015896267361111112,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "control",
+      "channel": 3,
+      "median_mean": 25.174641927083336,
+      "median_std": 14.668217939870281,
+      "median_zero_fraction": 0.0,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "control",
+      "channel": 4,
+      "median_mean": 16.598036024305557,
+      "median_std": 35.21126277889259,
+      "median_zero_fraction": 0.051920572916666664,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "generated",
+      "channel": 0,
+      "median_mean": 41.792805989583336,
+      "median_std": 32.097434015751105,
+      "median_zero_fraction": 0.021538628472222224,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "generated",
+      "channel": 1,
+      "median_mean": 36.740071614583336,
+      "median_std": 30.669807147891362,
+      "median_zero_fraction": 0.024359809027777776,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "generated",
+      "channel": 2,
+      "median_mean": 38.000705295138886,
+      "median_std": 31.859237684150425,
+      "median_zero_fraction": 0.004991319444444444,
+      "median_max_fraction": 5.425347222222222e-05
+    },
+    {
+      "kind": "generated",
+      "channel": 3,
+      "median_mean": 23.845323350694443,
+      "median_std": 14.3200109444726,
+      "median_zero_fraction": 0.0,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "generated",
+      "channel": 4,
+      "median_mean": 20.63286675347222,
+      "median_std": 37.92328938086409,
+      "median_zero_fraction": 0.015407986111111112,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "treated",
+      "channel": 0,
+      "median_mean": 21.81976996527778,
+      "median_std": 19.598820436467356,
+      "median_zero_fraction": 0.01171875,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "treated",
+      "channel": 1,
+      "median_mean": 18.122938368055557,
+      "median_std": 22.732674891666864,
+      "median_zero_fraction": 0.012586805555555556,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "treated",
+      "channel": 2,
+      "median_mean": 25.287217881944443,
+      "median_std": 22.869217531758874,
+      "median_zero_fraction": 0.0,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "treated",
+      "channel": 3,
+      "median_mean": 21.54058159722222,
+      "median_std": 14.730582467000286,
+      "median_zero_fraction": 0.0,
+      "median_max_fraction": 0.0
+    },
+    {
+      "kind": "treated",
+      "channel": 4,
+      "median_mean": 17.521375868055557,
+      "median_std": 32.345772037555406,
+      "median_zero_fraction": 0.0,
+      "median_max_fraction": 0.0
+    }
+  ],
+  "per_image": [
+    {
+      "sample_key": "BR00117011_I01_5_67",
+      "drug": "nilvadipine",
+      "plate": "BR00117011",
+      "raw_below_minus1": 0.029947916666666668,
+      "raw_above_plus1": 0.0,
+      "raw_min": -1.0480518341064453,
+      "raw_max": 0.9522949457168579,
+      "exact_copy_of_control": false,
+      "constant_channels": [],
+      "generated_sha256": "7311208c3fdacb82765173b57209ace0d5af232aa818c80cb69a82e28518c467"
+    },
+    {
+      "sample_key": "BR00117011_M08_7_32",
+      "drug": "dalbavancin",
+      "plate": "BR00117011",
+      "raw_below_minus1": 0.004123263888888889,
+      "raw_above_plus1": 0.0,
+      "raw_min": -1.0075535774230957,
+      "raw_max": 0.7831848859786987,
+      "exact_copy_of_control": false,
+      "constant_channels": [],
+      "generated_sha256": "999c13421b6582e956f274e99014d7669b6a3f0b28ac52bfe94cb8e59a10d141"
+    },
+    {
+      "sample_key": "BR00117011_L07_1_62",
+      "drug": "efaproxiral",
+      "plate": "BR00117011",
+      "raw_below_minus1": 0.0990234375,
+      "raw_above_plus1": 0.0,
+      "raw_min": -1.017197847366333,
+      "raw_max": 0.7779629230499268,
+      "exact_copy_of_control": false,
+      "constant_channels": [],
+      "generated_sha256": "a0464612b81a945299e50270e63f827d760009fff8d31b74589daaec00db224d"
+    },
+    {
+      "sample_key": "BR00117011_N11_1_54",
+      "drug": "orantinib",
+      "plate": "BR00117011",
+      "raw_below_minus1": 0.042469618055555554,
+      "raw_above_plus1": 0.0,
+      "raw_min": -1.0175025463104248,
+      "raw_max": 0.4758704900741577,
+      "exact_copy_of_control": false,
+      "constant_channels": [],
+      "generated_sha256": "cf6870fce774b03e69fb6a88c49ab475da5dfdd96fc2e57aea27145e10ed3bba"
+    },
+    {
+      "sample_key": "BR00117011_P02_7_32",
+      "drug": "pentostatin",
+      "plate": "BR00117011",
+      "raw_below_minus1": 0.014105902777777778,
+      "raw_above_plus1": 0.0,
+      "raw_min": -1.0110467672348022,
+      "raw_max": 0.7256091833114624,
+      "exact_copy_of_control": false,
+      "constant_channels": [],
+      "generated_sha256": "0008c868589025edec8b706d3e40eb0714fddcb74f599b8f28361a032f008154"
+    },
+    {
+      "sample_key": "BR00117012_I01_3_13",
+      "drug": "nilvadipine",
+      "plate": "BR00117012",
+      "raw_below_minus1": 0.0,
+      "raw_above_plus1": 0.00026041666666666666,
+      "raw_min": -0.9923473596572876,
+      "raw_max": 1.2357783317565918,
+      "exact_copy_of_control": false,
+      "constant_channels": [],
+      "generated_sha256": "fb320e6edb1136372361269f22289579da513d5df296faef623c40341c0b45cb"
+    },
+    {
+      "sample_key": "BR00117012_M08_8_9",
+      "drug": "dalbavancin",
+      "plate": "BR00117012",
+      "raw_below_minus1": 0.005381944444444444,
+      "raw_above_plus1": 0.0010850694444444445,
+      "raw_min": -1.0228887796401978,
+      "raw_max": 1.160884976387024,
+      "exact_copy_of_control": false,
+      "constant_channels": [],
+      "generated_sha256": "a16d5d8e3508420ac5c44619f0643441dd78f8d9cbf662bbdf2e9db3c291664d"
+    },
+    {
+      "sample_key": "BR00117012_L07_2_26",
+      "drug": "efaproxiral",
+      "plate": "BR00117012",
+      "raw_below_minus1": 0.00026041666666666666,
+      "raw_above_plus1": 2.170138888888889e-05,
+      "raw_min": -1.00967276096344,
+      "raw_max": 1.139841079711914,
+      "exact_copy_of_control": false,
+      "constant_channels": [],
+      "generated_sha256": "c7f5ddf08ddc9eb0e737598bd803677a07b7a72b7e73bfa4762ad89dc423fb1c"
+    },
+    {
+      "sample_key": "BR00117012_N11_4_14",
+      "drug": "orantinib",
+      "plate": "BR00117012",
+      "raw_below_minus1": 0.0004557291666666667,
+      "raw_above_plus1": 0.00023871527777777777,
+      "raw_min": -1.0093311071395874,
+      "raw_max": 1.3284003734588623,
+      "exact_copy_of_control": false,
+      "constant_channels": [],
+      "generated_sha256": "c1a5bf360097925b88765116b9397cdeeff3914fbe4ac1af5dec9f9540e718cc"
+    },
+    {
+      "sample_key": "BR00117012_P02_3_10",
+      "drug": "pentostatin",
+      "plate": "BR00117012",
+      "raw_below_minus1": 0.0016493055555555556,
+      "raw_above_plus1": 8.680555555555556e-05,
+      "raw_min": -1.0129940509796143,
+      "raw_max": 1.0732380151748657,
+      "exact_copy_of_control": false,
+      "constant_channels": [],
+      "generated_sha256": "7995e9ac3918e22ea8d9d62e8a2e0f05a9c13ad215c3af7dc10999e509c56933"
+    }
+  ],
+  "limitations": [
+    "10 generated samples, 5 drugs, 2 plates; 2 controls reused across conditions",
+    "Control and treated are different cells; no paired reconstruction ground truth",
+    "NPY channel identities unresolved; original index order preserved",
+    "Descriptive QC only; no FID/KID, biological efficacy, or generalization conclusion"
+  ],
+  "versions": {
+    "python": "3.10.20",
+    "numpy": "2.1.2",
+    "matplotlib": "3.10.8"
+  }
+}

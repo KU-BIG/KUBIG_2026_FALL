@@ -44,3 +44,11 @@ run_pilot.py는 BROAD_SAMPLE로 embedding을 직접 조회하는 평가 전용 �
 plate당 DMSO 1개를 다섯 조건에 재사용한다. 기술 점검용으로 FID/KID나 생물학적 성능 평가를 하지 않는다. 생물학적 NPY 채널 순서는 미확정이다.
 
 환경 재구성은 [Lightning 안내](https://studio.lightning.ai/docs/platform/build/ai-studio/modify-environment/)를 참고한다. PyTorch는 [공식 2.5.1 cu124 설치 안내](https://pytorch.org/get-started/previous-versions/)를 따르고 나머지는 requirements-model.txt를 설치한다. 공식 소스는 scripts/setup_sources.py, 가중치·embedding은 scripts/fetch_model_assets.py로 준비한다.
+
+## 첫 GPU 파일럿 결과 (2026-11-30)
+
+L4에서 10장 생성 완료. 순수 생성 합계 71.744초, 장당 약 7초. PyTorch 최대 할당 936758272 bytes, 최대 예약 960495616 bytes(전체 GPU 사용량과 다름). 60개 NPY 파일 모두 (96,96,5), 유한값 및 기록된 SHA256 일치 확인. 생성 uint8 10장 확인.
+
+결과는 outputs/pilot12_first/에 있으며 Git에서 제외한다. 실행 기록은 pilot_generation_run.json, 파일 검증은 pilot_generation_validation.json에 보존한다. 생물학적 품질, 약물 효과 재현, 채널 의미 및 일반화 성능은 아직 평가하지 않았다. 기존 준비 단계 기록의 generation_run=false는 당시 상태다.
+
+후속 CPU 비교: [분석 결과](comparison/FINDINGS.md), [재현 안내](comparison/README.md). 생물학적 품질은 아직 검증되지 않았다.
