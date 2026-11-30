@@ -5,7 +5,8 @@
 
 # model
 backbone: openai/clip-vit-large-patch14-336  # M3
-backbone_revision: null        # M3, pilot에서 HF 커밋 hash로 고정
+backbone_revision: ce19dc912ca5cd21c8a653c79e251e808ccabcd1  # M3, 2026-11-29 pilot 확인. HF main 커밋(pytorch_model.bin).
+                               # refs/pr/20 safetensors와 vision 가중치 동일(최대 차이 0)
 output_dim: 512                # ID 없음 (protocol 3절 head 출력 차원)
 train_projection: false        # M1, visual_projection 고정
 temperature: 0.07              # T1, 고정. 학습하지 않음

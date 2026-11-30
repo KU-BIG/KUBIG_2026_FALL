@@ -46,20 +46,31 @@ pytest tests -q
 # 실행 위치: Runpod 원격 Bash. Network Volume 연결 확인 후 실행
 findmnt -T /workspace
 df -h /workspace
-test -x /workspace/venvs/g2s/bin/python
-source /workspace/venvs/g2s/bin/activate
-python --version
 mkdir -p /workspace/code && cd /workspace/code
-git clone https://github.com/HyperAngle/Ground-to-Satellite.git <내이름 소문자>   # 예: byunggak
+git clone https://github.com/HyperAngle/Ground-to-Satellite.git <내이름 소문자>   # 예: byunggak (기존 체크아웃이 있으면 생략)
 cd <내이름 소문자>
 git checkout <내 브랜치>                             # Byunggak / Jungyong / Jiwoo
+bash scripts/setup_pod_env.sh                       # Pod를 켤 때마다 (컨테이너 디스크에 uv + Python 3.11.13 + requirements-lock.txt)
+source /root/g2s_env.sh                             # 새 셸마다
+python --version                                    # 3.11.13
 test -f configs/paths.yaml || cp configs/paths.example.yaml configs/paths.yaml
 python -m pytest tests -q
 ```
 
-기존 체크아웃이 있으면 다시 clone하지 않습니다. 공용 환경이 없거나 import 오류가 있으면 팀 환경 담당자와 확인합니다.
-Drive decision_log의 공용 환경 지침을 따르며 개인적으로 `pip install`하지 않습니다.
-패키지 변경은 requirements.txt 변경이 팀에서 합의된 뒤에만 적용합니다.
+- 환경은 컨테이너 디스크(`/root/venv`)에 설치되므로 Pod를 Terminate하면 지워집니다. 새 Pod마다 `setup_pod_env.sh`를 다시 실행합니다.
+- 공용 venv(`/workspace/venvs/g2s`)는 팀 전환이 끝날 때까지 대체 경로로 남습니다.
+- 패키지는 `requirements-lock.txt`로만 설치하고 개인적으로 `pip install`하지 않습니다. 바꿀 때는 requirements 변경 PR이 팀에서 합의된 뒤에 적용합니다.
+- import 오류가 있으면 팀 환경 담당자와 확인합니다.
+
+wandb: 팀 계정이 생기기 전까지는 오프라인으로 실행하고, 나중에 올립니다. entity는 팀 계정 생성 후 갱신합니다.
+
+```bash
+export WANDB_MODE=offline
+export WANDB_DIR=/workspace/logs/wandb_offline      # 오프라인 기록을 Volume 한곳에 모음
+# 계정이 생긴 뒤 올리기 (키는 파일에 남기지 않고 그 셸의 환경 변수로만)
+read -rs WANDB_API_KEY && export WANDB_API_KEY      # 입력은 화면·셸 기록에 남지 않음. wandb login은 키를 파일에 저장하므로 쓰지 않음
+wandb sync /workspace/logs/wandb_offline/wandb/offline-run-*
+```
 
 데이터·체크포인트는 Pod 자체 디스크가 아니라 `/workspace` 아래에 둡니다.
 
@@ -236,6 +247,22 @@ python scripts/add_result.py --run exp2_separate_g4s4_seed427
 모든 실행 명령은 `--paths`(기본 `configs/paths.yaml`)를 받고, `run_train`·`run_eval`·`run_analysis`는 `--device {auto,cpu,cuda}`(기본 auto)를 받습니다.
 
 run 이름은 `<설정 파일 이름>_seed<seed>`로 자동 생성됩니다 (예: `exp2_separate_g4s4_seed427`).
+
+### 긴 run 실행 (Pod)
+
+터미널이 끊겨도 계속 돌도록 `nohup`으로 띄웁니다. 로그 첫 부분에 GPU 종류와 커밋을 남깁니다.
+
+```bash
+source /root/g2s_env.sh
+export WANDB_MODE=offline WANDB_DIR=/workspace/logs/wandb_offline   # 팀 계정 생성 전까지
+mkdir -p /workspace/logs
+run_log="/workspace/logs/<설정>_seed<seed>-$(date +%Y%m%d-%H%M%S).log"
+{ nvidia-smi -L; git rev-parse HEAD; } > "$run_log" 2>&1
+nohup python -u scripts/run_train.py --config configs/train/<설정>.yaml --seed <seed> --device cuda \
+  >> "$run_log" 2>&1 < /dev/null &
+tail -f "$run_log"                                        # Ctrl+C로 닫아도 학습은 계속됨
+wc -l /workspace/runs/<설정>_seed<seed>/log_step.csv      # 진행 확인 (헤더 1줄 + 지난 step 수)
+```
 
 ## 브랜치·PR 규칙
 
