@@ -2,4 +2,7 @@
 # decision log 항목과 함께 팀 전원 합의로만 추가 (A4, H8)
 # 항목 형식 예:
 #   - {run: exp2_separate_g4s4_seed427, checkpoint: ckpt_best.pt}
-targets: []
+# R0_official: 공식 pretrained 체크포인트 (protocol R0). run_eval.py --split r0 --checkpoint <파일>이 읽는다.
+#   checkpoint는 경로가 아니라 파일 이름. 경로는 --checkpoint로만 넘긴다 (H10)
+targets:
+  - {run: R0_official, checkpoint: weights_best.pth}

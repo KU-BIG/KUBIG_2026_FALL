@@ -72,8 +72,10 @@ def test_train_config_matches_name(path, base):
         assert float(cfg["backbone_lr"]) == float(lr_part[len("_lr"):])
 
 
-def test_test_targets_empty():
-    assert _load(CONFIGS / "test_targets.yaml")["targets"] == []
+def test_test_targets_only_r0():
+    # only R0 is a test target until the team fixes the run list (A4, R0 approved at 11/26 meeting)
+    assert _load(CONFIGS / "test_targets.yaml")["targets"] == [
+        {"run": "R0_official", "checkpoint": "weights_best.pth"}]
 
 
 def test_paths_example_keys():
