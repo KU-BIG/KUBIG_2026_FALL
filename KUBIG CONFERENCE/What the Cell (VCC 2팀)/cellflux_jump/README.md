@@ -7,6 +7,8 @@
 
 Chemical 5개 기술 파일럿 선정 및 Lightning 이미지 24개 입력 검증 완료. [선정 기준](reports/chemical_selection.md), [검증 결과와 재현](input_validation/README.md)를 참고한다. 모델 생성은 아직 실행하지 않았다. 아래 초기 메타데이터 환경과 입력 검증 환경은 별개다.
 
+추가 확인: 공식 조건표에서 U2OS Parental·48시간, 원논문에서 공통 명목 농도 5 µM를 확인했다. 2개 plate의 Mitotracker 이상 주석과 NPY 채널 순서 미확정 사항은 [파일럿 입력 준비](pilot_preparation/README.md)에 정리했다. 실제 생성 전 사용자 검토가 필요하다.
+
 ## VSCode에서 시작
 
 VSCode → File → Open Folder에서 이 `cellflux_jump` 폴더를 연다.
@@ -214,3 +216,7 @@ SAMPLE_KEY의 train/test 교집합 0. 메타데이터 점검 정상 종료.
 - [IMPA 공식 코드](https://github.com/theislab/IMPA)
 - [전처리 데이터 최신 레코드](https://zenodo.org/records/14618599)
 - [Broad의 Cell Painting 채널 설명](https://broadinstitute.github.io/jump_hub/explanations/data_description.html)
+
+## 12장 파일럿 실행 준비
+
+처리군 10장과 DMSO 2장으로 실행 준비 및 가중치 로드 검증을 완료했다. 실제 GPU 생성은 아직 실행하지 않았다. 실행 방법과 한계는 [pilot_runtime/README.md](pilot_runtime/README.md)를 참고한다.

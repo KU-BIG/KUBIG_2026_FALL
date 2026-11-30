@@ -1,0 +1,25 @@
+Unnamed: 0,BROAD_SAMPLE,SAMPLE_KEY,PLATE,WELL,PERT_TYPE,CPD_NAME,STATE,ANNOT,GENE,SEQUENCE,SPLIT
+53258,DMSO,BR00117010_E17_7_19,BR00117010,E17,Compound,DMSO,control,Compound,none,CS(=O)C,test
+126236,BRD-A84687895-001-03-2,BR00117010_I01_2_38,BR00117010,I01,Compound,nilvadipine,trt,Compound,CACNA2D3,COC(=O)C1=C(NC(C)=C(C1c1cccc(c1)[N+]([O-])=O)C(=O)OC(C)C)C#N,test
+283272,BRD-K30177383-001-01-0,BR00117010_M08_8_32,BR00117010,M08,Compound,dalbavancin,trt,Compound,PNLIP,CN[C@@H]1c2ccc(O)c(Oc3cc(O)c(Cl)c(c3)[C@@H]3NC(=O)[C@@H](Cc4ccc(Oc5cc6cc(Oc7ccc(cc7Cl)[C@@H](O)[C@@H]7NC(=O)[C@H](NC(=O)[C@@H]6NC3=O)c3ccc(O)c(c3)-c3c(O[C@H]6O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]6O)cc(O)cc3[C@H](NC7=O)C(=O)NCCCN(C)C)c5O[C@@H]3O[C@@H]([C@@H](O)[C@H](O)[C@H]3NC(=O)CCCCCCCCC(C)C)C(O)=O)cc4)NC1=O)c2,test
+342130,BRD-K37355418-236-01-6,BR00117010_L07_9_47,BR00117010,L07,Compound,efaproxiral,trt,Compound,HBB,Cc1cc(C)cc(NC(=O)Cc2ccc(OC(C)(C)C(O)=O)cc2)c1,test
+237716,BRD-K55966568-001-09-6,BR00117010_N11_3_80,BR00117010,N11,Compound,orantinib,trt,Compound,AURKB,Cc1[nH]c(\C=C2/C(=O)Nc3ccccc23)c(C)c1CCC(O)=O,test
+192179,BRD-K91543828-001-02-0,BR00117010_P02_8_66,BR00117010,P02,Compound,pentostatin,trt,Compound,ADA,OC[C@H]1O[C@H](C[C@@H]1O)n1cnc2[C@H](O)CNC=Nc12,test
+352954,DMSO,BR00117011_G10_6_31,BR00117011,G10,Compound,DMSO,control,Compound,none,CS(=O)C,test
+290466,BRD-A84687895-001-03-2,BR00117011_I01_5_67,BR00117011,I01,Compound,nilvadipine,trt,Compound,CACNA2D3,COC(=O)C1=C(NC(C)=C(C1c1cccc(c1)[N+]([O-])=O)C(=O)OC(C)C)C#N,test
+29426,BRD-K30177383-001-01-0,BR00117011_M08_7_32,BR00117011,M08,Compound,dalbavancin,trt,Compound,PNLIP,CN[C@@H]1c2ccc(O)c(Oc3cc(O)c(Cl)c(c3)[C@@H]3NC(=O)[C@@H](Cc4ccc(Oc5cc6cc(Oc7ccc(cc7Cl)[C@@H](O)[C@@H]7NC(=O)[C@H](NC(=O)[C@@H]6NC3=O)c3ccc(O)c(c3)-c3c(O[C@H]6O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]6O)cc(O)cc3[C@H](NC7=O)C(=O)NCCCN(C)C)c5O[C@@H]3O[C@@H]([C@@H](O)[C@H](O)[C@H]3NC(=O)CCCCCCCCC(C)C)C(O)=O)cc4)NC1=O)c2,test
+412914,BRD-K37355418-236-01-6,BR00117011_L07_1_62,BR00117011,L07,Compound,efaproxiral,trt,Compound,HBB,Cc1cc(C)cc(NC(=O)Cc2ccc(OC(C)(C)C(O)=O)cc2)c1,test
+280453,BRD-K55966568-001-09-6,BR00117011_N11_1_54,BR00117011,N11,Compound,orantinib,trt,Compound,AURKB,Cc1[nH]c(\C=C2/C(=O)Nc3ccccc23)c(C)c1CCC(O)=O,test
+234651,BRD-K91543828-001-02-0,BR00117011_P02_7_32,BR00117011,P02,Compound,pentostatin,trt,Compound,ADA,OC[C@H]1O[C@H](C[C@@H]1O)n1cnc2[C@H](O)CNC=Nc12,test
+99939,DMSO,BR00117012_C03_1_23,BR00117012,C03,Compound,DMSO,control,Compound,none,CS(=O)C,test
+357631,BRD-A84687895-001-03-2,BR00117012_I01_3_13,BR00117012,I01,Compound,nilvadipine,trt,Compound,CACNA2D3,COC(=O)C1=C(NC(C)=C(C1c1cccc(c1)[N+]([O-])=O)C(=O)OC(C)C)C#N,test
+117667,BRD-K30177383-001-01-0,BR00117012_M08_8_9,BR00117012,M08,Compound,dalbavancin,trt,Compound,PNLIP,CN[C@@H]1c2ccc(O)c(Oc3cc(O)c(Cl)c(c3)[C@@H]3NC(=O)[C@@H](Cc4ccc(Oc5cc6cc(Oc7ccc(cc7Cl)[C@@H](O)[C@@H]7NC(=O)[C@H](NC(=O)[C@@H]6NC3=O)c3ccc(O)c(c3)-c3c(O[C@H]6O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]6O)cc(O)cc3[C@H](NC7=O)C(=O)NCCCN(C)C)c5O[C@@H]3O[C@@H]([C@@H](O)[C@H](O)[C@H]3NC(=O)CCCCCCCCC(C)C)C(O)=O)cc4)NC1=O)c2,test
+165032,BRD-K37355418-236-01-6,BR00117012_L07_2_26,BR00117012,L07,Compound,efaproxiral,trt,Compound,HBB,Cc1cc(C)cc(NC(=O)Cc2ccc(OC(C)(C)C(O)=O)cc2)c1,test
+376185,BRD-K55966568-001-09-6,BR00117012_N11_4_14,BR00117012,N11,Compound,orantinib,trt,Compound,AURKB,Cc1[nH]c(\C=C2/C(=O)Nc3ccccc23)c(C)c1CCC(O)=O,test
+113937,BRD-K91543828-001-02-0,BR00117012_P02_3_10,BR00117012,P02,Compound,pentostatin,trt,Compound,ADA,OC[C@H]1O[C@H](C[C@@H]1O)n1cnc2[C@H](O)CNC=Nc12,test
+216759,DMSO,BR00117013_K19_8_31,BR00117013,K19,Compound,DMSO,control,Compound,none,CS(=O)C,test
+286569,BRD-A84687895-001-03-2,BR00117013_I01_4_10,BR00117013,I01,Compound,nilvadipine,trt,Compound,CACNA2D3,COC(=O)C1=C(NC(C)=C(C1c1cccc(c1)[N+]([O-])=O)C(=O)OC(C)C)C#N,test
+50740,BRD-K30177383-001-01-0,BR00117013_M08_2_112,BR00117013,M08,Compound,dalbavancin,trt,Compound,PNLIP,CN[C@@H]1c2ccc(O)c(Oc3cc(O)c(Cl)c(c3)[C@@H]3NC(=O)[C@@H](Cc4ccc(Oc5cc6cc(Oc7ccc(cc7Cl)[C@@H](O)[C@@H]7NC(=O)[C@H](NC(=O)[C@@H]6NC3=O)c3ccc(O)c(c3)-c3c(O[C@H]6O[C@H](CO)[C@@H](O)[C@H](O)[C@@H]6O)cc(O)cc3[C@H](NC7=O)C(=O)NCCCN(C)C)c5O[C@@H]3O[C@@H]([C@@H](O)[C@H](O)[C@H]3NC(=O)CCCCCCCCC(C)C)C(O)=O)cc4)NC1=O)c2,test
+106817,BRD-K37355418-236-01-6,BR00117013_L07_4_33,BR00117013,L07,Compound,efaproxiral,trt,Compound,HBB,Cc1cc(C)cc(NC(=O)Cc2ccc(OC(C)(C)C(O)=O)cc2)c1,test
+38702,BRD-K55966568-001-09-6,BR00117013_N11_2_30,BR00117013,N11,Compound,orantinib,trt,Compound,AURKB,Cc1[nH]c(\C=C2/C(=O)Nc3ccccc23)c(C)c1CCC(O)=O,test
+40444,BRD-K91543828-001-02-0,BR00117013_P02_1_68,BR00117013,P02,Compound,pentostatin,trt,Compound,ADA,OC[C@H]1O[C@H](C[C@@H]1O)n1cnc2[C@H](O)CNC=Nc12,test

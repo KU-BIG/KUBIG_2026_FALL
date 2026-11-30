@@ -1,0 +1,5 @@
+Batch,Plate_Map_Name,Assay_Plate_Barcode,Perturbation,Cell_type,Time,Density,Antibiotics,Cell_line,Time_delay,Times_imaged,Anomaly,Number_of_images
+2020_11_04_CPJUMP1,JUMP-Target-1_compound_platemap,BR00117010,compound,U2OS,48,100,absent,Parental,Day0,1,Mitotracker,27648
+2020_11_04_CPJUMP1,JUMP-Target-1_compound_platemap,BR00117011,compound,U2OS,48,100,absent,Parental,Day0,1,none,27648
+2020_11_04_CPJUMP1,JUMP-Target-1_compound_platemap,BR00117012,compound,U2OS,48,100,absent,Parental,Day0,1,none,27648
+2020_11_04_CPJUMP1,JUMP-Target-1_compound_platemap,BR00117013,compound,U2OS,48,100,absent,Parental,Day0,1,Mitotracker,27648

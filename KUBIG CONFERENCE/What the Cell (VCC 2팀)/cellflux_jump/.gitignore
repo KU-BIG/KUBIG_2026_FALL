@@ -7,3 +7,6 @@ checkpoints/**
 configs/*.local.yaml
 /upstream
 .DS_Store
+
+.venv-cellflux/
+.venv-cellflux
