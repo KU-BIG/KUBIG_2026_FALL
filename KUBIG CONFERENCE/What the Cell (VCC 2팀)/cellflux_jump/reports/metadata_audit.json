@@ -1,0 +1,51 @@
+{
+  "metadata_rows": 134176,
+  "split_state_counts": {
+    "train/control": 71443,
+    "train/trt": 35960,
+    "test/control": 17696,
+    "test/trt": 9077
+  },
+  "perturbations": 100,
+  "perturbations_by_type": {
+    "CRISPR": 44,
+    "ORF": 16,
+    "Compound": 40
+  },
+  "controls_by_type_and_name": {
+    "Compound/DMSO": 32853,
+    "CRISPR/none": 41316,
+    "ORF/SLIRP": 877,
+    "ORF/RB1": 1015,
+    "ORF/MAPK9": 941,
+    "ORF/BCL2L1": 1146,
+    "ORF/RHEB": 1004,
+    "ORF/MAPK13": 835,
+    "ORF/STAT1": 903,
+    "ORF/CFLAR": 845,
+    "ORF/HIF1AN": 938,
+    "ORF/ZBTB24": 969,
+    "ORF/ATG5": 966,
+    "ORF/SGK3": 945,
+    "ORF/PRKACB": 932,
+    "ORF/IKBKE": 988,
+    "ORF/CLOCK": 833,
+    "ORF/none": 833
+  },
+  "plates": 10,
+  "embedding_shape": [
+    763,
+    1224
+  ],
+  "missing_controls_split_plate": [],
+  "missing_embeddings": [],
+  "test_perturbations_absent_from_train": [],
+  "train_test_sample_key_overlap": 0,
+  "sha256": {
+    "data/metadata/metadata_large_gene2vec_subset.csv": "e74e516d3189a009761b3a0bf8f0286040e99fc18cb22a60b1597a793da1618d",
+    "data/embeddings/cpg0000_combined_embeddings.csv": "d6950ffc945700e5317fcce26869cf03c6b11924e01eec25eb5baa25e24b447f"
+  },
+  "image_validation": "NOT RUN: preprocessed images have not been downloaded",
+  "checkpoint_validation": "NOT RUN: checkpoint has not been downloaded or loaded",
+  "example_image_path": "data/images/BR00117010/M01_9/M01_9_144.npy"
+}

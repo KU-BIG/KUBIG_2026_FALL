@@ -1,0 +1,14 @@
+{
+  "checked_on": "2026-11-30",
+  "repositories": {
+    "CellFlux": {
+      "commit": "041c4c071056896316338872145cef164b07a5fc",
+      "url": "https://github.com/yuhui-zh15/CellFlux.git"
+    },
+    "IMPA": {
+      "commit": "13eb82f582268b43ffe5173e75c3ba8b3f42c8d8",
+      "url": "https://github.com/theislab/IMPA.git"
+    }
+  },
+  "huggingface_revision": "ac33c8d5d74b06062bb3de571ff14d47314eb27e"
+}
