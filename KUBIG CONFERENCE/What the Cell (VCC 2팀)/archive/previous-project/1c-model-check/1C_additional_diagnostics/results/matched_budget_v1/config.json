@@ -1,0 +1,48 @@
+{
+  "seeds": [
+    20261126,
+    20261127,
+    20261128
+  ],
+  "conditions": {
+    "A": {
+      "rows": 128,
+      "epochs": 128
+    },
+    "B": {
+      "rows": 128,
+      "epochs": 224
+    },
+    "C": {
+      "rows": 224,
+      "epochs": 128
+    },
+    "D": {
+      "rows": 224,
+      "epochs": 128
+    }
+  },
+  "batch_size": 32,
+  "chains": 4,
+  "graphs": 8,
+  "cells_per_graph": 512,
+  "evaluation_cells": 4096,
+  "validation_rows": 128,
+  "intervention_targets": [
+    "A",
+    "C",
+    "D"
+  ],
+  "training_alpha": 0.5,
+  "evaluation_target": "B",
+  "evaluation_alpha": 1.0,
+  "preprocessing": "identity; no mean/std normalization",
+  "fit_timeout_seconds": 300,
+  "direction_absolute": 0.01,
+  "direction_fraction": 0.05,
+  "comparison_min_relative_improvement": 0.1,
+  "comparison_required_seed_wins": 3,
+  "candidate_max_ratio_to_zero": 0.8,
+  "candidate_max_false_effect_rate": 0.2,
+  "candidate_required_direction_correct": 3
+}

@@ -1,0 +1,242 @@
+{
+  "source_commit": "f57cf4781892603b2961ebc1c22b4bdd513fb3dc",
+  "source_root": "C:\\Users\\kahyu\\Desktop\\KUBIG\\KUBIG_conference_26-2\\results\\source_f57cf47",
+  "prior_round_1": {
+    "path": "C:\\Users\\kahyu\\Desktop\\KUBIG\\KUBIG_conference_26-2\\docs\\one_b_results\\f57cf47_first_choice\\verification.json",
+    "sha256": "b3fcfc3a2366826b4cb1bd93aa33cfe7751592cba872bafa450ea7222c3c476b",
+    "reused_without_rescoring": true
+  },
+  "source_inputs_sha256": {
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/config.json": "6e3916b129808f3ca0a920b0ad51aa586337d2bc90b988d6092b3adab38e6751",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/candidate_scores.csv": "43aad26ab2b98e3bc5c00363488fa21d074f0191de36f410e68b476587883c6a",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/selection_history.json": "74668336806c5fa8dae64ba59d5a1802e59f337657942b10b6d80e8aff3b8f8a",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/run_execution.json": "892b130a81a1240ca32930971a4ea0b99971bc9788d907d901826f23ccf18d37",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_01/fit.json": "fd2ec088e6a190c2a045eb6ddb14a7910167348966bb3fc76530cc8a0ea44a9a",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_01/predictive_snapshot.pt": "4ed50f3509ac383c495f9854e7e21bc0dd3254e050025a5e89b5025329ac2769",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_01/training.csv": "bd77a90cdca18430dab60bb381313a662e20a975f3da54eb2e3fbc5041eb1e38",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_01/intervention_mask.csv": "00e4345785bb2a5309f40a928ac8aa5a6dd18775a3f7db41987daaa3e89a96a7",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_02/fit.json": "e040479655176f7ca0ade4866d1c62f9c8040578ea4c421ab04b0917431988dc",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_02/predictive_snapshot.pt": "1cef624560fd29e32e183ea05dd5c5165369c998b85f14ad115f5a51f1e87115",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_02/training.csv": "500727b4a1bed9deb0571c88761a5b3a07bb5c1e6ef7a1705ff278137ab416b3",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_02/intervention_mask.csv": "c8f27906d273ae07e018e7ecb202de9ab8a6e237ae961d9db6ecb3ee52a9883a",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_03/fit.json": "3eec0ea747f74d9f8aeef16cdc1aafa00d8f40b56aa095b4aceb2d5c51e0c9d6",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_03/predictive_snapshot.pt": "8b39abc3f43b5dbae61aafcf0d059e05db049873131ec1e783889b0079de23e3",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_03/training.csv": "1a4390a57e2400c28997a243db510b24fa1f4c455027e6a8f16c8164b6baa4aa",
+    "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_03/intervention_mask.csv": "4381419df46ed416c299696a74bb1d81655ca85c1b02368fe2553ddf80f8e51d"
+  },
+  "source_code_git_blob_sha256": {
+    "1A_bayesdag_extension/scripts/inspect_initial.py": "9dadf328cf2f6b3c02c9a1aa2da0d2b52d0e7935a265b7bbe52b5f065929453d",
+    "1A_bayesdag_extension/scripts/bayesdag_extension.py": "b7ab267616dd0755a0f19e324caa59d79f63e8a4ffe1b0eb2aa03046915b1680",
+    "1A_bayesdag_extension/scripts/run_four_round.py": "583dabed98cc8a01a4c28556667023dee568179c4c63c99601437a7c4692d86b",
+    "1A_bayesdag_extension/scripts/verify_four_round.py": "15d0ce71e0d827f30621f58d58305e457b9642cbacd2d5e6f9d84d638512d157"
+  },
+  "availability": [
+    {
+      "round": 2,
+      "pre_choice_state_folder": "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_01",
+      "required_inputs_present": true,
+      "missing_inputs": [],
+      "candidates": [
+        "A",
+        "C",
+        "D"
+      ],
+      "new_random_draws_required": false,
+      "global_training_rng_checkpoint_present": false
+    },
+    {
+      "round": 3,
+      "pre_choice_state_folder": "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_02",
+      "required_inputs_present": true,
+      "missing_inputs": [],
+      "candidates": [
+        "A",
+        "C",
+        "D"
+      ],
+      "new_random_draws_required": false,
+      "global_training_rng_checkpoint_present": false
+    },
+    {
+      "round": 4,
+      "pre_choice_state_folder": "1A_bayesdag_extension/four_round/main_four_round_20261122/project_response_disagreement/round_03",
+      "required_inputs_present": true,
+      "missing_inputs": [],
+      "candidates": [
+        "A",
+        "C",
+        "D"
+      ],
+      "new_random_draws_required": false,
+      "global_training_rng_checkpoint_present": false
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "restored": true,
+      "state_folder": "initial",
+      "reused_prior_result": true,
+      "order_100": [
+        "A",
+        "C",
+        "D"
+      ],
+      "order_50": [
+        "A",
+        "C",
+        "D"
+      ],
+      "choice_100": "A",
+      "choice_50": "A",
+      "choice_changed": false,
+      "max_abs_difference_100": 0.0,
+      "strict_pass": true,
+      "float32_diagnostic_pass": true,
+      "snapshot_tensor_sha256": "553a38bc6b1d780fab75dcbced8b171abca375a2eb8bda6961f877cfaf2fd2ce",
+      "top_two_gap_100": 0.004076329525560141,
+      "top_two_gap_50": 0.0014192932285368443,
+      "original_100_path_after_first_choice_divergence": false,
+      "interpretation": "matched_original_prefix_up_to_this_choice"
+    },
+    {
+      "round": 2,
+      "restored": true,
+      "state_folder": "project_response_disagreement/round_01",
+      "reused_prior_result": false,
+      "order_100": [
+        "C",
+        "D",
+        "A"
+      ],
+      "order_50": [
+        "C",
+        "A",
+        "D"
+      ],
+      "choice_100": "C",
+      "choice_50": "C",
+      "choice_changed": false,
+      "max_abs_difference_100": 0.0,
+      "strict_pass": true,
+      "float32_diagnostic_pass": true,
+      "snapshot_tensor_sha256": "df7856e945b72a8fa92eb3de2903eabc26487424c7b2d5f9bfa61803b8fbd931",
+      "top_two_gap_100": 0.021339915692806244,
+      "top_two_gap_50": 0.00747731514275074,
+      "checks": {
+        "snapshot_matches_fit": true,
+        "saved_noise_and_seeds_restored": true,
+        "original_100_scores_within_prior_float32_tolerance": true,
+        "original_100_rank_and_choice_match": true,
+        "snapshot_binary_matches_git_blob": true,
+        "repeat_scores_exact": true,
+        "independent_non_target_variance": true,
+        "model_snapshot_rng_unchanged": true
+      },
+      "original_100_path_after_first_choice_divergence": false,
+      "interpretation": "matched_original_prefix_up_to_this_choice"
+    },
+    {
+      "round": 3,
+      "restored": true,
+      "state_folder": "project_response_disagreement/round_02",
+      "reused_prior_result": false,
+      "order_100": [
+        "A",
+        "C",
+        "D"
+      ],
+      "order_50": [
+        "A",
+        "C",
+        "D"
+      ],
+      "choice_100": "A",
+      "choice_50": "A",
+      "choice_changed": false,
+      "max_abs_difference_100": 3.725290298461914e-09,
+      "strict_pass": false,
+      "float32_diagnostic_pass": true,
+      "snapshot_tensor_sha256": "73e92da6c38052c2b66f48daa00da22fb8975e6bb1cfc9ceddc43a4f2837e403",
+      "top_two_gap_100": 0.0472894161939621,
+      "top_two_gap_50": 0.02214788645505905,
+      "checks": {
+        "snapshot_matches_fit": true,
+        "saved_noise_and_seeds_restored": true,
+        "original_100_scores_within_prior_float32_tolerance": true,
+        "original_100_rank_and_choice_match": true,
+        "snapshot_binary_matches_git_blob": true,
+        "repeat_scores_exact": true,
+        "independent_non_target_variance": true,
+        "model_snapshot_rng_unchanged": true
+      },
+      "original_100_path_after_first_choice_divergence": false,
+      "interpretation": "matched_original_prefix_up_to_this_choice"
+    },
+    {
+      "round": 4,
+      "restored": true,
+      "state_folder": "project_response_disagreement/round_03",
+      "reused_prior_result": false,
+      "order_100": [
+        "C",
+        "A",
+        "D"
+      ],
+      "order_50": [
+        "C",
+        "D",
+        "A"
+      ],
+      "choice_100": "C",
+      "choice_50": "C",
+      "choice_changed": false,
+      "max_abs_difference_100": 4.656612873077393e-10,
+      "strict_pass": false,
+      "float32_diagnostic_pass": true,
+      "snapshot_tensor_sha256": "d4b10443ce38cbaaff3e88339397a398cd94534381a6eee5af9d42ca3d8bd377",
+      "top_two_gap_100": 0.013619961682707071,
+      "top_two_gap_50": 0.005431756726466119,
+      "checks": {
+        "snapshot_matches_fit": true,
+        "saved_noise_and_seeds_restored": true,
+        "original_100_scores_within_prior_float32_tolerance": true,
+        "original_100_rank_and_choice_match": true,
+        "snapshot_binary_matches_git_blob": true,
+        "repeat_scores_exact": true,
+        "independent_non_target_variance": true,
+        "model_snapshot_rng_unchanged": true
+      },
+      "original_100_path_after_first_choice_divergence": false,
+      "interpretation": "matched_original_prefix_up_to_this_choice"
+    }
+  ],
+  "first_observed_choice_divergence_round": null,
+  "tolerance": {
+    "atol": 1e-12,
+    "rtol": 1e-10
+  },
+  "training_or_sampling_or_evaluation_calls": 0,
+  "prior_float32_diagnostic_tolerance": {
+    "atol": 1e-08,
+    "rtol": 1e-06
+  },
+  "all_original_strict_score_checks_passed": false,
+  "global_rng_checkpoint_restored": false,
+  "effective_prediction_randomness": "stored posterior tensors + realized noise + standard_noise + learned noise transform; ranking consumes no RNG",
+  "actual_50_percent_training_path_executed": false,
+  "prediction_error_computed": false,
+  "checks": {
+    "source_files_unchanged": true,
+    "r1_reused_without_ranking": true,
+    "all_available_states_verified": true
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.2.2+cpu",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "torch_threads": 1
+  }
+}

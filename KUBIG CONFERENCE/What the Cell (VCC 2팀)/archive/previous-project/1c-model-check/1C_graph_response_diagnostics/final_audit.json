@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "previous_files_preserved": 1267,
+  "tracked_files_unchanged": true,
+  "analysis_sources_unchanged": true,
+  "independent_replay_identical_outputs": [
+    "sample_responses.csv",
+    "graph_frequencies.csv",
+    "path_groups.csv",
+    "original_false_effects.csv",
+    "orientation_jacobians.csv",
+    "gene_D_decomposition.csv",
+    "reaggregated_metrics.csv",
+    "graph_samples.csv",
+    "verification.json"
+  ],
+  "plots_visually_reviewed": true,
+  "git_status": "?? 1C_additional_diagnostics/\n?? 1C_graph_response_diagnostics/\n?? 1C_model_check/\n",
+  "training_or_posterior_updates": 0,
+  "commit_push_notion_changes": false
+}

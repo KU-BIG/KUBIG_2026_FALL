@@ -1,0 +1,13 @@
+{
+  "python": "3.12.3 (v3.12.3:f6650f9ad7, Apr  9 2024, 08:18:47) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "executable": "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/.venv/bin/python",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "torch": "2.2.2",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "torch_path": "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/__init__.py",
+  "numpy_path": "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/numpy/__init__.py",
+  "device": "cpu",
+  "threads": 1,
+  "packages_installed_or_changed_in_this_task": false
+}

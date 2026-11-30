@@ -1,0 +1,11 @@
+{
+  "initial_recreation_exact": true,
+  "checkpoint_sampling_exact": true,
+  "cpu_only": true,
+  "all_scorer_rows_and_values_verified": true,
+  "all_initial_weights_equal": true,
+  "all_rounds_updated_scorer_and_weights": true,
+  "all_losses_finite_and_samples_dags": true,
+  "candidate_sets_without_replacement": true,
+  "heldout_responses_not_used": true
+}

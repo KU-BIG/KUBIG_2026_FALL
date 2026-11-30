@@ -1,0 +1,10 @@
+{
+  "n_rows": 160,
+  "epochs": 16,
+  "chains": 4,
+  "seed": 20261119,
+  "before_sha256": "35631bec65c255ffd7171e692b3ebd6be6649bb1993c92c9c0bd1f77112b21a5",
+  "after_sha256": "bdabe9eac4b245e67d0759308d0d748a0165d6cb38e0d2ba1bbf67a205fd9ffe",
+  "seconds": 3.2838091671001166,
+  "conditional_target_mask": true
+}

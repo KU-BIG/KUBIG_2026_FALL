@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/.venv/bin/python",
+    "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_model_check/scripts/run_check.py",
+    "fit",
+    "--name",
+    "observational_3seeds_v1"
+  ],
+  "source_sha256": {
+    "1C_model_check/scripts/execute.py": "1602fbe2320d989f0e92646d08a619bac834909d105dfd6e7f41f818ad00680f",
+    "1C_model_check/scripts/common.py": "e7aae6c1ea393cb915b11d45f6eae4e03e91caf7128865fc6e7ec3b9267b0d2e",
+    "1C_model_check/scripts/run_check.py": "956304b834c5367fa0d324e79d633985bed3bed90144f459e6aabf5175a02b4a",
+    "1C_model_check/scripts/verify.py": "efe549a7c9b0b0800c93750f11dee352c27de3634f970a53c64443a959be07d3",
+    "1C_model_check/config.json": "84d6c874400afff4fe4aaf27ce47673aea8ecd9acd25dc80cec02a2d7a1f7738",
+    "1C_model_check/DESIGN_LOCK.md": "c7186405ac64b3f37614f88d20a4e6f265ee02c852da24bef9c7e99dad1d012c",
+    "1A_bayesdag_extension/scripts/summarize_results.py": "a6902209e8a3d736f0c687a88fc12cb44057308b39b7221da6084711616c17c7",
+    "1A_bayesdag_extension/scripts/execute_four_round.py": "519d76377044342ba9cff3162db9d5d4cd4b067b4f15679a39f5ef9f56ec74e3",
+    "1A_bayesdag_extension/scripts/audit_artifacts.py": "75b351a8127835a6556322c92132612c430c049dcaed65f86c1f9f7b0048080c",
+    "1A_bayesdag_extension/scripts/inspect_initial.py": "9dadf328cf2f6b3c02c9a1aa2da0d2b52d0e7935a265b7bbe52b5f065929453d",
+    "1A_bayesdag_extension/scripts/execute.py": "3d247ee91e7d0d1178de830484845847e8f1e7a1036d92479abe9c1637acfd05",
+    "1A_bayesdag_extension/scripts/verify_four_round.py": "15d0ce71e0d827f30621f58d58305e457b9642cbacd2d5e6f9d84d638512d157",
+    "1A_bayesdag_extension/scripts/run_extension.py": "ce0d01cb67cc1e3b6090b0c9f751635ce9a4a79791af83a588d2d745cde21cae",
+    "1A_bayesdag_extension/scripts/audit_four_round_delivery.py": "07a3175a449079c77aa25212105c4a3456245d9911e362ade11f3549f6e0b344",
+    "1A_bayesdag_extension/scripts/validate_extension.py": "24c6613d2751862009f6d02d93f9e2fa70086e7404cbe1ca965a711d0c3edde9",
+    "1A_bayesdag_extension/scripts/run_four_round.py": "583dabed98cc8a01a4c28556667023dee568179c4c63c99601437a7c4692d86b",
+    "1A_bayesdag_extension/scripts/bayesdag_extension.py": "b7ab267616dd0755a0f19e324caa59d79f63e8a4ffe1b0eb2aa03046915b1680",
+    "1A_round1/scm_candidate_experiment.py": "428950497b14d06942f946ad70e8f1b0f95acdbe2c5fd30bd0b3140c2191d08b",
+    "1A_round1/01_scm_simulation.ipynb": "4363cc96c356b8e37ec7018fe71ecd108853b56dd2afb88a11baef7e490d9c90"
+  },
+  "git_commit": "f57cf4781892603b2961ebc1c22b4bdd513fb3dc",
+  "started_unix": 1795324874.628173,
+  "timeout_seconds": 900
+}

@@ -1,0 +1,10 @@
+seed,query_group,n,fraction_parent_marginal_outside,fraction_exceeds_LOO95
+20261126,q25_q75_direct,240,0.0,0.0
+20261126,q05_q95_direct,504,0.0,0.0
+20261126,near_zero_direct,112,1.0,1.0
+20261127,q25_q75_direct,180,0.0,0.0
+20261127,q05_q95_direct,366,0.0,0.03278688524590164
+20261127,near_zero_direct,84,1.0,1.0
+20261128,q25_q75_direct,186,0.0,0.0
+20261128,q05_q95_direct,348,0.0,0.0
+20261128,near_zero_direct,84,1.0,1.0

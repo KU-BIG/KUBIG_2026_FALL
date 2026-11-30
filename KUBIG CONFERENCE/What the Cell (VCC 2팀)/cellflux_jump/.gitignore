@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+data/images/**
+data/metadata/*.csv
+data/embeddings/*.csv
+checkpoints/**
+configs/*.local.yaml
+/upstream
+.DS_Store

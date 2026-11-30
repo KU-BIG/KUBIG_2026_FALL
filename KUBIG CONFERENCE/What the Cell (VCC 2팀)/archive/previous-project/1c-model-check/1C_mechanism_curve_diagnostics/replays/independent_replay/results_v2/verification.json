@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "training_calls": 0,
+  "posterior_sampling_calls": 0,
+  "curve_points_per_seed": 112,
+  "graph_samples": 24,
+  "direct_samples": 20,
+  "indirect_only_samples": 0,
+  "no_path_samples": 4,
+  "checks": [
+    {
+      "seed": 20261126,
+      "grid_points": 112,
+      "model_b0_exact": true,
+      "SCM_b0_exact": true,
+      "natural_controls_exact": true,
+      "SCM_curve_analytic_increment_matches": true,
+      "selected_fixed_b_replay_exact": true,
+      "local_prediction_replay_exact": true,
+      "original_weighting_preserved": true,
+      "training_rows": 224,
+      "D_likelihood_active_rows": 192,
+      "max_mean_regroup_difference": 3.103588824160397e-06,
+      "max_B_float32_reduction_error": 9.799003601074219e-05
+    },
+    {
+      "seed": 20261127,
+      "grid_points": 112,
+      "model_b0_exact": true,
+      "SCM_b0_exact": true,
+      "natural_controls_exact": true,
+      "SCM_curve_analytic_increment_matches": true,
+      "selected_fixed_b_replay_exact": true,
+      "local_prediction_replay_exact": true,
+      "original_weighting_preserved": true,
+      "training_rows": 224,
+      "D_likelihood_active_rows": 192,
+      "max_mean_regroup_difference": 3.922468749806285e-06,
+      "max_B_float32_reduction_error": 9.799003601074219e-05
+    },
+    {
+      "seed": 20261128,
+      "grid_points": 112,
+      "model_b0_exact": true,
+      "SCM_b0_exact": true,
+      "natural_controls_exact": true,
+      "SCM_curve_analytic_increment_matches": true,
+      "selected_fixed_b_replay_exact": true,
+      "local_prediction_replay_exact": true,
+      "original_weighting_preserved": true,
+      "training_rows": 224,
+      "D_likelihood_active_rows": 192,
+      "max_mean_regroup_difference": 4.0524391806684434e-06,
+      "max_B_float32_reduction_error": 9.799003601074219e-05
+    }
+  ]
+}

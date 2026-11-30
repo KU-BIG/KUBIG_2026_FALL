@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "input_rows_second_fit": 160,
+  "upstream_scorer_rows_after_second_fit": 128,
+  "upstream_R_unchanged": true,
+  "fresh_scorer_rows": 160,
+  "fresh_R_changed": true,
+  "probe_excluded_from_comparison": true,
+  "extra_probe_optimizer_updates": 1
+}

@@ -1,0 +1,4 @@
+sys.argv: ['1A_bayesdag_extension/scripts/inspect_initial.py', '--initial', '1A_bayesdag_extension/results/main_seed20261119/initial', '--alpha', '0.5', '--output', '1A_bayesdag_extension/results/1b_restored_scores.csv']
+Git commit: c2fe869dabfc5e95faa77d30cf2f74b5eb499a43
+Active branch: 1a-author-reproduction
+Git diff:

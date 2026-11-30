@@ -1,0 +1,22 @@
+[
+  {
+    "method": "author_edge_entropy",
+    "round": 0,
+    "recomputed_metrics_match": true
+  },
+  {
+    "method": "author_edge_entropy",
+    "round": 1,
+    "recomputed_metrics_match": true
+  },
+  {
+    "method": "random",
+    "round": 0,
+    "recomputed_metrics_match": true
+  },
+  {
+    "method": "random",
+    "round": 1,
+    "recomputed_metrics_match": true
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "n_rows": 256,
+  "epochs": 128,
+  "chains": 4,
+  "seed": 20261119,
+  "before_sha256": "35631bec65c255ffd7171e692b3ebd6be6649bb1993c92c9c0bd1f77112b21a5",
+  "after_sha256": "88dcbc8852ed6908fcad48a86dc32593973e87f0f1d069149107ac9f67b812c6",
+  "seconds": 65.14908291702159,
+  "likelihood_mode": "masked",
+  "alpha_in_likelihood": false,
+  "conditional_target_mask": true,
+  "posterior_p_updates": 2,
+  "posterior_weight_updates": 2,
+  "training_p_updates": 1025,
+  "training_weight_updates": 1025,
+  "snapshot_sha256": "5110843d66c80ecc0246bf2639ec34fc1f9fd959621d0575f1bdfba0f64b5bda",
+  "total_fit_and_freeze_seconds": 66.84568920906167,
+  "all_training_values_and_masks_verified": true
+}

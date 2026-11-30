@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+results/**/model/
+results/**/checkpoint*.pt
+results/cache/
+results/mplconfig/
