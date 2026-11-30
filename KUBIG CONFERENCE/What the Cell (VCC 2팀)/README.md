@@ -6,12 +6,12 @@ A 역할은 JUMP 데이터 구성과 CellFlux 생성 파이프라인 준비를 �
 ## 시작하기
 
 - [CellFlux 작업 폴더와 실행 안내](cellflux_jump/README.md)
-- [CPU 메타데이터 검증 결과](cellflux_jump/reports/metadata_audit.json)
+- [메타데이터 검증 결과](cellflux_jump/reports/metadata_audit.json)
 - [평가 대상 100개 perturbation](cellflux_jump/reports/perturbations.csv)
 
-현재는 공식 코드·설정 조사와 GPU 없이 가능한 데이터 점검까지 완료했습니다.
-이미지 생성 및 GPU inference는 아직 실행하지 않았습니다.
-전처리 이미지 일부의 입력 검증 후 GPU 파일럿 생성으로 진행합니다.
+현재는 공식 코드·설정 확인, 평가 데이터 검증, 재현 환경 준비까지 완료했습니다.
+모델을 이용한 이미지 생성은 아직 실행하지 않았습니다.
+다음에는 전처리 이미지의 입력 형식을 검증하고 파일럿 생성을 진행합니다.
 
 ## 이전 프로젝트
 

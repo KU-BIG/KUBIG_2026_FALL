@@ -1,6 +1,6 @@
-# CellFlux + JUMP: A 역할, GPU 없이 시작하기
+# CellFlux + JUMP 초기 구성
 
-확인일: 2026-11-30. 범위: 공식 코드·데이터 계약 조사와 CPU 메타데이터 점검.
+확인일: 2026-11-30. 범위: JUMP 데이터 구성 확인, CellFlux 생성 파이프라인 조사, 평가 데이터 검증과 재현 환경 준비.
 **모델 생성, 학습, FID/KID 계산은 실행하지 않았다.**
 
 ## VSCode에서 시작
@@ -19,7 +19,7 @@ python scripts/audit_metadata.py
 
 이미 cellflux_jump 폴더를 열었다면 첫 cd 명령은 생략한다. Git과 인터넷 연결이 필요하다.
 setup_sources.py는 source_lock.json에 고정된 공식 소스를 내려받고 데이터용 빈 폴더를 만든다.
-마지막에 PASS: CPU metadata checks가 나오면 성공이다. 결과는
+마지막에 PASS: metadata checks가 나오면 성공이다. 결과는
 reports/metadata_audit.json과 reports/perturbations.csv에 저장된다.
 configs/cpg0000.local.yaml은 실행한 컴퓨터의 경로로 생성되며 Git에는 올리지 않는다.
 다른 컴퓨터에서는 가상환경을 새로 만든다.
@@ -83,7 +83,7 @@ treated 분포를 연결하므로, subset을 만들 때 해당 split·plate의 c
 
 ```text
 cellflux_jump/
-├── .venv/                       CPU 메타데이터 확인 환경
+├── .venv/                       메타데이터 확인 환경
 ├── .vscode/settings.json        VSCode Python 경로
 ├── upstream/CellFlux/           공식 소스 원본
 ├── upstream/IMPA/               데이터 설정 대조용 공식 소스
@@ -93,7 +93,7 @@ cellflux_jump/
 ├── data/images/                 비어 있음: 추후 전처리 이미지 루트
 ├── checkpoints/                 비어 있음: 추후 CPG0000 checkpoint
 ├── scripts/fetch_metadata.py    버전 고정 CSV 확보
-├── scripts/audit_metadata.py    CPU 점검, 목록/설정 생성
+├── scripts/audit_metadata.py    메타데이터 점검, 목록/설정 생성
 └── reports/                     집계, 출처 API 정보, source lock
 ```
 
@@ -162,7 +162,7 @@ well-level CellProfiler 수치표를 직접 받지 않는다. 모델 입력은 b
 
 ### 환경 및 실행 전 수정 사항
 
-- 이번 CPU 환경은 표준 라이브러리만 사용하며 모델 runtime 설치 완료를 뜻하지 않는다.
+- 이번 메타데이터 점검 환경은 표준 라이브러리만 사용하며 모델 runtime 설치 완료를 뜻하지 않는다.
 - 공식 environment.yml: Python 3.10.0, torch 2.5.1+cu124, torchvision 0.20.1+cu124,
   flow-matching 1.0.10, torchdiffeq 0.2.5, pytorch-lightning 2.5.2,
   torchmetrics 1.7.4, torch-fidelity 0.3.0, numpy 2.1.2, pandas 2.3.1,
@@ -181,21 +181,21 @@ well-level CellProfiler 수치표를 직접 받지 않는다. 모델 입력은 b
   `eval_fid.py`의 CUDA 사용과 로컬 config/생성 이미지 경로도 설정해야 한다.
 - **공식 FID/KID 및 기본 저장 이미지 경로는 5채널 중 앞 3채널만 사용한다.**
   `convert_5ch_to_3ch`는 `images[:, :3]`을 반환한다. 5채널 전체 생물학적 평가와 구분해야 하고,
-  A 역할에서 5채널 생성물을 전달하려면 이후 GPU 단계에서 변환 전 배열 저장을 추가해야 한다.
+  A 역할에서 5채널 생성물을 전달하려면 이후 생성 단계에서 변환 전 배열 저장을 추가해야 한다.
 
 ## 이번에 검증한 것과 남은 것
 
 검증 완료: CSV SHA256, 필수 열, 100개 treated 조건의 embedding 매칭,
 train/test 각 plate의 control 존재, embedding 1224차원, test 조건의 train 포함,
-SAMPLE_KEY의 train/test 교집합 0. CPU audit 정상 종료.
+SAMPLE_KEY의 train/test 교집합 0. 메타데이터 점검 정상 종료.
 
 아직 검증하지 않은 것: 실제 이미지의 shape/dtype/채널 순서/픽셀 범위,
 archive 내부 경로, checkpoint 내부 epoch·가중치 호환성, 모델 runtime, 생물학적 control 주석.
-따라서 **1–2단계 조사와 CPU 작업 환경은 준비되었지만 GPU 실행 준비가 완전히 검증된 상태는 아니다.**
+따라서 **데이터 구성 조사와 재현 환경은 준비되었지만, 모델 생성 파이프라인의 실제 실행은 아직 검증하지 않았다.**
 
-## 다음 단계 — GPU를 쓸 때
+## 다음 단계 — 입력 검증과 파일럿 생성
 
-1. 먼저 전처리 이미지 일부를 확보하고 CPU에서 shape `(96,96,5)`, 채널 의미, 경로와 픽셀 범위를 확인한다.
+1. 먼저 전처리 이미지 일부를 확보하고 shape `(96,96,5)`, 채널 의미, 경로와 픽셀 범위를 확인한다.
    이 작업과 checkpoint 다운로드 자체에는 GPU가 필요 없다.
 2. GPU 서버에 모델 환경을 구성하고 checkpoint를 로딩한다. 원본 가중치와 config 호환성을 확인한다.
 3. control을 보존한 5개 perturbation 파일럿을 작은 batch로 생성하고 VRAM과 실행 시간을 측정한다.

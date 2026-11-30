@@ -1,4 +1,4 @@
-"""CPU-only audit of official CellFlux CPG0000 CSVs; Python standard library only."""
+"""Audit of official CellFlux CPG0000 metadata and embedding compatibility; Python standard library only."""
 import csv
 import hashlib
 import json
@@ -76,7 +76,7 @@ def main():
     (ROOT / 'configs/cpg0000.local.yaml').write_text('\n'.join(lines) + '\n')
     print(json.dumps(report, ensure_ascii=False, indent=2))
     assert not missing_controls and not missing_embeddings and not unseen_test, 'Metadata compatibility check failed'
-    print('PASS: CPU metadata checks. Images and checkpoint remain unvalidated.')
+    print('PASS: metadata checks. Images and checkpoint remain unvalidated.')
 
 
 if __name__ == '__main__':
