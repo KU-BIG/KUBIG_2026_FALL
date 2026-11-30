@@ -1,0 +1,23 @@
+{
+  "legacy_preflight": {
+    "passed": true,
+    "stdout": "PASS: 12 images and 10 jobs; inputs validated; no model execution"
+  },
+  "prepared_preflight": {
+    "passed": true,
+    "stdout": "PASS: 12 images and 30 jobs; inputs validated; no model execution"
+  },
+  "diff_check": {
+    "passed": true,
+    "stdout": ""
+  },
+  "unit_tests_passed": 9,
+  "generation_run": false,
+  "gpu_used": false,
+  "files_sha256": {
+    "scripts/run_pilot.py": "30f73b548897d8b55ece3d197a2b189f7c4098b6d8b0a8b814b0a0b1d33b9113",
+    "scripts/condition_inputs.py": "c17c533b0434ae704ea35299d3f5fd8211e7911fca285bc8db68deab00258f4a",
+    "tests/test_condition_integration.py": "af4f689e568fc391d8f9237ed4201d87a2407234f4ed1d5edb47254158198b45",
+    "tests/test_condition_inputs.py": "23ab05a66c5a07f6fd074c1e52f441cb668ca47c82d257e00c36c3cde35d563b"
+  }
+}

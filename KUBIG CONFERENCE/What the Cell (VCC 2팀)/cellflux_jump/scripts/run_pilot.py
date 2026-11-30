@@ -9,12 +9,15 @@ from fetch_model_assets import sha
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('action',choices=['preflight','check-weights','generate'],nargs='?',default='preflight')
-    ap.add_argument('--image-root',type=Path,required=True);ap.add_argument('--output',type=Path);args=ap.parse_args()
+    ap.add_argument('--image-root',type=Path,required=True);ap.add_argument('--output',type=Path);ap.add_argument('--prepared-plan',type=Path);args=ap.parse_args()
     cfg=json.loads((OUT/'pilot_config.json').read_text())
     assert cfg['batch_size']==1 and cfg['use_initial']==2 and cfg['use_ema'] is True and cfg['save_channels']==5 and cfg['compute_fid'] is False
     manifest,pairs,arrays,embeddings=validate_inputs(args.image_root)
+    if args.prepared_plan is not None:
+        from condition_inputs import validate_plan
+        cfg,pairs=validate_plan(args.prepared_plan,cfg,pairs,arrays,embeddings)
     if args.action=='preflight':
-        print('PASS: 12 images and 10 pairs; condition vectors matched by BROAD_SAMPLE; no torch/model execution');return
+        print(f'PASS: {len(arrays)} images and {len(pairs)} jobs; inputs validated; no model execution');return
     if sys.version_info[:2]!=(3,10):raise SystemExit('Model runtime requires the prepared Python 3.10 environment. Current interpreter: '+sys.version.split()[0])
     run_model(args,cfg,manifest,pairs,arrays,embeddings)
 
@@ -62,14 +65,9 @@ def run_model(args,cfg,manifest,pairs,arrays,embeddings):
         with torch.inference_mode():
             for pair in pairs:
                 key=pair['treated_SAMPLE_KEY'];control_key=pair['control_SAMPLE_KEY']
-                seed=int(hashlib.sha256((str(cfg['seed'])+'|'+key).encode()).hexdigest()[:8],16)
-                torch.manual_seed(seed);torch.cuda.manual_seed_all(seed)
                 ctrl=arrays[control_key];real=arrays[key]
-                # Official scaling with dequantization noise, no geometric augmentation.
-                x=torch.from_numpy(ctrl).permute(2,0,1).float()
-                x=((x+torch.rand_like(x))/255.0-0.5)/0.5
-                x=x.unsqueeze(0).to(device)
-                initial=x+torch.randn(x.shape,device=device,dtype=torch.float32)*cfg['noise_level']
+                from condition_inputs import prepare_tensors
+                seed,x,initial=prepare_tensors(cfg,pair,ctrl,device,getattr(args,'prepared_plan',None))
                 condition=torch.from_numpy(embeddings[pair['BROAD_SAMPLE']]).unsqueeze(0).to(device)
                 velocity.calls=0;torch.cuda.synchronize();start=time.perf_counter()
                 raw=solver.sample(x_init=initial,step_size=None,method=cfg['ode_method'],time_grid=grid,cfg_scale=cfg['cfg_scale'],extra={'concat_conditioning':condition},return_intermediates=False)
@@ -77,7 +75,7 @@ def run_model(args,cfg,manifest,pairs,arrays,embeddings):
                 assert raw.shape==(1,5,96,96) and torch.isfinite(raw).all()
                 raw_array=raw[0].permute(1,2,0).float().cpu().numpy()
                 generated=np.floor(np.clip(raw_array*0.5+0.5,0,1)*255).astype(np.uint8)
-                folder=args.output/key;folder.mkdir()
+                folder=args.output/pair.get('job_id',key);folder.mkdir()
                 outputs={'control_uint8.npy':ctrl,'real_uint8.npy':real,'generated_raw_float32.npy':raw_array,'generated_uint8.npy':generated,'control_model_input.npy':x[0].permute(1,2,0).cpu().numpy(),'initial_model_input.npy':initial[0].permute(1,2,0).cpu().numpy()}
                 for name,array in outputs.items():np.save(folder/name,array,allow_pickle=False)
                 state['results'].append(dict(pair,seed=seed,seconds=seconds,velocity_evaluations=velocity.calls,unet_evaluations=velocity.calls*(2 if cfg['cfg_scale'] else 1),output_sha256={n:sha(folder/n) for n in outputs}))
