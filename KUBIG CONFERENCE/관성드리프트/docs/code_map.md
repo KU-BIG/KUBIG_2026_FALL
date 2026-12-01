@@ -30,7 +30,7 @@ flowchart LR
     CFG["configs.GOLF_THUNDERHILL(_G)<br/>m · lf/lr · 앞 제동 몫 · Cr0/Cr2 ← vehicle<br/>타이어·Iz 초기값 (shinyoung 값)"]
     LAD["ladder.py · hybrid.py · train.py · run_train.py<br/>R1–R6, N1·N2 (P2 물리 기반), N5"]
     P2["p2.py (+ p1.py 비교용)<br/>P2World: RK4 0.01 s, 하중 이동·마찰원<br/>Actuator(지연) · 힘 범위 ← vehicle<br/>steer_rate (기본 없음) 🔶"]
-    MPPI["mppi.py<br/>힘 범위 ← vehicle, 모델 입력 경사 = 트랙 npz (OSM)<br/>실제 이탈 0.9 m (경계 밖)<br/>B 벌점선 off_margin (기본 경계 안 0.9 m) 🔶"]
+    MPPI["mppi.py<br/>힘 범위 ← vehicle, 모델 입력 경사 = 트랙 npz (OSM)<br/>실제 이탈 0.9 m (경계 밖)<br/>B 벌점선 off_margin (12/01 실제 이탈선 확정, 인자 B_OFF=fail)<br/>MPPI_COMPILE=step: 굴리기 한 스텝 컴파일 (3–10배 빠름, 반올림 차이로 주행이 미세하게 다름)"]
     EVAL["evaluate.py · eval_ensemble.py"]
   end
 
@@ -91,7 +91,8 @@ flowchart LR
 | F_BRAKE_MIN, FORCE_CAP, DEFAULT_DELAYS | P2 세계 힘 범위·지연, MPPI 후보 힘 범위 | validate_sim → run_b_p2 |
 | P2 `steer_rate` (기본 없음) | P2 세계만 (모델·fit_p2 는 기록된 바퀴각을 써서 영향 없음) | validate_sim → run_b_p2 |
 | 시뮬레이터 경사 (`--grade`, `B_GRADE`) | validate_sim · run_b_p2 의 세계 | validate_sim → run_b_p2 |
-| MPPI `off_margin` (`B_OFF`), B 보상 (`B_REW`, 문턱 `results/b_thresholds.json` = 데이터 20개 파일) | MPPI 계획 비용만 | run_b_p2 tune2 → main2 (조건마다 λ·잡음 다시 고름) |
+| MPPI `off_margin` (`B_OFF`), B 보상 (`B_REW`, 문턱 `results/b_thresholds.json` = 데이터 20개 파일) | MPPI 계획 비용만 | run_b_p2 tune3 → main3 (조건마다 λ·잡음 다시 고름) |
+| `MPPI_COMPILE` (없음 / step) | MPPI 계산 방식만 (같은 결과 통계, 바퀴별로는 다를 수 있음: 27바퀴 중 26 같음, 12/01) | 같은 조건 안에서 섞지 않음: 결과 행의 `compile` 으로 구분, 재사용도 같은 값끼리만 |
 | 이탈 판정 `mppi.OFF_TRACK_M` | episode, 모델 없는 운전자 | validate_sim → run_b_p2 |
 | 트랙 (경계·경사 지도·경로) | 학습 입력 경사, fit_p2, MPPI, 이탈 판정 | 재학습 → evaluate → fit_p2 → validate_sim → run_b_p2 |
 | p2_fit.json | P2 세계 | validate_sim → run_b_p2 |

@@ -116,7 +116,7 @@ def lap(rung, seed, lam, noise, tag, mppi_seed=None):
                             sigma=tuple(noise * s for s in mppi.SIGMA_FORCE), max_time=maxt,
                             off_margin=None if OFF == "body" else -mppi.OFF_TRACK_M,
                             rew=dict(kind=REW, **{k: v for k, v in thresholds().items() if k != "n_files"}) if REW else None)
-    row = dict(kind=tag, rung=rung, seed=seed, mppi_seed=mppi_seed, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, steer_rate=V.STEER_RATE, grade=GRADE, rew=REW or None,
+    row = dict(kind=tag, rung=rung, seed=seed, mppi_seed=mppi_seed, compile=mppi.COMPILE or None, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, steer_rate=V.STEER_RATE, grade=GRADE, rew=REW or None,
                fail_track_m=None if res["finished"] else (float(log["idx"][-1]) if log["idx"] else None),
                ms_per_step=1000.0 * res["wall_s"] / max(len(log["vx"]), 1),
                **{k: res[k] for k in ("status", "finished", "progress_m", "progress_frac", "lap_time", "time_s", "ey_mean", "ey_max", "wall_s")})
@@ -131,7 +131,7 @@ def done(d, **k):
 
 def run(tag, combos):
     for rung, seed, lam, noise in combos:
-        if done(load(), kind=tag, rung=rung, seed=seed, lam=lam, noise=noise):
+        if done(load(), kind=tag, rung=rung, seed=seed, lam=lam, noise=noise, compile=mppi.COMPILE or None):  # [12/01] 컴파일 여부가 같은 바퀴만 재사용 (반올림 차이로 주행이 달라짐)
             continue
         append(lap(rung, seed, lam, noise, tag))
 
@@ -195,7 +195,7 @@ def tune2():
 
 
 # [12/01 사용자 결정] 튜닝 보완 (tune3 → main3): 벌점선 = 실제 이탈선 확정, 계획 2·4초만.
-#   표본: 모델 TUNE_RUNGS 4개 × 후보 난수 TUNE3_SEEDS 2개 = 설정당 8바퀴 (난수 100 바퀴는 같은 조건·설정의 tune2 결과를 재사용: 같은 주행)
+#   표본: 모델 TUNE_RUNGS 4개 × 후보 난수 TUNE3_SEEDS 2개 = 설정당 8바퀴. 컴파일 여부(MPPI_COMPILE)가 같은 tune3 바퀴만 씀 (12/01: tune2 재사용 안 함)
 #   순위: 랩타임 중앙값 (실패 = 무한대; 과반이 완주하면 빠른 설정이 이김) → 완주 수 → 진행률 중앙값
 #   범위: λ 0.01–10, 잡음 ×0.125–×8 (7단계). 가운데 3×3 에서 시작, 가장 좋은 설정의 이웃이 다 시험될 때까지 넓힘
 TUNE3_SEEDS = (100, 101)
@@ -204,7 +204,7 @@ NOISE_LEVELS3 = (0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0)
 
 
 def _tune3_rows(d, lam, nz):
-    return [r for r in d["runs"] if r["kind"] in ("tune2", "tune3") and r["lam"] == lam and r["noise"] == nz
+    return [r for r in d["runs"] if r["kind"] == "tune3" and r["lam"] == lam and r["noise"] == nz and r.get("compile") == (mppi.COMPILE or None)
             and r["rung"] in TUNE_RUNGS and r.get("mppi_seed") in TUNE3_SEEDS and r["seed"] == 0]
 
 
