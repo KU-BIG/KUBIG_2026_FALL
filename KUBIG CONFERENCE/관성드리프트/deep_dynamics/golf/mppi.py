@@ -35,6 +35,9 @@ W_DU_FORCE = 5.0 * (1.7 / 13000.0) ** 2
 F_CRUISE = V.road_load(20.0)  # 20 m/s 정속 주행 저항 — 첫 계획의 힘 초기값
 import os  # noqa: E402
 COMPILE = os.environ.get("MPPI_COMPILE", "")  # [12/01 시험] "" 꺼짐 | "default" · "max-autotune-no-cudagraphs" (모델만) | "step" (굴리기 한 스텝 전체)
+if COMPILE:
+    import torch._dynamo  # noqa: E402
+    torch._dynamo.config.fail_on_recompile_limit_hit = True  # 한도에 걸리면 조용히 컴파일 없이 돌지 말고 멈춤
 OFF_TRACK_M = 0.9  # [11/19 팀 결정] 이탈 판정: 차 중심이 경계 밖으로 이만큼 넘으면 (Golf 폭 약 1.79 m 의 절반 = 차 전체가 밖)
 
 
@@ -220,6 +223,8 @@ class MPPI:
     def _setup(self, nf):
         K, N = self.K, self.N
         self._step_c = None
+        if COMPILE:  # [12/01] 제어기(=바퀴)마다 컴파일 기록을 비움: 한 프로세스에서 여러 바퀴를 돌면 다시 컴파일 한도(8)에 걸려 조용히 컴파일 없이 돌던 문제
+            torch._dynamo.reset()
         if COMPILE == "step":  # [12/01 시험] 후보 굴리기 한 스텝 전체(모델 + 상한·위치 찾기·비용)를 컴파일
             self._step_c = torch.compile(self._step, dynamic=False)
         elif COMPILE:  # [12/01 시험] 모델 한 스텝만 torch.compile 로 합침 (기본 꺼짐). 아래 예열 때 컴파일되고 CUDA 그래프에 그대로 담김
