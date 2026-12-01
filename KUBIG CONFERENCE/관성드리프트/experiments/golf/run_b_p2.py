@@ -48,7 +48,12 @@ GRADE = os.environ.get("B_GRADE", "vu")
 # [11/27] B 보상 항목 B_REW (11/23 ablation 을 P2 에서): "" 없음 | vlim ① 곡률 속도 상한 | term ② 계획 끝 제동 가능 속도 (mppi.B_REWARDS)
 REW = os.environ.get("B_REW", "")
 assert OFF in ("body", "fail") and STEER in ("", "data") and GRADE in ("vu", "osm") and REW in ("", "vlim", "term")
-PREFIX = (f"mppi_{WORLD}_{MODE}{N}" + ("" if OFF == "body" else "_offfail") + ("_sr" if STEER else "") + ("" if GRADE == "vu" else "_osm")
+# [12/02 사용자 결정] 새 트랙 B_TRACK (results/tracks/<이름>_center.npz, 예 tum_budapest, thunderhill_east). "" = 썬더힐 West 검증 랩 (기존).
+#   기준선 = 중앙선, 시뮬레이터 경사 = 트랙 파일 grade (모델 입력과 같은 원천; TUM 은 0), 0번 지점에서 NEW_V0 로 정지 출발,
+#   시간 제한 = 2 × (썬더힐 기록 / 썬더힐 이론 랩타임) × 이 트랙 이론 랩타임 (썬더힐의 "기록 2배" 와 같은 기준). 튜닝 없이 썬더힐 설정 고정
+TRACK_NAME = os.environ.get("B_TRACK", "")
+NEW_V0 = 1.0
+PREFIX = ("mppi" + (f"_trk-{TRACK_NAME}" if TRACK_NAME else "") + f"_{WORLD}_{MODE}{N}" + ("" if OFF == "body" else "_offfail") + ("_sr" if STEER else "") + ("" if GRADE == "vu" else "_osm")
           + (f"_{REW}" if REW else ""))
 THRESH = os.path.join(RES, "b_thresholds.json")
 
@@ -108,17 +113,30 @@ def lap(rung, seed, lam, noise, tag, mppi_seed=None):
     V.WORLD, V.GRADE = WORLD, GRADE
     V.STEER_RATE = vehicle.STEER_RATE_DATA if STEER else None
     # A: 기록선 + 튜닝 랩 2023-10_5 의 위치별 기록 속도, 그 랩 출발 위치 (팀원 tune_mppi.py 와 같음). B: 검증 랩, 목표 속도 안 씀
-    tr, grade, info = V.recorded_track(V.lap_info(TUNE_RUN), GRADE) if MODE == "A" else V.recorded_track(grade_src=GRADE)
+    v0, maxt_track = None, None
+    if TRACK_NAME:
+        assert MODE == "B", "새 트랙은 B 방식만 (기록 속도 없음)"
+        TD = os.path.join(RES, "tracks")
+        tr = mppi.Track(os.path.join(TD, f"{TRACK_NAME}_center.npz"))
+        grade = np.asarray(tr.np.get("grade", np.zeros(tr.n)), dtype=float)
+        info = dict(start_idx=0)
+        theo = lambda t: float((1.0 / np.maximum(t.vref.detach().cpu().numpy(), 3.0)).sum())  # 1 m 간격 이론 속도 → 랩타임
+        ref = mppi.Track(os.path.join(TD, "thunderhill_center.npz"))
+        maxt_track = 2.0 * (107.28 / theo(ref)) * theo(tr)
+        v0 = NEW_V0
+    else:
+        tr, grade, info = V.recorded_track(V.lap_info(TUNE_RUN), GRADE) if MODE == "A" else V.recorded_track(grade_src=GRADE)
     model = load_model(os.path.join(MODELS, f"{rung}_s{seed}_roll25.pt"), CFG, mppi.DEV)
     w = V.make_world(delays=dict(steer=0.0), grade_by_idx=grade)
-    maxt = float(os.environ.get("B_MAXT", 0)) or None
-    res, log = mppi.episode(model, w, tr, N=N, seed=seed if mppi_seed is None else mppi_seed, i0=info["start_idx"], v_armed=10.0, mode=MODE, lam=lam,
+    maxt = float(os.environ.get("B_MAXT", 0)) or maxt_track
+    res, log = mppi.episode(model, w, tr, N=N, seed=seed if mppi_seed is None else mppi_seed, i0=info["start_idx"], v0=v0, v_armed=10.0, mode=MODE, lam=lam,
                             sigma=tuple(noise * s for s in mppi.SIGMA_FORCE), max_time=maxt,
                             off_margin=None if OFF == "body" else -mppi.OFF_TRACK_M,
                             rew=dict(kind=REW, **{k: v for k, v in thresholds().items() if k != "n_files"}) if REW else None)
-    row = dict(kind=tag, rung=rung, seed=seed, mppi_seed=mppi_seed, compile=mppi.COMPILE or None, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, steer_rate=V.STEER_RATE, grade=GRADE, rew=REW or None,
+    row = dict(kind=tag, rung=rung, seed=seed, mppi_seed=mppi_seed, compile=mppi.COMPILE or None, track=TRACK_NAME or None, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, steer_rate=V.STEER_RATE, grade=GRADE, rew=REW or None,
                fail_track_m=None if res["finished"] else (float(log["idx"][-1]) if log["idx"] else None),
                ms_per_step=1000.0 * res["wall_s"] / max(len(log["vx"]), 1),
+               vx_max=float(max(log["vx"])) if log["vx"] else None, max_time=maxt,
                **{k: res[k] for k in ("status", "finished", "progress_m", "progress_frac", "lap_time", "time_s", "ey_mean", "ey_max", "wall_s")})
     print(json.dumps(row, ensure_ascii=False), flush=True)
     del model
