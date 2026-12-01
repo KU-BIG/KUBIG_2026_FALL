@@ -284,6 +284,8 @@ if __name__ == "__main__":
         best, rows = chosen3()
         assert best, "tune3 가 아직 없음"
         run("main", [(R, s, best["lam"], best["noise"]) for s in (0, 1, 2) for R in RUNGS])
+    elif cmd == "fixed":  # [12/01 시험] 정한 λ·잡음으로 B_MODELS × 시드 0·1·2 (컴파일 동등성 확인용): fixed 1.0 1.0
+        run("main", [(R, s, float(sys.argv[2]), float(sys.argv[3])) for s in (0, 1, 2) for R in RUNGS])
     elif cmd == "check":  # [11/26] 팀원 11/19 A 방식 선택 설정(λ 0.3, 잡음 ×0.5)으로 시드 0 한 랩씩: 완주하는지
         run("check", [(R, 0, 0.3, 0.5) for R in RUNGS])
     elif cmd == "one":  # 시간 재기: one R5 0.3 1.0

@@ -34,7 +34,7 @@ SIGMA_FORCE = (1000.0, 0.06)
 W_DU_FORCE = 5.0 * (1.7 / 13000.0) ** 2
 F_CRUISE = V.road_load(20.0)  # 20 m/s 정속 주행 저항 — 첫 계획의 힘 초기값
 import os  # noqa: E402
-COMPILE = os.environ.get("MPPI_COMPILE", "")  # [12/01 시험] "" 꺼짐 | "default" | "max-autotune-no-cudagraphs" (torch.compile mode)
+COMPILE = os.environ.get("MPPI_COMPILE", "")  # [12/01 시험] "" 꺼짐 | "default" · "max-autotune-no-cudagraphs" (모델만) | "step" (굴리기 한 스텝 전체)
 OFF_TRACK_M = 0.9  # [11/19 팀 결정] 이탈 판정: 차 중심이 경계 밖으로 이만큼 넘으면 (Golf 폭 약 1.79 m 의 절반 = 차 전체가 밖)
 
 
@@ -165,38 +165,42 @@ class MPPI:
         s, P, ix, up = self.bs, self.bP, self.bix, self.bup
         cost = torch.zeros(K, device=DEV)
         noff = torch.zeros(K, device=DEV)  # [11/29 진단] 후보별 이탈 벌점 받은 스텝 수 (비용에는 안 씀)
+        step = self._step_c if self._step_c is not None else self._step
         for k in range(N):
-            # 힘 상한: 지금 굴리는 상태의 vx 로 구동력 표 보간 (엔진은 빠를수록 낼 수 있는 힘이 작음)
-            j = torch.clamp(torch.searchsorted(self.cap_v, s[:, 0].contiguous()), 1, len(self.cap_v) - 1)
-            v0, v1 = self.cap_v[j - 1], self.cap_v[j]
-            t = torch.clamp((s[:, 0] - v0) / (v1 - v0), 0.0, 1.0)
-            fmax = self.cap_f[j - 1] + t * (self.cap_f[j] - self.cap_f[j - 1])
-            u = torch.stack([torch.minimum(U[:, k, 0], fmax), U[:, k, 1]], 1)
+            u, hist, s, P, ix, cost, noff = step(U[:, k], hist, s, P, ix, up, cost, noff, k == N - 1)
             U[:, k] = u
-            h = torch.cat([hist, torch.cat([s, u, road(self.tr, ix, self.nr)], 1).unsqueeze(1)], 1)
-            s_next = self.m(h)
-            bad = ~torch.isfinite(s_next).all(1) | (s_next.abs() > 200).any(1)
-            s_next = torch.where(bad.unsqueeze(1), s, s_next)
-            P = kin(P, s_next)
-            ix_prev = ix
-            ix, ey = self.tr.project(P[:, 0], P[:, 1], ix)
-            dprog = torch.remainder(ix - ix_prev + self.tr.n // 2, self.tr.n) - self.tr.n // 2  # 진행한 중심선 점 수 (1 m 간격)
-            epsi = wrap(P[:, 2] - self.tr.psi[ix])
-            half = torch.where(ey > 0, self.tr.wl[ix], self.tr.wr[ix])
-            off = (ey.abs() > half - self.off_margin).float()
-            noff = noff + off
-            du = u - up
-            if self.rew:
-                cost = cost + self._extra(s_next, ey, half, ix, k == N - 1)
-            cost = cost + (self.w["ey"] * ey ** 2 + self.w["epsi"] * epsi ** 2 + self.w["v"] * (s_next[:, 0] - self.tr.vref[ix]) ** 2
-                           + self.w["du_d"] * du[:, 1] ** 2 + self.w["du_t"] * du[:, 0] ** 2 + self.w["off"] * off + self.w["bad"] * bad.float()
-                           + self.w["slow"] * torch.relu(6.0 - s_next[:, 0]) ** 2 - self.w["prog"] * dprog.float())
             up = u
-            hist = h[:, 1:]
-            s = s_next
         self.bUc.copy_(U)  # 속도별 힘 상한까지 적용한 조작 (가중 평균에 씀)
         self.bcost.copy_(cost)
         self.boff.copy_(noff)
+
+    def _step(self, Uk, hist, s, P, ix, up, cost, noff, last):
+        """후보 굴리기 한 스텝 ([12/01] _rollout 반복문 몸통을 그대로 옮김, 계산 순서 같음). MPPI_COMPILE=step 이면 이 함수를 컴파일."""
+        # 힘 상한: 지금 굴리는 상태의 vx 로 구동력 표 보간 (엔진은 빠를수록 낼 수 있는 힘이 작음)
+        j = torch.clamp(torch.searchsorted(self.cap_v, s[:, 0].contiguous()), 1, len(self.cap_v) - 1)
+        v0, v1 = self.cap_v[j - 1], self.cap_v[j]
+        t = torch.clamp((s[:, 0] - v0) / (v1 - v0), 0.0, 1.0)
+        fmax = self.cap_f[j - 1] + t * (self.cap_f[j] - self.cap_f[j - 1])
+        u = torch.stack([torch.minimum(Uk[:, 0], fmax), Uk[:, 1]], 1)
+        h = torch.cat([hist, torch.cat([s, u, road(self.tr, ix, self.nr)], 1).unsqueeze(1)], 1)
+        s_next = self.m(h)
+        bad = ~torch.isfinite(s_next).all(1) | (s_next.abs() > 200).any(1)
+        s_next = torch.where(bad.unsqueeze(1), s, s_next)
+        P = kin(P, s_next)
+        ix_prev = ix
+        ix, ey = self.tr.project(P[:, 0], P[:, 1], ix)
+        dprog = torch.remainder(ix - ix_prev + self.tr.n // 2, self.tr.n) - self.tr.n // 2  # 진행한 중심선 점 수 (1 m 간격)
+        epsi = wrap(P[:, 2] - self.tr.psi[ix])
+        half = torch.where(ey > 0, self.tr.wl[ix], self.tr.wr[ix])
+        off = (ey.abs() > half - self.off_margin).float()
+        noff = noff + off
+        du = u - up
+        if self.rew:
+            cost = cost + self._extra(s_next, ey, half, ix, last)
+        cost = cost + (self.w["ey"] * ey ** 2 + self.w["epsi"] * epsi ** 2 + self.w["v"] * (s_next[:, 0] - self.tr.vref[ix]) ** 2
+                       + self.w["du_d"] * du[:, 1] ** 2 + self.w["du_t"] * du[:, 0] ** 2 + self.w["off"] * off + self.w["bad"] * bad.float()
+                       + self.w["slow"] * torch.relu(6.0 - s_next[:, 0]) ** 2 - self.w["prog"] * dprog.float())
+        return u, h[:, 1:], s_next, P, ix, cost, noff
 
     def _extra(self, s, ey, half, ix, last):
         """[11/23] B 보상 ablation 항목 (모두 '진행 1 m 보상 = W_PROG_M' 단위로 미리 정한 가중치, 결과로 맞추지 않음)."""
@@ -215,7 +219,10 @@ class MPPI:
 
     def _setup(self, nf):
         K, N = self.K, self.N
-        if COMPILE:  # [12/01 시험] 모델 한 스텝을 torch.compile 로 합침 (기본 꺼짐). 아래 예열 때 컴파일되고 CUDA 그래프에 그대로 담김
+        self._step_c = None
+        if COMPILE == "step":  # [12/01 시험] 후보 굴리기 한 스텝 전체(모델 + 상한·위치 찾기·비용)를 컴파일
+            self._step_c = torch.compile(self._step, dynamic=False)
+        elif COMPILE:  # [12/01 시험] 모델 한 스텝만 torch.compile 로 합침 (기본 꺼짐). 아래 예열 때 컴파일되고 CUDA 그래프에 그대로 담김
             self.m = torch.compile(self.m, dynamic=False, mode=COMPILE)
         self.bU = torch.zeros(K, N, 2, device=DEV)
         self.bUc = torch.zeros(K, N, 2, device=DEV)
