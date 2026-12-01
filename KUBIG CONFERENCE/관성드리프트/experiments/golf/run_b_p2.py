@@ -194,6 +194,50 @@ def tune2():
             return best
 
 
+# [12/01 사용자 결정] 튜닝 보완 (tune3 → main3): 벌점선 = 실제 이탈선 확정, 계획 2·4초만.
+#   표본: 모델 TUNE_RUNGS 4개 × 후보 난수 TUNE3_SEEDS 2개 = 설정당 8바퀴 (난수 100 바퀴는 같은 조건·설정의 tune2 결과를 재사용: 같은 주행)
+#   순위: 랩타임 중앙값 (실패 = 무한대; 과반이 완주하면 빠른 설정이 이김) → 완주 수 → 진행률 중앙값
+#   범위: λ 0.01–10, 잡음 ×0.125–×8 (7단계). 가운데 3×3 에서 시작, 가장 좋은 설정의 이웃이 다 시험될 때까지 넓힘
+TUNE3_SEEDS = (100, 101)
+LAM_LEVELS3 = (0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0)
+NOISE_LEVELS3 = (0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0)
+
+
+def _tune3_rows(d, lam, nz):
+    return [r for r in d["runs"] if r["kind"] in ("tune2", "tune3") and r["lam"] == lam and r["noise"] == nz
+            and r["rung"] in TUNE_RUNGS and r.get("mppi_seed") in TUNE3_SEEDS and r["seed"] == 0]
+
+
+def chosen3():
+    d = load()
+    rows = []
+    for lam, nz in itertools.product(LAM_LEVELS3, NOISE_LEVELS3):
+        R = _tune3_rows(d, lam, nz)
+        if len(R) == len(TUNE_RUNGS) * len(TUNE3_SEEDS):
+            rows.append(dict(lam=lam, noise=nz, **summarize(R)))
+    best = min(rows, key=lambda z: (z["median_lap"], -z["finished"], -z["median_progress"])) if rows else None
+    return best, rows
+
+
+def tune3():
+    todo = list(itertools.product(LAM_LEVELS3[2:5], NOISE_LEVELS3[2:5]))
+    while True:
+        for lam, nz in todo:
+            for ms in TUNE3_SEEDS:
+                for R in TUNE_RUNGS:
+                    if not any(r["rung"] == R and r["mppi_seed"] == ms for r in _tune3_rows(load(), lam, nz)):
+                        append(lap(R, 0, lam, nz, "tune3", mppi_seed=ms))
+        best, rows = chosen3()
+        i, j = LAM_LEVELS3.index(best["lam"]), NOISE_LEVELS3.index(best["noise"])
+        tested = {(z["lam"], z["noise"]) for z in rows}
+        nb = [(LAM_LEVELS3[a], NOISE_LEVELS3[b]) for a in range(max(0, i - 1), min(len(LAM_LEVELS3), i + 2))
+              for b in range(max(0, j - 1), min(len(NOISE_LEVELS3), j + 2))]
+        todo = [x for x in nb if x not in tested]
+        print("tune3 best", best, "더 시험", todo, flush=True)
+        if not todo:
+            return best
+
+
 def report():
     d = load()
     best, rows = chosen()
@@ -233,6 +277,12 @@ if __name__ == "__main__":
     elif cmd == "main2":  # 이 조건에서 고른 설정으로 B_MODELS × 시드 0·1·2 (같은 조건·설정의 이전 main 결과가 있으면 재사용: 같은 주행)
         best, rows = chosen2()
         assert best, "tune2 가 아직 없음"
+        run("main", [(R, s, best["lam"], best["noise"]) for s in (0, 1, 2) for R in RUNGS])
+    elif cmd == "tune3":  # [12/01] 보완 튜닝 (B_MODELS 무시, TUNE_RUNGS × 난수 2개)
+        tune3()
+    elif cmd == "main3":  # 보완 튜닝으로 고른 설정으로 B_MODELS × 시드 0·1·2 (같은 조건·설정의 이전 main 결과는 재사용)
+        best, rows = chosen3()
+        assert best, "tune3 가 아직 없음"
         run("main", [(R, s, best["lam"], best["noise"]) for s in (0, 1, 2) for R in RUNGS])
     elif cmd == "check":  # [11/26] 팀원 11/19 A 방식 선택 설정(λ 0.3, 잡음 ×0.5)으로 시드 0 한 랩씩: 완주하는지
         run("check", [(R, 0, 0.3, 0.5) for R in RUNGS])
