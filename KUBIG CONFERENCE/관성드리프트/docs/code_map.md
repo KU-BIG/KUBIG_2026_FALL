@@ -41,7 +41,8 @@ flowchart LR
 
   subgraph EXP["시뮬레이터·MPPI 실험"]
     VAL["validate_sim.py closed_free p2<br/>recorded_track: 출발 이음매 수정 (팀)<br/>시뮬레이터 경사 --grade vu|osm 🔶<br/>--steer-rate data"]
-    RUNB["run_b_p2.py (A·B 방식, 계획 N)<br/>B_OFF · B_STEER_RATE · B_GRADE"]
+    RUNB["run_b_p2.py (A·B 방식, 계획 N)<br/>B_OFF · B_REW (① vlim · ② term) · B_STEER_RATE · B_GRADE<br/>tune2/main2: 조건별 재튜닝 (후보 난수 100)"]
+    DIAG["diag_mppi_weights.py<br/>MPPI.stats 가중 폭 진단 (기본 꺼짐)"]
   end
   VALJ[("results/sim/validation.json")]
   BJ[("results/mppi_p2_<방식><N>[_변형]_<모델>.json")]
@@ -58,6 +59,7 @@ flowchart LR
   TRKF --> MPPI
   P2 & TRKF --> VAL --> VALJ
   P2 & MPPI & TRKF & MOD --> RUNB --> BJ
+  P2 & MPPI & MOD --> DIAG
   EVJ -->|"보고서에 개루프 오차 나란히"| RUNB
   CSV -->|"Vu/속력 (경사 vu 일 때)"| VAL
 ```
@@ -89,7 +91,7 @@ flowchart LR
 | F_BRAKE_MIN, FORCE_CAP, DEFAULT_DELAYS | P2 세계 힘 범위·지연, MPPI 후보 힘 범위 | validate_sim → run_b_p2 |
 | P2 `steer_rate` (기본 없음) | P2 세계만 (모델·fit_p2 는 기록된 바퀴각을 써서 영향 없음) | validate_sim → run_b_p2 |
 | 시뮬레이터 경사 (`--grade`, `B_GRADE`) | validate_sim · run_b_p2 의 세계 | validate_sim → run_b_p2 |
-| MPPI `off_margin` (`B_OFF`) | MPPI 계획 벌점만 | run_b_p2 |
+| MPPI `off_margin` (`B_OFF`), B 보상 (`B_REW`, 문턱 `results/b_thresholds.json` = 데이터 20개 파일) | MPPI 계획 비용만 | run_b_p2 tune2 → main2 (조건마다 λ·잡음 다시 고름) |
 | 이탈 판정 `mppi.OFF_TRACK_M` | episode, 모델 없는 운전자 | validate_sim → run_b_p2 |
 | 트랙 (경계·경사 지도·경로) | 학습 입력 경사, fit_p2, MPPI, 이탈 판정 | 재학습 → evaluate → fit_p2 → validate_sim → run_b_p2 |
 | p2_fit.json | P2 세계 | validate_sim → run_b_p2 |
