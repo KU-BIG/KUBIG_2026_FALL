@@ -33,6 +33,8 @@ DELTA_MAX = 0.30
 SIGMA_FORCE = (1000.0, 0.06)
 W_DU_FORCE = 5.0 * (1.7 / 13000.0) ** 2
 F_CRUISE = V.road_load(20.0)  # 20 m/s 정속 주행 저항 — 첫 계획의 힘 초기값
+import os  # noqa: E402
+COMPILE = os.environ.get("MPPI_COMPILE", "")  # [12/01 시험] "" 꺼짐 | "default" | "max-autotune-no-cudagraphs" (torch.compile mode)
 OFF_TRACK_M = 0.9  # [11/19 팀 결정] 이탈 판정: 차 중심이 경계 밖으로 이만큼 넘으면 (Golf 폭 약 1.79 m 의 절반 = 차 전체가 밖)
 
 
@@ -213,6 +215,8 @@ class MPPI:
 
     def _setup(self, nf):
         K, N = self.K, self.N
+        if COMPILE:  # [12/01 시험] 모델 한 스텝을 torch.compile 로 합침 (기본 꺼짐). 아래 예열 때 컴파일되고 CUDA 그래프에 그대로 담김
+            self.m = torch.compile(self.m, dynamic=False, mode=COMPILE)
         self.bU = torch.zeros(K, N, 2, device=DEV)
         self.bUc = torch.zeros(K, N, 2, device=DEV)
         self.bhist = torch.zeros(K, H - 1, nf, device=DEV)
