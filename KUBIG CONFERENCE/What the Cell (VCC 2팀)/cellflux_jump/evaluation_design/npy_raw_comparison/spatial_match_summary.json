@@ -1,0 +1,117 @@
+{
+  "sample_key": "BR00117011_I01_5_67",
+  "candidate_count": 668,
+  "method": "Per-channel Spearman spatial correlation after round-to-nearest center and bilinear resize; maximize mean over 120 channel permutations; crop sizes 96 and 256; all available Cells/Nuclei centers with valid margins.",
+  "best": {
+    "object_type": "Nuclei",
+    "object_number": 67,
+    "center_x": 276.4332155477032,
+    "center_y": 405.1625441696113,
+    "crop_size": 256,
+    "mean_spearman": 0.9700663246959819,
+    "per_channel_spearman": [
+      0.9885053900380152,
+      0.9894278548829425,
+      0.9922721298947037,
+      0.9221800394677051,
+      0.9579462091965427
+    ],
+    "npy_to_raw_channels": [
+      3,
+      4,
+      2,
+      1,
+      5
+    ]
+  },
+  "best_other_object": {
+    "object_type": "Nuclei",
+    "object_number": 121,
+    "center_x": 357.8226444972288,
+    "center_y": 675.4457640538401,
+    "crop_size": 96,
+    "mean_spearman": 0.5158227250627905,
+    "per_channel_spearman": [
+      0.5321009016672266,
+      0.613778904537282,
+      0.4806207995884396,
+      0.3256914139282925,
+      0.6269216055927113
+    ],
+    "npy_to_raw_channels": [
+      5,
+      4,
+      2,
+      1,
+      3
+    ]
+  },
+  "best_96": {
+    "object_type": "Nuclei",
+    "object_number": 121,
+    "center_x": 357.8226444972288,
+    "center_y": 675.4457640538401,
+    "crop_size": 96,
+    "mean_spearman": 0.5158227250627905,
+    "per_channel_spearman": [
+      0.5321009016672266,
+      0.613778904537282,
+      0.4806207995884396,
+      0.3256914139282925,
+      0.6269216055927113
+    ],
+    "npy_to_raw_channels": [
+      5,
+      4,
+      2,
+      1,
+      3
+    ]
+  },
+  "best_256": {
+    "object_type": "Nuclei",
+    "object_number": 67,
+    "center_x": 276.4332155477032,
+    "center_y": 405.1625441696113,
+    "crop_size": 256,
+    "mean_spearman": 0.9700663246959819,
+    "per_channel_spearman": [
+      0.9885053900380152,
+      0.9894278548829425,
+      0.9922721298947037,
+      0.9221800394677051,
+      0.9579462091965427
+    ],
+    "npy_to_raw_channels": [
+      3,
+      4,
+      2,
+      1,
+      5
+    ]
+  },
+  "object67_best": {
+    "object_type": "Nuclei",
+    "object_number": 67,
+    "center_x": 276.4332155477032,
+    "center_y": 405.1625441696113,
+    "crop_size": 256,
+    "mean_spearman": 0.9700663246959819,
+    "per_channel_spearman": [
+      0.9885053900380152,
+      0.9894278548829425,
+      0.9922721298947037,
+      0.9221800394677051,
+      0.9579462091965427
+    ],
+    "npy_to_raw_channels": [
+      3,
+      4,
+      2,
+      1,
+      5
+    ]
+  },
+  "exact_preprocessing_verified": false,
+  "global_channel_order_verified": false
+}

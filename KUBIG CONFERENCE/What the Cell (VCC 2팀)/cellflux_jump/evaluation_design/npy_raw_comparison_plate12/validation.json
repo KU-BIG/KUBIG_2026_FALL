@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "npy_shape_dtype_verified": true,
+  "hashes_unchanged": true,
+  "raw_ignored_by_git": true,
+  "coordinate_plate_site_verified": true,
+  "candidate_count": 181,
+  "channel_order_replicated_in_two_samples": true,
+  "exact_preprocessing_verified": false,
+  "generalization_to_other_conditions_verified": false
+}
