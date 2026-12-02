@@ -1,0 +1,24 @@
+{
+  "status": "proposed_not_approved",
+  "candidate_drugs": [
+    "4-CMTB",
+    "nilvadipine",
+    "dalbavancin",
+    "efaproxiral",
+    "taladegib",
+    "orantinib",
+    "olopatadine",
+    "pentostatin",
+    "vitamin-E"
+  ],
+  "plates": [
+    "BR00117011",
+    "BR00117012"
+  ],
+  "target_real_per_drug": 50,
+  "target_generated_per_drug": 50,
+  "target_unique_controls": 50,
+  "strong_weak_status": "unresolved",
+  "channel_mapping": "unresolved",
+  "generation_authorized": false
+}

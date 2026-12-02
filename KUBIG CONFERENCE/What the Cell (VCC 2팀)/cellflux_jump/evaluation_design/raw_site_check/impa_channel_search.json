@@ -1,0 +1,35 @@
+{
+  "commit": "13eb82f582268b43ffe5173e75c3ba8b3f42c8d8",
+  "files": [
+    "IMPA/dataset/data_utils.py",
+    "tutorial/transform_cells_cpg0000_batch_corr.ipynb",
+    "tutorial/transform_cells_cpg0000_pert_prediction.ipynb"
+  ],
+  "hits": [
+    {
+      "file": "IMPA/dataset/data_utils.py",
+      "line": 39,
+      "text": "            num_channels = X.shape[self.dim]"
+    },
+    {
+      "file": "IMPA/dataset/data_utils.py",
+      "line": 40,
+      "text": "            mean = [0.5] * num_channels"
+    },
+    {
+      "file": "IMPA/dataset/data_utils.py",
+      "line": 41,
+      "text": "            std = [0.5] * num_channels"
+    },
+    {
+      "file": "IMPA/dataset/data_utils.py",
+      "line": 104,
+      "text": "    img_ctrl, img_trt = img_ctrl.permute(2, 0, 1), img_trt.permute(2, 0, 1)  # Place channel dimension in front of the others "
+    },
+    {
+      "file": "IMPA/dataset/data_utils.py",
+      "line": 162,
+      "text": "    img = img.permute(2, 0, 1)  # Place channel dimension in front of the others "
+    }
+  ]
+}

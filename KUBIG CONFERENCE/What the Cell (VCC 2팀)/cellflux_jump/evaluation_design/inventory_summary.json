@@ -1,0 +1,82 @@
+{
+  "source_sha256": "e74e516d3189a009761b3a0bf8f0286040e99fc18cb22a60b1597a793da1618d",
+  "clean_metadata_images": 24226,
+  "conditions_including_dmso": 41,
+  "pilot_conditions": [
+    {
+      "broad_sample": "BRD-A84687895-001-03-2",
+      "drug": "nilvadipine",
+      "plates": 2,
+      "unique_wells": 2,
+      "train_images": 207,
+      "test_images": 55,
+      "shared_train_test_wells": 2,
+      "minimum_test_images_per_plate": 25,
+      "training_membership": "seen_in_released_train_metadata"
+    },
+    {
+      "broad_sample": "BRD-K30177383-001-01-0",
+      "drug": "dalbavancin",
+      "plates": 2,
+      "unique_wells": 2,
+      "train_images": 183,
+      "test_images": 59,
+      "shared_train_test_wells": 2,
+      "minimum_test_images_per_plate": 25,
+      "training_membership": "seen_in_released_train_metadata"
+    },
+    {
+      "broad_sample": "BRD-K37355418-236-01-6",
+      "drug": "efaproxiral",
+      "plates": 2,
+      "unique_wells": 2,
+      "train_images": 209,
+      "test_images": 65,
+      "shared_train_test_wells": 2,
+      "minimum_test_images_per_plate": 28,
+      "training_membership": "seen_in_released_train_metadata"
+    },
+    {
+      "broad_sample": "BRD-K55966568-001-09-6",
+      "drug": "orantinib",
+      "plates": 2,
+      "unique_wells": 2,
+      "train_images": 218,
+      "test_images": 54,
+      "shared_train_test_wells": 2,
+      "minimum_test_images_per_plate": 25,
+      "training_membership": "seen_in_released_train_metadata"
+    },
+    {
+      "broad_sample": "BRD-K91543828-001-02-0",
+      "drug": "pentostatin",
+      "plates": 2,
+      "unique_wells": 2,
+      "train_images": 218,
+      "test_images": 67,
+      "shared_train_test_wells": 2,
+      "minimum_test_images_per_plate": 32,
+      "training_membership": "seen_in_released_train_metadata"
+    }
+  ],
+  "dmso": [
+    {
+      "broad_sample": "DMSO",
+      "drug": "DMSO",
+      "plates": 2,
+      "unique_wells": 128,
+      "train_images": 13283,
+      "test_images": 3240,
+      "shared_train_test_wells": 128,
+      "minimum_test_images_per_plate": 1607,
+      "training_membership": "seen_in_released_train_metadata"
+    }
+  ],
+  "eligible_50_per_plate": 0,
+  "eligible_25_per_plate": 9,
+  "limitations": [
+    "Counts are metadata entries, not verified downloaded or QC-passed images.",
+    "Shared well train/test cannot establish pretrained held-out-well performance.",
+    "Well counts do not establish independent biological replicates."
+  ]
+}

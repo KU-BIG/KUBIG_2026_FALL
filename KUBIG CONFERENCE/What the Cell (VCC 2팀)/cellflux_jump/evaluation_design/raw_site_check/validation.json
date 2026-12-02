@@ -1,0 +1,172 @@
+{
+  "drug": "ganetespib",
+  "plate": "BR00117011",
+  "well": "I17",
+  "site": 1,
+  "files": [
+    {
+      "channel": 1,
+      "url": "https://cellpainting-gallery.s3.amazonaws.com/cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117011__2020-11-08T19_57_47-Measurement1/Images/r09c17f01p01-ch1sk1fk1fl1.tiff",
+      "file": "r09c17f01p01-ch1sk1fk1fl1.tiff",
+      "bytes": 1891912,
+      "sha256": "4a92017a7d37768c1da73c1d5917d935ba1edd936583cee94fa0eda2c9b69097",
+      "shape": [
+        1080,
+        1080
+      ],
+      "dtype": "uint16",
+      "frames": 1,
+      "min": 359,
+      "max": 20693,
+      "percentiles": [
+        631.0,
+        1009.0,
+        1374.0
+      ],
+      "tiff_tags": {
+        "256": "1080",
+        "257": "1080",
+        "258": "(16,)",
+        "259": "5",
+        "282": "1550.3002425633751",
+        "283": "1550.3002425633751",
+        "296": "3",
+        "305": "Windows Ver: 6.1.7601(Service Pack 1), Device Serial No: 1400L15075, App Ver: NGen 4.9.2137.273, App SVN Revision: 147881, Setup SVN Revision: 147881. "
+      }
+    },
+    {
+      "channel": 2,
+      "url": "https://cellpainting-gallery.s3.amazonaws.com/cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117011__2020-11-08T19_57_47-Measurement1/Images/r09c17f01p01-ch2sk1fk1fl1.tiff",
+      "file": "r09c17f01p01-ch2sk1fk1fl1.tiff",
+      "bytes": 1819074,
+      "sha256": "1a5a696c07513224f35317fe489b2248bb19a4de0104f4e253ed24517c230751",
+      "shape": [
+        1080,
+        1080
+      ],
+      "dtype": "uint16",
+      "frames": 1,
+      "min": 311,
+      "max": 30009,
+      "percentiles": [
+        418.0,
+        696.0,
+        1117.0
+      ],
+      "tiff_tags": {
+        "256": "1080",
+        "257": "1080",
+        "258": "(16,)",
+        "259": "5",
+        "282": "1550.3002425633751",
+        "283": "1550.3002425633751",
+        "296": "3",
+        "305": "Windows Ver: 6.1.7601(Service Pack 1), Device Serial No: 1400L15075, App Ver: NGen 4.9.2137.273, App SVN Revision: 147881, Setup SVN Revision: 147881. "
+      }
+    },
+    {
+      "channel": 3,
+      "url": "https://cellpainting-gallery.s3.amazonaws.com/cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117011__2020-11-08T19_57_47-Measurement1/Images/r09c17f01p01-ch3sk1fk1fl1.tiff",
+      "file": "r09c17f01p01-ch3sk1fk1fl1.tiff",
+      "bytes": 1786050,
+      "sha256": "152dcd4e7b859dd44bcef2d563054f71e0bc866f060666a69e5f0bddda030b4a",
+      "shape": [
+        1080,
+        1080
+      ],
+      "dtype": "uint16",
+      "frames": 1,
+      "min": 242,
+      "max": 65535,
+      "percentiles": [
+        341.0,
+        559.0,
+        1332.0
+      ],
+      "tiff_tags": {
+        "256": "1080",
+        "257": "1080",
+        "258": "(16,)",
+        "259": "5",
+        "282": "1550.3002425633751",
+        "283": "1550.3002425633751",
+        "296": "3",
+        "305": "Windows Ver: 6.1.7601(Service Pack 1), Device Serial No: 1400L15075, App Ver: NGen 4.9.2137.273, App SVN Revision: 147881, Setup SVN Revision: 147881. "
+      }
+    },
+    {
+      "channel": 4,
+      "url": "https://cellpainting-gallery.s3.amazonaws.com/cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117011__2020-11-08T19_57_47-Measurement1/Images/r09c17f01p01-ch4sk1fk1fl1.tiff",
+      "file": "r09c17f01p01-ch4sk1fk1fl1.tiff",
+      "bytes": 1679468,
+      "sha256": "8a90364906b522d46408fda45798c776401b5d83e6cd4cb5a48155b1ea1273b8",
+      "shape": [
+        1080,
+        1080
+      ],
+      "dtype": "uint16",
+      "frames": 1,
+      "min": 156,
+      "max": 56886,
+      "percentiles": [
+        226.0,
+        364.0,
+        890.0
+      ],
+      "tiff_tags": {
+        "256": "1080",
+        "257": "1080",
+        "258": "(16,)",
+        "259": "5",
+        "282": "1550.3002425633751",
+        "283": "1550.3002425633751",
+        "296": "3",
+        "305": "Windows Ver: 6.1.7601(Service Pack 1), Device Serial No: 1400L15075, App Ver: NGen 4.9.2137.273, App SVN Revision: 147881, Setup SVN Revision: 147881. "
+      }
+    },
+    {
+      "channel": 5,
+      "url": "https://cellpainting-gallery.s3.amazonaws.com/cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117011__2020-11-08T19_57_47-Measurement1/Images/r09c17f01p01-ch5sk1fk1fl1.tiff",
+      "file": "r09c17f01p01-ch5sk1fk1fl1.tiff",
+      "bytes": 1776674,
+      "sha256": "7a9a8e3db7d6376f71f82ca31c2c8eab153abd34ff205a814eeaa1969cd43b3e",
+      "shape": [
+        1080,
+        1080
+      ],
+      "dtype": "uint16",
+      "frames": 1,
+      "min": 191,
+      "max": 65535,
+      "percentiles": [
+        303.0,
+        580.0,
+        750.0
+      ],
+      "tiff_tags": {
+        "256": "1080",
+        "257": "1080",
+        "258": "(16,)",
+        "259": "5",
+        "282": "1550.3002425633751",
+        "283": "1550.3002425633751",
+        "296": "3",
+        "305": "Windows Ver: 6.1.7601(Service Pack 1), Device Serial No: 1400L15075, App Ver: NGen 4.9.2137.273, App SVN Revision: 147881, Setup SVN Revision: 147881. "
+      }
+    }
+  ],
+  "total_bytes": 8953178,
+  "readable": true,
+  "same_dimensions": true,
+  "channels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "downloaded_to": "Lightning only",
+  "npy_channel_mapping": "unresolved",
+  "preprocessing_equivalence": "not_established",
+  "model_inference_run": false
+}

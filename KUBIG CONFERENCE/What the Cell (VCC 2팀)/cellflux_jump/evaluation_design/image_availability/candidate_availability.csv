@@ -1,0 +1,10 @@
+drug,released_train,released_test,minimum_test_per_plate,raw_wells,raw_sites,raw_tiffs,raw_bytes,usable_new_crops,pretrained_independence
+colchicine,29,11,3,2,18,90,166199872,unknown_requires_preprocessing_and_QC,not_established_same_wells
+TG-02,39,9,3,2,18,90,166212949,unknown_requires_preprocessing_and_QC,not_established_same_wells
+CYT-997,52,10,4,4,36,180,332634295,unknown_requires_preprocessing_and_QC,not_established_same_wells
+GK921,45,7,3,2,18,90,163448304,unknown_requires_preprocessing_and_QC,not_established_same_wells
+ganetespib,83,22,8,4,36,180,332646961,unknown_requires_preprocessing_and_QC,not_established_same_wells
+azeliragon,39,7,3,2,18,90,166951198,unknown_requires_preprocessing_and_QC,not_established_same_wells
+NSC-95397,31,5,1,2,18,90,166266545,unknown_requires_preprocessing_and_QC,not_established_same_wells
+epothilone-b,49,23,9,2,18,90,177845778,unknown_requires_preprocessing_and_QC,not_established_same_wells
+pyrrolidine-dithiocarbamate,4,1,0,2,18,90,158657037,unknown_requires_preprocessing_and_QC,not_established_same_wells

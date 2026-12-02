@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "source_features": 5792,
+  "retained_features": 5674,
+  "excluded_features": 118,
+  "candidate_plate_rows": 18,
+  "control_loo_rows": 128,
+  "control_q95": {
+    "BR00117011": [
+      1.2656138277108269,
+      1.7816240070319382
+    ],
+    "BR00117012": [
+      2.634799887104285,
+      8.13285474281601
+    ]
+  },
+  "source_manifest_sha256": "674f29b5266b56289f41865cd85d7189614176eb14db09f9e8cf62d177a9b319",
+  "script_sha256": "1fce5e68468973c510b8cb37ecec4d5928b530977d4e2372ea5dca0f51eed67a",
+  "generated_data_used": false,
+  "threshold_status": "exploratory_not_team_approved",
+  "limitations": [
+    "Correlated features not pruned; median and RMS sensitivity reported.",
+    "One treated well per drug per plate; no independent replicate variance estimate.",
+    "LOO recomputes center and MAD but feature eligibility uses all controls and candidates.",
+    "Previously published normalized profiles are reused, not a fully nested raw-data validation.",
+    "95th percentile is a descriptive reference, not a calibrated p-value or biological strong/weak cutoff."
+  ]
+}
