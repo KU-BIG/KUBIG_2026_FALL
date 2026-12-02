@@ -1,0 +1,125 @@
+{
+  "status": "awaiting_scope_decision",
+  "recommended_first_step": "A_test_only_feasibility",
+  "options": [
+    {
+      "name": "A_test_only_feasibility",
+      "status": "proposed",
+      "conditions": [
+        {
+          "name": "ganetespib",
+          "category": "above_both"
+        },
+        {
+          "name": "epothilone-b",
+          "category": "above_both"
+        },
+        {
+          "name": "dalbavancin",
+          "category": "within_both"
+        },
+        {
+          "name": "efaproxiral",
+          "category": "within_both"
+        }
+      ],
+      "allowed_released_splits": [
+        "test"
+      ],
+      "plates": [
+        "BR00117011",
+        "BR00117012"
+      ],
+      "images_per_condition_per_plate": 8,
+      "real_images_per_condition": 16,
+      "generated_images_per_condition": 16,
+      "shared_unique_control_images": 16,
+      "total_real_images": 64,
+      "total_generated_images": 64,
+      "total_unique_image_arrays": 144,
+      "generation_seeds_per_control": 1,
+      "same_controls_and_initial_noise_across_conditions": true,
+      "sample_selection_executed": false,
+      "download_authorized": false,
+      "generation_authorized": false
+    },
+    {
+      "name": "B_mixed_split_exploratory",
+      "status": "proposed",
+      "conditions": [
+        {
+          "name": "GK921",
+          "category": "above_both"
+        },
+        {
+          "name": "TG-02",
+          "category": "above_both"
+        },
+        {
+          "name": "CYT-997",
+          "category": "above_both"
+        },
+        {
+          "name": "ganetespib",
+          "category": "above_both"
+        },
+        {
+          "name": "epothilone-b",
+          "category": "above_both"
+        },
+        {
+          "name": "dalbavancin",
+          "category": "within_both"
+        },
+        {
+          "name": "efaproxiral",
+          "category": "within_both"
+        },
+        {
+          "name": "orantinib",
+          "category": "within_both"
+        },
+        {
+          "name": "vitamin-E",
+          "category": "within_both"
+        },
+        {
+          "name": "taladegib",
+          "category": "within_both"
+        }
+      ],
+      "allowed_released_splits": [
+        "train",
+        "test"
+      ],
+      "plates": [
+        "BR00117011",
+        "BR00117012"
+      ],
+      "images_per_condition_per_plate": 20,
+      "real_images_per_condition": 40,
+      "generated_images_per_condition": 40,
+      "shared_unique_control_images": 40,
+      "total_real_images": 400,
+      "total_generated_images": 400,
+      "total_unique_image_arrays": 840,
+      "generation_seeds_per_control": 1,
+      "same_controls_and_initial_noise_across_conditions": true,
+      "sample_selection_executed": false,
+      "download_authorized": false,
+      "generation_authorized": false
+    }
+  ],
+  "response_labels": "Exploratory well-profile screening, not established strong/weak biological ground truth",
+  "control_policy": "Plate-matched DMSO, released test split, distinct control wells where possible; same selected control inputs reused across conditions; no claim that control cells pair with treated cells",
+  "split_limit": "Released train/test share wells. Neither option is an independent well/plate holdout. B includes potentially training-exposed images. All conditions are present in released train metadata.",
+  "missing_fields": "Dose/timepoint/cell line must be carried from verified metadata sources; do not invent per-well values. Nominal 48h U2OS chemical scope is not a per-image annotation audit.",
+  "c_metric_limit": "A is pipeline feasibility only. B is exploratory only. Small real image counts and 10 conditions do not establish reliable FID/biological-fidelity correlation. FID/KID settings, sample-size sensitivity, feature dimensionality and uncertainty need C review.",
+  "biological_replicates": "Image crops and generation seeds are not independent biological replicates; plate/well sampling units preserved. Two plates are insufficient for precise plate-level uncertainty.",
+  "availability": "Counts are released metadata capacity, not a guarantee of downloadable or QC-passing files. Existing files counted only in known validation folder. Obtaining missing NPY files may require scanning a large compressed archive.",
+  "input_sha256": {
+    "cellflux_jump/evaluation_design/condition_inventory.csv": "c7ac22eb42e23ebf82ab6a2377b90fa4be82dc267fb742cce37ed76a719ddbc1",
+    "cellflux_jump/evaluation_design/well_inventory.csv": "cfe22b728379b77559a551156340fe02cdbb0f7364abf8382a0bdbae9624847f",
+    "cellflux_jump/evaluation_design/expanded_screen/all_condition_summary.csv": "153f3ed752657b6f45e44072e1d1212efbaf2d7010ca1643abb20f0965c2e440"
+  }
+}

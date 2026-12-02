@@ -1,0 +1,249 @@
+{
+  "commit": "13eb82f582268b43ffe5173e75c3ba8b3f42c8d8",
+  "extensions": [
+    ".py",
+    ".yaml",
+    ".yml",
+    ".md"
+  ],
+  "files_scanned": 31,
+  "bytes": 193116,
+  "results": [
+    {
+      "path": "IMPA/__init__.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches": []
+    },
+    {
+      "path": "IMPA/checkpoint.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/checkpoint.py",
+      "bytes": 2169,
+      "sha256": "aab385825376f038773b08adbd21dadb9adfa5a99b4a4abbae5928ad91166fb4",
+      "matches": []
+    },
+    {
+      "path": "IMPA/dataset/__init__.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/dataset/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches": []
+    },
+    {
+      "path": "IMPA/dataset/data_loader.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/dataset/data_loader.py",
+      "bytes": 19100,
+      "sha256": "6c6379dbb2e8809e95590d885bd16e8064cb354398c7142bf254b1a3928185b8",
+      "matches": []
+    },
+    {
+      "path": "IMPA/dataset/data_utils.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/dataset/data_utils.py",
+      "bytes": 7192,
+      "sha256": "8dc78e3cff16a64432611f4eb638712c024337814cacfd8c57e7bf0bed885b67",
+      "matches": [
+        {
+          "line": 32,
+          "text": "        # Add random noise and rescale pixels between 0 and 1"
+        }
+      ]
+    },
+    {
+      "path": "IMPA/eval/__init__.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/eval/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches": []
+    },
+    {
+      "path": "IMPA/eval/eval.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/eval/eval.py",
+      "bytes": 9017,
+      "sha256": "2c306260af872882d319a38dfaecdfd699c2369c436820d71bdb00bbd9ed45ba",
+      "matches": []
+    },
+    {
+      "path": "IMPA/eval/gan_metrics/__init__.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/eval/gan_metrics/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches": []
+    },
+    {
+      "path": "IMPA/eval/gan_metrics/density_and_coverage.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/eval/gan_metrics/density_and_coverage.py",
+      "bytes": 2940,
+      "sha256": "8a36fe3bdccf34b10995aee5e04a0dd7a9743c99cec1c9640fc62806e63da595",
+      "matches": []
+    },
+    {
+      "path": "IMPA/eval/gan_metrics/fid.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/eval/gan_metrics/fid.py",
+      "bytes": 4433,
+      "sha256": "cb6f3c9b8977db3d019528f029e2d6b56a02d0c64fbfd8c8f8a204190858d986",
+      "matches": []
+    },
+    {
+      "path": "IMPA/eval/gan_metrics/inception.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/eval/gan_metrics/inception.py",
+      "bytes": 11246,
+      "sha256": "78013d7621cdcac88fec97e1553e3100852b5be32c67b5188e5ea2937b9ded4b",
+      "matches": []
+    },
+    {
+      "path": "IMPA/featurizer/cnns.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/featurizer/cnns.py",
+      "bytes": 21175,
+      "sha256": "b625ccf105ed1a842b57861973eababc0be8f3529a9dc4602e06edac03bc6db8",
+      "matches": []
+    },
+    {
+      "path": "IMPA/featurizer/utils.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/featurizer/utils.py",
+      "bytes": 21521,
+      "sha256": "cd6e49a57c650bca82676aa0e6eb6efe605d1d8c8b785fe99da135cdd65b881d",
+      "matches": []
+    },
+    {
+      "path": "IMPA/featurizer/vision_transformer.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/featurizer/vision_transformer.py",
+      "bytes": 11357,
+      "sha256": "4ab94255bc5604180941d3f2311f60a5fb2897f7049d797f2b854c585ff0247d",
+      "matches": []
+    },
+    {
+      "path": "IMPA/featurizer/xresnet.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/featurizer/xresnet.py",
+      "bytes": 5075,
+      "sha256": "5bf02e17da4f2d5f9c6971b1da14b428478bde7c0ceffee01eaebc518748f21e",
+      "matches": []
+    },
+    {
+      "path": "IMPA/main_hydra.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/main_hydra.py",
+      "bytes": 4764,
+      "sha256": "f05fbcea086b2c862cb668372f19074d60e8daccfa918b4ee86c1b4f0a539f07",
+      "matches": []
+    },
+    {
+      "path": "IMPA/model.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/model.py",
+      "bytes": 27696,
+      "sha256": "179d8d8069f6699bd397e03fd4bb964a8850a0b7df18d6b46d11430c2f227d99",
+      "matches": [
+        {
+          "line": 209,
+          "text": "        repeat_num = math.ceil(np.log2(img_size)) - 4"
+        },
+        {
+          "line": 464,
+          "text": "        repeat_num = math.ceil(np.log2(img_size)) - 2"
+        },
+        {
+          "line": 544,
+          "text": "        repeat_num = math.ceil(np.log2(img_size)) - 2"
+        }
+      ]
+    },
+    {
+      "path": "IMPA/solver.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/solver.py",
+      "bytes": 18873,
+      "sha256": "99d96f5ceb7e08d7986c8701db87d2886122f0c65fc71e39400d06bb8374f011",
+      "matches": []
+    },
+    {
+      "path": "IMPA/utils.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/IMPA/utils.py",
+      "bytes": 8291,
+      "sha256": "bde6f67d332bd7c62c196742dc155eba17d7829a218112b1c4df40eba97daab0",
+      "matches": []
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/README.md",
+      "bytes": 4900,
+      "sha256": "0c67845fcc48373948843bf471091f1319561719cd1b000957ecc89e2ecfd7ed",
+      "matches": []
+    },
+    {
+      "path": "config_hydra/config/bbbc021_all.yaml",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/config_hydra/config/bbbc021_all.yaml",
+      "bytes": 2331,
+      "sha256": "112b03c8f4e899ceb469cb64324c74eeaacad995645b6ba3f67debfc0f66ff42",
+      "matches": []
+    },
+    {
+      "path": "config_hydra/config/bbbc021_six.yaml",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/config_hydra/config/bbbc021_six.yaml",
+      "bytes": 2290,
+      "sha256": "0ce6ce3771be61b80ccad4ab6f8d28cd4ca5663312302a776e6fa7bd783db369",
+      "matches": []
+    },
+    {
+      "path": "config_hydra/config/cpg0000.yaml",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/config_hydra/config/cpg0000.yaml",
+      "bytes": 2287,
+      "sha256": "742403eb27e91e7cd1b3501dafd57caeac3e70b1c49a99945cf428713634cfcd",
+      "matches": []
+    },
+    {
+      "path": "config_hydra/config/cpg0000_batch.yaml",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/config_hydra/config/cpg0000_batch.yaml",
+      "bytes": 2388,
+      "sha256": "4ed7d1264c69b45954c11d4a67df09d57f7e3a7d5f29e362106a32e83d55ac80",
+      "matches": []
+    },
+    {
+      "path": "config_hydra/config/rxrx1_batch.yaml",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/config_hydra/config/rxrx1_batch.yaml",
+      "bytes": 2058,
+      "sha256": "effa987ef50e4b8c56277036e5d118dbe14a916b750dc37258563ea46cba963c",
+      "matches": []
+    },
+    {
+      "path": "config_hydra/hydra/default.yaml",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/config_hydra/hydra/default.yaml",
+      "bytes": 141,
+      "sha256": "e3ce606141bb46dcbeaf5e6073740698c62bf08c984d57f682d04cd5d4087e3a",
+      "matches": []
+    },
+    {
+      "path": "config_hydra/launcher/slurm_cluster.yaml",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/config_hydra/launcher/slurm_cluster.yaml",
+      "bytes": 270,
+      "sha256": "a1a3a5dc7c05536a7f0e8da5c0d417cb7b356fe5f64078a468575f63fd34e3d7",
+      "matches": []
+    },
+    {
+      "path": "config_hydra/train.yaml",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/config_hydra/train.yaml",
+      "bytes": 137,
+      "sha256": "cd70d3613d686fb118e88ada78a01704b6ddaa87e85d4290724f4e85be33775b",
+      "matches": []
+    },
+    {
+      "path": "environment.yml",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/environment.yml",
+      "bytes": 698,
+      "sha256": "e0291e458da192b6bbb3e50567a7ab96077afb4ce354d6d6e5a2a3429fc56dc8",
+      "matches": []
+    },
+    {
+      "path": "setup.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/setup.py",
+      "bytes": 268,
+      "sha256": "246d499e09638f6de42a06a0b65ff216c1f575f5be2352e430416b285970d85e",
+      "matches": []
+    },
+    {
+      "path": "tutorial/tutorial_utils.py",
+      "url": "https://raw.githubusercontent.com/theislab/IMPA/13eb82f582268b43ffe5173e75c3ba8b3f42c8d8/tutorial/tutorial_utils.py",
+      "bytes": 499,
+      "sha256": "d4e0ce71a942abfba3950263186948a9bd9808360b213edd9432bde46588b68f",
+      "matches": []
+    }
+  ],
+  "scope_note": "Pinned repository code/config/docs only; not notebooks, archived releases, external preprocessing assets or author correspondence."
+}

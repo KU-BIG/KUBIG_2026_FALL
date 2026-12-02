@@ -1,0 +1,152 @@
+[
+  {
+    "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumMito.npy",
+    "bytes": 4665728,
+    "plate": "BR00117011",
+    "label": "Mito",
+    "sha256": "6abb34c7d1a983fa255844754cdcb30d0ab95877b3a520ced26fbb7466b085dc",
+    "shape": [
+      1080,
+      1080
+    ],
+    "dtype": "float32",
+    "min": 1.0,
+    "median": 1.4440202713012695,
+    "max": 1.8295165300369263
+  },
+  {
+    "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumAGP.npy",
+    "bytes": 4665728,
+    "plate": "BR00117011",
+    "label": "AGP",
+    "sha256": "e625d7218f055edf5b5c0751ec8a6eab17eaa813f3765b701b97fdf3905d838a",
+    "shape": [
+      1080,
+      1080
+    ],
+    "dtype": "float32",
+    "min": 1.0,
+    "median": 1.529525637626648,
+    "max": 1.9196515083312988
+  },
+  {
+    "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumRNA.npy",
+    "bytes": 4665728,
+    "plate": "BR00117011",
+    "label": "RNA",
+    "sha256": "0a65c104d77cc888ea97d9528b0bd2c23f10fff1fc1f1e06cb3aa7984a334b21",
+    "shape": [
+      1080,
+      1080
+    ],
+    "dtype": "float32",
+    "min": 1.0,
+    "median": 1.491057276725769,
+    "max": 1.9955414533615112
+  },
+  {
+    "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumER.npy",
+    "bytes": 4665728,
+    "plate": "BR00117011",
+    "label": "ER",
+    "sha256": "18503c8b671d0c9a0e1c91006b5ba5bd606961c68e867ce4d269327a85950bf4",
+    "shape": [
+      1080,
+      1080
+    ],
+    "dtype": "float32",
+    "min": 1.0,
+    "median": 1.5308529138565063,
+    "max": 2.0308055877685547
+  },
+  {
+    "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumDNA.npy",
+    "bytes": 4665728,
+    "plate": "BR00117011",
+    "label": "DNA",
+    "sha256": "8e4254f84f84d0327054ab9bf3d595f5587905400dcc64129ecb0632d4f62a84",
+    "shape": [
+      1080,
+      1080
+    ],
+    "dtype": "float32",
+    "min": 1.0,
+    "median": 1.744653582572937,
+    "max": 2.1952908039093018
+  },
+  {
+    "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumMito.npy",
+    "bytes": 4665728,
+    "plate": "BR00117012",
+    "label": "Mito",
+    "sha256": "e8e6d9de14910f875bcb03335a8a414a7a599528f65bdff88fd84efb07aa4720",
+    "shape": [
+      1080,
+      1080
+    ],
+    "dtype": "float32",
+    "min": 1.0,
+    "median": 1.403630018234253,
+    "max": 1.7277487516403198
+  },
+  {
+    "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumAGP.npy",
+    "bytes": 4665728,
+    "plate": "BR00117012",
+    "label": "AGP",
+    "sha256": "c00f569727c21a0346dfffa18cc007d40327a6e8b448ca48426b35f722153f65",
+    "shape": [
+      1080,
+      1080
+    ],
+    "dtype": "float32",
+    "min": 1.0,
+    "median": 1.5322396755218506,
+    "max": 1.84332275390625
+  },
+  {
+    "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumRNA.npy",
+    "bytes": 4665728,
+    "plate": "BR00117012",
+    "label": "RNA",
+    "sha256": "6031b99d0cbcdcbc4ffea62359476a5b7858b452eba1209567964f3ed5ea8900",
+    "shape": [
+      1080,
+      1080
+    ],
+    "dtype": "float32",
+    "min": 1.0,
+    "median": 1.5101767778396606,
+    "max": 1.996461272239685
+  },
+  {
+    "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumER.npy",
+    "bytes": 4665728,
+    "plate": "BR00117012",
+    "label": "ER",
+    "sha256": "ab8687d227f3adb2921af049f361aa72257aa17fb55cb4846b51359b79f5a4ab",
+    "shape": [
+      1080,
+      1080
+    ],
+    "dtype": "float32",
+    "min": 1.0,
+    "median": 1.531782865524292,
+    "max": 2.0297155380249023
+  },
+  {
+    "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumDNA.npy",
+    "bytes": 4665728,
+    "plate": "BR00117012",
+    "label": "DNA",
+    "sha256": "22edcdce9814262b82a334bfc00db0267f6508597b3b7a47a4cbba51fb56f931",
+    "shape": [
+      1080,
+      1080
+    ],
+    "dtype": "float32",
+    "min": 1.0,
+    "median": 1.778287410736084,
+    "max": 2.1552977561950684
+  }
+]
