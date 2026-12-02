@@ -45,9 +45,9 @@ WORLD = os.environ.get("B_WORLD", "p2")  # [11/26] 정답 세계: p2 (기본, �
 OFF = os.environ.get("B_OFF", "body")
 STEER = os.environ.get("B_STEER_RATE", "")
 GRADE = os.environ.get("B_GRADE", "vu")
-# [11/27] B 보상 항목 B_REW (11/23 ablation 을 P2 에서): "" 없음 | vlim ① 곡률 속도 상한 | term ② 계획 끝 제동 가능 속도 (mppi.B_REWARDS)
+# [11/27] B 보상 항목 B_REW (11/23 ablation 을 P2 에서): "" 없음 | vlim ① 곡률 속도 상한 | term ② 계획 끝 제동 가능 속도 | vlim_term ① + ② [12/02] (mppi.B_REWARDS)
 REW = os.environ.get("B_REW", "")
-assert OFF in ("body", "fail") and STEER in ("", "data") and GRADE in ("vu", "osm") and REW in ("", "vlim", "term")
+assert OFF in ("body", "fail") and STEER in ("", "data") and GRADE in ("vu", "osm") and REW in ("", "vlim", "term", "vlim_term")
 # [12/02 사용자 결정] 새 트랙 B_TRACK (results/tracks/<이름>_center.npz, 예 tum_budapest, thunderhill_east). "" = 썬더힐 West 검증 랩 (기존).
 #   기준선 = 중앙선, 시뮬레이터 경사 = 트랙 파일 grade (모델 입력과 같은 원천; TUM 은 0), 0번 지점에서 NEW_V0 로 정지 출발,
 #   시간 제한 = 2 × (썬더힐 기록 / 썬더힐 이론 랩타임) × 이 트랙 이론 랩타임 (썬더힐의 "기록 2배" 와 같은 기준). 튜닝 없이 썬더힐 설정 고정

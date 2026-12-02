@@ -42,7 +42,7 @@ OFF_TRACK_M = 0.9  # [11/19 팀 결정] 이탈 판정: 차 중심이 경계 밖�
 
 
 # [11/23 사용자 결정] B 보상 ablation: 기본 B 에 하나씩 더하는 항목. 가중치 단위 = B 의 진행 1 m 보상 (2/DT = 50)
-B_REWARDS = ("vlim", "term", "slip", "wall")
+B_REWARDS = ("vlim", "term", "slip", "wall", "vlim_term")  # [12/02] vlim_term = ① + ② 함께
 W_PROG_M = 2.0 / DT
 WALL_ZONE_M = 1.5  # 원본 iac_sim A 방식의 경계 여유
 W_WALL = 1e4  # A 방식 이탈 벌점
@@ -158,6 +158,10 @@ class MPPI:
             if rew["kind"] in ("vlim", "term"):
                 vlim = speed_limit(track, rew["ay_max"])
                 self.vlim = torch.tensor(vlim if rew["kind"] == "vlim" else feasible_speed(vlim, rew["a_brk"]), dtype=torch.float32, device=DEV)
+            elif rew["kind"] == "vlim_term":  # [12/02] ① 은 매 스텝 곡률 한계 속도, ② 는 계획 끝에서 앞 200 m 제동 가능 속도 (각각 단독일 때와 같은 식)
+                vlim = speed_limit(track, rew["ay_max"])
+                self.vlim = torch.tensor(vlim, dtype=torch.float32, device=DEV)
+                self.vfeas = torch.tensor(feasible_speed(vlim, rew["a_brk"]), dtype=torch.float32, device=DEV)
 
     @torch.no_grad()
     def _rollout(self):
@@ -211,6 +215,9 @@ class MPPI:
         z = torch.zeros_like(ey)
         if kind == "vlim":  # ① 중심선 곡률 한계 속도 초과: 1 m/s 초과 = 진행 1 m
             return W_PROG_M * torch.relu(s[:, 0] - self.vlim[ix]) ** 2
+        if kind == "vlim_term":  # [12/02] ① + ②
+            c = W_PROG_M * torch.relu(s[:, 0] - self.vlim[ix]) ** 2
+            return c + W_PROG_M * torch.relu(s[:, 0] - self.vfeas[ix]) ** 2 if last else c
         if kind == "term":  # ② 계획 끝에서 앞 200 m 코너까지 최대 제동으로 못 줄이는 속도
             return W_PROG_M * torch.relu(s[:, 0] - self.vlim[ix]) ** 2 if last else z
         if kind == "slip":  # ③ 옆 미끄럼각이 데이터 99% 를 넘음: 0.01 rad 초과 = 진행 1 m
