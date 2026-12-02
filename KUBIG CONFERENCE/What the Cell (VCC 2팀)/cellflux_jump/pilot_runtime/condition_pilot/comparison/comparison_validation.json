@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "csv_rows": {
+    "generated_channel_statistics.csv": 150,
+    "unique_real_channel_statistics.csv": 50,
+    "pairwise_differences.csv": 450
+  },
+  "png_files": 8,
+  "independent_pair_mae_check": true,
+  "visual_review": [
+    "group_1.png",
+    "group_4.png"
+  ],
+  "visual_review_scope": "Both controls at seed 1101, all five channels; other groups checked numerically"
+}
