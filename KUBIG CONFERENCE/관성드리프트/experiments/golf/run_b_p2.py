@@ -133,7 +133,7 @@ def lap(rung, seed, lam, noise, tag, mppi_seed=None):
                             sigma=tuple(noise * s for s in mppi.SIGMA_FORCE), max_time=maxt,
                             off_margin=None if OFF == "body" else -mppi.OFF_TRACK_M,
                             rew=dict(kind=REW, **{k: v for k, v in thresholds().items() if k != "n_files"}) if REW else None)
-    row = dict(kind=tag, rung=rung, seed=seed, mppi_seed=mppi_seed, compile=mppi.COMPILE or None, track=TRACK_NAME or None, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, steer_rate=V.STEER_RATE, grade=GRADE, rew=REW or None,
+    row = dict(kind=tag, rung=rung, seed=seed, mppi_seed=mppi_seed, compile=mppi.COMPILE or None, extra=mppi.EXTRA or None, track=TRACK_NAME or None, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, steer_rate=V.STEER_RATE, grade=GRADE, rew=REW or None,
                fail_track_m=None if res["finished"] else (float(log["idx"][-1]) if log["idx"] else None),
                ms_per_step=1000.0 * res["wall_s"] / max(len(log["vx"]), 1),
                vx_max=float(max(log["vx"])) if log["vx"] else None, max_time=maxt,
@@ -149,7 +149,7 @@ def done(d, **k):
 
 def run(tag, combos):
     for rung, seed, lam, noise in combos:
-        if done(load(), kind=tag, rung=rung, seed=seed, lam=lam, noise=noise, compile=mppi.COMPILE or None):  # [12/01] 컴파일 여부가 같은 바퀴만 재사용 (반올림 차이로 주행이 달라짐)
+        if done(load(), kind=tag, rung=rung, seed=seed, lam=lam, noise=noise, compile=mppi.COMPILE or None, extra=mppi.EXTRA or None):  # [12/01] 컴파일·[12/03] 경계 후보 여부가 같은 바퀴만 재사용
             continue
         append(lap(rung, seed, lam, noise, tag))
 
@@ -222,7 +222,7 @@ NOISE_LEVELS3 = (0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0)
 
 
 def _tune3_rows(d, lam, nz):
-    return [r for r in d["runs"] if r["kind"] == "tune3" and r["lam"] == lam and r["noise"] == nz and r.get("compile") == (mppi.COMPILE or None)
+    return [r for r in d["runs"] if r["kind"] == "tune3" and r["lam"] == lam and r["noise"] == nz and r.get("compile") == (mppi.COMPILE or None) and r.get("extra") == (mppi.EXTRA or None)
             and r["rung"] in TUNE_RUNGS and r.get("mppi_seed") in TUNE3_SEEDS and r["seed"] == 0]
 
 
