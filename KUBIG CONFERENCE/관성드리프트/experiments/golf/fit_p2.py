@@ -26,6 +26,7 @@ import torch
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, REPO)
 from deep_dynamics.golf import data as D  # noqa: E402
+from deep_dynamics.golf import vehicle as VEH  # noqa: E402  [12/03] 제원은 vehicle.py (data.DRIVE_EFF 는 11/27 에 옮김)
 from deep_dynamics.golf import p1, p2  # noqa: E402
 
 DT = 0.01
@@ -42,7 +43,7 @@ def load_runs(names):
     segs = []
     for n in names:
         df = D.read_raw(n)
-        fx = D.DRIVE_EFF * df["F_drive"].to_numpy() - (df["F_brake_f"].to_numpy() + df["F_brake_r"].to_numpy())
+        fx = VEH.DRIVE_EFF * df["F_drive"].to_numpy() - (df["F_brake_f"].to_numpy() + df["F_brake_r"].to_numpy())
         a = np.c_[df["yawRate_radps"], df["Vy_mps"], df["Vx_mps"], df["roadWheelAngle_rad"], fx, df["posE_m"], df["posN_m"]].astype(np.float64)
         a = a[:len(a) // 2 * 2].reshape(-1, 2, a.shape[1]).mean(1)          # 200 → 100 Hz
         F = np.c_[a[:, :5], D.grade_at(a[:, 5], a[:, 6])]

@@ -22,6 +22,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, REPO)
 os.chdir(REPO)
 from deep_dynamics.golf import data as D  # noqa: E402
+from deep_dynamics.golf import vehicle as VEH  # noqa: E402  [12/03] 제원은 vehicle.py (data.DRIVE_EFF 는 11/27 에 옮김)
 from deep_dynamics.golf import mppi, train  # noqa: E402
 from deep_dynamics.golf.configs import ALL, road_of  # noqa: E402
 
@@ -68,7 +69,7 @@ def main():
     F, _g = D.drive_force(raw)
     fxf = 0.699 * F - (raw["brake_fl_N"].to_numpy() + raw["brake_fr_N"].to_numpy())
     df = D.read_raw(n0)
-    check("Fxf = 0.699·구동 − 앞 제동", D.DRIVE_EFF == 0.699 and np.allclose(df["Fxf"].to_numpy(), fxf, equal_nan=True), n0)
+    check("Fxf = 0.699·구동 − 앞 제동", VEH.DRIVE_EFF == 0.699 and np.allclose(df["Fxf"].to_numpy(), fxf, equal_nan=True), n0)
 
     # 4. 노면·경사 지도
     path = os.path.normpath(D.TRACK_MAP)
