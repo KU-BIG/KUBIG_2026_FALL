@@ -1,0 +1,11 @@
+condition,smallest_real_well_count,usable,draws,fid_lo,fid_hi,kid_lo,kid_hi
+CYT-997,2,True,500,105.21418106806875,139.6532618365201,0.025594608962020336,0.05672870269116996
+GK921,1,False,0,,,,
+TG-02,1,False,0,,,,
+dalbavancin,1,False,0,,,,
+efaproxiral,1,False,0,,,,
+epothilone-b,1,False,0,,,,
+ganetespib,2,True,500,88.02519556226261,108.39849679417989,0.011728455397149552,0.028314920598776196
+orantinib,1,False,0,,,,
+taladegib,1,False,0,,,,
+vitamin-E,1,False,0,,,,

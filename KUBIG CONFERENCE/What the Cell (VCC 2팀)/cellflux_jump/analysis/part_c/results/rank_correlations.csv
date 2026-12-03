@@ -1,0 +1,10 @@
+group,association,n,rho
+all,fid_between_plates,10,0.3939393939393939
+all,kid_between_plates,10,0.7939393939393938
+above_both,fid_between_plates,5,0.9999999999999999
+above_both,kid_between_plates,5,0.8999999999999998
+within_both,fid_between_plates,5,-0.19999999999999998
+within_both,kid_between_plates,5,0.39999999999999997
+all,fid_vs_kid,10,0.6363636363636362
+above_both,fid_vs_kid,5,0.6
+within_both,fid_vs_kid,5,0.8999999999999998
