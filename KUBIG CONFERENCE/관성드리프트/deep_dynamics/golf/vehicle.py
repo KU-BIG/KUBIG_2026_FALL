@@ -24,9 +24,6 @@ GEARS = (8.8, 5.65, 3.93, 3.0)       # 전체 감속비
 CR0, CR2 = 176.0, 0.40               # 굴림 (N)·공기 (N/(m/s)²) 저항: 모델 물리 초기값이자 운전자·MPPI 앞먹임
 F_BRAKE_MIN = -6000.0                # 제동 하한 (N)
 DEFAULT_DELAYS = dict(brake=(0.035, 0.02), engine=(0.0, 0.0))
-# [11/27 ablation] 조향 속도 한계 후보 (rad/s): 데이터 자동 조향 99.9% (main estimate_specs.est_steer_rate, 11/21).
-# 기본 세계에는 넣지 않는다 (None = shinyoung P2 원본). p2.P2World(steer_rate=STEER_RATE_DATA) 로 켠다
-STEER_RATE_DATA = 0.5365
 
 # 속도 구간 [v_lo, v_hi) 별 구동력 상위 1% (N)
 FORCE_CAP = [(0, 2, 2565), (2, 4, 3664), (4, 6, 4840), (6, 8, 6616), (8, 10, 7154), (10, 12, 7096), (12, 14, 6788),

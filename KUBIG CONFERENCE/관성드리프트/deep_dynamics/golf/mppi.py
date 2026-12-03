@@ -34,7 +34,6 @@ SIGMA_FORCE = (1000.0, 0.06)
 W_DU_FORCE = 5.0 * (1.7 / 13000.0) ** 2
 F_CRUISE = V.road_load(20.0)  # 20 m/s 정속 주행 저항 — 첫 계획의 힘 초기값
 import os  # noqa: E402
-EXTRA = os.environ.get("MPPI_EXTRA", "")  # [12/03] "" 꺼짐 | "bounds": 후보 1–3 을 전력 가속·최대 제동·지난 최선으로 (탐색 한계 보완, 12/03 진단)
 COMPILE = os.environ.get("MPPI_COMPILE", "")  # [12/01 시험] "" 꺼짐 | "default" · "max-autotune-no-cudagraphs" (모델만) | "step" (굴리기 한 스텝 전체)
 if COMPILE:
     import torch._dynamo  # noqa: E402
@@ -278,12 +277,6 @@ class MPPI:
         eps = eps * sig
         eps[0] = 0.0  # 명목 궤적 하나는 그대로
         self.bU.copy_(self.U.unsqueeze(0) + eps)
-        if EXTRA == "bounds":  # [12/03] 고정 후보: 1 전력 가속 (굴릴 때 그 속도의 엔진 최대 힘으로 잘림), 2 최대 제동, 3 지난 최선 (한 스텝 당김). 조향은 지난 계획
-            self.bU[1, :, 0] = 1e9
-            self.bU[2, :, 0] = U_LO_FORCE[0]
-            self.bU[1:3, :, 1] = self.U[:, 1]
-            if getattr(self, "prev_best", None) is not None:
-                self.bU[3] = self.prev_best
         self.bhist.copy_(hist_past.unsqueeze(0).expand(K, -1, -1))
         self.bs.copy_(self.s_now.unsqueeze(0).expand(K, 3))
         self.bP.copy_(pose.unsqueeze(0).expand(K, 3))
@@ -294,9 +287,6 @@ class MPPI:
         else:
             self._rollout()
         U, cost = self.bUc, self.bcost
-        if EXTRA == "bounds":
-            kb = torch.argmin(cost)
-            self.prev_best = torch.cat([U[kb, 1:], U[kb, -1:]], 0).clone()
         c = cost - cost.min()
         lam = self.lam * (c.median() + 1e-6)
         wts = torch.softmax(-c / lam, 0)

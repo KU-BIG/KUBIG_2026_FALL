@@ -28,8 +28,8 @@ def run(N, off, rung, seed, lam, noise):
     import validate_sim as V
     from deep_dynamics.golf.configs import GOLF_THUNDERHILL_G as CFG
     from deep_dynamics.golf.ladder import load_model
-    V.WORLD, V.GRADE, V.STEER_RATE = "p2", "vu", None
-    tr, grade, info = V.recorded_track(grade_src="vu")
+    V.WORLD = "p2"
+    tr, grade, info = V.recorded_track()
     model = load_model(os.path.join(RES, "models", f"{rung}_s{seed}_roll25.pt"), CFG, mppi.DEV)
     w = V.make_world(delays=dict(steer=0.0), grade_by_idx=grade)
     box = {}

@@ -159,13 +159,12 @@ def load_fit(path=FIT):
 class P2World:
     """mppi.episode() 의 world. world(h) → 다음 [vx, vy_측정, r].
     h[0, -1] = [vx, vy, r, Fxf 명령, 조향 명령, bank(, grade)]. pose = (X, Y, psi). 경사는 set_grade / set_pos 로.
-    지연(delays)은 Actuator, 구동력 상한·제동 하한은 vehicle.py (11/20 제원).
-    steer_rate: [11/27 ablation] 조향 속도 한계 rad/s (None = 한계 없음, shinyoung 원본. vehicle.STEER_RATE_DATA = 데이터 99.9%)."""
+    지연(delays)은 Actuator, 구동력 상한·제동 하한은 vehicle.py (11/20 제원)."""
 
-    def __init__(self, params=None, delays=None, h=0.01, grade_by_idx=None, cap=True, steer_rate=None):
+    def __init__(self, params=None, delays=None, h=0.01, grade_by_idx=None, cap=True):
         self.p = params or P2Params()
         self.act = Actuator(delays, h)
-        self.h, self.cap, self.steer_rate = h, cap, steer_rate
+        self.h, self.cap = h, cap
         self.n_sub = int(round(DT / h))
         self.grade_by_idx = grade_by_idx
         self.grade = 0.0
@@ -209,13 +208,11 @@ class P2World:
         return ux, uy + self.p.ds * r, r
 
     def step(self, F_cmd, delta_cmd):
-        """한 제어 간격 (0.04 s). 조향은 지연된 목표에 0.04 s 동안 일정한 속도로 도달 (steer_rate 가 있으면 그 속도 이하)."""
+        """한 제어 간격 (0.04 s). 조향은 지연된 목표에 0.04 s 동안 일정한 속도로 도달."""
         if self.cap:
             F_cmd = min(max(F_cmd, V.F_BRAKE_MIN), float(V.force_cap(float(self.x[3]))))
         target = max(-DELTA_MAX, min(DELTA_MAX, self.act.steer_target(delta_cmd)))
         dv = (target - self.delta) / DT
-        if self.steer_rate is not None:
-            dv = max(-self.steer_rate, min(self.steer_rate, dv))
         g = torch.tensor(self.grade, dtype=torch.float64)
         x = self.x
         for _ in range(self.n_sub):

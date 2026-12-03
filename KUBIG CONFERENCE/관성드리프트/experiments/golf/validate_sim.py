@@ -1,13 +1,9 @@
 """P2 세계 검증: 모델 없는 운전자 폐루프 (docs/exp_1125_p2_validation.md). [11/27] P2 전용 (st·다물체 단계 삭제).
 
-  python experiments/golf/validate_sim.py closed_free p2                     # 팀 원본 설정: 시뮬레이터 경사 vu, 조향 속도 한계 없음
-  python experiments/golf/validate_sim.py closed_free p2 --grade osm         # [11/27 비교] 시뮬레이터 경사 = OSM 경사 지도
-  python experiments/golf/validate_sim.py closed_free p2 --steer-rate data   # [11/27 ablation] 조향 속도 한계 = 데이터 99.9%
+  python experiments/golf/validate_sim.py closed_free p2   # 시뮬레이터 경사 vu (그 랩의 Vu/속력), 조향 속도 한계 없음 (11/27 팀 원본으로 결정)
   python experiments/golf/validate_sim.py report                             # json → validation.md
 
-시뮬레이터 경사 (--grade): vu = 그 랩의 관성 센서 고도 변화율 Vu / 속력 (0.5 Hz 저역 통과), 위치별 평균 (shinyoung 원본)
-                           osm = OSM 경사 지도를 경로에 투영한 값 (트랙 npz 의 grade, 모델 입력·MPPI 와 같은 원천)
-결과 키: closed_free_<세계>_<경사>[_sr] (sr = 조향 속도 한계). 출력: experiments/golf/results/sim/validation.json, validation.md
+결과 키: closed_free_<세계>_vu (11/27 비교 때 만든 _osm·_sr 키는 validation.json 에 근거로 남김). 출력: experiments/golf/results/sim/validation.json, validation.md
 """
 import functools
 import json
@@ -25,7 +21,6 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "sim")
 JS = os.path.join(OUT, "validation.json")
 TRACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "tracks", "thunderhill_recorded.npz")
 STEER_DELAYS = (0.0, 0.04, 0.08, 0.12)
-GRADES = ("vu", "osm")
 
 
 def load_json():
@@ -55,9 +50,9 @@ def lap_info(run=None):
     return dict(run=run, v_mean=b["v_mean"], lap_time=b["lap_time"], t0=b["t0"])
 
 
-def recorded_track(info=None, grade_src="vu"):
+def recorded_track(info=None):
     """기록 주행선 트랙 + 기록 속도(랩 info, 기본은 2023-10_8 가장 빠른 랩)를 위치별로 + 위치별 경사.
-    grade_src: "vu" (그 랩의 Vu/속력 위치별 평균, shinyoung 원본) | "osm" ([11/27] 트랙 npz 의 OSM 경사, 모델 입력과 같은 원천)."""
+    시뮬레이터 경사 = 그 랩의 Vu/속력 위치별 평균 (shinyoung 원본, 11/27 사용자 결정으로 유지; OSM 과 비교한 결과는 docs/code_map.md 2절)."""
     from deep_dynamics.golf import mppi
     import torch
     info = info or lap_info()
@@ -84,7 +79,7 @@ def recorded_track(info=None, grade_src="vu"):
     pos = np.arange(n)
     per = lambda val: np.interp(pos, pos[has], (np.bincount(idx[keep], weights=val[keep], minlength=n)[has] / cnt[has]))
     tr.vref = torch.tensor(per(v), dtype=torch.float32, device=mppi.DEV)
-    grade = per(sl[m]) if grade_src == "vu" else np.asarray(tr.np["grade"], dtype=float)
+    grade = per(sl[m])
     info = dict(info, start_idx=int(idx[0]))  # 이 랩이 실제로 출발한 트랙 위치 (주행도 여기서 시작)
     return tr, grade, info
 
@@ -168,8 +163,6 @@ def drive_free(world, tr, v_armed=10.0, v_stall=3.0, gains=FREE, i0=0):
 
 
 WORLD = "p2"  # 세계: "p2" = P2 자전거(p2.P2World.from_fit, 기본), "p1" = P1 자전거 [11/26]. 명령줄 두 번째 인자
-GRADE = "vu"  # [11/27] 시뮬레이터 경사 원천 (--grade). 기본 = shinyoung 원본
-STEER_RATE = None  # [11/27 ablation] 조향 속도 한계 rad/s (--steer-rate data → vehicle.STEER_RATE_DATA). None = 한계 없음 (원본)
 
 
 def make_world(**kw):
@@ -177,12 +170,11 @@ def make_world(**kw):
     from deep_dynamics.golf import p1, p2
     d = dict(vehicle.DEFAULT_DELAYS)
     d.update(kw.pop("delays", None) or {})
-    kw.setdefault("steer_rate", STEER_RATE)
     return (p1.P1World if WORLD == "p1" else p2.P2World).from_fit(delays=d, **kw)
 
 
 def result_key(prefix="closed_free"):
-    return f"{prefix}_{WORLD}_{GRADE}" + ("_sr" if STEER_RATE is not None else "")
+    return f"{prefix}_{WORLD}_vu"
 
 
 TUNE_LAP_RUN = "2023-10_5"  # 운전자 설정을 고르는 랩: 두 번째로 빠른 실제 랩 (108.2 s). 검증 랩(2023-10_8)과 다른 파일
@@ -194,7 +186,7 @@ def stage_closed_free(res):
     1. 운전자 설정(속도 미리보기 시간, 속도 비례 이득)을 다른 랩(TUNE_LAP_RUN)에서 그 랩의 기록 시간에 가장 가깝게 고른다
        (검증 랩에 맞추면 검증을 저절로 통과시키는 셈이므로). 조향 지연 0
     2. 그 설정으로 검증 랩(2023-10_8)을 조향 지연 4가지로 돈다. 판정: 랩타임이 기록 ±2% (가장 가까운 조향 지연)."""
-    tr_t, grade_t, info_t = recorded_track(lap_info(TUNE_LAP_RUN), GRADE)
+    tr_t, grade_t, info_t = recorded_track(lap_info(TUNE_LAP_RUN))
     grid = []
     for pt in FREE_GRID["prev_t"]:
         for kp in FREE_GRID["kp_v"]:
@@ -205,7 +197,7 @@ def stage_closed_free(res):
             print("tune", json.dumps(r, ensure_ascii=False), flush=True)
     best = min((r for r in grid if r["finished"]), key=lambda r: abs(r["rel_err"]))
     gains = dict(FREE, prev_t=best["prev_t"], kp_v=best["kp_v"])
-    tr, grade, info = recorded_track(grade_src=GRADE)
+    tr, grade, info = recorded_track()
     lap_rec = info["lap_time"]
     rows = []
     for sd in STEER_DELAYS:
@@ -216,7 +208,7 @@ def stage_closed_free(res):
         print(json.dumps(r, ensure_ascii=False), flush=True)
     fin = [r for r in rows if r["finished"]]
     pick = min(fin, key=lambda r: abs(r["rel_err"])) if fin else None
-    res[result_key()] = dict(world=WORLD, grade=GRADE, steer_rate=STEER_RATE, lap_record=lap_rec, gains=gains, runs=rows,
+    res[result_key()] = dict(world=WORLD, grade="vu", steer_rate=None, lap_record=lap_rec, gains=gains, runs=rows,
                               tune_lap=dict(info_t, grid=grid),
                               steer_delay=pick["steer_delay"] if pick else None,
                               passed=bool(pick and abs(pick["rel_err"]) <= 0.02))
@@ -250,11 +242,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=("closed_free", "report"))
     ap.add_argument("world", nargs="?", default="p2", choices=("p2", "p1"))
-    ap.add_argument("--grade", default="vu", choices=GRADES)
-    ap.add_argument("--steer-rate", default=None, choices=("data",))
     a = ap.parse_args()
-    WORLD, GRADE = a.world, a.grade
-    STEER_RATE = vehicle.STEER_RATE_DATA if a.steer_rate == "data" else None
+    WORLD = a.world
     res = load_json()
     {"closed_free": stage_closed_free, "report": stage_report}[a.stage](res)
     if a.stage != "report":
