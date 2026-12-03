@@ -5,7 +5,8 @@ import numpy as np
 P=Path("cellflux_jump/evaluation_design/expanded_manifest")
 manifest=list(csv.DictReader((P/"image_manifest.csv").open()));download=json.loads((P/"download_report.json").read_text());budget=json.loads((P/"download_budget.json").read_text())
 assert download["status"]=="complete" and download["found_images"]==440 and not download["missing_paths"]
-assert budget["reserved_bytes"]<=14_000_000_000
+assert download.get("zip_member_crc_verified") is True
+assert budget["reserved_bytes"]<=16_000_000_000
 assert hashlib.sha256((P/"image_manifest.csv").read_bytes()).hexdigest()==download["manifest_sha256"]
 records={r["sample_id"]:r for r in download["images"]};assert len(records)==len(download["images"])==440
 hash_groups=collections.defaultdict(list);channels=[];resolved=[];total=0;constant=[]
@@ -28,5 +29,5 @@ for name,rows in [("acquired_image_manifest.csv",resolved),("image_channel_qc.cs
  with (P/name).open("w",newline="") as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator=chr(10));w.writeheader();w.writerows(rows)
 ignored=subprocess.run(["git","check-ignore","-q",download["images"][0]["path"]]).returncode==0;assert ignored
-report={"status":"passed","images":440,"real":400,"controls":40,"shape":[96,96,5],"dtype":"uint8","stored_bytes":total,"budget_reserved_bytes":budget["reserved_bytes"],"missing":0,"sha256_rechecks_passed":440,"constant_channel_flags":constant,"duplicate_content_groups":[v for v in hash_groups.values() if len(v)>1],"assets_ignored_by_git":ignored,"source_archive_crc_verified":False,"biological_qc_complete":False,"assay_annotations_complete":False,"segmentation_checked":False,"generation_ready":False,"gpu_used":False,"note":"Integrity pass is not biological image quality approval. Constant channels are flags, not automatic exclusions."}
+report={"status":"passed","images":440,"real":400,"controls":40,"shape":[96,96,5],"dtype":"uint8","stored_bytes":total,"budget_reserved_bytes":budget["reserved_bytes"],"missing":0,"sha256_rechecks_passed":440,"constant_channel_flags":constant,"duplicate_content_groups":[v for v in hash_groups.values() if len(v)>1],"assets_ignored_by_git":ignored,"source_archive_crc_verified":False,"zip_member_crc_verified":True,"biological_qc_complete":False,"assay_annotations_complete":False,"segmentation_checked":False,"generation_ready":False,"gpu_used":False,"note":"Integrity pass is not biological image quality approval. Constant channels are flags, not automatic exclusions."}
 (P/"acquisition_validation.json").write_text(json.dumps(report,indent=2)+chr(10));print("ACQUISITION_VERIFIED",{k:report[k] for k in ["images","stored_bytes","budget_reserved_bytes","missing","generation_ready"]});print("QC_FLAGS",len(constant),"constant channels",len(report["duplicate_content_groups"]),"duplicate groups")

@@ -21,7 +21,7 @@ def main():
     if sys.version_info[:2]!=(3,10):raise SystemExit('Model runtime requires the prepared Python 3.10 environment. Current interpreter: '+sys.version.split()[0])
     run_model(args,cfg,manifest,pairs,arrays,embeddings)
 
-def run_model(args,cfg,manifest,pairs,arrays,embeddings):
+def run_model(args,cfg,manifest,pairs,arrays,embeddings,*,input_manifest_path=None,pair_manifest_path=None):
     import torch
     upstream=ROOT/'upstream/CellFlux'
     assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=upstream,text=True).strip()==cfg['upstream_revision']
@@ -57,7 +57,7 @@ def run_model(args,cfg,manifest,pairs,arrays,embeddings):
             return result.float()
     velocity=Velocity(model);solver=ODESolver(velocity_model=velocity)
     grid=get_time_discretization(nfes=cfg['schedule_points']).to(device)
-    state=dict(status='running',config=cfg,epoch=epoch,torch_version=torch.__version__,python_version=sys.version.split()[0],gpu=torch.cuda.get_device_name(),npy_channel_order='unresolved; original index order preserved',input_manifest_sha256=sha(OUT/'pilot12_manifest.csv'),pair_manifest_sha256=sha(OUT/'pilot10_pairs.csv'),results=[])
+    state=dict(status='running',config=cfg,epoch=epoch,torch_version=torch.__version__,python_version=sys.version.split()[0],gpu=torch.cuda.get_device_name(),npy_channel_order='unresolved; original index order preserved',input_manifest_sha256=sha(input_manifest_path or OUT/'pilot12_manifest.csv'),pair_manifest_sha256=sha(pair_manifest_path or OUT/'pilot10_pairs.csv'),results=[])
     def save():
         tmp=args.output/'run.json.tmp';tmp.write_text(json.dumps(state,indent=2)+'\n');tmp.replace(args.output/'run.json')
     save();torch.cuda.reset_peak_memory_stats()

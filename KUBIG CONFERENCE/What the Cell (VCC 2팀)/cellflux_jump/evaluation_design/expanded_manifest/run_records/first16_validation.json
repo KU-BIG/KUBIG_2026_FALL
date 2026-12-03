@@ -1,0 +1,10 @@
+{
+  "images": 16,
+  "unique_generated_images": 16,
+  "files_checked": 96,
+  "identical_to_control": [],
+  "constant_channel_jobs": [],
+  "gpu": "NVIDIA L4",
+  "max_allocated_vram_bytes": 936758272,
+  "seconds_generation": 115.52980305999995
+}

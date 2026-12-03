@@ -1,0 +1,78 @@
+{
+  "release_revision": "6ba3fcd1495d9e844e4607373a568641981ffcd8",
+  "source_sha256": {
+    "plates": "d680e4996686426e8f9459710016410d5aa758b39126ae3a8a19b6df3d71d93d",
+    "barcodes": "0dec37cbc9873c456d535ed53e2dd2423a15143f0204f44f7e8c44d71ca0f74c",
+    "wells": "b22a82080fe75a761810040e5ed7f31e05a8d440c7f678030f8038e3b6932051"
+  },
+  "roles": {
+    "real": 400,
+    "control": 40
+  },
+  "plates": {
+    "BR00117012": "U2OS 48-hour Compound Plate 1",
+    "BR00117011": "U2OS 48-hour Compound Plate 4"
+  },
+  "compound_nominal_uM": 5,
+  "control_dmso_percent": null,
+  "first_jobs": 16,
+  "review_sheets": {
+    "pilot_BR00117011": [
+      "BR00117011_E24_4_20",
+      "BR00117011_J23_4_29",
+      "BR00117011_M08_3_13",
+      "BR00117011_M08_4_15",
+      "BR00117011_L07_4_47",
+      "BR00117011_L07_6_68",
+      "BR00117011_F07_4_14",
+      "BR00117011_F07_9_16",
+      "BR00117011_I17_6_2",
+      "BR00117011_M10_4_2"
+    ],
+    "coverage_BR00117011": [
+      "BR00117011_C09_2_19",
+      "BR00117011_H24_1_8",
+      "BR00117011_L21_1_8",
+      "BR00117011_N11_1_48",
+      "BR00117011_I11_1_57",
+      "BR00117011_J05_1_101"
+    ],
+    "pilot_BR00117012": [
+      "BR00117012_E24_4_73",
+      "BR00117012_J23_4_28",
+      "BR00117012_M08_4_32",
+      "BR00117012_M08_6_49",
+      "BR00117012_L07_4_61",
+      "BR00117012_L07_6_50",
+      "BR00117012_F07_4_16",
+      "BR00117012_F07_6_10",
+      "BR00117012_I17_4_8",
+      "BR00117012_M10_4_4"
+    ],
+    "coverage_BR00117012": [
+      "BR00117012_C09_2_6",
+      "BR00117012_H24_1_10",
+      "BR00117012_L21_1_16",
+      "BR00117012_N11_1_19",
+      "BR00117012_I11_1_12",
+      "BR00117012_J05_1_50"
+    ]
+  },
+  "channel_flags": [],
+  "channel_flag_rules": {
+    "saturated_fraction_at_least": 0.25,
+    "zero_fraction_at_least": 0.95
+  },
+  "visual_images_reviewed": 32,
+  "visual_flags": [
+    "BR00117011_I17_6_2",
+    "BR00117012_C09_2_6",
+    "BR00117012_F07_6_10"
+  ],
+  "visual_display_range": [
+    0,
+    255
+  ],
+  "segmentation_reviewed": false,
+  "excluded_samples": []
+}

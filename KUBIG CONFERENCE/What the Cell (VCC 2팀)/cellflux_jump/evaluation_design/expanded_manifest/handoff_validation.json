@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "images": 840,
+  "control": 40,
+  "real": 400,
+  "generated": 400,
+  "conditions": 10,
+  "plates": [
+    "BR00117011",
+    "BR00117012"
+  ],
+  "image_sha256_checks_in_zip": 840,
+  "zip_path_in_lightning": "assets/cellflux_bc_handoff.zip",
+  "zip_bytes": 18587354,
+  "zip_sha256": "2b547f45fa45071528d2136a90fa59e0801017e0369df7c625634c372a95e29c",
+  "analysis_manifest_sha256": "e0acb57abe9fe73e53ae7ba99f4768ffae25ea8075ab99d256ac94b1606cf2e8",
+  "low_generated_signal_preserved": 55
+}
