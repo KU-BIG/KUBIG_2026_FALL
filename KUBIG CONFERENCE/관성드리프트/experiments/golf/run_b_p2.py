@@ -48,8 +48,10 @@ assert OFF in ("body", "fail") and REW in ("", "vlim", "term", "vlim_term")
 #   기준선 = 중앙선, 시뮬레이터 경사 = 트랙 파일 grade (모델 입력과 같은 원천; TUM 은 0), 0번 지점에서 NEW_V0 로 정지 출발,
 #   시간 제한 = 2 × (썬더힐 기록 / 썬더힐 이론 랩타임) × 이 트랙 이론 랩타임 (썬더힐의 "기록 2배" 와 같은 기준). 튜닝 없이 썬더힐 설정 고정
 TRACK_NAME = os.environ.get("B_TRACK", "")
+# [12/03 사용자 결정] 조향 지연 민감도 B_STEER_DELAY (초, 0.04 의 배수). 기본 0 = P2 원본 (exp_1125_p2_validation.md 4절)
+STEER_DELAY = float(os.environ.get("B_STEER_DELAY", 0) or 0)
 NEW_V0 = 1.0
-PREFIX = ("mppi" + (f"_trk-{TRACK_NAME}" if TRACK_NAME else "") + f"_{WORLD}_{MODE}{N}" + ("" if OFF == "body" else "_offfail")
+PREFIX = ("mppi" + (f"_trk-{TRACK_NAME}" if TRACK_NAME else "") + (f"_sd{round(STEER_DELAY * 1000)}" if STEER_DELAY else "") + f"_{WORLD}_{MODE}{N}" + ("" if OFF == "body" else "_offfail")
           + (f"_{REW}" if REW else ""))
 THRESH = os.path.join(RES, "b_thresholds.json")
 
@@ -121,13 +123,13 @@ def lap(rung, seed, lam, noise, tag, mppi_seed=None):
     else:
         tr, grade, info = V.recorded_track(V.lap_info(TUNE_RUN)) if MODE == "A" else V.recorded_track()
     model = load_model(os.path.join(MODELS, f"{rung}_s{seed}_roll25.pt"), CFG, mppi.DEV)
-    w = V.make_world(delays=dict(steer=0.0), grade_by_idx=grade)
+    w = V.make_world(delays=dict(steer=STEER_DELAY), grade_by_idx=grade)
     maxt = float(os.environ.get("B_MAXT", 0)) or maxt_track
     res, log = mppi.episode(model, w, tr, N=N, seed=seed if mppi_seed is None else mppi_seed, i0=info["start_idx"], v0=v0, v_armed=10.0, mode=MODE, lam=lam,
                             sigma=tuple(noise * s for s in mppi.SIGMA_FORCE), max_time=maxt,
                             off_margin=None if OFF == "body" else -mppi.OFF_TRACK_M,
                             rew=dict(kind=REW, **{k: v for k, v in thresholds().items() if k != "n_files"}) if REW else None)
-    row = dict(kind=tag, rung=rung, seed=seed, mppi_seed=mppi_seed, compile=mppi.COMPILE or None, track=TRACK_NAME or None, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, rew=REW or None,
+    row = dict(kind=tag, rung=rung, seed=seed, mppi_seed=mppi_seed, compile=mppi.COMPILE or None, track=TRACK_NAME or None, steer_delay=STEER_DELAY, world=WORLD, lam=lam, noise=noise, N=N, mode=MODE, off=OFF, rew=REW or None,
                fail_track_m=None if res["finished"] else (float(log["idx"][-1]) if log["idx"] else None),
                ms_per_step=1000.0 * res["wall_s"] / max(len(log["vx"]), 1),
                vx_max=float(max(log["vx"])) if log["vx"] else None, max_time=maxt,

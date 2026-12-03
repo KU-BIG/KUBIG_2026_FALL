@@ -41,7 +41,7 @@ flowchart LR
 
   subgraph EXP["시뮬레이터·MPPI 실험"]
     VAL["validate_sim.py closed_free p2<br/>recorded_track: 출발 이음매 수정 (팀)<br/>시뮬레이터 경사 = 그 랩의 Vu/속력 (11/27 결정)"]
-    RUNB["run_b_p2.py (A·B 방식, 계획 N)<br/>B_OFF · B_REW (① vlim · ② term · ①+② vlim_term) · B_TRACK (새 트랙)<br/>tune3/main3: 설정당 8바퀴 튜닝 (후보 난수 100·101) · fixed: 정한 설정으로 주행"]
+    RUNB["run_b_p2.py (A·B 방식, 계획 N)<br/>B_OFF · B_REW (① vlim · ② term · ①+② vlim_term) · B_TRACK (새 트랙) · B_STEER_DELAY · B_WORLD (p2|p1)<br/>tune3/main3: 설정당 8바퀴 튜닝 (후보 난수 100·101) · fixed: 정한 설정으로 주행"]
     DIAG["diag_mppi_weights.py<br/>MPPI.stats 가중 폭 진단 (기본 꺼짐)"]
   end
   VALJ[("results/sim/validation.json")]
@@ -105,5 +105,5 @@ flowchart LR
 | 3 | MPPI B 벌점선(경계 안 0.9 m)과 실제 이탈(경계 밖 0.9 m)이 다름 (팀원 우려). 두 값이 따로 바뀌며 생김 (`d15ba43` 벌점선, `c4491a2` 이탈 2.0→0.9 m) | **결정 12/01: 실제 이탈선 (`B_OFF=fail`).** 근거 `docs/exp_1127_mppi_b_offmargin.md` |
 | 4 | 조향 지연 0 (P2 원본, exp_1125_p2_validation.md 4절) | B 방식에서 0.04 s 민감도 확인 제안 (팀 문서) |
 | 5 | N1·N2 는 P2 와 같은 물리 식 기반 → P2 세계에서 구조적으로 유리할 수 있음 | 결과 해석 시 조건으로 표기 |
-| 6 | B 방식 조건 | **결정 12/02: 계획 2초 + ① + 실제 이탈선, λ 1.0·잡음 ×2.0.** ① + ② 는 새 트랙에서 152/162 완주 (① 만 81/162), 확정 조건으로 바꿀지 결정 대기 (`docs/exp_1202_reward12_tracks.md`) |
+| 6 | B 방식 조건 | **결정 12/03: 계획 2초 + ① + ② (`B_REW=vlim_term`) + 실제 이탈선, λ 1.0·잡음 ×2.0.** 평가 트랙 = 학습에 안 쓴 트랙 5개 (12/03 결정) |
 | 7 | MPPI 가 엔진 힘을 약 55% 만 씀 (모든 모델) | 원인: 후보 비중이 거의 균등 (λ 1.0 × 비용 중앙값, 실효 후보 약 930/1024) 해 좋은 후보가 묻힘. 경계 후보 추가는 효과 없음 (코드 12/03 삭제). 비중을 날카롭게 하면 실패하는 이유는 조사하지 않기로 함 (12/03 사용자 결정) |
