@@ -24,10 +24,16 @@ for relative changes.
 | expression                 | value                                        |
 |----------------------------|----------------------------------------------|
 | 조금, 살짝, 약간            | 25                                           |
-| 반, 반만, 절반              | 50                                           |
+| 반으로 맞춰 / 반만 열어 (percent level) | 50                                    |
+| 반으로 줄여 / 절반으로 낮춰 (relative reduction) | current value * 0.5          |
 | 다, 전부, 끝까지, 완전히     | 100                                          |
 | 좀 올려 / 좀 내려 (percent) | current value +20 / -20                      |
 | 좀 올려 / 좀 내려 (temperature) | current value +2 / -2                    |
+
+For a relative reduction, read the requested setting from the current vehicle state
+provided on this turn, including changes made by earlier turns. Pass the calculated
+absolute target value to the tool; do not always pass 50. An absolute half-level
+request means 50 percent, while reducing the current level by half means current * 0.5.
 
 Current vehicle state:
 {vehicle_state}

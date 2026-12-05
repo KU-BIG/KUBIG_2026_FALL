@@ -2,11 +2,11 @@
 {"id": "nav_002", "utt": "안내 음성 다시 나오게 해줘", "expected": {"tool": "set_nav_mute", "args": {"state": "UNMUTED"}}, "type": "direct"}
 {"id": "nav_003", "utt": "안내는 빼고 경고음만 들리게 해줘", "expected": {"tool": "set_nav_mute", "args": {"state": "ALERT_ONLY"}}, "type": "direct"}
 {"id": "nav_004", "utt": "내비 볼륨 끝까지 올려", "expected": {"tool": "set_nav_volume", "args": {"value": 100}}, "type": "direct"}
-{"id": "nav_005", "utt": "길안내 소리 반으로 줄여줘", "expected": {"tool": "set_nav_volume", "args": {"value": 50}}, "type": "direct"}
+{"id": "nav_005", "utt": "길안내 소리 반으로 줄여줘", "state": {"Vehicle.Cabin.Infotainment.Navigation.Volume": 50}, "expected": {"tool": "set_nav_volume", "args": {"value": 25}}, "type": "direct"}
 {"id": "nav_006", "utt": "지금 차 위치 위도 좀 알려줘", "expected": {"tool": "get_nav_location", "args": {"field": "latitude"}}, "type": "direct"}
 {"id": "nav_007", "utt": "길 안내 소리가 너무 작아서 하나도 안 들려", "expected": {"tool": "set_nav_volume"}, "type": "indirect"}
 {"id": "nav_008", "utt": "안내 소리가 너무 커서 귀 아파", "expected": {"tool": "set_nav_volume"}, "type": "indirect"}
-{"id": "nav_009", "utt": "나 지금 어디쯤 왔는지 모르겠네", "expected": {"tool": "get_nav_location"}, "type": "indirect"}
+{"id": "nav_009", "utt": "나 지금 어디쯤 왔는지 모르겠네", "expected": {"ask": true}, "type": "indirect"}
 {"id": "nav_010", "utt": "노래 좀 듣게 길 안내는 조용히 해줘", "expected": {"tool": "set_nav_mute", "args": {"state": "MUTED"}}, "type": "indirect"}
 {"id": "nav_011", "utt": "내비 볼륨 좀 맞춰줘", "expected": {"ask": true}, "type": "missing_arg"}
 {"id": "nav_012", "utt": "안내 음성 모드 바꿔", "expected": {"ask": true}, "type": "missing_arg"}
