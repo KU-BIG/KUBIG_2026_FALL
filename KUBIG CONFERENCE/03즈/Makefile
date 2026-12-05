@@ -13,7 +13,7 @@ server:
 	uv run python tools/server.py
 
 eval:
-	uv run python eval/run_eval.py --dataset eval/data/sample.jsonl
+	uv run python eval/run_eval.py --dataset eval/examples/sample.jsonl
 
 validate-eval:
 	uv run python eval/validate_dataset.py eval/data/*.jsonl

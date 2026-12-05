@@ -1,7 +1,7 @@
 """평가셋을 에이전트에 넣고 선택·실행된 도구, 인자, 소요시간을 기록한다.
 
     uv run python eval/run_eval.py --dataset eval/data/*.jsonl --model openai:gpt-4o-mini
-    uv run python eval/run_eval.py --dataset eval/data/sample.jsonl          # 모델은 .env 에서
+    uv run python eval/run_eval.py --dataset eval/examples/sample.jsonl   # 연습용, 모델은 .env
 
 --model 은 provider:model (openai | google | ollama). 생략하면 .env 의 LLM_PROVIDER, LLM_MODEL.
 
@@ -78,6 +78,8 @@ async def agent_graph(llm):
 async def run_case(graph, case: dict, thread_id: str | None = None, on_event=None) -> dict:
     """한 건을 돌려 기록 한 줄을 만든다. 예외가 나도 기록으로 남긴다.
 
+    건의 state 가 잘못됐을 때(초기 상태에 없는 키)도 그 건만 error 로 기록하고 멈추지 않는다.
+
     case 는 평가셋 한 줄(dict). graph 는 agent_graph() 로 얻는다.
     on_event 를 주면 노드가 끝날 때마다 {"turn": 턴 번호(0부터), "node": 노드 이름,
     "update": 그 노드가 바꾼 상태} 를 넘긴다 (동기·비동기 함수 모두 가능). 최종 기록은
@@ -88,12 +90,25 @@ async def run_case(graph, case: dict, thread_id: str | None = None, on_event=Non
       state_before   마지막 턴 직전 (한 턴짜리면 state_initial 과 같다)
       state_after    마지막 턴이 끝난 뒤
     """
-    server_state.reset()
-    for key, value in case.get("state", {}).items():
-        server_state.set(key, value)
     turns = case.get("turns") or [case["utt"]]
     record = {"file": case.get("file", ""), "id": case["id"], "type": case["type"]}
     record |= {"expected": case["expected"], "turns": turns}
+    server_state.reset()
+    try:
+        for key, value in (case.get("state") or {}).items():
+            server_state.set(key, value)
+    except KeyError as error:
+        # state 에 없는 키가 있으면 이 건만 실패로 남기고 다음 건으로 간다. 모델은 부르지 않는다
+        server_state.reset()
+        start = server_state.snapshot()
+        return record | {
+            "error": f"invalid state key: {error.args[0]}",
+            "state_initial": start,
+            "state_before": start,
+            "state_after": start,
+            "latencies": [],
+            "actual": _actual(None),
+        }
     record["state_initial"] = before = server_state.snapshot()
     thread_id = thread_id or f"{case['id']}:{uuid.uuid4().hex[:8]}"
     config = {"configurable": {"thread_id": thread_id}}

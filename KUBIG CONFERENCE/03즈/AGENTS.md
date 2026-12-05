@@ -27,7 +27,8 @@ AI 코딩 도구(Cursor, Claude Code, Codex, Copilot 등)가 이 레포에서 �
 | `sim/state.py` | 차량 상태 dict, get/set, precondition 검사 | 도구 정의 |
 | `agent/graph.py` | LangGraph 노드·엣지 | 프롬프트 문자열 |
 | `agent/prompts.py` | 시스템 프롬프트, few-shot | |
-| `eval/data/*.jsonl` | 평가셋 | 원본 데이터 |
+| `eval/data/*.jsonl` | 평가셋. id는 파일 사이에서도 유일 | 원본 데이터, 연습용 문항 |
+| `eval/examples/` | 형식 연습용 문항 (`make eval`). 평가와 검증에 들어가지 않는다 | 평가 문항 |
 | `eval/run_eval.py`, `eval/score.py` | 실행기, 채점기 | |
 | `eval/review/` | 대시보드에서 남긴 검수 기록·평가셋 초안 (사람별 jsonl). 커밋 대상 | 평가셋 본문 |
 | `dashboard/` | 검수용 로컬 대시보드 (`make dashboard`). 실행·채점은 `eval/`의 함수를 그대로 호출 | 실행·채점 로직 |
@@ -45,7 +46,7 @@ make schema             # 온톨로지 → 생성물
 make test               # pytest
 make lint               # ruff check + format --check
 make server             # MCP 서버 stdio 실행
-make eval               # 평가 실행 (eval/run_eval.py)
+make eval               # 연습용 5건 실행 (eval/examples/sample.jsonl)
 make validate-eval      # 평가셋과 온톨로지 대조
 make dashboard          # 검수용 대시보드 (http://localhost:8000)
 ```
