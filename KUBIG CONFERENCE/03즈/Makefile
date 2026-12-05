@@ -16,7 +16,7 @@ eval:
 	uv run python eval/run_eval.py --dataset eval/examples/sample.jsonl
 
 validate-eval:
-	uv run python eval/validate_dataset.py eval/data/*.jsonl
+	uv run python eval/validate_dataset.py eval/data/*.jsonl eval/examples/*.jsonl
 
 dashboard:
 	uv run --extra dashboard uvicorn dashboard.server:app --port 8000

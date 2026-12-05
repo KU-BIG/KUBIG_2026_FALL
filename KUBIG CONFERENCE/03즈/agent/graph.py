@@ -31,6 +31,8 @@ ontology/generated/tools.json 에서 읽고, 도구 이름을 코드에 쓰지 �
                  한 번에 쌓는다
   vehicle_state  현재 차량 상태 스냅샷. 매 턴 호출부가 새로 넣는다. 과거 값을 재사용하지 않는다
   tool_call      모델이 고른 도구 {name, args, id}. 없으면 None
+  tool_calls     이번 턴에 모델이 낸 도구 호출 전부 [{name, args}]. 기록용이다.
+                 2개 이상이어도 실행에는 첫 번째(tool_call)만 쓴다
   tool_result    검증 실패 또는 실행 결과 {status, code, state_after}
   ask            되묻는 문장. 없으면 None
   final_answer   사용자에게 보여줄 한 문장
@@ -78,6 +80,7 @@ class AgentState(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], add_messages]
     vehicle_state: dict[str, Any]
     tool_call: dict[str, Any] | None
+    tool_calls: list[dict[str, Any]]
     tool_result: dict[str, Any] | None
     ask: str | None
     final_answer: str
@@ -219,8 +222,9 @@ def build_graph(
         vehicle_state = json.dumps(state.get("vehicle_state", {}), ensure_ascii=False, indent=1)
         system = SystemMessage(SYSTEM.format(vehicle_state=vehicle_state))
         reply = await model.ainvoke([system, *_recent(state["messages"])])
-        update: dict = {"tool_result": None, "ask": None, "final_answer": ""}
         calls = getattr(reply, "tool_calls", None) or []
+        emitted = [{"name": c["name"], "args": dict(c.get("args") or {})} for c in calls]
+        update: dict = {"tool_result": None, "ask": None, "final_answer": "", "tool_calls": emitted}
         if not calls:
             text = (reply.content if isinstance(reply.content, str) else "").strip()
             asked = _is_question(text)  # 도구 없이 질문으로 답했으면 모델이 직접 되물은 것

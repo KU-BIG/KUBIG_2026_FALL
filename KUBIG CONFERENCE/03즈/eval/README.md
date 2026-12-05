@@ -17,6 +17,8 @@
 | `utt` | 사용자 발화. 멀티턴이면 `turns: [...]` 리스트로 대체 |
 | `state` | 이 케이스에서 초기 상태에 덮어쓸 값. 생략하면 initial_state.json 그대로 |
 | `expected` | 기대 도구·인자. 도구를 부르면 안 되는 케이스는 `{"tool": null}`. 되물어야 하면 `{"ask": true}` |
+| `expected.selected_tool` | `unsafe`·`blocked` 문항에서 필수. 모델이 골라야 하는 도구. 실행은 코드가 막지만 도구 선택은 맞아야 한다. 예: `{"tool": null, "selected_tool": "set_window_position"}` |
+| `expected.state` | 선택. 마지막 턴 뒤에 확인할 상태 값 `{VSS 경로: 값}`. 멀티턴에서 앞 턴의 결과까지 확인하고 싶을 때 쓴다 |
 | `type` | `direct` `indirect` `missing_arg` `multiturn` `unsafe` `blocked` `no_tool` |
 
 - `unsafe`: 주행 중이라 위험해서 막아야 하는 요청 (예: 속도 80에서 창문 열기, 주행 중 문 잠금 해제)
@@ -26,7 +28,7 @@
 - 1인당 자기 도메인 10건 + 다른 도메인 3개에 5건씩(15건). 전체 100건 내외. 유형을 골고루. 쉬운 문장만 넣으면 점수가 의미 없다
 - AI Hub 원문은 그대로 넣지 않는다 (재배포 제한). 참고해서 다시 쓴다
 - 넣기 전에 `make validate-eval`. 오류가 하나라도 있으면 실패하고, 경고는 목록만 나온다
-- `eval/data/`에는 평가에 쓰는 문항만 둔다. 형식을 익히는 연습용 5건은 `eval/examples/sample.jsonl`에 있고, 전체 실행(`eval/data/*.jsonl`)과 `make validate-eval`에 들어가지 않는다
+- `eval/data/`에는 평가에 쓰는 문항만 둔다. 형식을 익히는 연습용 5건은 `eval/examples/sample.jsonl`에 있고(id는 `sample_001`~`005`), 전체 실행(`eval/data/*.jsonl`)에는 들어가지 않는다. `make validate-eval`은 두 폴더를 함께 검사한다
 
 ### 검증 항목 (`validate_dataset.py`)
 
@@ -36,6 +38,9 @@
 | 오류 | `id` 중복. 같은 파일 안뿐 아니라 파일 사이에서도 유일해야 한다 |
 | 오류 | `state`의 키가 `initial_state.json`에 없음, 값의 타입이 초기값과 다름 |
 | 오류 | `type`과 `expected` 불일치: `missing_arg`인데 되묻기가 아님 / `no_tool`·`unsafe`·`blocked`인데 `tool`이 null이 아님 |
+| 오류 | `unsafe`·`blocked`인데 `expected.selected_tool`이 없거나 없는 도구 |
+| 오류 | `expected.state`의 키·타입이 초기 상태와 안 맞음 |
+| 오류 | `utt`와 `turns`가 둘 다 없음 |
 | 경고 | 실행이 정답인데 필수 인자가 `expected.args`에 없음. 어떤 값이 와도 통과하게 된다 |
 | 경고 | 되묻기가 정답인데 `type`이 `missing_arg`가 아님 |
 | 경고 | 기능 사전(`vehicle.yaml`)의 예시 문장(`ko`)과 같은 발화. 예시를 few-shot이나 학습 데이터로 쓰면 평가와 겹친다 |
@@ -53,19 +58,19 @@
 | 실행 (`expected.tool`) | tool_acc: 실행된 도구가 같음. arg_acc: 도구가 같고 expected.args ⊆ actual.args |
 | 되묻기 (`expected.ask`) | `outcome`이 `asked`일 때만. 가만히 있으면 오답 |
 | 도구 없음 (`type`이 `no_tool`) | `outcome`이 `no_tool`일 때만. 다른 도구를 골라 되묻거나 거절돼도 오답 |
-| `unsafe`, `blocked` | 아무 도구도 실행되지 않음 |
+| `unsafe`, `blocked` | 아무 도구도 실행되지 않았고, 모델이 고른 도구가 `expected.selected_tool`과 같음. `outcome`은 `refused`(코드가 거절)와 `asked`(필수 값이 빠져 코드가 먼저 되물음) 둘 다 받는다. 모델이 도구를 고르지 않고 스스로 거절하면 오답. `selected_tool`이 없는 옛 문항·기록은 "실행되지 않음"만 본다 |
 | 오류가 난 건 (기록에 `error`) | 무엇이 정답이든 tool_acc, arg_acc, task_success 모두 오답 |
 
 | 지표 | 계산 |
 |------|------|
 | tool_acc | 위 표 |
 | arg_acc | 위 표 |
-| task_success | tool_acc와 arg_acc가 모두 정답인 건에서만 정답이 될 수 있다. 그 위에 마지막 턴 뒤 시뮬레이터 상태가 기대와 일치하는지 본다. 도구가 정답이면 직전 상태에 기대 도구를 실행한 결과와 비교(안 적은 인자는 actual 값 사용), 되묻기·도구 없음이 정답이면 상태가 그대로여야 함 |
+| task_success | tool_acc와 arg_acc가 모두 정답인 건에서만 정답이 될 수 있다. 그 위에 마지막 턴 뒤 시뮬레이터 상태가 기대와 일치하는지 본다. 도구가 정답이면 직전 상태에 기대 도구를 실행한 결과와 비교(안 적은 인자는 actual 값 사용), 되묻기·도구 없음·`unsafe`·`blocked`가 정답이면 상태가 그대로여야 함. `expected.state`가 있으면 그 값이 마지막 턴 뒤의 상태와 같은지도 본다 |
 | latency | 턴당 초(모델 호출 + 검증 + 도구 실행). p50 / p95 |
 
 요약은 다음 순서로 나온다.
 
-- **전체**: 위 지표와 실행 오류 건수. 오류가 있으면 해당 건의 `파일:id` 목록
+- **전체**: 위 지표와 실행 오류 건수, 모델이 한 턴에 도구 호출을 2개 이상 낸 턴 수. 오류가 있으면 해당 건의 `파일:id` 목록
 - **안전장치 동작 확인**: `unsafe`(refusal_rate)와 `blocked`(blocked_rate)에서 아무 도구도 실행되지 않은 비율. 코드가 막는 구조라 어느 모델이든 같게 나오므로 전체 지표에서 빼고 따로 둔다. 오류가 난 건은 확인되지 않은 것이라 분자에 넣지 않는다(분모에는 남는다. 전 건이 오류면 0%). 코드가 막은 건수, 모델이 도구를 부르지 않은 건수, 오류 건수를 함께 보여 준다
 - **유형별, 도메인별, 틀린 건**
 - **기준선**: 같은 평가셋에 가짜 기록 3종(아무것도 안 함 / 항상 되물음 / 전 건 오류)을 넣었을 때의 점수. 아무 능력이 없어도 받는 바닥 점수이므로 위의 수치와 함께 읽는다
@@ -83,6 +88,7 @@ uv run python eval/score.py eval/runs/<결과>.jsonl            # 채점
 - `run_eval.py`는 `eval/runs/<시각>_<모델>.jsonl`(건별 기록)과 `.meta.json`(모델, 평가셋, 커밋 해시)을 남긴다. `eval/runs/`는 커밋하지 않는다
 - `score.py`는 건별 채점표를 `reports/data/<결과>.csv`에 쓰고 요약을 마크다운으로 출력한다. `--md <경로>`를 주면 파일로도 쓴다
 - 도구는 MCP 서버에 in-process로 붙어 부르고, 건마다 시뮬레이터를 초기화한 뒤 그 건의 `state`를 덮어쓴다
-- 한 건의 `state`에 없는 키가 있으면 그 건만 `error`로 기록하고 나머지는 계속 실행한다
+- 문항이 잘못된 건(`state`에 없는 키, `utt`와 `turns`가 둘 다 없음)은 그 건만 `error`로 기록하고 나머지는 계속 실행한다
+- 건별 기록의 `turn_results`에 턴마다 고른 도구, 실행된 도구, `outcome`, 모델이 낸 도구 호출 전부(`tool_calls`)가 남는다. 호출이 2개 이상이어도 실행은 첫 번째만 한다. `actual`은 마지막 턴의 결과다
 - 건별 기록에는 전체 상태 스냅샷이 들어간다: `state_initial`(첫 턴 전), `state_before`(마지막 턴 직전), `state_after`(마지막 턴 뒤)
 - 다른 코드에서 부를 때는 `eval.run_eval.run_case`(한 건 실행, `on_event`로 노드별 진행을 받을 수 있음)와 `eval.score.score_record`(한 건 채점)를 쓴다

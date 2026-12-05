@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from langchain_core.messages import AIMessage, HumanMessage
 
 from agent.graph import load_tool_specs
-from dashboard.server import create_app, to_jsonable
+from dashboard.server import _draft_case, create_app, to_jsonable
 from tests.test_graph import RANGE_TOOL, SPEED, ScriptedChatModel, required_rule, tool_call
 
 SPECS = load_tool_specs()
@@ -193,3 +193,17 @@ def test_model_can_be_switched_and_failure_is_reported(tmp_path):
 )
 def test_to_jsonable(value, expected):
     assert to_jsonable(value) == expected
+
+
+@pytest.mark.parametrize(
+    ("code", "kind"), [("unsafe_while_driving", "unsafe"), ("engine_off", "blocked")]
+)
+def test_draft_of_a_refused_case_names_the_tool_to_select(code: str, kind: str):
+    actual = {"outcome": "refused", "code": code, "selected_tool": RANGE_TOOL, "tool": None}
+    run = {"record": {"turns": ["끝까지"], "actual": actual}, "case": {"state": {SPEED: 80}}}
+
+    draft = _draft_case(run, SPECS)
+
+    assert draft["type"] == kind
+    assert draft["expected"] == {"tool": None, "selected_tool": RANGE_TOOL}
+    assert draft["state"] == {SPEED: 80}

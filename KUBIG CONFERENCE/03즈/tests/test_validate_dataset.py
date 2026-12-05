@@ -20,6 +20,7 @@ from eval.validate_dataset import (
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = sorted((ROOT / "eval" / "data").glob("*.jsonl"))
+EXAMPLES_FILES = sorted((ROOT / "eval" / "examples").glob("*.jsonl"))
 TOOLS, INITIAL, EXAMPLES = load_tools(), load_initial_state(), load_examples()
 SPEED = "Vehicle.Speed"
 POWER = "Vehicle.LowVoltageSystemState"
@@ -45,10 +46,12 @@ def write(path: Path, *cases: dict) -> str:
 
 
 def test_current_dataset_has_no_errors():
-    errors, _ = validate([str(path) for path in DATA])
+    """make validate-eval 과 같은 범위: 평가셋 + 연습용 파일."""
+    paths = [str(path) for path in DATA + EXAMPLES_FILES]
+    errors, _ = validate(paths)
 
     assert errors == []
-    assert main([str(path) for path in DATA]) == 0
+    assert main(paths) == 0
 
 
 def test_sample_file_is_not_part_of_the_dataset():
@@ -57,7 +60,9 @@ def test_sample_file_is_not_part_of_the_dataset():
     cases = load_cases([str(path) for path in DATA])
     ids = [case["id"] for case in cases]
     assert len(ids) == len(set(ids))  # 파일 사이에서도 id 가 겹치지 않는다
-    assert "none_001" not in ids  # 연습용 파일에만 있던 문항
+    assert not any(case_id.startswith("sample_") for case_id in ids)
+    samples = load_cases([str(path) for path in EXAMPLES_FILES])
+    assert [case["id"] for case in samples] == [f"sample_{n:03d}" for n in range(1, 6)]
 
 
 def test_duplicate_id_across_files_is_an_error(tmp_path):
@@ -115,7 +120,12 @@ def test_type_and_expected_mismatch_is_an_error(kind: str, expected: dict):
 
 @pytest.mark.parametrize(
     ("kind", "expected"),
-    [("missing_arg", {"ask": True}), ("no_tool", {"tool": None}), ("unsafe", {"tool": None})],
+    [
+        ("missing_arg", {"ask": True}),
+        ("no_tool", {"tool": None}),
+        ("unsafe", {"tool": None, "selected_tool": RANGE_TOOL}),
+        ("blocked", {"tool": None, "selected_tool": RANGE_TOOL}),
+    ],
 )
 def test_matching_type_and_expected_passes(kind: str, expected: dict):
     assert check({"type": kind, "expected": expected}) == ([], [])
@@ -163,3 +173,35 @@ def test_warnings_do_not_fail(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "warnings (1, not failing):" in out
     assert out.strip().endswith("ok")
+
+
+@pytest.mark.parametrize("kind", ["unsafe", "blocked"])
+def test_unsafe_and_blocked_need_selected_tool(kind: str):
+    missing, _ = check({"type": kind, "expected": {"tool": None}})
+    unknown, _ = check({"type": kind, "expected": {"tool": None, "selected_tool": "no_such_tool"}})
+
+    assert missing == [f"type is {kind} but expected.selected_tool is missing"]
+    assert unknown == ["unknown selected_tool 'no_such_tool'"]
+
+
+def test_no_tool_does_not_need_selected_tool():
+    assert check({"type": "no_tool", "expected": {"tool": None}}) == ([], [])
+
+
+@pytest.mark.parametrize("case", [{"utt": ""}, {"utt": None}, {"turns": []}])
+def test_case_without_utterance_is_an_error(case: dict):
+    errors, _ = check_case(
+        {"id": "x_1", "type": "direct", "expected": RUN} | case, TOOLS, INITIAL, EXAMPLES
+    )
+
+    assert errors == ["no utterance: neither utt nor turns"]
+
+
+def test_expected_state_is_validated_like_state():
+    good = {"type": "multiturn", "turns": ["가", "나"], "expected": RUN | {"state": {SPEED: 0}}}
+    bad_key = good | {"expected": RUN | {"state": {"Vehicle.Nope": 1}}}
+    bad_type = good | {"expected": RUN | {"state": {SPEED: "빠름"}}}
+
+    assert check(good) == ([], [])
+    assert "expected.state key 'Vehicle.Nope' is not in initial_state.json" in check(bad_key)[0]
+    assert any("expected.state" in error for error in check(bad_type)[0])

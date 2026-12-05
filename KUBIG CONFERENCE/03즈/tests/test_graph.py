@@ -353,6 +353,21 @@ def test_only_first_tool_call_is_used():
 
     assert result["trace"]["executed_tool"] == RANGE_TOOL
     assert [name for name, _ in harness.calls] == [RANGE_TOOL]
+    # 실행은 첫 번째만 하지만 모델이 낸 호출은 전부 기록에 남는다
+    assert result["tool_calls"] == [
+        {"name": RANGE_TOOL, "args": {arg: rule["maximum"]}},
+        {"name": POWER_TOOL, "args": {power_arg: True}},
+    ]
+
+
+def test_tool_calls_are_recorded_every_turn():
+    arg, rule = required_rule(RANGE_TOOL)
+    harness = Harness([tool_call(RANGE_TOOL, {arg: rule["maximum"]}), AIMessage("네.")])
+
+    assert harness.say("끝까지")["tool_calls"] == [
+        {"name": RANGE_TOOL, "args": {arg: rule["maximum"]}}
+    ]
+    assert harness.say("고마워")["tool_calls"] == []  # 앞 턴의 기록이 남지 않는다
 
 
 @pytest.mark.parametrize("wrap", ["dict", "json", "tool_message", "blocks"])

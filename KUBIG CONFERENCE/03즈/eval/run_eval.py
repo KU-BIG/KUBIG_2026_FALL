@@ -78,41 +78,49 @@ async def agent_graph(llm):
 async def run_case(graph, case: dict, thread_id: str | None = None, on_event=None) -> dict:
     """한 건을 돌려 기록 한 줄을 만든다. 예외가 나도 기록으로 남긴다.
 
-    건의 state 가 잘못됐을 때(초기 상태에 없는 키)도 그 건만 error 로 기록하고 멈추지 않는다.
+    문항이 잘못됐을 때(state 에 초기 상태에 없는 키, utt 와 turns 가 둘 다 없음)도
+    그 건만 error 로 기록하고 멈추지 않는다.
 
     case 는 평가셋 한 줄(dict). graph 는 agent_graph() 로 얻는다.
     on_event 를 주면 노드가 끝날 때마다 {"turn": 턴 번호(0부터), "node": 노드 이름,
     "update": 그 노드가 바꾼 상태} 를 넘긴다 (동기·비동기 함수 모두 가능). 최종 기록은
     on_event 유무와 관계없이 같다.
 
+    기록의 turn_results 는 턴별 [{turn, utterance, selected_tool, selected_args, executed_tool,
+    outcome, code, tool_calls, final_answer}]. actual 은 마지막 턴의 결과다.
+
     기록의 상태 스냅샷 (전체 상태 dict)
       state_initial  건의 state 를 덮어쓴 직후, 첫 턴 전
       state_before   마지막 턴 직전 (한 턴짜리면 state_initial 과 같다)
       state_after    마지막 턴이 끝난 뒤
     """
-    turns = case.get("turns") or [case["utt"]]
+    turns = case.get("turns") or ([case["utt"]] if case.get("utt") else [])
     record = {"file": case.get("file", ""), "id": case["id"], "type": case["type"]}
     record |= {"expected": case["expected"], "turns": turns}
     server_state.reset()
+    problem = None if turns else "no utterance: neither utt nor turns"
     try:
         for key, value in (case.get("state") or {}).items():
             server_state.set(key, value)
     except KeyError as error:
-        # state 에 없는 키가 있으면 이 건만 실패로 남기고 다음 건으로 간다. 모델은 부르지 않는다
+        problem = f"invalid state key: {error.args[0]}"
+    if problem:
+        # 문항 자체가 잘못된 건은 이 건만 실패로 남기고 다음 건으로 간다. 모델은 부르지 않는다
         server_state.reset()
         start = server_state.snapshot()
         return record | {
-            "error": f"invalid state key: {error.args[0]}",
+            "error": problem,
             "state_initial": start,
             "state_before": start,
             "state_after": start,
             "latencies": [],
+            "turn_results": [],
             "actual": _actual(None),
         }
     record["state_initial"] = before = server_state.snapshot()
     thread_id = thread_id or f"{case['id']}:{uuid.uuid4().hex[:8]}"
     config = {"configurable": {"thread_id": thread_id}}
-    latencies, result = [], None
+    latencies, turn_results, result = [], [], None
     try:
         for turn, utterance in enumerate(turns):
             before = server_state.snapshot()
@@ -120,6 +128,7 @@ async def run_case(graph, case: dict, thread_id: str | None = None, on_event=Non
             started = time.perf_counter()
             result = await _run_turn(graph, payload, config, turn, on_event)
             latencies.append(round(time.perf_counter() - started, 3))
+            turn_results.append(_turn_result(turn, utterance, result))
     except Exception as error:  # noqa: BLE001  API 오류 등. 그 건만 실패로 남긴다
         record["error"] = f"{type(error).__name__}: {error}"
         result = None
@@ -127,7 +136,26 @@ async def run_case(graph, case: dict, thread_id: str | None = None, on_event=Non
         "latencies": latencies,
         "state_before": before,
         "state_after": server_state.snapshot(),
+        "turn_results": turn_results,
         "actual": _actual(result),
+    }
+
+
+def _turn_result(turn: int, utterance: str, result: dict) -> dict:
+    """한 턴의 기록. 중간 턴에서 무엇을 골랐고 무엇이 실행됐는지 남긴다."""
+    trace = result["trace"]
+    call = result.get("tool_call") or {}
+    return {
+        "turn": turn,
+        "utterance": utterance,
+        "selected_tool": trace["selected_tool"],
+        "selected_args": call.get("args"),
+        "executed_tool": trace["executed_tool"],
+        "outcome": trace["outcome"],
+        "code": trace["code"],
+        # 모델이 한 턴에 낸 도구 호출 전부. 2개 이상이어도 실행된 것은 첫 번째뿐이다
+        "tool_calls": result.get("tool_calls") or [],
+        "final_answer": result.get("final_answer", ""),
     }
 
 

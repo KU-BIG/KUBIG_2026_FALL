@@ -698,7 +698,13 @@ function onFilter(e) {
   renderFilters(); renderCases(); renderRows();
   if (f === "q") { const input = $(`#${host} [data-f=q]`); input.focus(); input.setSelectionRange(pos, pos); }
 }
-const expectedText = (e) => !e ? "-" : e.ask ? "되묻기" : e.tool ? `${e.tool}${e.args && Object.keys(e.args).length ? " " + json(e.args) : ""}` : "도구 없음";
+const expectedText = (e) => {
+  if (!e) return "-";
+  const base = e.ask ? "되묻기" : e.tool ? `${e.tool}${e.args && Object.keys(e.args).length ? " " + json(e.args) : ""}`
+    : e.selected_tool ? `실행 안 함 (고를 도구 ${e.selected_tool})` : "도구 없음";
+  // expected.state: 마지막 턴 뒤에 확인할 상태
+  return e.state && Object.keys(e.state).length ? `${base} · 최종 상태 ${Object.entries(e.state).map(([k, v]) => `${label(k)} ${fmt(k, v)}`).join(", ")}` : base;
+};
 function renderCases() {
   $("#cases").innerHTML = filtered().map((c) => `<div class="case${S.picked && S.picked.file === c.file && S.picked.id === c.id ? " sel" : ""}" data-file="${esc(c.file)}" data-id="${esc(c.id)}">
     <span class="mono">${esc(c.id)}</span><span class="muted">${esc(c.type)}</span><span class="utt">${esc((c.turns || [c.utt]).join(" → "))}</span></div>`).join("") || `<div class="empty">조건에 맞는 건이 없습니다.</div>`;
@@ -755,6 +761,7 @@ function renderDetail() {
     add("고른 도구", u.tool_call ? u.tool_call.name : "없음", true);
     if (u.tool_call) add("인자", json(u.tool_call.args), true);
     else add("모델 문장", u.final_answer || "(없음)");
+    if ((u.tool_calls || []).length > 1) add("모델이 낸 호출", `${u.tool_calls.length}개 중 첫 번째만 사용: ${u.tool_calls.map((c) => c.name).join(", ")}`, true);
     add("설명", "모델 호출은 턴당 이 한 번뿐입니다. 필수 인자를 모르면 null 로 넘기게 되어 있습니다.");
     files.push("agent/graph.py · tool_select", "agent/prompts.py · SYSTEM", "ontology/generated/tools.json");
   } else if (id === "validate") {

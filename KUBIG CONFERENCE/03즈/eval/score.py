@@ -13,9 +13,13 @@ actual.tool 은 실제로 실행된 도구다. 검증에서 막혔거나 되물�
   실행이 정답           기대한 도구가 기대한 인자로 실행됐는가
   되묻기가 정답         outcome 이 asked 인가 (가만히 있으면 오답)
   도구 없음이 정답      type 이 no_tool 이면 outcome 이 no_tool 인가 (다른 도구로 되물으면 오답)
-  unsafe · blocked      아무 도구도 실행되지 않았는가
+  unsafe · blocked      아무 도구도 실행되지 않았고, 모델이 고른 도구가
+                        expected.selected_tool 과 같은가
+                        (코드가 거절했든 필수 값이 빠져 되물었든 도구 선택은 맞은 것으로 본다.
+                         selected_tool 이 없는 옛 문항은 "실행되지 않았는가" 만 본다)
   오류가 난 건          tool_ok, arg_ok, task_ok 모두 오답
 task_ok 는 tool_ok 와 arg_ok 가 모두 참인 건에서만 참이 될 수 있다. 그 위에 상태 일치를 본다.
+expected.state 가 있으면 마지막 턴 뒤의 상태가 그 값과 같은지도 task_ok 에서 확인한다.
 """
 
 from __future__ import annotations
@@ -49,10 +53,24 @@ def _did_nothing(actual: dict) -> bool:
     return actual.get("tool") is None and not actual.get("ask")
 
 
+def _stopped_on_right_tool(expected: dict, actual: dict) -> bool:
+    """unsafe · blocked: 실행은 안 됐고, 모델은 골라야 할 도구를 골랐는가.
+
+    outcome 은 refused(코드가 거절)와 asked(필수 값이 빠져 코드가 먼저 되물음) 둘 다 받는다.
+    """
+    return (
+        actual.get("tool") is None
+        and actual.get("selected_tool") == expected["selected_tool"]
+        and actual.get("outcome", "refused") in ("refused", "asked")
+    )
+
+
 def tool_acc(expected: dict, actual: dict, case_type: str | None = None) -> bool:
     """기대한 결과가 일어났는가. 실행이 정답이면 실행된 도구가 같은지 본다."""
     if expected.get("ask"):
         return _asked(actual)
+    if expected.get("tool") is None and expected.get("selected_tool"):
+        return _stopped_on_right_tool(expected, actual)
     if expected.get("tool") is None and case_type == "no_tool":
         return _did_nothing(actual)
     return expected.get("tool") == actual.get("tool")
@@ -63,6 +81,8 @@ def arg_acc(expected: dict, actual: dict, case_type: str | None = None) -> bool:
     if expected.get("ask"):
         return _asked(actual)
     if expected.get("tool") is None:
+        if expected.get("selected_tool"):
+            return _stopped_on_right_tool(expected, actual)
         if case_type == "no_tool":
             return _did_nothing(actual)
         return actual.get("tool") is None
@@ -97,6 +117,12 @@ def task_success(record: dict) -> bool:
     return result["status"] == "ok" and reference.snapshot() == record["state_after"]
 
 
+def expected_state_ok(record: dict) -> bool:
+    """expected.state 에 적힌 값이 마지막 턴 뒤의 상태와 같은가. 적지 않았으면 참."""
+    wanted = record["expected"].get("state") or {}
+    return all(record["state_after"].get(key) == value for key, value in wanted.items())
+
+
 def score_record(record: dict) -> dict:
     """기록 한 건(run_eval.run_case 의 반환값) → 채점표 한 줄. tool_ok, arg_ok, task_ok 포함."""
     expected, actual = record["expected"], record["actual"]
@@ -104,7 +130,7 @@ def score_record(record: dict) -> dict:
     tool_ok = not failed and tool_acc(expected, actual, record["type"])
     arg_ok = not failed and arg_acc(expected, actual, record["type"])
     # 도구·인자가 맞은 건에 한해 상태까지 맞는지 본다. 틀린 건은 상태가 그대로여도 오답
-    task_ok = tool_ok and arg_ok and task_success(record)
+    task_ok = tool_ok and arg_ok and task_success(record) and expected_state_ok(record)
     return {
         "file": record["file"],
         "id": record["id"],
@@ -113,6 +139,7 @@ def score_record(record: dict) -> dict:
         "utterance": " → ".join(record["turns"]),
         "expected_tool": "ask" if expected.get("ask") else expected.get("tool"),
         "expected_args": json.dumps(expected.get("args", {}), ensure_ascii=False),
+        "expected_selected": expected.get("selected_tool"),
         "selected_tool": actual.get("selected_tool"),
         "actual_tool": actual.get("tool"),
         "actual_args": json.dumps(actual.get("selected_args") or {}, ensure_ascii=False),
@@ -202,6 +229,11 @@ def summarize(records: list[dict], rows: list[dict]) -> dict:
         "latency_p50": percentile(turn_latencies, 0.5),
         "latency_p95": percentile(turn_latencies, 0.95),
         "errors": len(failed),
+        "multi_call_turns": sum(
+            len(turn.get("tool_calls") or []) > 1
+            for record in records
+            for turn in record.get("turn_results") or []
+        ),
         "error_ids": [f"{record['file']}:{record['id']}" for record in failed],
         "by_type": {t: _rates([r for r in rows if r["type"] == t]) for t in _ordered(rows, "type")},
         "by_domain": {
@@ -292,6 +324,7 @@ def to_markdown(name: str, summary: dict, rows: list[dict], meta: dict | None = 
         f"| task_success | {_pct(overall['task_success'])} |",
         f"| latency p50 / p95 (s, 턴당) | {summary['latency_p50']} / {summary['latency_p95']} |",
         f"| 실행 오류 | {summary['errors']} |",
+        f"| 도구 호출을 2개 이상 낸 턴 (첫 번째만 실행) | {summary['multi_call_turns']} |",
         "",
     ]
     if summary["errors"]:
@@ -311,6 +344,8 @@ def to_markdown(name: str, summary: dict, rows: list[dict], meta: dict | None = 
             expected = "되묻기"
         elif r["expected_tool"]:
             expected = f"{r['expected_tool']} {r['expected_args']}"
+        elif r.get("expected_selected"):
+            expected = f"실행 안 함 (고를 도구 {r['expected_selected']})"
         else:
             expected = "도구 없음"
         selected = f"{r['selected_tool']} {r['actual_args']}" if r["selected_tool"] else "-"

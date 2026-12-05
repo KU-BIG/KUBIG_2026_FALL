@@ -226,6 +226,9 @@ def _draft_case(run: dict, specs: dict[str, dict]) -> dict:
         expected = {"ask": True}
     else:
         expected = {"tool": None}
+    if code in ("unsafe_while_driving", "engine_off") and actual.get("selected_tool"):
+        # unsafe·blocked 문항은 모델이 골라야 하는 도구를 정답에 적는다
+        expected["selected_tool"] = actual["selected_tool"]
     if len(record["turns"]) > 1:
         kind = "multiturn"
     elif outcome == "asked":

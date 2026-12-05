@@ -9,6 +9,9 @@
   - state 의 키가 initial_state.json 에 없음, state 값의 타입이 초기값과 다름
   - type 과 expected 불일치: missing_arg 인데 되묻기가 아님 /
     no_tool·unsafe·blocked 인데 tool 이 null 이 아님
+  - unsafe·blocked 인데 expected.selected_tool(모델이 골라야 하는 도구)이 없거나 없는 도구
+  - expected.state(마지막 턴 뒤에 확인할 상태)의 키·타입이 초기 상태와 안 맞음
+  - utt 와 turns 가 둘 다 없음
 
 경고 (통과. 목록만 출력해 평가셋 담당이 확인한다)
   - 실행이 정답인데 필수 인자가 expected.args 에 없음 (어떤 값이 와도 통과하게 된다)
@@ -31,6 +34,7 @@ INITIAL_STATE = ROOT / "ontology" / "generated" / "initial_state.json"
 ONTOLOGY = ROOT / "ontology" / "vehicle.yaml"
 TYPES = {"direct", "indirect", "missing_arg", "multiturn", "unsafe", "blocked", "no_tool"}
 NO_EXECUTION_TYPES = {"no_tool", "unsafe", "blocked"}  # 정답이 {"tool": null} 이어야 하는 유형
+SELECTED_TOOL_TYPES = {"unsafe", "blocked"}  # 모델이 골라야 하는 도구를 정답에 적는 유형
 JSON_TYPES = {"integer": (int,), "number": (int, float), "string": (str,), "boolean": (bool,)}
 
 
@@ -111,12 +115,23 @@ def check_case(
     if asks and kind in TYPES and kind != "missing_arg":
         warns.append(f"expected is ask but type is {kind}, not missing_arg")
 
+    if not (case.get("turns") or case.get("utt")):
+        errs.append("no utterance: neither utt nor turns")
+    if kind in SELECTED_TOOL_TYPES:
+        selected = exp.get("selected_tool")
+        if not selected:
+            errs.append(f"type is {kind} but expected.selected_tool is missing")
+        elif selected not in tools:
+            errs.append(f"unknown selected_tool {selected!r}")
+
     if initial_state is not None:
-        for key, value in (case.get("state") or {}).items():
-            if key not in initial_state:
-                errs.append(f"state key {key!r} is not in initial_state.json")
-            elif not _same_kind(value, initial_state[key]):
-                errs.append(f"state {key}={value!r} does not match initial {initial_state[key]!r}")
+        for name, values in (("state", case.get("state")), ("expected.state", exp.get("state"))):
+            for key, value in (values or {}).items():
+                if key not in initial_state:
+                    errs.append(f"{name} key {key!r} is not in initial_state.json")
+                elif not _same_kind(value, initial_state[key]):
+                    initial = initial_state[key]
+                    errs.append(f"{name} {key}={value!r} does not match initial {initial!r}")
 
     if examples:
         for utterance in case.get("turns") or [case.get("utt") or ""]:
