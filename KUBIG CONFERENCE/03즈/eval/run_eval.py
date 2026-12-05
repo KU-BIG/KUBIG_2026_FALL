@@ -2,13 +2,15 @@
 
     uv run python eval/run_eval.py --dataset eval/data/*.jsonl --model openai:gpt-4o-mini
     uv run python eval/run_eval.py --dataset eval/examples/sample.jsonl   # 연습용, 모델은 .env
+    uv run python eval/run_eval.py --dataset eval/data/*.jsonl --repeat 3  # 같은 평가셋을 3번
 
 --model 은 provider:model (openai | google | ollama). 생략하면 .env 의 LLM_PROVIDER, LLM_MODEL.
+--repeat N 은 평가셋 전체를 N 번 돈다 (1회차 전체, 2회차 전체, ...). 기본 1.
 
 출력
-  eval/runs/<timestamp>_<model>.jsonl      한 줄에 한 건 (입력 + actual + 상태 + latency)
-  eval/runs/<timestamp>_<model>.meta.json  모델, 평가셋, 커밋 해시 등 리포트에 적을 조건
-jsonl 을 score.py 에 넘긴다.
+  eval/runs/<timestamp>_<model>.jsonl      한 줄에 한 건 (입력 + actual + 상태 + latency + run)
+  eval/runs/<timestamp>_<model>.meta.json  모델, 평가셋, 반복 횟수, 커밋 해시 등 리포트에 적을 조건
+jsonl 을 score.py 에 넘긴다. 줄마다 run(회차, 1부터)이 있어 반복 실행도 한 파일에 담긴다.
 
 도구는 tools/server.py 의 MCP 서버에 in-process 로 붙어서 부른다. 건마다 시뮬레이터를
 초기 상태로 되돌리고 그 건의 state 를 덮어쓴다. 멀티턴은 turns 를 같은 대화에 순서대로 넣고
@@ -190,15 +192,22 @@ def _actual(result: dict | None) -> dict:
     }
 
 
-async def run_cases(llm, cases: list[dict], on_record=None) -> list[dict]:
-    """모든 건을 순서대로 돌린다 (latency 를 재려고 동시에 돌리지 않는다)."""
+async def run_cases(llm, cases: list[dict], on_record=None, repeat: int = 1) -> list[dict]:
+    """모든 건을 순서대로 돌린다 (latency 를 재려고 동시에 돌리지 않는다).
+
+    repeat 가 2 이상이면 평가셋 전체를 그만큼 되풀이한다. 기록마다 run(회차, 1부터)을 붙인다.
+    on_record 에는 전체 실행에서의 순번(0부터)과 기록을 넘긴다.
+    """
     records = []
     async with agent_graph(llm) as graph:
-        for index, case in enumerate(cases):
-            record = await run_case(graph, case, thread_id=f"{index}:{case['id']}")
-            records.append(record)
-            if on_record:
-                on_record(index, record)
+        for run in range(1, repeat + 1):
+            for index, case in enumerate(cases):
+                # 회차마다 대화를 새로 시작한다. 같은 thread_id 를 쓰면 앞 회차의 대화가 이어진다
+                thread_id = f"{run}:{index}:{case['id']}"
+                record = await run_case(graph, case, thread_id=thread_id) | {"run": run}
+                records.append(record)
+                if on_record:
+                    on_record(len(records) - 1, record)
     return records
 
 
@@ -218,8 +227,11 @@ def main() -> int:
     parser.add_argument("--dataset", required=True, nargs="+", help="평가셋 jsonl (여러 개 가능)")
     parser.add_argument("--model", default=None, help="provider:model. 생략하면 .env 에서")
     parser.add_argument("--limit", type=int, default=None, help="앞에서부터 N 건만")
+    parser.add_argument("--repeat", type=int, default=1, help="평가셋 전체를 N 번 실행 (기본 1)")
     parser.add_argument("--out", default=None, help="결과 jsonl 경로 (기본: eval/runs/ 아래)")
     args = parser.parse_args()
+    if args.repeat < 1:
+        parser.error("--repeat 는 1 이상이어야 한다")
 
     load_dotenv(ROOT / ".env")
     model_id = resolve_model_id(args.model)
@@ -231,11 +243,14 @@ def main() -> int:
     out = Path(args.out) if args.out else RUNS_DIR / f"{stem}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
 
+    total = len(cases) * args.repeat
+
     def progress(index: int, record: dict) -> None:
         actual = record["actual"]
         shown = actual["tool"] or actual.get("selected_tool") or "-"
+        lap = f" {record['run']}회차" if args.repeat > 1 else ""
         print(
-            f"[{index + 1}/{len(cases)}] {record['id']:14} {actual['outcome']:9} {shown}",
+            f"[{index + 1}/{total}]{lap} {record['id']:14} {actual['outcome']:9} {shown}",
             flush=True,
         )
 
@@ -246,13 +261,15 @@ def main() -> int:
             file.flush()
             progress(index, record)
 
-        records = asyncio.run(run_cases(llm, cases, on_record=write))
+        records = asyncio.run(run_cases(llm, cases, on_record=write, repeat=args.repeat))
 
     meta = {
         "model": model_id,
         "temperature": 0,
         "datasets": sorted({case["file"] for case in cases}),
-        "cases": len(records),
+        "cases": len(cases),
+        "repeat": args.repeat,
+        "records": len(records),
         "errors": sum("error" in record for record in records),
         "commit": _git_commit(),
         "started_at": started.isoformat(timespec="seconds"),

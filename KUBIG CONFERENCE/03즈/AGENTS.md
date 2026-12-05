@@ -85,6 +85,16 @@ make dashboard          # 검수용 대시보드 (http://localhost:8000)
 
 `unsafe`는 주행 중이라 위험한 요청, `blocked`는 시동 꺼짐처럼 조건이 안 맞아 실행할 수 없는 요청.
 
+`expected`에 더 적는 것:
+
+- `expected.selected_tool`: `unsafe`·`blocked`에서 필수. 실행은 코드가 막지만 모델이 골라야 하는 도구. 없으면 `make validate-eval`이 실패한다
+- `expected.state`: 선택. 마지막 턴 뒤에 확인할 상태 값 `{VSS 경로: 값}`. 키는 `initial_state.json`에 있는 것만
+
+```json
+{"id": "settings_008", "utt": "운전석 창문 내려", "state": {"Vehicle.Speed": 90},
+ "expected": {"tool": null, "selected_tool": "set_window_position"}, "type": "unsafe"}
+```
+
 ## 하지 말 것
 
 - `ontology/generated/` 직접 편집

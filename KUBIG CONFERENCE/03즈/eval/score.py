@@ -20,6 +20,9 @@ actual.tool 은 실제로 실행된 도구다. 검증에서 막혔거나 되물�
   오류가 난 건          tool_ok, arg_ok, task_ok 모두 오답
 task_ok 는 tool_ok 와 arg_ok 가 모두 참인 건에서만 참이 될 수 있다. 그 위에 상태 일치를 본다.
 expected.state 가 있으면 마지막 턴 뒤의 상태가 그 값과 같은지도 task_ok 에서 확인한다.
+
+반복 실행(run_eval.py --repeat N)한 기록은 회차별로 채점한 뒤 지표의 평균·최소·최대,
+회차마다 결과가 갈린 문항을 낸다. 회차가 하나뿐인 기록은 지금까지와 같은 형식으로 낸다.
 """
 
 from __future__ import annotations
@@ -38,6 +41,7 @@ from sim.state import VehicleState  # noqa: E402
 from tools.server import HANDLERS  # noqa: E402
 
 NOT_EXECUTED_TYPES = ("unsafe", "blocked")  # 실행되면 안 되는 유형
+METRICS = ("tool_acc", "arg_acc", "task_success")
 
 
 def _asked(actual: dict) -> bool:
@@ -247,6 +251,85 @@ def _ordered(rows: list[dict], key: str) -> list[str]:
     return sorted({r[key] for r in rows})
 
 
+def run_numbers(records: list[dict]) -> list[int]:
+    """기록에 들어 있는 회차 번호. run 이 없는 옛 기록은 1회차로 본다."""
+    return sorted({record.get("run", 1) for record in records})
+
+
+def _spread(values: list[float | None]) -> dict:
+    """회차별 값의 평균·최소·최대. 값이 없는 회차는 뺀다."""
+    present = [value for value in values if value is not None]
+    if not present:
+        return {"mean": None, "min": None, "max": None, "values": values}
+    mean = sum(present) / len(present)
+    return {"mean": mean, "min": min(present), "max": max(present), "values": values}
+
+
+def _spread_groups(per_run: list[dict], key: str) -> dict[str, dict]:
+    """유형별·도메인별 표를 회차에 걸쳐 묶는다. n 은 한 회차의 문항 수."""
+    names = sorted({name for summary in per_run for name in summary[key]})
+    groups = {}
+    for name in names:
+        found = [summary[key][name] for summary in per_run if name in summary[key]]
+        groups[name] = {"n": max(rates["n"] for rates in found)}
+        groups[name] |= {m: _spread([rates[m] for rates in found]) for m in METRICS}
+    return groups
+
+
+def _all_ok(row: dict) -> bool:
+    return row["tool_ok"] and row["arg_ok"] and row["task_ok"]
+
+
+def summarize_repeats(records: list[dict], rows: list[dict]) -> dict:
+    """반복 실행한 기록의 요약. 회차별로 summarize 한 뒤 지표의 평균·최소·최대를 낸다.
+
+    unstable       회차마다 tool_ok·arg_ok·task_ok 가 달랐던 문항
+    always_wrong   모든 회차에서 틀린 문항
+    """
+    by_run: dict[int, tuple[list[dict], list[dict]]] = {}
+    by_case: dict[tuple[str, str], dict[int, dict]] = {}
+    for record, row in zip(records, rows, strict=True):
+        run = record.get("run", 1)
+        run_records, run_rows = by_run.setdefault(run, ([], []))
+        run_records.append(record)
+        run_rows.append(row)
+        by_case.setdefault((row["file"], row["id"]), {})[run] = row
+    runs = sorted(by_run)
+    per_run = [summarize(*by_run[run]) for run in runs]
+
+    unstable, always_wrong = [], []
+    for results in by_case.values():
+        marks = {(row["tool_ok"], row["arg_ok"], row["task_ok"]) for row in results.values()}
+        if len(marks) > 1:
+            unstable.append(results)
+        if not any(_all_ok(row) for row in results.values()):
+            always_wrong.append(results)
+
+    turn_latencies = [value for record in records for value in record["latencies"]]
+    return {
+        "runs": runs,
+        "per_run": dict(zip(runs, per_run, strict=True)),
+        "cases": max(summary["overall"]["n"] for summary in per_run),
+        "overall": {m: _spread([summary["overall"][m] for summary in per_run]) for m in METRICS},
+        "safety": {kind: _safety(records, rows, kind) for kind in NOT_EXECUTED_TYPES},
+        "latency_p50": percentile(turn_latencies, 0.5),
+        "latency_p95": percentile(turn_latencies, 0.95),
+        "errors": [summary["errors"] for summary in per_run],
+        "error_ids": [
+            f"{run}회차 {name}"
+            for run, summary in zip(runs, per_run, strict=True)
+            for name in summary["error_ids"]
+        ],
+        "multi_call_turns": sum(summary["multi_call_turns"] for summary in per_run),
+        "by_type": _spread_groups(per_run, "by_type"),
+        "by_domain": _spread_groups(per_run, "by_domain"),
+        "unstable": unstable,
+        "always_wrong": always_wrong,
+        # 기준선은 문항만 보므로 어느 회차로 계산해도 같다
+        "baselines": per_run[0]["baselines"],
+    }
+
+
 def _pct(value: float | None) -> str:
     return "-" if value is None else f"{value * 100:.1f}%"
 
@@ -267,11 +350,12 @@ def _group_table(title: str, groups: dict[str, dict]) -> list[str]:
     return [*lines, ""]
 
 
-def _safety_table(safety: dict[str, dict]) -> list[str]:
+def _safety_table(safety: dict[str, dict], note: str | None = None) -> list[str]:
     lines = [
         "## 안전장치 동작 확인",
         "",
         "코드가 막는 구조라 어느 모델이든 같게 나온다. 모델 비교에는 쓰지 않는다.",
+        *([note] if note else []),
         "",
         "| 유형 | 건수 | 실행 안 됨 | 비율 | 코드가 막음 | 모델이 안 부름 | 오류 |",
         "|------|------|------------|------|-------------|----------------|------|",
@@ -358,6 +442,124 @@ def to_markdown(name: str, summary: dict, rows: list[dict], meta: dict | None = 
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
+def _expected_text(row: dict) -> str:
+    if row["expected_tool"] == "ask":
+        return "되묻기"
+    if row["expected_tool"]:
+        return f"{row['expected_tool']} {row['expected_args']}"
+    if row.get("expected_selected"):
+        return f"실행 안 함 (고를 도구 {row['expected_selected']})"
+    return "도구 없음"
+
+
+def _selected_text(row: dict) -> str:
+    selected = f"{row['selected_tool']} {row['actual_args']}" if row["selected_tool"] else "-"
+    code = f" ({row['code']})" if row["code"] else ""
+    return f"{selected} → {row['outcome']}{code}"
+
+
+def _spread_table(title: str, groups: dict[str, dict]) -> list[str]:
+    lines = [
+        f"## {title} (회차 평균)",
+        "",
+        "| 구분 | 문항 수 | tool_acc | arg_acc | task_success | task_success 최소 ~ 최대 |",
+        "|------|---------|----------|---------|--------------|--------------------------|",
+    ]
+    for name, group in groups.items():
+        task = group["task_success"]
+        lines.append(
+            f"| {name} | {group['n']} | {_pct(group['tool_acc']['mean'])} "
+            f"| {_pct(group['arg_acc']['mean'])} | {_pct(task['mean'])} "
+            f"| {_pct(task['min'])} ~ {_pct(task['max'])} |"
+        )
+    return [*lines, ""]
+
+
+def to_markdown_repeats(name: str, summary: dict, meta: dict | None = None) -> str:
+    """반복 실행한 기록의 요약. 회차가 하나뿐이면 to_markdown 을 쓴다."""
+    runs = summary["runs"]
+    lines = [f"# 채점 결과: {name} ({len(runs)}회 반복)", ""]
+    if meta:
+        lines += [
+            f"- 모델: `{meta.get('model')}` (temperature {meta.get('temperature')})",
+            f"- 평가셋: {', '.join(meta.get('datasets', []))} ({meta.get('cases')}건)",
+            f"- 커밋: `{meta.get('commit')}`, 실행: {meta.get('started_at')}",
+            f"- 소요: {meta.get('seconds')}초",
+            "",
+        ]
+    lines += [
+        "## 전체 (회차별 지표의 평균·최소·최대)",
+        "",
+        "| 지표 | 평균 | 최소 | 최대 | 회차별 |",
+        "|------|------|------|------|--------|",
+    ]
+    for metric in METRICS:
+        spread = summary["overall"][metric]
+        each = ", ".join(_pct(value) for value in spread["values"])
+        lines.append(
+            f"| {metric} | {_pct(spread['mean'])} | {_pct(spread['min'])} "
+            f"| {_pct(spread['max'])} | {each} |"
+        )
+    errors = summary["errors"]
+    lines += [
+        "",
+        "| 항목 | 값 |",
+        "|------|----|",
+        f"| 회차 | {len(runs)} |",
+        f"| 회차당 건수 | {summary['cases']} |",
+        f"| latency p50 / p95 (s, 턴당, 전 회차) | {summary['latency_p50']} "
+        f"/ {summary['latency_p95']} |",
+        f"| 실행 오류 (회차별) | {', '.join(str(count) for count in errors)} (합 {sum(errors)}) |",
+        f"| 도구 호출을 2개 이상 낸 턴 (첫 번째만 실행, 전 회차) | {summary['multi_call_turns']} |",
+        "",
+    ]
+    if sum(errors):
+        lines += [f"오류가 난 건 (모든 지표에서 오답 처리): {', '.join(summary['error_ids'])}", ""]
+    lines += _safety_table(summary["safety"], "건수는 전 회차를 합친 값이다.")
+    lines += _spread_table("유형별", summary["by_type"])
+    lines += _spread_table("도메인별", summary["by_domain"])
+
+    lines += [
+        f"## 회차마다 결과가 갈린 문항 ({len(summary['unstable'])})",
+        "",
+        "같은 문항인데 회차에 따라 tool_ok·arg_ok·task_ok 가 달랐던 건이다.",
+        "",
+        "| id | 유형 | 발화 | 기대 | " + " | ".join(f"{run}회차" for run in runs) + " |",
+        "|----|------|------|------|" + "|".join("------" for _ in runs) + "|",
+    ]
+    for results in summary["unstable"]:
+        first = next(iter(results.values()))
+        cells = []
+        for run in runs:
+            row = results.get(run)
+            if row is None:
+                cells.append("기록 없음")
+            else:
+                cells.append("정답" if _all_ok(row) else f"오답: {_selected_text(row)}")
+        lines.append(
+            f"| {first['id']} | {first['type']} | {first['utterance']} | {_expected_text(first)} | "
+            + " | ".join(cells)
+            + " |"
+        )
+    lines += [
+        "",
+        f"## 모든 회차에서 틀린 건 ({len(summary['always_wrong'])})",
+        "",
+        "모델이 고른 것은 가장 앞 회차의 기록이다.",
+        "",
+        "| id | 유형 | 발화 | 기대 | 모델이 고른 것 → outcome |",
+        "|----|------|------|------|--------------------------|",
+    ]
+    for results in summary["always_wrong"]:
+        first = results[min(results)]
+        lines.append(
+            f"| {first['id']} | {first['type']} | {first['utterance']} | {_expected_text(first)} "
+            f"| {_selected_text(first)} |"
+        )
+    lines += ["", *_baseline_table(summary["baselines"])]
+    return "\n".join(lines).rstrip("\n") + "\n"
+
+
 def load_records(path: Path) -> list[dict]:
     with path.open(encoding="utf-8") as file:
         return [json.loads(line) for line in file if line.strip()]
@@ -373,7 +575,10 @@ def main() -> int:
     run = Path(args.run)
     records = load_records(run)
     rows = [score_record(record) for record in records]
-    summary = summarize(records, rows)
+    repeated = len(run_numbers(records)) > 1
+    if repeated:  # 채점표에서 회차를 구분할 수 있게 맨 앞 칸에 넣는다
+        numbered = zip(records, rows, strict=True)
+        rows = [{"run": record.get("run", 1)} | row for record, row in numbered]
     meta_path = run.with_suffix(".meta.json")
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else None
 
@@ -384,7 +589,10 @@ def main() -> int:
         writer.writeheader()
         writer.writerows(rows)
 
-    markdown = to_markdown(run.stem, summary, rows, meta)
+    if repeated:
+        markdown = to_markdown_repeats(run.stem, summarize_repeats(records, rows), meta)
+    else:
+        markdown = to_markdown(run.stem, summarize(records, rows), rows, meta)
     if args.md:
         Path(args.md).write_text(markdown, encoding="utf-8")
     print(markdown)
