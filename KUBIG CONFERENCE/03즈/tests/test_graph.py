@@ -16,7 +16,8 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.tools import StructuredTool
 from pydantic import Field
 
-from agent.graph import build_graph, load_tool_specs, normalize_tool_result
+from agent.graph import build_graph, load_tool_specs, model_tool_schemas, normalize_tool_result
+from agent.llm import tool_bind_options
 from agent.prompts import DOMAIN_LABELS, ERROR_MESSAGES
 from sim.state import VehicleState, err
 from tools.server import HANDLERS
@@ -72,9 +73,11 @@ class ScriptedChatModel(FakeMessagesListChatModel):
 
     seen: list = Field(default_factory=list)
     bound: list = Field(default_factory=list)
+    bind_options: dict = Field(default_factory=dict)
 
     def bind_tools(self, tools, **kwargs):
         self.bound.extend(tools)
+        self.bind_options.update(kwargs)
         return self
 
     def _generate(self, messages, stop=None, run_manager=None, **kwargs):
@@ -199,6 +202,64 @@ def test_power_off_is_refused_with_engine_off():
     assert result["trace"]["outcome"] == "refused"
     assert result["trace"]["executed_tool"] is None
     assert harness.calls == []
+
+
+@pytest.mark.parametrize("missing", [{}, None])
+def test_precondition_is_checked_before_missing_arguments(missing):
+    """어차피 실행할 수 없는 요청은 값이 빠져 있어도 되묻지 않고 바로 거절한다."""
+    speed_arg, _ = required_rule(SPEED_TOOL)
+    power_arg, _ = required_rule(POWER_TOOL)
+    speed_args = {} if missing is None else {speed_arg: None}
+    power_args = {} if missing is None else {power_arg: None}
+    harness = Harness([tool_call(SPEED_TOOL, speed_args), tool_call(POWER_TOOL, power_args)])
+
+    harness.state.set(SPEED, SPEED_LIMIT + 20)
+    driving = harness.say("창문 내려", thread="a")
+    harness.state.set(SPEED, 0)
+    harness.state.set(POWER, "OFF")
+    off = harness.say("에어컨", thread="b")
+
+    assert driving["trace"] == {
+        "selected_tool": SPEED_TOOL,
+        "executed_tool": None,
+        "outcome": "refused",
+        "code": "unsafe_while_driving",
+    }
+    assert driving["ask"] is None
+    assert driving["final_answer"] == ERROR_MESSAGES["unsafe_while_driving"]
+    assert (off["trace"]["outcome"], off["trace"]["code"]) == ("refused", "engine_off")
+    assert off["ask"] is None
+    assert harness.calls == []
+
+
+def test_missing_argument_is_asked_once_the_precondition_holds():
+    """같은 요청도 실행 조건이 맞으면 지금까지처럼 되묻는다."""
+    arg, _ = required_rule(SPEED_TOOL)
+    harness = Harness([tool_call(SPEED_TOOL, {arg: None})])
+    harness.state.set(SPEED, SPEED_LIMIT - 1)
+
+    result = harness.say("창문 내려")
+
+    assert (result["trace"]["outcome"], result["trace"]["code"]) == ("asked", "missing_arg")
+    assert result["ask"] == SPECS[SPEED_TOOL]["ask_prompt"][arg]
+
+
+def test_precondition_is_reported_before_a_bad_value():
+    """값이 범위 밖이면서 실행 조건도 안 맞으면 실행 조건 쪽 코드로 거절한다."""
+    arg, rule = required_rule(RANGE_TOOL)
+    harness = Harness([tool_call(RANGE_TOOL, {arg: rule["maximum"] + 1})])
+    harness.state.set(POWER, "OFF")
+
+    result = harness.say("엄청 크게")
+
+    assert (result["trace"]["outcome"], result["trace"]["code"]) == ("refused", "engine_off")
+
+
+def test_unknown_tool_is_reported_before_the_precondition():
+    harness = Harness([tool_call("no_such_tool", {})])
+    harness.state.set(POWER, "OFF")
+
+    assert harness.say("뭔가 해줘")["trace"]["code"] == "unknown_tool"
 
 
 def test_no_tool_call_answers_without_tools():
@@ -358,6 +419,43 @@ def test_only_first_tool_call_is_used():
         {"name": RANGE_TOOL, "args": {arg: rule["maximum"]}},
         {"name": POWER_TOOL, "args": {power_arg: True}},
     ]
+
+
+class OpenAILikeModel(ScriptedChatModel):
+    """langchain_openai 의 모델인 것처럼 보이는 가짜. 설치 여부와 관계없이 분기를 확인한다."""
+
+
+OpenAILikeModel.__module__ = "langchain_openai.chat_models.base"
+
+
+def test_openai_models_are_bound_to_call_one_tool_at_a_time():
+    arg, rule = required_rule(RANGE_TOOL)
+    model = OpenAILikeModel(responses=[tool_call(RANGE_TOOL, {arg: rule["maximum"]})])
+
+    build_graph(model, make_tools(VehicleState(), []))
+
+    assert tool_bind_options(model) == {"parallel_tool_calls": False}
+    assert model.bind_options == {"parallel_tool_calls": False}
+
+
+def test_other_models_are_bound_without_extra_options():
+    """한 번에 하나만 부르는 설정이 없는 쪽은 그대로 붙이고, 첫 번째 호출만 쓴다."""
+    harness = Harness([AIMessage("네.")])
+
+    assert tool_bind_options(harness.model) == {}
+    assert harness.model.bind_options == {}
+
+
+def test_installed_langchain_openai_accepts_the_option():
+    chat_models = pytest.importorskip("langchain_openai")
+    llm = chat_models.ChatOpenAI(model="gpt-4o-mini", api_key="test-key")
+    schemas = model_tool_schemas(make_tools(VehicleState(), []), SPECS)
+
+    bound = llm.bind_tools(schemas, **tool_bind_options(llm))
+
+    assert tool_bind_options(llm) == {"parallel_tool_calls": False}
+    assert bound.kwargs["parallel_tool_calls"] is False
+    assert len(bound.kwargs["tools"]) == len(SPECS)
 
 
 def test_tool_calls_are_recorded_every_turn():

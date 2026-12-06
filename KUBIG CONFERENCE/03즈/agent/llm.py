@@ -28,6 +28,18 @@ def resolve_model_id(model_id: str | None = None) -> str:
     return f"{provider.lower()}:{model}"
 
 
+def tool_bind_options(llm) -> dict:
+    """llm.bind_tools(...) 에 더 넘길 옵션.
+
+    OpenAI 모델은 한 턴에 도구 호출을 여러 개 낼 수 있다(parallel tool calls). 에이전트는
+    첫 번째만 실행하므로, 처음부터 하나만 내도록 끈다. 이 설정이 없는 쪽(Ollama, Google)은
+    그대로 두고 그래프가 첫 번째 호출만 쓴다.
+    """
+    if type(llm).__module__.startswith("langchain_openai"):
+        return {"parallel_tool_calls": False}
+    return {}
+
+
 def make_llm(model_id: str | None = None, temperature: float = 0):
     """모델 식별자로 LangChain 채팅 모델을 만든다."""
     provider, _, model = resolve_model_id(model_id).partition(":")

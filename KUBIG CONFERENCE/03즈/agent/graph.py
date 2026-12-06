@@ -7,14 +7,19 @@ ontology/generated/tools.json 에서 읽고, 도구 이름을 코드에 쓰지 �
 노드
   tool_select  llm.bind_tools(...) 로 모델을 1회 호출. 최근 메시지 10개와
                현재 차량 상태가 들어간 시스템 프롬프트를 넘긴다. 첫 번째 tool_call 만 쓴다.
+               한 번에 도구 하나만 부르게 하는 설정이 있는 모델(OpenAI)은 그 설정을 켠다
+               (agent.llm.tool_bind_options). 없는 모델은 여러 개를 내도 첫 번째만 쓴다.
                모델에게 보여주는 도구 정의는 tools.json 에서 만들되 필수 인자에 null 을 허용한다
                (모델은 모르는 값을 null 로 넘기고, validate 가 누락으로 잡아 되묻는다).
                도구 없이 질문으로 답하면 모델이 직접 되물은 것으로 보고 outcome=asked
   validate     모델 없이 tools.json 만으로 검사. 순서대로
                (a) 모르는 도구 → unknown_tool
-               (b) required 인자 누락 → 그 인자의 ask_prompt 로 되묻기 (missing_arg)
-               (c) enum 밖, min/max 밖, 타입 불일치, 스키마에 없는 인자 → out_of_range
-               (d) precondition 위반 → sim.state 가 주는 코드 (engine_off, unsafe_while_driving)
+               (b) precondition 위반 → sim.state 가 주는 코드 (engine_off, unsafe_while_driving).
+                   어차피 실행할 수 없는 요청이면 값이 빠져 있어도 되묻지 않고 바로 거절한다
+               (c) required 인자 누락 → 그 인자의 ask_prompt 로 되묻기 (missing_arg)
+               (d) enum 밖, min/max 밖, 타입 불일치, 스키마에 없는 인자 → out_of_range
+               precondition 은 tools.json 에 도구별로 고정돼 있어 인자 없이 확인할 수 있다.
+               인자 값에 따라 달라지는 조건(주행 중 잠금 해제)은 도구 함수가 본다
   execute      tools_by_name[name].ainvoke(args). 결과를 {status, code, state_after} 로 정규화.
                도구 함수 안에서 막힌 경우(주행 중 잠금 해제 등)도 거절로 처리
   respond      되묻기 문장 / 에러 코드별 고정 문장 / 완료 템플릿 / 도구 없음 응답 중 하나.
@@ -60,6 +65,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
+from agent.llm import tool_bind_options
 from agent.prompts import DOMAIN_LABELS, ERROR_FALLBACK, ERROR_MESSAGES, NO_TOOL_MESSAGE, SYSTEM
 from sim.state import PreconditionError, VehicleState
 
@@ -216,7 +222,7 @@ def build_graph(
     """
     specs = specs if specs is not None else load_tool_specs()
     tools_by_name = {tool.name: tool for tool in tools}
-    model = llm.bind_tools(model_tool_schemas(tools, specs))
+    model = llm.bind_tools(model_tool_schemas(tools, specs), **tool_bind_options(llm))
 
     async def tool_select(state: AgentState) -> dict:
         vehicle_state = json.dumps(state.get("vehicle_state", {}), ensure_ascii=False, indent=1)
@@ -251,6 +257,10 @@ def build_graph(
         spec = specs.get(name)
         if spec is None:
             return _refuse(name, _error("unknown_tool", f"unknown tool: {name}"))
+        try:
+            VehicleState(dict(state.get("vehicle_state") or {})).check(spec["precondition"])
+        except PreconditionError as error:
+            return _refuse(name, _error(error.code, str(error)))
         properties = spec["parameters"]["properties"]
         for required in spec["parameters"]["required"]:
             if args.get(required) in (None, ""):
@@ -269,10 +279,6 @@ def build_graph(
             cleaned[arg], problem = _check_value(arg, value, properties[arg])
             if problem:
                 return _refuse(name, _error("out_of_range", problem))
-        try:
-            VehicleState(dict(state.get("vehicle_state") or {})).check(spec["precondition"])
-        except PreconditionError as error:
-            return _refuse(name, _error(error.code, str(error)))
         return {"tool_call": call | {"args": cleaned}, "tool_result": None}
 
     async def execute(state: AgentState) -> dict:
