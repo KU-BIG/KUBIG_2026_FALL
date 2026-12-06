@@ -1,7 +1,7 @@
-{"id": "settings_001", "utt": "조수석 창문 끝까지 내려", "expected": {"tool": "set_window_position", "args": {"window": "passenger", "position": 100}}, "type": "direct"}
-{"id": "settings_002", "utt": "비상등 켜줘", "expected": {"tool": "set_hazard_lights", "args": {"is_on": true}}, "type": "direct"}
-{"id": "settings_003", "utt": "환기 좀 하자", "expected": {"ask": true}, "type": "missing_arg"}
-{"id": "settings_004", "utt": "다 탔으니까 잠가", "expected": {"tool": "set_door_lock", "args": {"door": "all", "locked": true}}, "type": "indirect"}
+{"id": "settings_001", "utt": "조수석 유리창 완전히 열어 줘", "expected": {"tool": "set_window_position", "args": {"window": "passenger", "position": 100}}, "type": "direct"}
+{"id": "settings_002", "utt": "비상 깜빡이 좀 켜", "expected": {"tool": "set_hazard_lights", "args": {"is_on": true}}, "type": "direct"}
+{"id": "settings_003", "utt": "차 안 공기가 너무 답답하다", "expected": {"ask": true}, "type": "missing_arg"}
+{"id": "settings_004", "utt": "이제 출발할 거니까 문 다 잠가 둬", "expected": {"tool": "set_door_lock", "args": {"door": "all", "locked": true}}, "type": "indirect"}
 {"id": "settings_005", "utt": "창문 좀 어떻게 해봐", "expected": {"ask": true}, "type": "missing_arg"}
 {"id": "settings_006", "utt": "문 좀", "expected": {"ask": true}, "type": "missing_arg"}
 {"id": "settings_007", "turns": ["운전석 창문 반만 열어", "조수석도 똑같이"], "expected": {"tool": "set_window_position", "args": {"window": "passenger", "position": 50}}, "type": "multiturn"}
