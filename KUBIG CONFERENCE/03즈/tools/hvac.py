@@ -105,8 +105,8 @@ def set_hvac_ac_power(state: VehicleState, enabled: bool) -> dict:
 
 
 def set_hvac_defroster(state: VehicleState, enabled: bool) -> dict:
-    """Turn the front windshield defroster on or off. Use when the windshield is fogged or frosted.
-    Do not use for temperature or the air conditioner."""
+    """Turn the front windshield defroster on or off. Use when the front windshield is fogged or
+    frosted. Do not use for the rear window, temperature, or the air conditioner."""
     if error := _check_bool("enabled", enabled):
         return error
     if error := _check_preconditions(state, DEFROSTER_SCHEMA):
@@ -117,7 +117,8 @@ def set_hvac_defroster(state: VehicleState, enabled: bool) -> dict:
 
 def set_hvac_seat_heating(state: VehicleState, value: int, seat: str = "driver") -> dict:
     """Set seat heater level (0 off, 100 maximum) for one seat.
-    Use when the user asks for a heated or warm seat. Do not use for cabin temperature."""
+    Use when the user asks for a heated or warm seat. Do not use for cabin temperature,
+    seat ventilation or cooling, or the steering wheel heater."""
     if error := _check_enum(SEAT_HEATING_SCHEMA, "seat", seat):
         return error
     if error := _check_int(SEAT_HEATING_SCHEMA, "value", value):

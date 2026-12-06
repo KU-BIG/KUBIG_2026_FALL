@@ -52,8 +52,9 @@ def _check_preconditions(state: VehicleState, schema: dict) -> dict | None:
 
 
 def set_nav_mute(state: VehicleState, mute_state: str) -> dict:
-    """Mute or unmute the navigation voice guidance. Use when the user wants to
-    silence or restore turn-by-turn spoken directions. Do not use for media or overall volume."""
+    """Set navigation voice guidance to MUTED (no guidance), ALERT_ONLY (warning sounds only,
+    no turn-by-turn voice), or UNMUTED (full guidance). Use when the user wants to silence, limit,
+    or restore spoken route directions. Do not use for media or overall volume."""
     if mute_state not in MUTE_STATES:
         return err("out_of_range", f"state must be one of {sorted(MUTE_STATES)}")
     if error := _check_preconditions(state, MUTE_SCHEMA):
@@ -64,7 +65,8 @@ def set_nav_mute(state: VehicleState, mute_state: str) -> dict:
 
 def set_nav_volume(state: VehicleState, value: int) -> dict:
     """Set the navigation voice guidance volume (0-100 percent). Use for how loud the
-    route guidance speaks. Do not use for media volume or muting."""
+    route guidance speaks. Do not use for media volume, muting, or the map screen
+    (zoom, brightness)."""
     minimum = VOLUME_RULE["minimum"]
     maximum = VOLUME_RULE["maximum"]
     if not isinstance(value, int) or isinstance(value, bool) or not minimum <= value <= maximum:
@@ -87,9 +89,9 @@ def get_nav_location(state: VehicleState, field: str) -> dict:
 
 
 def set_nav_destination(state: VehicleState, place_name: str) -> dict:
-    """Set the navigation destination by place name. Pass the Korean place name exactly as the
-    user said it, without particles such as 으로 or 까지.
-    Do not use for guidance volume or muting."""
+    """Set the navigation destination by place name. Pass the Korean place name without particles
+    such as 으로 or 까지; if the user gives a reason instead of a place, pass the place it implies
+    (출근 → 회사, 퇴근 → 집). Do not use for guidance volume or muting."""
     if not isinstance(place_name, str) or not place_name.strip():
         return err("missing_arg", "place_name is required")
     name = place_name.strip()

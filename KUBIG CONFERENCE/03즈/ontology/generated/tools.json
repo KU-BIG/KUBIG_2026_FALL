@@ -103,7 +103,7 @@
   {
     "name": "set_hvac_defroster",
     "domain": "hvac",
-    "description": "Turn the front windshield defroster on or off. Use when the windshield is fogged or frosted. Do not use for temperature or the air conditioner.",
+    "description": "Turn the front windshield defroster on or off. Use when the front windshield is fogged or frosted. Do not use for the rear window, temperature, or the air conditioner.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -128,7 +128,7 @@
   {
     "name": "set_hvac_seat_heating",
     "domain": "hvac",
-    "description": "Set seat heater level (0 off, 100 maximum) for one seat. Use when the user asks for a heated or warm seat. Do not use for cabin temperature.",
+    "description": "Set seat heater level (0 off, 100 maximum) for one seat. Use when the user asks for a heated or warm seat. Do not use for cabin temperature, seat ventilation or cooling, or the steering wheel heater.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -302,6 +302,7 @@
             "all",
             "driver",
             "passenger",
+            "rear",
             "rear_left",
             "rear_right"
           ],
@@ -413,7 +414,7 @@
   {
     "name": "set_nav_mute",
     "domain": "nav",
-    "description": "Mute or unmute the navigation voice guidance. Use when the user wants to silence or restore turn-by-turn spoken directions. Do not use for media or overall volume.",
+    "description": "Set navigation voice guidance to MUTED (no guidance), ALERT_ONLY (warning sounds only, no turn-by-turn voice), or UNMUTED (full guidance). Use when the user wants to silence, limit, or restore spoken route directions. Do not use for media or overall volume.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -443,7 +444,7 @@
   {
     "name": "set_nav_volume",
     "domain": "nav",
-    "description": "Set the navigation voice guidance volume (0-100 percent). Use for how loud the route guidance speaks. Do not use for media volume or muting.",
+    "description": "Set the navigation voice guidance volume (0-100 percent). Use for how loud the route guidance speaks. Do not use for media volume, muting, or the map screen (zoom, brightness).",
     "parameters": {
       "type": "object",
       "properties": {
@@ -501,7 +502,7 @@
   {
     "name": "set_nav_destination",
     "domain": "nav",
-    "description": "Set the navigation destination by place name. Pass the Korean place name exactly as the user said it, without particles such as 으로 or 까지. Do not use for guidance volume or muting.",
+    "description": "Set the navigation destination by place name. Pass the Korean place name without particles such as 으로 or 까지; if the user gives a reason instead of a place, pass the place it implies (출근 → 회사, 퇴근 → 집). Do not use for guidance volume or muting.",
     "parameters": {
       "type": "object",
       "properties": {

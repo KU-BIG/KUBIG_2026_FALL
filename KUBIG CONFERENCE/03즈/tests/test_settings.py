@@ -85,10 +85,26 @@ def test_mcp_server_lists_window_enum():
                 listed = await client.list_tools()
                 tools = {tool.name: tool for tool in listed.tools}
                 window = tools["set_window_position"].input_schema["properties"]["window"]
-                assert window["enum"] == ["all", "driver", "passenger", "rear_left", "rear_right"]
+                assert window["enum"] == [
+                    "all",
+                    "driver",
+                    "passenger",
+                    "rear",
+                    "rear_left",
+                    "rear_right",
+                ]
                 assert window["default"] == "all"
                 assert tools["set_window_position"].input_schema["required"] == ["position"]
         finally:
             server_state.reset()
 
     asyncio.run(scenario())
+
+
+def test_window_rear_opens_both_rear_windows():
+    state = VehicleState()
+    result = set_window_position(state, position=50, window="rear")
+    assert result["status"] == "ok"
+    assert state.get("Vehicle.Cabin.Door.Row2.DriverSide.Window.Position") == 50
+    assert state.get("Vehicle.Cabin.Door.Row2.PassengerSide.Window.Position") == 50
+    assert state.get("Vehicle.Cabin.Door.Row1.DriverSide.Window.Position") == 0
