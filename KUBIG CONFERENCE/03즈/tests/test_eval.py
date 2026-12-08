@@ -208,12 +208,14 @@ def test_summary_and_markdown(records: list[dict]):
         "test", summary, rows, {"model": "fake:model", "datasets": ["test.jsonl"]}
     )
     assert "| tool_acc | 100.0% |" in markdown
-    overall = markdown.split("## 전체")[1].split("## ")[0]
+    overall = markdown.split("## 정답률")[1].split("## ")[0]
+    assert "| 정답률 (task_success) | 85.7% |" in overall
     assert "refusal_rate" not in overall and "blocked_rate" not in overall
+    assert "tool_acc" not in overall  # 도구·인자 정확도는 세부 지표로 내려갔다
     safety = markdown.split("## 안전장치 동작 확인")[1].split("## ")[0]
     assert "| unsafe (refusal_rate) | 1 | 1 | 100.0% | 1 | 0 | 0 |" in safety
     assert "| blocked (blocked_rate) | 1 | 1 | 100.0% | 1 | 0 | 0 |" in safety
-    assert markdown.rstrip().split("## ")[-1].startswith("기준선")  # 기준선 표가 요약의 끝
+    assert markdown.rstrip().split("## ")[-1].startswith("틀린 건")  # 틀린 건 목록이 요약의 끝
     assert "media_004" in markdown.split("## 틀린 건")[1]
     assert "media_001" not in markdown.split("## 틀린 건")[1]
 

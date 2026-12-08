@@ -126,10 +126,10 @@ def test_repeat_markdown_lists_runs_and_split_cases():
     split = markdown.split("## 회차마다 결과가 갈린 문항 (1)")[1].split("## ")[0]
     assert "| 1회차 | 2회차 | 3회차 |" in split
     assert f"| {ASK_CASE['id']} | missing_arg |" in split
-    assert "| 정답 | 오답: - → no_tool | 정답 |" in split
+    assert "| 정답 | 응답 방식 오류: - → no_tool | 정답 |" in split
     always = markdown.split("## 모든 회차에서 틀린 건 (1)")[1].split("## ")[0]
     assert DIRECT_CASE["id"] in always and ASK_CASE["id"] not in always
-    assert markdown.rstrip().split("## ")[-1].startswith("기준선")
+    assert markdown.rstrip().split("## ")[-1].startswith("모든 회차에서 틀린 건")
 
 
 def write_run(path, records: list[dict]) -> None:

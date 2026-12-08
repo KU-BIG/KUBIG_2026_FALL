@@ -38,6 +38,8 @@ ontology/generated/tools.json 에서 읽고, 도구 이름을 코드에 쓰지 �
   tool_call      모델이 고른 도구 {name, args, id}. 없으면 None
   tool_calls     이번 턴에 모델이 낸 도구 호출 전부 [{name, args}]. 기록용이다.
                  2개 이상이어도 실행에는 첫 번째(tool_call)만 쓴다
+  usage          이번 턴 모델 응답의 토큰 사용량 {input_tokens, output_tokens}. 기록용이다.
+                 사용량을 주지 않는 모델이면 None
   tool_result    검증 실패 또는 실행 결과 {status, code, state_after}
   ask            되묻는 문장. 없으면 None
   final_answer   사용자에게 보여줄 한 문장
@@ -87,6 +89,7 @@ class AgentState(TypedDict, total=False):
     vehicle_state: dict[str, Any]
     tool_call: dict[str, Any] | None
     tool_calls: list[dict[str, Any]]
+    usage: dict[str, Any] | None
     tool_result: dict[str, Any] | None
     ask: str | None
     final_answer: str
@@ -108,6 +111,14 @@ def _recent(messages: Sequence[AnyMessage]) -> list[AnyMessage]:
     while recent and not isinstance(recent[0], HumanMessage):
         recent.pop(0)
     return recent
+
+
+def _usage(reply: Any) -> dict | None:
+    """모델 응답의 토큰 사용량. 사용량을 주지 않는 모델이면 None."""
+    usage = getattr(reply, "usage_metadata", None)
+    if not usage:
+        return None
+    return {key: usage.get(key) for key in ("input_tokens", "output_tokens")}
 
 
 def _check_value(name: str, value: Any, rule: dict) -> tuple[Any, str | None]:
@@ -231,6 +242,7 @@ def build_graph(
         calls = getattr(reply, "tool_calls", None) or []
         emitted = [{"name": c["name"], "args": dict(c.get("args") or {})} for c in calls]
         update: dict = {"tool_result": None, "ask": None, "final_answer": "", "tool_calls": emitted}
+        update["usage"] = _usage(reply)
         if not calls:
             text = (reply.content if isinstance(reply.content, str) else "").strip()
             asked = _is_question(text)  # 도구 없이 질문으로 답했으면 모델이 직접 되물은 것

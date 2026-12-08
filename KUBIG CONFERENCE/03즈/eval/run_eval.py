@@ -89,7 +89,9 @@ async def run_case(graph, case: dict, thread_id: str | None = None, on_event=Non
     on_event 유무와 관계없이 같다.
 
     기록의 turn_results 는 턴별 [{turn, utterance, selected_tool, selected_args, executed_tool,
-    outcome, code, tool_calls, final_answer}]. actual 은 마지막 턴의 결과다.
+    outcome, code, tool_calls, input_tokens, output_tokens, final_answer}].
+    input_tokens · output_tokens 는 그 턴의 모델 응답이 알려 준 토큰 수다. 사용량을 주지 않는
+    모델이면 None. actual 은 마지막 턴의 결과다.
 
     기록의 상태 스냅샷 (전체 상태 dict)
       state_initial  건의 state 를 덮어쓴 직후, 첫 턴 전
@@ -147,6 +149,7 @@ def _turn_result(turn: int, utterance: str, result: dict) -> dict:
     """한 턴의 기록. 중간 턴에서 무엇을 골랐고 무엇이 실행됐는지 남긴다."""
     trace = result["trace"]
     call = result.get("tool_call") or {}
+    usage = result.get("usage") or {}
     return {
         "turn": turn,
         "utterance": utterance,
@@ -157,6 +160,8 @@ def _turn_result(turn: int, utterance: str, result: dict) -> dict:
         "code": trace["code"],
         # 모델이 한 턴에 낸 도구 호출 전부. 2개 이상이어도 실행된 것은 첫 번째뿐이다
         "tool_calls": result.get("tool_calls") or [],
+        "input_tokens": usage.get("input_tokens"),
+        "output_tokens": usage.get("output_tokens"),
         "final_answer": result.get("final_answer", ""),
     }
 
