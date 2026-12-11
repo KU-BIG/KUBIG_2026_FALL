@@ -122,6 +122,8 @@ uv run python eval/score.py eval/runs/<결과>.jsonl            # 채점
 
 - `--model`은 `provider:model` (`openai` | `google` | `ollama`). 생략하면 `.env`의 `LLM_PROVIDER`, `LLM_MODEL`
 - `run_eval.py`는 `eval/runs/<시각>_<모델>.jsonl`(건별 기록)과 `.meta.json`(모델, 평가셋, 반복 횟수, 커밋 해시)을 남긴다. `eval/runs/`는 커밋하지 않는다
+- `.meta.json`에는 리포트 필수 항목인 실행 조건도 들어간다: `model_tag`(모델 태그), `quantization`(양자화 등급), `num_ctx`(컨텍스트 길이), `think`(thinking 여부. null이면 모델 기본값), `hardware`(OS, CPU, RAM, GPU). Ollama 모델이면 `ollama`에 버전, 모델 파일 크기, digest와 실행 직후의 메모리 사용량·GPU에 올라간 비율·실제 적용된 컨텍스트 길이(`loaded`)가 남는다. 클라우드 모델은 `quantization`, `num_ctx`, `think`가 null이다. `score.py` 요약의 맨 위에도 같은 내용이 나온다
+- Ollama 모델은 thinking을 끄고 컨텍스트 길이 8,192로 부른다. `.env`의 `OLLAMA_THINK`(`false` | `true` | `default`), `OLLAMA_NUM_CTX`로 바꾼다
 - `score.py`는 건별 채점표를 `reports/data/<결과>.csv`에 쓰고 요약을 마크다운으로 출력한다. `--md <경로>`를 주면 파일로도 쓴다. 채점표의 끝에 `verdict`(판정)와 `input_tokens_max`(그 건의 턴 중 가장 큰 입력 토큰 수)가 있다
 - 도구는 MCP 서버에 in-process로 붙어 부르고, 건마다 시뮬레이터를 초기화한 뒤 그 건의 `state`를 덮어쓴다
 - 문항이 잘못된 건(`state`에 없는 키, `utt`와 `turns`가 둘 다 없음)은 그 건만 `error`로 기록하고 나머지는 계속 실행한다

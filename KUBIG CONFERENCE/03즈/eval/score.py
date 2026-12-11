@@ -432,11 +432,46 @@ def _meta_lines(meta: dict | None) -> list[str]:
         return []
     return [
         f"- 모델: `{meta.get('model')}` (temperature {meta.get('temperature')})",
+        *_condition_lines(meta),
         f"- 평가셋: {', '.join(meta.get('datasets', []))} ({meta.get('cases')}건)",
         f"- 커밋: `{meta.get('commit')}`, 실행: {meta.get('started_at')}",
         f"- 소요: {meta.get('seconds')}초",
         "",
     ]
+
+
+def _gigabytes(size: int | None) -> str:
+    return "-" if size is None else f"{size / 1e9:.1f}GB"
+
+
+def _condition_lines(meta: dict) -> list[str]:
+    """로컬 모델의 실행 조건과 장비. 이 값이 없는 옛 기록과 클라우드 모델은 해당 줄을 뺀다."""
+    lines = []
+    if meta.get("quantization") or meta.get("num_ctx"):
+        think = {True: "켬", False: "끔", None: "모델 기본값"}[meta.get("think")]
+        local = meta.get("ollama") or {}
+        loaded = local.get("loaded") or {}
+        lines.append(
+            f"- 양자화: {meta.get('quantization') or '-'}, 컨텍스트 길이: {meta.get('num_ctx')}, "
+            f"thinking: {think}, 모델 파일: {_gigabytes(local.get('size_bytes'))}"
+        )
+        if loaded:
+            percent = loaded.get("gpu_percent")
+            lines.append(
+                f"- 메모리 사용: {_gigabytes(loaded.get('size_bytes'))} "
+                f"(GPU {'-' if percent is None else f'{percent}%'}), "
+                f"적용된 컨텍스트 길이: {loaded.get('context_length') or '-'}"
+            )
+    hardware = meta.get("hardware")
+    if hardware:
+        gpus = ", ".join(
+            f"{gpu.get('name')} {gpu.get('vram_mb')}MB" for gpu in hardware.get("gpus") or []
+        )
+        lines.append(
+            f"- 장비: {hardware.get('cpu') or '-'} / RAM {hardware.get('ram_gb') or '-'}GB / "
+            f"GPU {gpus or '-'} / {hardware.get('os') or '-'}"
+        )
+    return lines
 
 
 def _group_table(title: str, groups: dict[str, dict]) -> list[str]:

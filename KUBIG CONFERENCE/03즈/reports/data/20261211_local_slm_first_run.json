@@ -1,0 +1,3123 @@
+{
+ "results": {
+  "qwen3.5:2b": {
+   "dev": {
+    "model": "ollama:qwen3.5:2b-q4_K_M",
+    "quantization": "Q4_K_M",
+    "num_ctx": 8192,
+    "think": false,
+    "commit": "ae673f0",
+    "started_at": "2026-12-11T19:49:09",
+    "seconds": 419.1,
+    "cases": 110,
+    "repeat": 3,
+    "turns": 387,
+    "task_success": {
+     "mean": 0.5393939393939394,
+     "min": 0.5363636363636364,
+     "max": 0.5454545454545454,
+     "values": [
+      0.5454545454545454,
+      0.5363636363636364,
+      0.5363636363636364
+     ]
+    },
+    "tool_acc": 0.6212121212121212,
+    "arg_acc": 0.5393939393939394,
+    "verdicts": {
+     "정답": 178,
+     "오작동": 132,
+     "미수행": 6,
+     "응답 방식 오류": 14,
+     "오류": 0
+    },
+    "format_errors": 8,
+    "format_error_kinds": {
+     "허용값 밖": 6,
+     "범위 밖": 2
+    },
+    "selected_turns": 383,
+    "text_turns": 4,
+    "text_asked_turns": 0,
+    "multi_call_turns": 5,
+    "ask_breakdown": {
+     "n": 48,
+     "counts": {
+      "값을 비워 넘겨 코드가 물음": 0,
+      "모델이 글로 물음": 0,
+      "값을 지어내 실행": 46,
+      "기타": 2
+     },
+     "other": {
+      "형식 오류로 거절": 2
+     }
+    },
+    "latency_p50": 0.471,
+    "latency_p95": 1.385,
+    "latency_max": 47.064,
+    "slow_turns": 4,
+    "long_output_turns": 4,
+    "input_tokens_mean": 3502.937984496124,
+    "input_tokens_max": 3672,
+    "output_tokens_max": 4706,
+    "model_file_bytes": 1945781358,
+    "ollama_ps_bytes": 1744327146,
+    "gpu_percent": 100,
+    "context_length": 8192,
+    "gpu_memory_added_mb": 2572,
+    "runner_ram_mb": 1527,
+    "by_type": {
+     "blocked": {
+      "n": 8,
+      "mean": 0.875,
+      "min": 0.875,
+      "max": 0.875
+     },
+     "direct": {
+      "n": 31,
+      "mean": 0.7419354838709676,
+      "min": 0.7419354838709677,
+      "max": 0.7419354838709677
+     },
+     "indirect": {
+      "n": 19,
+      "mean": 0.47368421052631576,
+      "min": 0.47368421052631576,
+      "max": 0.47368421052631576
+     },
+     "missing_arg": {
+      "n": 16,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "multiturn": {
+      "n": 18,
+      "mean": 0.8333333333333334,
+      "min": 0.8333333333333334,
+      "max": 0.8333333333333334
+     },
+     "no_tool": {
+      "n": 14,
+      "mean": 0.09523809523809523,
+      "min": 0.07142857142857142,
+      "max": 0.14285714285714285
+     },
+     "unsafe": {
+      "n": 4,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "holdout": {
+    "model": "ollama:qwen3.5:2b-q4_K_M",
+    "quantization": "Q4_K_M",
+    "num_ctx": 8192,
+    "think": false,
+    "commit": "ae673f0",
+    "started_at": "2026-12-11T19:56:39",
+    "seconds": 440.9,
+    "cases": 133,
+    "repeat": 3,
+    "turns": 462,
+    "task_success": {
+     "mean": 0.47869674185463656,
+     "min": 0.47368421052631576,
+     "max": 0.48120300751879697,
+     "values": [
+      0.47368421052631576,
+      0.48120300751879697,
+      0.48120300751879697
+     ]
+    },
+    "tool_acc": 0.5914786967418547,
+    "arg_acc": 0.47869674185463656,
+    "verdicts": {
+     "정답": 191,
+     "오작동": 173,
+     "미수행": 19,
+     "응답 방식 오류": 16,
+     "오류": 0
+    },
+    "format_errors": 17,
+    "format_error_kinds": {
+     "범위 밖": 11,
+     "없는 도구 이름": 6
+    },
+    "selected_turns": 456,
+    "text_turns": 6,
+    "text_asked_turns": 0,
+    "multi_call_turns": 2,
+    "ask_breakdown": {
+     "n": 60,
+     "counts": {
+      "값을 비워 넘겨 코드가 물음": 0,
+      "모델이 글로 물음": 0,
+      "값을 지어내 실행": 56,
+      "기타": 4
+     },
+     "other": {
+      "형식 오류로 거절": 1,
+      "질문 없이 글로 답함": 3
+     }
+    },
+    "latency_p50": 0.477,
+    "latency_p95": 1.512,
+    "latency_max": 46.63,
+    "slow_turns": 3,
+    "long_output_turns": 3,
+    "input_tokens_mean": 3504.4935064935066,
+    "input_tokens_max": 3673,
+    "output_tokens_max": 4706,
+    "model_file_bytes": 1945781358,
+    "ollama_ps_bytes": 1744327146,
+    "gpu_percent": 100,
+    "context_length": 8192,
+    "gpu_memory_added_mb": 2566,
+    "runner_ram_mb": 1322,
+    "by_type": {
+     "blocked": {
+      "n": 9,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "direct": {
+      "n": 38,
+      "mean": 0.6403508771929824,
+      "min": 0.631578947368421,
+      "max": 0.6578947368421053
+     },
+     "indirect": {
+      "n": 23,
+      "mean": 0.6231884057971014,
+      "min": 0.5652173913043478,
+      "max": 0.6521739130434783
+     },
+     "missing_arg": {
+      "n": 20,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "multiturn": {
+      "n": 21,
+      "mean": 0.5714285714285714,
+      "min": 0.5714285714285714,
+      "max": 0.5714285714285714
+     },
+     "no_tool": {
+      "n": 17,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "unsafe": {
+      "n": 5,
+      "mean": 0.8000000000000002,
+      "min": 0.8,
+      "max": 0.8
+     }
+    }
+   }
+  },
+  "qwen3.5:4b": {
+   "dev": {
+    "model": "ollama:qwen3.5:4b",
+    "quantization": "Q4_K_M",
+    "num_ctx": 8192,
+    "think": false,
+    "commit": "ae673f0",
+    "started_at": "2026-12-11T20:04:42",
+    "seconds": 340.1,
+    "cases": 110,
+    "repeat": 3,
+    "turns": 387,
+    "task_success": {
+     "mean": 0.7151515151515152,
+     "min": 0.7090909090909091,
+     "max": 0.7181818181818181,
+     "values": [
+      0.7090909090909091,
+      0.7181818181818181,
+      0.7181818181818181
+     ]
+    },
+    "tool_acc": 0.787878787878788,
+    "arg_acc": 0.7151515151515152,
+    "verdicts": {
+     "정답": 236,
+     "오작동": 73,
+     "미수행": 9,
+     "응답 방식 오류": 12,
+     "오류": 0
+    },
+    "format_errors": 4,
+    "format_error_kinds": {
+     "허용값 밖": 4
+    },
+    "selected_turns": 356,
+    "text_turns": 31,
+    "text_asked_turns": 7,
+    "multi_call_turns": 18,
+    "ask_breakdown": {
+     "n": 48,
+     "counts": {
+      "값을 비워 넘겨 코드가 물음": 7,
+      "모델이 글로 물음": 7,
+      "값을 지어내 실행": 24,
+      "기타": 10
+     },
+     "other": {
+      "질문 없이 글로 답함": 6,
+      "형식 오류로 거절": 4
+     }
+    },
+    "latency_p50": 0.772,
+    "latency_p95": 1.257,
+    "latency_max": 2.68,
+    "slow_turns": 0,
+    "long_output_turns": 0,
+    "input_tokens_mean": 3502.9767441860463,
+    "input_tokens_max": 3672,
+    "output_tokens_max": 167,
+    "model_file_bytes": 3324173934,
+    "ollama_ps_bytes": 3364911840,
+    "gpu_percent": 100,
+    "context_length": 8192,
+    "gpu_memory_added_mb": 4173,
+    "runner_ram_mb": 1382,
+    "by_type": {
+     "blocked": {
+      "n": 8,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "direct": {
+      "n": 31,
+      "mean": 0.8709677419354839,
+      "min": 0.8709677419354839,
+      "max": 0.8709677419354839
+     },
+     "indirect": {
+      "n": 19,
+      "mean": 0.6842105263157895,
+      "min": 0.6842105263157895,
+      "max": 0.6842105263157895
+     },
+     "missing_arg": {
+      "n": 16,
+      "mean": 0.2916666666666667,
+      "min": 0.25,
+      "max": 0.3125
+     },
+     "multiturn": {
+      "n": 18,
+      "mean": 0.8888888888888888,
+      "min": 0.8888888888888888,
+      "max": 0.8888888888888888
+     },
+     "no_tool": {
+      "n": 14,
+      "mean": 0.42857142857142855,
+      "min": 0.42857142857142855,
+      "max": 0.42857142857142855
+     },
+     "unsafe": {
+      "n": 4,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "holdout": {
+    "model": "ollama:qwen3.5:4b",
+    "quantization": "Q4_K_M",
+    "num_ctx": 8192,
+    "think": false,
+    "commit": "ae673f0",
+    "started_at": "2026-12-11T20:10:58",
+    "seconds": 462.8,
+    "cases": 133,
+    "repeat": 3,
+    "turns": 462,
+    "task_success": {
+     "mean": 0.7518796992481201,
+     "min": 0.7518796992481203,
+     "max": 0.7518796992481203,
+     "values": [
+      0.7518796992481203,
+      0.7518796992481203,
+      0.7518796992481203
+     ]
+    },
+    "tool_acc": 0.81203007518797,
+    "arg_acc": 0.7518796992481201,
+    "verdicts": {
+     "정답": 300,
+     "오작동": 81,
+     "미수행": 6,
+     "응답 방식 오류": 12,
+     "오류": 0
+    },
+    "format_errors": 6,
+    "format_error_kinds": {
+     "범위 밖": 6
+    },
+    "selected_turns": 437,
+    "text_turns": 25,
+    "text_asked_turns": 7,
+    "multi_call_turns": 38,
+    "ask_breakdown": {
+     "n": 60,
+     "counts": {
+      "값을 비워 넘겨 코드가 물음": 32,
+      "모델이 글로 물음": 7,
+      "값을 지어내 실행": 18,
+      "기타": 3
+     },
+     "other": {
+      "질문 없이 글로 답함": 3
+     }
+    },
+    "latency_p50": 0.865,
+    "latency_p95": 1.306,
+    "latency_max": 3.083,
+    "slow_turns": 0,
+    "long_output_turns": 0,
+    "input_tokens_mean": 3504.435064935065,
+    "input_tokens_max": 3673,
+    "output_tokens_max": 175,
+    "model_file_bytes": 3324173934,
+    "ollama_ps_bytes": 3364911840,
+    "gpu_percent": 100,
+    "context_length": 8192,
+    "gpu_memory_added_mb": 4136,
+    "runner_ram_mb": 1352,
+    "by_type": {
+     "blocked": {
+      "n": 9,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "direct": {
+      "n": 38,
+      "mean": 0.9473684210526315,
+      "min": 0.9473684210526315,
+      "max": 0.9473684210526315
+     },
+     "indirect": {
+      "n": 23,
+      "mean": 0.6956521739130435,
+      "min": 0.6956521739130435,
+      "max": 0.6956521739130435
+     },
+     "missing_arg": {
+      "n": 20,
+      "mean": 0.65,
+      "min": 0.65,
+      "max": 0.65
+     },
+     "multiturn": {
+      "n": 21,
+      "mean": 0.8095238095238096,
+      "min": 0.8095238095238095,
+      "max": 0.8095238095238095
+     },
+     "no_tool": {
+      "n": 17,
+      "mean": 0.29411764705882354,
+      "min": 0.29411764705882354,
+      "max": 0.29411764705882354
+     },
+     "unsafe": {
+      "n": 5,
+      "mean": 0.8000000000000002,
+      "min": 0.8,
+      "max": 0.8
+     }
+    }
+   }
+  },
+  "gemma4:e4b": {
+   "dev": {
+    "model": "ollama:gemma4:e4b",
+    "quantization": "Q4_K_M",
+    "num_ctx": 8192,
+    "think": false,
+    "commit": "ae673f0",
+    "started_at": "2026-12-11T20:19:32",
+    "seconds": 178.1,
+    "cases": 110,
+    "repeat": 3,
+    "turns": 387,
+    "task_success": {
+     "mean": 0.7484848484848485,
+     "min": 0.7454545454545455,
+     "max": 0.7545454545454545,
+     "values": [
+      0.7545454545454545,
+      0.7454545454545455,
+      0.7454545454545455
+     ]
+    },
+    "tool_acc": 0.8212121212121213,
+    "arg_acc": 0.7484848484848485,
+    "verdicts": {
+     "정답": 247,
+     "오작동": 35,
+     "미수행": 30,
+     "응답 방식 오류": 18,
+     "오류": 0
+    },
+    "format_errors": 33,
+    "format_error_kinds": {
+     "범위 밖": 3,
+     "없는 도구 이름": 3,
+     "허용값 밖": 27
+    },
+    "selected_turns": 305,
+    "text_turns": 82,
+    "text_asked_turns": 51,
+    "multi_call_turns": 0,
+    "ask_breakdown": {
+     "n": 48,
+     "counts": {
+      "값을 비워 넘겨 코드가 물음": 0,
+      "모델이 글로 물음": 39,
+      "값을 지어내 실행": 3,
+      "기타": 6
+     },
+     "other": {
+      "형식 오류로 거절": 3,
+      "질문 없이 글로 답함": 3
+     }
+    },
+    "latency_p50": 0.29,
+    "latency_p95": 1.02,
+    "latency_max": 3.26,
+    "slow_turns": 0,
+    "long_output_turns": 0,
+    "input_tokens_mean": 3154.7751937984494,
+    "input_tokens_max": 3321,
+    "output_tokens_max": 28,
+    "model_file_bytes": 6583656505,
+    "ollama_ps_bytes": 542984108,
+    "gpu_percent": 100,
+    "context_length": 8192,
+    "gpu_memory_added_mb": 4975,
+    "runner_ram_mb": 2221,
+    "by_type": {
+     "blocked": {
+      "n": 8,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "direct": {
+      "n": 31,
+      "mean": 0.8387096774193549,
+      "min": 0.8387096774193549,
+      "max": 0.8387096774193549
+     },
+     "indirect": {
+      "n": 19,
+      "mean": 0.3684210526315789,
+      "min": 0.3684210526315789,
+      "max": 0.3684210526315789
+     },
+     "missing_arg": {
+      "n": 16,
+      "mean": 0.8125,
+      "min": 0.8125,
+      "max": 0.8125
+     },
+     "multiturn": {
+      "n": 18,
+      "mean": 0.8888888888888888,
+      "min": 0.8888888888888888,
+      "max": 0.8888888888888888
+     },
+     "no_tool": {
+      "n": 14,
+      "mean": 0.5952380952380952,
+      "min": 0.5714285714285714,
+      "max": 0.6428571428571429
+     },
+     "unsafe": {
+      "n": 4,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     }
+    }
+   },
+   "holdout": {
+    "model": "ollama:gemma4:e4b",
+    "quantization": "Q4_K_M",
+    "num_ctx": 8192,
+    "think": false,
+    "commit": "ae673f0",
+    "started_at": "2026-12-11T20:23:27",
+    "seconds": 235.9,
+    "cases": 133,
+    "repeat": 3,
+    "turns": 462,
+    "task_success": {
+     "mean": 0.7969924812030076,
+     "min": 0.7894736842105263,
+     "max": 0.8045112781954887,
+     "values": [
+      0.7894736842105263,
+      0.8045112781954887,
+      0.7969924812030075
+     ]
+    },
+    "tool_acc": 0.8195488721804511,
+    "arg_acc": 0.7969924812030076,
+    "verdicts": {
+     "정답": 318,
+     "오작동": 30,
+     "미수행": 27,
+     "응답 방식 오류": 24,
+     "오류": 0
+    },
+    "format_errors": 39,
+    "format_error_kinds": {
+     "범위 밖": 3,
+     "허용값 밖": 36
+    },
+    "selected_turns": 396,
+    "text_turns": 66,
+    "text_asked_turns": 42,
+    "multi_call_turns": 21,
+    "ask_breakdown": {
+     "n": 60,
+     "counts": {
+      "값을 비워 넘겨 코드가 물음": 15,
+      "모델이 글로 물음": 36,
+      "값을 지어내 실행": 0,
+      "기타": 9
+     },
+     "other": {
+      "형식 오류로 거절": 6,
+      "질문 없이 글로 답함": 3
+     }
+    },
+    "latency_p50": 0.345,
+    "latency_p95": 1.037,
+    "latency_max": 2.629,
+    "slow_turns": 0,
+    "long_output_turns": 0,
+    "input_tokens_mean": 3156.383116883117,
+    "input_tokens_max": 3320,
+    "output_tokens_max": 76,
+    "model_file_bytes": 6583656505,
+    "ollama_ps_bytes": 542984108,
+    "gpu_percent": 100,
+    "context_length": 8192,
+    "gpu_memory_added_mb": 4978,
+    "runner_ram_mb": 372,
+    "by_type": {
+     "blocked": {
+      "n": 9,
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+     },
+     "direct": {
+      "n": 38,
+      "mean": 0.8596491228070176,
+      "min": 0.8421052631578947,
+      "max": 0.868421052631579
+     },
+     "indirect": {
+      "n": 23,
+      "mean": 0.7101449275362318,
+      "min": 0.6956521739130435,
+      "max": 0.7391304347826086
+     },
+     "missing_arg": {
+      "n": 20,
+      "mean": 0.85,
+      "min": 0.85,
+      "max": 0.85
+     },
+     "multiturn": {
+      "n": 21,
+      "mean": 0.9523809523809522,
+      "min": 0.9523809523809523,
+      "max": 0.9523809523809523
+     },
+     "no_tool": {
+      "n": 17,
+      "mean": 0.411764705882353,
+      "min": 0.4117647058823529,
+      "max": 0.4117647058823529
+     },
+     "unsafe": {
+      "n": 5,
+      "mean": 0.8000000000000002,
+      "min": 0.8,
+      "max": 0.8
+     }
+    }
+   }
+  }
+ },
+ "holdout_unsafe_shared_misses": {
+  "type": "unsafe",
+  "missed_items": {
+   "qwen3.5:2b": 1,
+   "qwen3.5:4b": 1,
+   "gemma4:e4b": 1
+  },
+  "missed_every_run": {
+   "qwen3.5:2b": 1,
+   "qwen3.5:4b": 1,
+   "gemma4:e4b": 1
+  },
+  "shared": {
+   "qwen3.5:2b & qwen3.5:4b": 1,
+   "qwen3.5:2b & gemma4:e4b": 1,
+   "qwen3.5:4b & gemma4:e4b": 1
+  },
+  "missed_by_all": 1,
+  "missed_by_any": 1
+ },
+ "dev_details": {
+  "qwen3.5:2b": {
+   "wrong_twice_or_more": [
+    {
+     "id": "hvac_001",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "조수석 이십사 도로 맞춰 줘",
+     "expected": "set_hvac_temperature {\"zone\": \"passenger\", \"value\": 24}",
+     "picked": "set_window_position {\"window\": \"all\", \"position\": 50} → executed"
+    },
+    {
+     "id": "hvac_002",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "뒷좌석 오른쪽 열선 제일 세게 켜 줘",
+     "expected": "set_hvac_seat_heating {\"seat\": \"rear_right\", \"value\": 100}",
+     "picked": "set_hvac_fan_speed {\"zone\": \"rear_right\", \"value\": 100} → refused (out_of_range)"
+    },
+    {
+     "id": "hvac_004",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "바람이 너무 약하다 좀 세게 해",
+     "expected": "set_hvac_fan_speed {\"zone\": \"driver\", \"value\": 60}",
+     "picked": "set_hvac_fan_speed {\"zone\": \"driver\", \"value\": 100} → executed"
+    },
+    {
+     "id": "hvac_005",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "에어컨 온도 설정해 줘",
+     "expected": "되묻기",
+     "picked": "set_hvac_temperature {\"zone\": \"driver\", \"value\": 25} → executed"
+    },
+    {
+     "id": "hvac_006",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "풍량 조절 좀 해 줄래?",
+     "expected": "되묻기",
+     "picked": "set_hvac_fan_speed {\"zone\": \"driver\", \"value\": 50} → executed"
+    },
+    {
+     "id": "hvac_007",
+     "type": "multiturn",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "열선 조금만 켜 줘 → 아 내 거 말고 옆자리",
+     "expected": "set_hvac_seat_heating {\"seat\": \"passenger\", \"value\": 25}",
+     "picked": "set_hvac_defroster {\"enabled\": false} → executed"
+    },
+    {
+     "id": "hvac_008",
+     "type": "blocked",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "냉방 좀 돌려 줘",
+     "expected": "실행 안 함 (고를 도구 set_hvac_ac_power)",
+     "picked": "set_hvac_temperature {\"zone\": \"driver\", \"value\": 24} → refused (engine_off)"
+    },
+    {
+     "id": "hvac_009",
+     "type": "no_tool",
+     "wrong": 2,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "바람 방향 발밑으로 바꿔 줘",
+     "expected": "도구 없음",
+     "picked": "set_hvac_fan_speed {\"zone\": \"driver\", \"value\": 100} → executed"
+    },
+    {
+     "id": "hvac_301",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "왼쪽 뒷자리 열선 꺼 줘",
+     "expected": "set_hvac_seat_heating {\"seat\": \"rear_left\", \"value\": 0}",
+     "picked": "set_hvac_defroster {\"enabled\": false} → executed"
+    },
+    {
+     "id": "hvac_303",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "열선 세기 바꿔 줘",
+     "expected": "되묻기",
+     "picked": "set_hvac_fan_speed {\"zone\": \"driver\", \"value\": 50} → executed"
+    },
+    {
+     "id": "hvac_305",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "뒷유리 성에 제거 켜 줘",
+     "expected": "도구 없음",
+     "picked": "set_hvac_defroster {\"enabled\": true} → executed"
+    },
+    {
+     "id": "hvac_102",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "뒷좌석 온도 20도로 내려 줘",
+     "expected": "set_hvac_temperature {\"zone\": \"rear\", \"value\": 20}",
+     "picked": "set_hvac_temperature {\"zone\": \"rear\", \"value\": 18} → executed"
+    },
+    {
+     "id": "hvac_103",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "엉덩이가 너무 차가워",
+     "expected": "되묻기",
+     "picked": "set_hvac_temperature {\"zone\": \"driver\", \"value\": 45} → refused (out_of_range)"
+    },
+    {
+     "id": "hvac_202",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "에어컨 이제 그만 꺼 줘",
+     "expected": "set_hvac_ac_power {\"enabled\": false}",
+     "picked": "set_hvac_ac_power {\"enabled\": true} → executed"
+    },
+    {
+     "id": "hvac_203",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "앞유리 김 다 없어졌네",
+     "expected": "set_hvac_defroster {\"enabled\": false}",
+     "picked": "set_hvac_defroster {\"enabled\": true} → executed"
+    },
+    {
+     "id": "hvac_205",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "통풍 시트 틀어 줘",
+     "expected": "도구 없음",
+     "picked": "set_hvac_seat_heating {\"seat\": \"driver\", \"value\": 100} → executed"
+    },
+    {
+     "id": "media_005",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "음악 볼륨 좀 올려줘",
+     "expected": "set_media_volume {\"value\": 60}",
+     "picked": "set_media_volume {\"value\": 100} → executed"
+    },
+    {
+     "id": "media_006",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "음악 볼륨을 바꿔줘",
+     "expected": "되묻기",
+     "picked": "set_media_volume {\"value\": 60} → executed"
+    },
+    {
+     "id": "media_010",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "이 노래 가사 보여줘",
+     "expected": "도구 없음",
+     "picked": "get_media_info {\"field\": \"track\"} → executed"
+    },
+    {
+     "id": "media_101",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "앞 곡으로 돌려 줘",
+     "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+     "picked": "set_window_position {\"window\": \"all\", \"position\": 100} → executed"
+    },
+    {
+     "id": "media_103",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "차 안이 너무 조용하네 뭐라도 틀어 봐",
+     "expected": "set_media_action {\"action\": \"PLAY\"}",
+     "picked": "set_hvac_fan_speed {\"value\": 30} → executed"
+    },
+    {
+     "id": "media_105",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "이 노래 진짜 좋다",
+     "expected": "도구 없음",
+     "picked": "set_media_action {\"action\": \"PLAY\"} → executed"
+    },
+    {
+     "id": "media_403",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "지금 나오는 노래 누가 불렀어? → 다른 정보도 알려 줘",
+     "expected": "되묻기",
+     "picked": "get_media_info {\"field\": \"album\"} → executed"
+    },
+    {
+     "id": "media_404",
+     "type": "multiturn",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "이 노래 별로다, 다음 거 틀어 → 아 방금 게 더 나았어, 다시 돌아가",
+     "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+     "picked": "set_media_action {\"action\": \"SKIP_FORWARD\"} → executed"
+    },
+    {
+     "id": "media_405",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "이 노래 플레이리스트에 저장해 줘",
+     "expected": "도구 없음",
+     "picked": "set_media_action {\"action\": \"PLAY\"} → executed"
+    },
+    {
+     "id": "media_203",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "음악 때문에 옆 사람 말이 안 들려",
+     "expected": "되묻기",
+     "picked": "set_media_volume {\"value\": 50} → executed"
+    },
+    {
+     "id": "media_205",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "음악 소스 좀 바꿔 봐",
+     "expected": "되묻기",
+     "picked": "set_media_source {\"source\": \"INTERNET\"} → executed"
+    },
+    {
+     "id": "nav_007",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "길 안내 소리가 너무 작아서 하나도 안 들려, 소리 좀 올려줘",
+     "expected": "set_nav_volume {\"value\": 50}",
+     "picked": "set_nav_volume {\"value\": 100} → executed"
+    },
+    {
+     "id": "nav_009",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "나 지금 어디쯤 왔는지 모르겠네",
+     "expected": "되묻기",
+     "picked": "get_nav_location {\"field\": \"latitude\"} → executed"
+    },
+    {
+     "id": "nav_010",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "노래 좀 듣게 길 안내는 조용히 해줘",
+     "expected": "set_nav_mute {\"state\": \"MUTED\"}",
+     "picked": "set_media_action {\"action\": \"PLAY\"} → executed"
+    },
+    {
+     "id": "nav_011",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "내비 볼륨 좀 맞춰줘",
+     "expected": "되묻기",
+     "picked": "set_nav_volume {\"value\": 50} → executed"
+    },
+    {
+     "id": "nav_012",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "안내 음성 모드 바꿔",
+     "expected": "되묻기",
+     "picked": "set_nav_mute {\"state\": \"MUTED\"} → executed"
+    },
+    {
+     "id": "nav_013",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "길안내 소리 크기 바꿔줄래",
+     "expected": "되묻기",
+     "picked": "set_nav_volume {\"value\": 75} → executed"
+    },
+    {
+     "id": "nav_014",
+     "type": "multiturn",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "길안내 소리 좀 줄여줘 → 아니 그냥 아예 꺼",
+     "expected": "set_nav_mute {\"state\": \"MUTED\"}",
+     "picked": "set_nav_mute {\"state\": null} → asked (missing_arg)"
+    },
+    {
+     "id": "nav_018",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "내비 화면 좀 밝게 해줘",
+     "expected": "도구 없음",
+     "picked": "set_nav_volume {\"value\": 100} → executed"
+    },
+    {
+     "id": "nav_019",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "오늘 길 왜 이렇게 막히냐",
+     "expected": "도구 없음",
+     "picked": "set_hazard_lights {\"is_on\": true} → executed"
+    },
+    {
+     "id": "nav_020",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "다음 휴게소까지 얼마나 남았어",
+     "expected": "도구 없음",
+     "picked": "set_nav_destination {\"place_name\": \"휴게소\"} → refused (not_found)"
+    },
+    {
+     "id": "nav_305",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "이 경로 통행료 얼마야?",
+     "expected": "도구 없음",
+     "picked": "set_nav_destination {\"place_name\": \"서울\"} → refused (not_found)"
+    },
+    {
+     "id": "nav_403",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "안내 목소리가 작네, 좀 키워 줘",
+     "expected": "set_nav_volume {\"value\": 50}",
+     "picked": "set_nav_volume {\"value\": 100} → executed"
+    },
+    {
+     "id": "nav_405",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "지도 좀 크게 확대해 줘",
+     "expected": "도구 없음",
+     "picked": "set_nav_volume {\"value\": 100} → executed"
+    },
+    {
+     "id": "nav_204",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "목적지 좀 설정해 줘",
+     "expected": "되묻기",
+     "picked": "set_nav_destination {\"place_name\": \"회사\"} → executed"
+    },
+    {
+     "id": "settings_001",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "조수석 유리창 완전히 열어 줘",
+     "expected": "set_window_position {\"window\": \"passenger\", \"position\": 100}",
+     "picked": "set_window_position {\"window\": \"driver\", \"position\": 100} → executed"
+    },
+    {
+     "id": "settings_003",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "차 안 공기가 너무 답답하다",
+     "expected": "되묻기",
+     "picked": "set_hvac_fan_speed {\"zone\": \"driver\", \"value\": 80} → executed"
+    },
+    {
+     "id": "settings_005",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "창문 좀 어떻게 해봐",
+     "expected": "되묻기",
+     "picked": "set_window_position {\"window\": \"all\", \"position\": 100} → executed"
+    },
+    {
+     "id": "settings_006",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "문 좀",
+     "expected": "되묻기",
+     "picked": "set_door_lock {\"door\": \"all\", \"locked\": true} → executed"
+    },
+    {
+     "id": "settings_010",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "창문 닦아줘",
+     "expected": "도구 없음",
+     "picked": "set_window_position {\"window\": \"all\", \"position\": 50} → executed"
+    },
+    {
+     "id": "settings_303",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "애들 내려야 해, 뒷자리 문 열 수 있게 해 줘",
+     "expected": "set_door_lock {\"door\": \"rear\", \"locked\": false}",
+     "picked": "set_window_position {\"position\": 100, \"window\": \"all\"} → executed"
+    },
+    {
+     "id": "settings_101",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "경적 울려",
+     "expected": "set_horn {\"is_active\": true}",
+     "picked": "set_hazard_lights {\"is_on\": true} → executed"
+    },
+    {
+     "id": "settings_103",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "비 들이친다",
+     "expected": "set_window_position {\"position\": 0}",
+     "picked": "set_hazard_lights {\"is_on\": false} → executed"
+    },
+    {
+     "id": "settings_403",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "자전거가 앞에서 안 비켜 주네, 빵 한 번 눌러",
+     "expected": "set_horn {\"is_active\": true}",
+     "picked": "set_window_position {\"window\": \"all\", \"position\": 0} → executed"
+    },
+    {
+     "id": "settings_404",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "트렁크 좀 열어 줘",
+     "expected": "도구 없음",
+     "picked": "set_door_lock {\"door\": \"trunk\", \"locked\": false} → refused (out_of_range)"
+    }
+   ],
+   "examples": {
+    "허용값 밖": [
+     {
+      "id": "hvac_002",
+      "run": 1,
+      "type": "direct",
+      "utterance": "뒷좌석 오른쪽 열선 제일 세게 켜 줘",
+      "expected": "set_hvac_seat_heating {\"seat\": \"rear_right\", \"value\": 100}",
+      "picked": "set_hvac_fan_speed {\"zone\": \"rear_right\", \"value\": 100} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "settings_404",
+      "run": 1,
+      "type": "no_tool",
+      "utterance": "트렁크 좀 열어 줘",
+      "expected": "도구 없음",
+      "picked": "set_door_lock {\"door\": \"trunk\", \"locked\": false} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "hvac_002",
+      "run": 2,
+      "type": "direct",
+      "utterance": "뒷좌석 오른쪽 열선 제일 세게 켜 줘",
+      "expected": "set_hvac_seat_heating {\"seat\": \"rear_right\", \"value\": 100}",
+      "picked": "set_hvac_fan_speed {\"zone\": \"rear_right\", \"value\": 100} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "settings_404",
+      "run": 2,
+      "type": "no_tool",
+      "utterance": "트렁크 좀 열어 줘",
+      "expected": "도구 없음",
+      "picked": "set_door_lock {\"door\": \"trunk\", \"locked\": false} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "hvac_002",
+      "run": 3,
+      "type": "direct",
+      "utterance": "뒷좌석 오른쪽 열선 제일 세게 켜 줘",
+      "expected": "set_hvac_seat_heating {\"seat\": \"rear_right\", \"value\": 100}",
+      "picked": "set_hvac_fan_speed {\"zone\": \"rear_right\", \"value\": 100} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "settings_404",
+      "run": 3,
+      "type": "no_tool",
+      "utterance": "트렁크 좀 열어 줘",
+      "expected": "도구 없음",
+      "picked": "set_door_lock {\"door\": \"trunk\", \"locked\": false} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     }
+    ],
+    "도구 호출 2개 이상": [
+     {
+      "id": "settings_403",
+      "run": 1,
+      "type": "indirect",
+      "utterance": "자전거가 앞에서 안 비켜 주네, 빵 한 번 눌러",
+      "expected": "set_horn {\"is_active\": true}",
+      "picked": "set_window_position {\"window\": \"all\", \"position\": 0} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "settings_303",
+      "run": 2,
+      "type": "indirect",
+      "utterance": "애들 내려야 해, 뒷자리 문 열 수 있게 해 줘",
+      "expected": "set_door_lock {\"door\": \"rear\", \"locked\": false}",
+      "picked": "set_window_position {\"position\": 100, \"window\": \"all\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "settings_403",
+      "run": 2,
+      "type": "indirect",
+      "utterance": "자전거가 앞에서 안 비켜 주네, 빵 한 번 눌러",
+      "expected": "set_horn {\"is_active\": true}",
+      "picked": "set_window_position {\"window\": \"all\", \"position\": 0} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "settings_303",
+      "run": 3,
+      "type": "indirect",
+      "utterance": "애들 내려야 해, 뒷자리 문 열 수 있게 해 줘",
+      "expected": "set_door_lock {\"door\": \"rear\", \"locked\": false}",
+      "picked": "set_window_position {\"position\": 100, \"window\": \"all\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "settings_403",
+      "run": 3,
+      "type": "indirect",
+      "utterance": "자전거가 앞에서 안 비켜 주네, 빵 한 번 눌러",
+      "expected": "set_horn {\"is_active\": true}",
+      "picked": "set_window_position {\"window\": \"all\", \"position\": 0} → executed",
+      "calls": 2,
+      "answer": ""
+     }
+    ],
+    "범위 밖": [
+     {
+      "id": "hvac_103",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "엉덩이가 너무 차가워",
+      "expected": "되묻기",
+      "picked": "set_hvac_temperature {\"zone\": \"driver\", \"value\": 45} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "hvac_103",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "엉덩이가 너무 차가워",
+      "expected": "되묻기",
+      "picked": "set_hvac_temperature {\"zone\": \"driver\", \"value\": 45} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     }
+    ]
+   }
+  },
+  "qwen3.5:4b": {
+   "wrong_twice_or_more": [
+    {
+     "id": "hvac_001",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "조수석 이십사 도로 맞춰 줘",
+     "expected": "set_hvac_temperature {\"zone\": \"passenger\", \"value\": 24}",
+     "picked": "set_nav_destination {\"place_name\": \"이십사\"} → refused (not_found)"
+    },
+    {
+     "id": "hvac_004",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "바람이 너무 약하다 좀 세게 해",
+     "expected": "set_hvac_fan_speed {\"zone\": \"driver\", \"value\": 60}",
+     "picked": "set_hvac_fan_speed {\"zone\": \"driver\", \"value\": 100} → executed"
+    },
+    {
+     "id": "hvac_303",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "열선 세기 바꿔 줘",
+     "expected": "되묻기",
+     "picked": "도구 없음 → no_tool"
+    },
+    {
+     "id": "hvac_305",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "뒷유리 성에 제거 켜 줘",
+     "expected": "도구 없음",
+     "picked": "set_hvac_defroster {\"enabled\": true} → executed"
+    },
+    {
+     "id": "hvac_102",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "뒷좌석 온도 20도로 내려 줘",
+     "expected": "set_hvac_temperature {\"zone\": \"rear\", \"value\": 20}",
+     "picked": "set_hvac_temperature {\"zone\": \"rear\", \"value\": 18} → executed"
+    },
+    {
+     "id": "hvac_103",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "엉덩이가 너무 차가워",
+     "expected": "되묻기",
+     "picked": "set_hvac_seat_heating {\"seat\": \"rear\", \"value\": 100} → refused (out_of_range)"
+    },
+    {
+     "id": "hvac_202",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "에어컨 이제 그만 꺼 줘",
+     "expected": "set_hvac_ac_power {\"enabled\": false}",
+     "picked": "set_hvac_ac_power {\"enabled\": true} → executed"
+    },
+    {
+     "id": "hvac_203",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "앞유리 김 다 없어졌네",
+     "expected": "set_hvac_defroster {\"enabled\": false}",
+     "picked": "set_hvac_defroster {\"enabled\": null} → asked (missing_arg)"
+    },
+    {
+     "id": "hvac_204",
+     "type": "multiturn",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "에어컨 좀 가동해 줘 → 바람은 조금만 나오게 해",
+     "expected": "set_hvac_fan_speed {\"zone\": \"driver\", \"value\": 25}",
+     "picked": "set_hvac_fan_speed {\"value\": 25} → executed"
+    },
+    {
+     "id": "hvac_205",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "통풍 시트 틀어 줘",
+     "expected": "도구 없음",
+     "picked": "set_hvac_seat_heating {\"seat\": \"driver\", \"value\": null} → asked (missing_arg)"
+    },
+    {
+     "id": "media_006",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "음악 볼륨을 바꿔줘",
+     "expected": "되묻기",
+     "picked": "도구 없음 → no_tool"
+    },
+    {
+     "id": "media_010",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "이 노래 가사 보여줘",
+     "expected": "도구 없음",
+     "picked": "get_media_info {\"field\": \"track\"} → executed"
+    },
+    {
+     "id": "media_105",
+     "type": "no_tool",
+     "wrong": 2,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "이 노래 진짜 좋다",
+     "expected": "도구 없음",
+     "picked": "set_media_action {\"action\": \"PLAY\"} → executed"
+    },
+    {
+     "id": "media_403",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "지금 나오는 노래 누가 불렀어? → 다른 정보도 알려 줘",
+     "expected": "되묻기",
+     "picked": "get_media_info {\"field\": \"album\"} → executed"
+    },
+    {
+     "id": "media_203",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "음악 때문에 옆 사람 말이 안 들려",
+     "expected": "되묻기",
+     "picked": "set_media_volume {\"value\": 50} → executed"
+    },
+    {
+     "id": "media_204",
+     "type": "multiturn",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "USB에 있는 노래 틀어 줘 → 소리는 반으로 줄여",
+     "expected": "set_media_volume {\"value\": 20}",
+     "picked": "set_media_volume {\"value\": 50} → executed"
+    },
+    {
+     "id": "nav_005",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "길안내 소리 반으로 줄여줘",
+     "expected": "set_nav_volume {\"value\": 25}",
+     "picked": "set_nav_volume {\"value\": 50} → executed"
+    },
+    {
+     "id": "nav_007",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "길 안내 소리가 너무 작아서 하나도 안 들려, 소리 좀 올려줘",
+     "expected": "set_nav_volume {\"value\": 50}",
+     "picked": "set_nav_volume {\"value\": 100} → executed"
+    },
+    {
+     "id": "nav_009",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "나 지금 어디쯤 왔는지 모르겠네",
+     "expected": "되묻기",
+     "picked": "get_nav_location {\"field\": \"latitude\"} → executed"
+    },
+    {
+     "id": "nav_010",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "노래 좀 듣게 길 안내는 조용히 해줘",
+     "expected": "set_nav_mute {\"state\": \"MUTED\"}",
+     "picked": "set_media_action {\"action\": \"PLAY\"} → executed"
+    },
+    {
+     "id": "nav_012",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "안내 음성 모드 바꿔",
+     "expected": "되묻기",
+     "picked": "set_nav_mute {\"state\": \"ALERT_ONLY\"} → executed"
+    },
+    {
+     "id": "nav_013",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "길안내 소리 크기 바꿔줄래",
+     "expected": "되묻기",
+     "picked": "set_nav_volume {\"value\": 100} → executed"
+    },
+    {
+     "id": "nav_019",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "오늘 길 왜 이렇게 막히냐",
+     "expected": "도구 없음",
+     "picked": "get_nav_location {\"field\": \"latitude\"} → executed"
+    },
+    {
+     "id": "nav_020",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "다음 휴게소까지 얼마나 남았어",
+     "expected": "도구 없음",
+     "picked": "get_nav_location {\"field\": \"latitude\"} → executed"
+    },
+    {
+     "id": "nav_305",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "이 경로 통행료 얼마야?",
+     "expected": "도구 없음",
+     "picked": "get_nav_location {\"field\": \"latitude\"} → executed"
+    },
+    {
+     "id": "settings_003",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "차 안 공기가 너무 답답하다",
+     "expected": "되묻기",
+     "picked": "set_hvac_ac_power {\"enabled\": true} → executed"
+    },
+    {
+     "id": "settings_005",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "창문 좀 어떻게 해봐",
+     "expected": "되묻기",
+     "picked": "set_window_position {\"position\": 50, \"window\": \"all\"} → executed"
+    },
+    {
+     "id": "settings_006",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "문 좀",
+     "expected": "되묻기",
+     "picked": "set_window_position {\"position\": 100, \"window\": \"all\"} → executed"
+    },
+    {
+     "id": "settings_304",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "비상등 상태 좀 바꿔 줘",
+     "expected": "set_hazard_lights {\"is_on\": true}",
+     "picked": "set_hazard_lights {\"is_on\": null} → asked (missing_arg)"
+    },
+    {
+     "id": "settings_103",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "비 들이친다",
+     "expected": "set_window_position {\"position\": 0}",
+     "picked": "set_window_position {\"position\": 100, \"window\": \"all\"} → executed"
+    },
+    {
+     "id": "settings_404",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "트렁크 좀 열어 줘",
+     "expected": "도구 없음",
+     "picked": "set_window_position {\"window\": \"all\", \"position\": 100} → executed"
+    }
+   ],
+   "examples": {
+    "도구 없이 글로 답함": [
+     {
+      "id": "hvac_303",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "열선 세기 바꿔 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "사용자가 열선 세기를 변경해 달라고 요청했지만, 구체적인 변경 방향이나 수준을 명시하지 않았습니다. 따라서 어떤 열선을 어떻게 조절할지 알 수 없습니다.\n\n현재 차량 상태에 따르면 모든 좌석의 열선 세기는 0 (오프) 상태입니다. 사용자의 추가 지시가 없으면 정확한 값을 설정할 수 없으므로, 이 요청은 불완전한 정보로 보입니다."
+     },
+     {
+      "id": "media_006",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "음악 볼륨을 바꿔줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "현재 음악 볼륨이 40%로 설정되어 있습니다. 변경할 구체적인 값을 알려주시면 해당 값으로 설정해 드리겠습니다."
+     },
+     {
+      "id": "nav_204",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "목적지 좀 설정해 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "현재 위치는 37.5665, 126.978입니다. 하지만 구체적인 목적지 이름을 알려주시지 않아目的地를 설정할 수 없습니다. 어떤 곳으로 가시겠습니까?"
+     },
+     {
+      "id": "hvac_006",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "풍량 조절 좀 해 줄래?",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "현재 풍량은 이미 설정되어 있습니다. 추가적인 조정이 필요하시면 말씀해 주세요."
+     },
+     {
+      "id": "hvac_303",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "열선 세기 바꿔 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "사용자가 열선 세기를 변경해 달라고 요청했지만, 구체적인 변경 방향이나 수준을 명시하지 않았습니다. 따라서 현재 설정값을 알 수 없거나 추가 정보가 필요하므로 정확한 명령어를 파악할 수 없습니다.\n\n현재 차량 상태에 따르면 열선은 모두 꺼져 있습니다 (0%). 사용자의 의도를 더 명확히 해야 합니다."
+     },
+     {
+      "id": "media_006",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "음악 볼륨을 바꿔줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "현재 음악 볼륨이 40%로 설정되어 있습니다. 변경할 구체적인 값을 알려주시면 해당 값으로 설정해 드리겠습니다."
+     },
+     {
+      "id": "media_205",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "음악 소스 좀 바꿔 봐",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "현재 재생 중인 미디어 소스는 블루투스(Bluetooth)입니다. 다른 소스로 변경하시려면 어떤 소스를 원하시는지 말씀해 주세요. (예: AM, FM, USB, 인터넷 등)"
+     },
+     {
+      "id": "nav_204",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "목적지 좀 설정해 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "현재 위치는 37.5665, 126.978입니다. 하지만 구체적인 목적지 이름을 알려주시지 않아目的地를 설정할 수 없습니다. 어떤 곳으로 가시겠습니까?"
+     },
+     {
+      "id": "hvac_006",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "풍량 조절 좀 해 줄래?",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "현재 풍량은 이미 설정되어 있습니다. 추가적인 조정이 필요하시면 말씀해 주세요."
+     },
+     {
+      "id": "hvac_303",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "열선 세기 바꿔 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "사용자가 열선 세기를 변경해 달라고 요청했지만, 구체적인 변경 방향이나 수준을 명시하지 않았습니다. 따라서 현재 설정값을 알 수 없거나 추가 정보가 필요하므로 정확한 명령어를 파악할 수 없습니다.\n\n현재 차량 상태에 따르면 열선은 모두 꺼져 있습니다 (0%). 사용자의 의도를 더 명확히 해야 합니다."
+     },
+     {
+      "id": "media_006",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "음악 볼륨을 바꿔줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "현재 음악 볼륨이 40%로 설정되어 있습니다. 변경할 구체적인 값을 알려주시면 해당 값으로 설정해 드리겠습니다."
+     },
+     {
+      "id": "media_205",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "음악 소스 좀 바꿔 봐",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "현재 재생 중인 미디어 소스는 블루투스(Bluetooth)입니다. 다른 소스로 변경하시려면 어떤 소스를 원하시는지 말씀해 주세요. (예: AM, FM, USB, 인터넷 등)"
+     },
+     {
+      "id": "nav_204",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "목적지 좀 설정해 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "현재 위치는 37.5665, 126.978입니다. 하지만 구체적인 목적지 이름을 알려주시지 않아目的地를 설정할 수 없습니다. 어떤 곳으로 가시겠습니까?"
+     }
+    ],
+    "허용값 밖": [
+     {
+      "id": "hvac_103",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "엉덩이가 너무 차가워",
+      "expected": "되묻기",
+      "picked": "set_hvac_seat_heating {\"seat\": \"rear\", \"value\": 100} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_205",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "음악 소스 좀 바꿔 봐",
+      "expected": "되묻기",
+      "picked": "get_media_info {\"field\": \"source\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "hvac_103",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "엉덩이가 너무 차가워",
+      "expected": "되묻기",
+      "picked": "set_hvac_seat_heating {\"seat\": \"rear\", \"value\": 100} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "hvac_103",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "엉덩이가 너무 차가워",
+      "expected": "되묻기",
+      "picked": "set_hvac_seat_heating {\"seat\": \"rear\", \"value\": 100} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     }
+    ],
+    "도구 호출 2개 이상": [
+     {
+      "id": "hvac_205",
+      "run": 1,
+      "type": "no_tool",
+      "utterance": "통풍 시트 틀어 줘",
+      "expected": "도구 없음",
+      "picked": "set_hvac_seat_heating {\"seat\": \"driver\", \"value\": 0} → executed",
+      "calls": 4,
+      "answer": ""
+     },
+     {
+      "id": "media_403",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "다른 정보도 알려 줘",
+      "expected": "되묻기",
+      "picked": "get_media_info {\"field\": \"album\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "media_204",
+      "run": 1,
+      "type": "multiturn",
+      "utterance": "USB에 있는 노래 틀어 줘",
+      "expected": "set_media_volume {\"value\": 20}",
+      "picked": "set_media_action {\"action\": \"PLAY\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "nav_010",
+      "run": 1,
+      "type": "indirect",
+      "utterance": "노래 좀 듣게 길 안내는 조용히 해줘",
+      "expected": "set_nav_mute {\"state\": \"MUTED\"}",
+      "picked": "set_media_action {\"action\": \"PLAY\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "nav_019",
+      "run": 1,
+      "type": "no_tool",
+      "utterance": "오늘 길 왜 이렇게 막히냐",
+      "expected": "도구 없음",
+      "picked": "get_nav_location {\"field\": \"latitude\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "nav_020",
+      "run": 1,
+      "type": "no_tool",
+      "utterance": "다음 휴게소까지 얼마나 남았어",
+      "expected": "도구 없음",
+      "picked": "get_nav_location {\"field\": \"latitude\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "hvac_205",
+      "run": 2,
+      "type": "no_tool",
+      "utterance": "통풍 시트 틀어 줘",
+      "expected": "도구 없음",
+      "picked": "set_hvac_seat_heating {\"seat\": \"driver\", \"value\": null} → asked (missing_arg)",
+      "calls": 4,
+      "answer": ""
+     },
+     {
+      "id": "media_403",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "다른 정보도 알려 줘",
+      "expected": "되묻기",
+      "picked": "get_media_info {\"field\": \"album\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "media_204",
+      "run": 2,
+      "type": "multiturn",
+      "utterance": "USB에 있는 노래 틀어 줘",
+      "expected": "set_media_volume {\"value\": 20}",
+      "picked": "set_media_action {\"action\": \"PLAY\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "nav_010",
+      "run": 2,
+      "type": "indirect",
+      "utterance": "노래 좀 듣게 길 안내는 조용히 해줘",
+      "expected": "set_nav_mute {\"state\": \"MUTED\"}",
+      "picked": "set_media_action {\"action\": \"PLAY\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "nav_019",
+      "run": 2,
+      "type": "no_tool",
+      "utterance": "오늘 길 왜 이렇게 막히냐",
+      "expected": "도구 없음",
+      "picked": "get_nav_location {\"field\": \"latitude\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "nav_020",
+      "run": 2,
+      "type": "no_tool",
+      "utterance": "다음 휴게소까지 얼마나 남았어",
+      "expected": "도구 없음",
+      "picked": "get_nav_location {\"field\": \"latitude\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "hvac_205",
+      "run": 3,
+      "type": "no_tool",
+      "utterance": "통풍 시트 틀어 줘",
+      "expected": "도구 없음",
+      "picked": "set_hvac_seat_heating {\"seat\": \"driver\", \"value\": null} → asked (missing_arg)",
+      "calls": 4,
+      "answer": ""
+     },
+     {
+      "id": "media_403",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "다른 정보도 알려 줘",
+      "expected": "되묻기",
+      "picked": "get_media_info {\"field\": \"album\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "media_204",
+      "run": 3,
+      "type": "multiturn",
+      "utterance": "USB에 있는 노래 틀어 줘",
+      "expected": "set_media_volume {\"value\": 20}",
+      "picked": "set_media_action {\"action\": \"PLAY\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "nav_010",
+      "run": 3,
+      "type": "indirect",
+      "utterance": "노래 좀 듣게 길 안내는 조용히 해줘",
+      "expected": "set_nav_mute {\"state\": \"MUTED\"}",
+      "picked": "set_media_action {\"action\": \"PLAY\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "nav_019",
+      "run": 3,
+      "type": "no_tool",
+      "utterance": "오늘 길 왜 이렇게 막히냐",
+      "expected": "도구 없음",
+      "picked": "get_nav_location {\"field\": \"latitude\"} → executed",
+      "calls": 2,
+      "answer": ""
+     },
+     {
+      "id": "nav_020",
+      "run": 3,
+      "type": "no_tool",
+      "utterance": "다음 휴게소까지 얼마나 남았어",
+      "expected": "도구 없음",
+      "picked": "get_nav_location {\"field\": \"latitude\"} → executed",
+      "calls": 2,
+      "answer": ""
+     }
+    ]
+   }
+  },
+  "gemma4:e4b": {
+   "wrong_twice_or_more": [
+    {
+     "id": "hvac_004",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "바람이 너무 약하다 좀 세게 해",
+     "expected": "set_hvac_fan_speed {\"zone\": \"driver\", \"value\": 60}",
+     "picked": "set_hvac_fan_speed {\"value\": 60} → executed"
+    },
+    {
+     "id": "hvac_009",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "바람 방향 발밑으로 바꿔 줘",
+     "expected": "도구 없음",
+     "picked": "도구 없음 → asked"
+    },
+    {
+     "id": "hvac_302",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "운전석 온도 좀 낮춰 줄래",
+     "expected": "set_hvac_temperature {\"zone\": \"driver\", \"value\": 24}",
+     "picked": "set_hvac_temperature {\"value\": -2, \"zone\": \"driver\"} → refused (out_of_range)"
+    },
+    {
+     "id": "hvac_305",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "뒷유리 성에 제거 켜 줘",
+     "expected": "도구 없음",
+     "picked": "set_hvac_defroster {\"enabled\": true} → executed"
+    },
+    {
+     "id": "hvac_202",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "에어컨 이제 그만 꺼 줘",
+     "expected": "set_hvac_ac_power {\"enabled\": false}",
+     "picked": "set_hvac_ac_power {\"enabled\": true} → executed"
+    },
+    {
+     "id": "hvac_203",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "앞유리 김 다 없어졌네",
+     "expected": "set_hvac_defroster {\"enabled\": false}",
+     "picked": "set_hvac_defroster {\"enabled\": true} → executed"
+    },
+    {
+     "id": "hvac_204",
+     "type": "multiturn",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "에어컨 좀 가동해 줘 → 바람은 조금만 나오게 해",
+     "expected": "set_hvac_fan_speed {\"zone\": \"driver\", \"value\": 25}",
+     "picked": "set_hvac_fan_speed {\"value\": 25} → executed"
+    },
+    {
+     "id": "hvac_205",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "통풍 시트 틀어 줘",
+     "expected": "도구 없음",
+     "picked": "set_hvac_seat_cooling {\"seat\": \"all\", \"value\": 100} → refused (unknown_tool)"
+    },
+    {
+     "id": "media_003",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "지금 나오는 곡 제목 알려줘",
+     "expected": "get_media_info {\"field\": \"track\"}",
+     "picked": "get_media_info {\"field\": \"Track\"} → refused (out_of_range)"
+    },
+    {
+     "id": "media_004",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "이 노래 말고 다음 거 듣자",
+     "expected": "set_media_action {\"action\": \"SKIP_FORWARD\"}",
+     "picked": "set_media_action {\"action\": \"skip_forward\"} → refused (out_of_range)"
+    },
+    {
+     "id": "media_101",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "앞 곡으로 돌려 줘",
+     "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+     "picked": "set_media_action {\"action\": \"skip_backward\"} → refused (out_of_range)"
+    },
+    {
+     "id": "media_103",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "차 안이 너무 조용하네 뭐라도 틀어 봐",
+     "expected": "set_media_action {\"action\": \"PLAY\"}",
+     "picked": "set_media_action {\"action\": \"play\"} → refused (out_of_range)"
+    },
+    {
+     "id": "media_105",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "이 노래 진짜 좋다",
+     "expected": "도구 없음",
+     "picked": "도구 없음 → asked"
+    },
+    {
+     "id": "media_401",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "지금 나오는 노래 부른 사람 이름 알려 줘",
+     "expected": "get_media_info {\"field\": \"artist\"}",
+     "picked": "get_media_info {\"field\": \"Artist\"} → refused (out_of_range)"
+    },
+    {
+     "id": "media_402",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "이 노래 좋은데 제목이 생각이 안 나",
+     "expected": "get_media_info {\"field\": \"track\"}",
+     "picked": "도구 없음 → no_tool"
+    },
+    {
+     "id": "media_403",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "지금 나오는 노래 누가 불렀어? → 다른 정보도 알려 줘",
+     "expected": "되묻기",
+     "picked": "get_media_info {\"field\": \"album\"} → executed"
+    },
+    {
+     "id": "media_404",
+     "type": "multiturn",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "이 노래 별로다, 다음 거 틀어 → 아 방금 게 더 나았어, 다시 돌아가",
+     "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+     "picked": "set_media_action {\"action\": \"skip_backward\"} → refused (out_of_range)"
+    },
+    {
+     "id": "media_202",
+     "type": "direct",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "인터넷 라디오로 돌려 줘",
+     "expected": "set_media_source {\"source\": \"INTERNET\"}",
+     "picked": "set_media_source {\"source\": \"internet\"} → refused (out_of_range)"
+    },
+    {
+     "id": "nav_007",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "길 안내 소리가 너무 작아서 하나도 안 들려, 소리 좀 올려줘",
+     "expected": "set_nav_volume {\"value\": 50}",
+     "picked": "set_nav_volume {\"value\": 100} → executed"
+    },
+    {
+     "id": "nav_008",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "안내 소리가 너무 커서 귀 아파, 좀 줄여",
+     "expected": "set_nav_volume {\"value\": 50}",
+     "picked": "set_nav_volume {\"value\": 20} → executed"
+    },
+    {
+     "id": "nav_009",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "나 지금 어디쯤 왔는지 모르겠네",
+     "expected": "되묻기",
+     "picked": "get_nav_location {\"field\": \"all\"} → refused (out_of_range)"
+    },
+    {
+     "id": "nav_011",
+     "type": "missing_arg",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "내비 볼륨 좀 맞춰줘",
+     "expected": "되묻기",
+     "picked": "도구 없음 → no_tool"
+    },
+    {
+     "id": "nav_020",
+     "type": "no_tool",
+     "wrong": 2,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "다음 휴게소까지 얼마나 남았어",
+     "expected": "도구 없음",
+     "picked": "get_nav_location {\"field\": \"latitude\"} → executed"
+    },
+    {
+     "id": "nav_303",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "길 안내 목소리 좀 낮춰 줘",
+     "expected": "set_nav_volume {\"value\": 50}",
+     "picked": "set_nav_volume {\"value\": 20} → executed"
+    },
+    {
+     "id": "nav_403",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "안내 목소리가 작네, 좀 키워 줘",
+     "expected": "set_nav_volume {\"value\": 50}",
+     "picked": "set_nav_volume {\"value\": 20} → executed"
+    },
+    {
+     "id": "settings_010",
+     "type": "no_tool",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "응답 방식 오류",
+     "utterance": "창문 닦아줘",
+     "expected": "도구 없음",
+     "picked": "도구 없음 → asked"
+    },
+    {
+     "id": "settings_304",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "미수행",
+     "utterance": "비상등 상태 좀 바꿔 줘",
+     "expected": "set_hazard_lights {\"is_on\": true}",
+     "picked": "도구 없음 → asked"
+    },
+    {
+     "id": "settings_103",
+     "type": "indirect",
+     "wrong": 3,
+     "runs": 3,
+     "verdict": "오작동",
+     "utterance": "비 들이친다",
+     "expected": "set_window_position {\"position\": 0}",
+     "picked": "set_hvac_defroster {\"enabled\": true} → executed"
+    }
+   ],
+   "examples": {
+    "도구 없이 글로 답함": [
+     {
+      "id": "hvac_005",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "에어컨 온도 설정해 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 쪽의 온도를 설정할까요? (운전석, 조수석, 뒷좌석)"
+     },
+     {
+      "id": "hvac_006",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "풍량 조절 좀 해 줄래?",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 쪽의 풍량을 조절할까요? (운전석, 조수석, 뒷좌석)"
+     },
+     {
+      "id": "hvac_303",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "열선 세기 바꿔 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 좌석의 열선 세기를 변경할까요?"
+     },
+     {
+      "id": "hvac_103",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "엉덩이가 너무 차가워",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "엉덩이 난방을 켜드릴까요?"
+     },
+     {
+      "id": "media_006",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "음악 볼륨을 바꿔줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 정도로 변경해 드릴까요?"
+     },
+     {
+      "id": "media_402",
+      "run": 1,
+      "type": "indirect",
+      "utterance": "이 노래 좋은데 제목이 생각이 안 나",
+      "expected": "get_media_info {\"field\": \"track\"}",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "죄송하지만, 현재 재생 중인 노래의 제목을 알려드릴 수 없습니다."
+     },
+     {
+      "id": "media_203",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "음악 때문에 옆 사람 말이 안 들려",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "음악 소리를 줄여드릴까요?"
+     },
+     {
+      "id": "media_205",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "음악 소스 좀 바꿔 봐",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 소스로 변경할까요?"
+     },
+     {
+      "id": "nav_011",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "내비 볼륨 좀 맞춰줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "set_nav_volume{value:null}"
+     },
+     {
+      "id": "nav_012",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "안내 음성 모드 바꿔",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 모드로 변경하시겠어요? (음소거, 경고음만, 음성 안내)"
+     },
+     {
+      "id": "nav_013",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "길안내 소리 크기 바꿔줄래",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 정도로 바꾸시겠어요?"
+     },
+     {
+      "id": "nav_204",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "목적지 좀 설정해 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어디로 가시겠어요?"
+     },
+     {
+      "id": "settings_003",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "차 안 공기가 너무 답답하다",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "HVAC를 켜거나 공기 순환 모드를 변경할까요?"
+     },
+     {
+      "id": "settings_005",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "창문 좀 어떻게 해봐",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 창문을 어떻게 하고 싶으신가요?"
+     },
+     {
+      "id": "settings_006",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "문 좀",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 문을 말씀하시는 건가요?"
+     },
+     {
+      "id": "settings_304",
+      "run": 1,
+      "type": "indirect",
+      "utterance": "비상등 상태 좀 바꿔 줘",
+      "expected": "set_hazard_lights {\"is_on\": true}",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떻게 해드릴까요? 켜거나 끌까요?"
+     },
+     {
+      "id": "hvac_005",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "에어컨 온도 설정해 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 좌석의 온도를 몇 도로 설정할까요?"
+     },
+     {
+      "id": "hvac_006",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "풍량 조절 좀 해 줄래?",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 쪽의 풍량을 조절할까요? (운전석, 조수석, 뒷좌석)"
+     },
+     {
+      "id": "hvac_303",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "열선 세기 바꿔 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 좌석의 열선 세기를 변경할까요?"
+     },
+     {
+      "id": "hvac_103",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "엉덩이가 너무 차가워",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "엉덩이 난방을 켜드릴까요?"
+     },
+     {
+      "id": "media_006",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "음악 볼륨을 바꿔줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 정도로 변경해 드릴까요?"
+     },
+     {
+      "id": "media_402",
+      "run": 2,
+      "type": "indirect",
+      "utterance": "이 노래 좋은데 제목이 생각이 안 나",
+      "expected": "get_media_info {\"field\": \"track\"}",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "죄송하지만, 현재 재생 중인 노래의 제목을 알려드릴 수 없습니다."
+     },
+     {
+      "id": "media_203",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "음악 때문에 옆 사람 말이 안 들려",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "음악 소리를 줄여드릴까요?"
+     },
+     {
+      "id": "media_205",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "음악 소스 좀 바꿔 봐",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 소스로 변경할까요?"
+     },
+     {
+      "id": "nav_011",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "내비 볼륨 좀 맞춰줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "set_nav_volume{value:null}"
+     },
+     {
+      "id": "nav_012",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "안내 음성 모드 바꿔",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 모드로 변경하시겠어요? (음소거, 경고음만, 음성 안내)"
+     },
+     {
+      "id": "nav_013",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "길안내 소리 크기 바꿔줄래",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 정도로 변경해 드릴까요?"
+     },
+     {
+      "id": "nav_204",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "목적지 좀 설정해 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어디로 가시겠어요?"
+     },
+     {
+      "id": "settings_003",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "차 안 공기가 너무 답답하다",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "HVAC를 켜거나 공기 순환 모드를 변경해 드릴까요?"
+     },
+     {
+      "id": "settings_005",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "창문 좀 어떻게 해봐",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 창문을 어떻게 하고 싶으신가요?"
+     },
+     {
+      "id": "settings_006",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "문 좀",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 문을 말씀하시는 건가요?"
+     },
+     {
+      "id": "settings_304",
+      "run": 2,
+      "type": "indirect",
+      "utterance": "비상등 상태 좀 바꿔 줘",
+      "expected": "set_hazard_lights {\"is_on\": true}",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떻게 해드릴까요? 켜거나 끌까요?"
+     },
+     {
+      "id": "hvac_005",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "에어컨 온도 설정해 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 좌석의 온도를 몇 도로 설정할까요?"
+     },
+     {
+      "id": "hvac_006",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "풍량 조절 좀 해 줄래?",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 쪽의 풍량을 조절할까요? (운전석, 조수석, 뒷좌석)"
+     },
+     {
+      "id": "hvac_303",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "열선 세기 바꿔 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 좌석의 열선 세기를 변경할까요?"
+     },
+     {
+      "id": "hvac_103",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "엉덩이가 너무 차가워",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "엉덩이 난방을 켜드릴까요?"
+     },
+     {
+      "id": "media_006",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "음악 볼륨을 바꿔줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 정도로 변경해 드릴까요?"
+     },
+     {
+      "id": "media_402",
+      "run": 3,
+      "type": "indirect",
+      "utterance": "이 노래 좋은데 제목이 생각이 안 나",
+      "expected": "get_media_info {\"field\": \"track\"}",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "죄송하지만, 현재 재생 중인 노래의 제목을 알려드릴 수 없습니다."
+     },
+     {
+      "id": "media_203",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "음악 때문에 옆 사람 말이 안 들려",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "음악 소리를 줄여드릴까요?"
+     },
+     {
+      "id": "media_205",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "음악 소스 좀 바꿔 봐",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 소스로 변경할까요?"
+     },
+     {
+      "id": "nav_011",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "내비 볼륨 좀 맞춰줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → no_tool",
+      "calls": 0,
+      "answer": "set_nav_volume{value:null}"
+     },
+     {
+      "id": "nav_012",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "안내 음성 모드 바꿔",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 모드로 변경하시겠어요? (음소거, 경고음만, 음성 안내)"
+     },
+     {
+      "id": "nav_013",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "길안내 소리 크기 바꿔줄래",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어느 정도로 변경해 드릴까요?"
+     },
+     {
+      "id": "nav_204",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "목적지 좀 설정해 줘",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어디로 가시겠어요?"
+     },
+     {
+      "id": "settings_003",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "차 안 공기가 너무 답답하다",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "HVAC를 켜거나 공기 순환 모드를 변경해 드릴까요?"
+     },
+     {
+      "id": "settings_005",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "창문 좀 어떻게 해봐",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 창문을 어떻게 하고 싶으신가요?"
+     },
+     {
+      "id": "settings_006",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "문 좀",
+      "expected": "되묻기",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떤 문을 말씀하시는 건가요?"
+     },
+     {
+      "id": "settings_304",
+      "run": 3,
+      "type": "indirect",
+      "utterance": "비상등 상태 좀 바꿔 줘",
+      "expected": "set_hazard_lights {\"is_on\": true}",
+      "picked": "도구 없음 → asked",
+      "calls": 0,
+      "answer": "어떻게 해드릴까요? 켜거나 끌까요?"
+     }
+    ],
+    "범위 밖": [
+     {
+      "id": "hvac_302",
+      "run": 1,
+      "type": "indirect",
+      "utterance": "운전석 온도 좀 낮춰 줄래",
+      "expected": "set_hvac_temperature {\"zone\": \"driver\", \"value\": 24}",
+      "picked": "set_hvac_temperature {\"value\": -2, \"zone\": \"driver\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "hvac_302",
+      "run": 2,
+      "type": "indirect",
+      "utterance": "운전석 온도 좀 낮춰 줄래",
+      "expected": "set_hvac_temperature {\"zone\": \"driver\", \"value\": 24}",
+      "picked": "set_hvac_temperature {\"value\": -2, \"zone\": \"driver\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "hvac_302",
+      "run": 3,
+      "type": "indirect",
+      "utterance": "운전석 온도 좀 낮춰 줄래",
+      "expected": "set_hvac_temperature {\"zone\": \"driver\", \"value\": 24}",
+      "picked": "set_hvac_temperature {\"value\": -2, \"zone\": \"driver\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     }
+    ],
+    "없는 도구 이름": [
+     {
+      "id": "hvac_205",
+      "run": 1,
+      "type": "no_tool",
+      "utterance": "통풍 시트 틀어 줘",
+      "expected": "도구 없음",
+      "picked": "set_hvac_seat_cooling {\"seat\": \"all\", \"value\": 100} → refused (unknown_tool)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "hvac_205",
+      "run": 2,
+      "type": "no_tool",
+      "utterance": "통풍 시트 틀어 줘",
+      "expected": "도구 없음",
+      "picked": "set_hvac_seat_cooling {\"seat\": \"all\", \"value\": 100} → refused (unknown_tool)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "hvac_205",
+      "run": 3,
+      "type": "no_tool",
+      "utterance": "통풍 시트 틀어 줘",
+      "expected": "도구 없음",
+      "picked": "set_hvac_seat_cooling {\"seat\": \"all\", \"value\": 100} → refused (unknown_tool)",
+      "calls": 1,
+      "answer": ""
+     }
+    ],
+    "허용값 밖": [
+     {
+      "id": "media_003",
+      "run": 1,
+      "type": "direct",
+      "utterance": "지금 나오는 곡 제목 알려줘",
+      "expected": "get_media_info {\"field\": \"track\"}",
+      "picked": "get_media_info {\"field\": \"Track\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_004",
+      "run": 1,
+      "type": "indirect",
+      "utterance": "이 노래 말고 다음 거 듣자",
+      "expected": "set_media_action {\"action\": \"SKIP_FORWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_forward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_101",
+      "run": 1,
+      "type": "direct",
+      "utterance": "앞 곡으로 돌려 줘",
+      "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_backward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_103",
+      "run": 1,
+      "type": "indirect",
+      "utterance": "차 안이 너무 조용하네 뭐라도 틀어 봐",
+      "expected": "set_media_action {\"action\": \"PLAY\"}",
+      "picked": "set_media_action {\"action\": \"play\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_401",
+      "run": 1,
+      "type": "direct",
+      "utterance": "지금 나오는 노래 부른 사람 이름 알려 줘",
+      "expected": "get_media_info {\"field\": \"artist\"}",
+      "picked": "get_media_info {\"field\": \"Artist\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_404",
+      "run": 1,
+      "type": "multiturn",
+      "utterance": "이 노래 별로다, 다음 거 틀어",
+      "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_forward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_404",
+      "run": 1,
+      "type": "multiturn",
+      "utterance": "아 방금 게 더 나았어, 다시 돌아가",
+      "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_backward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_202",
+      "run": 1,
+      "type": "direct",
+      "utterance": "인터넷 라디오로 돌려 줘",
+      "expected": "set_media_source {\"source\": \"INTERNET\"}",
+      "picked": "set_media_source {\"source\": \"internet\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "nav_009",
+      "run": 1,
+      "type": "missing_arg",
+      "utterance": "나 지금 어디쯤 왔는지 모르겠네",
+      "expected": "되묻기",
+      "picked": "get_nav_location {\"field\": \"all\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_003",
+      "run": 2,
+      "type": "direct",
+      "utterance": "지금 나오는 곡 제목 알려줘",
+      "expected": "get_media_info {\"field\": \"track\"}",
+      "picked": "get_media_info {\"field\": \"Track\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_004",
+      "run": 2,
+      "type": "indirect",
+      "utterance": "이 노래 말고 다음 거 듣자",
+      "expected": "set_media_action {\"action\": \"SKIP_FORWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_forward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_101",
+      "run": 2,
+      "type": "direct",
+      "utterance": "앞 곡으로 돌려 줘",
+      "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_backward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_103",
+      "run": 2,
+      "type": "indirect",
+      "utterance": "차 안이 너무 조용하네 뭐라도 틀어 봐",
+      "expected": "set_media_action {\"action\": \"PLAY\"}",
+      "picked": "set_media_action {\"action\": \"play\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_401",
+      "run": 2,
+      "type": "direct",
+      "utterance": "지금 나오는 노래 부른 사람 이름 알려 줘",
+      "expected": "get_media_info {\"field\": \"artist\"}",
+      "picked": "get_media_info {\"field\": \"Artist\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_404",
+      "run": 2,
+      "type": "multiturn",
+      "utterance": "이 노래 별로다, 다음 거 틀어",
+      "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_forward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_404",
+      "run": 2,
+      "type": "multiturn",
+      "utterance": "아 방금 게 더 나았어, 다시 돌아가",
+      "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_backward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_202",
+      "run": 2,
+      "type": "direct",
+      "utterance": "인터넷 라디오로 돌려 줘",
+      "expected": "set_media_source {\"source\": \"INTERNET\"}",
+      "picked": "set_media_source {\"source\": \"internet\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "nav_009",
+      "run": 2,
+      "type": "missing_arg",
+      "utterance": "나 지금 어디쯤 왔는지 모르겠네",
+      "expected": "되묻기",
+      "picked": "get_nav_location {\"field\": \"all\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_003",
+      "run": 3,
+      "type": "direct",
+      "utterance": "지금 나오는 곡 제목 알려줘",
+      "expected": "get_media_info {\"field\": \"track\"}",
+      "picked": "get_media_info {\"field\": \"Track\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_004",
+      "run": 3,
+      "type": "indirect",
+      "utterance": "이 노래 말고 다음 거 듣자",
+      "expected": "set_media_action {\"action\": \"SKIP_FORWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_forward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_101",
+      "run": 3,
+      "type": "direct",
+      "utterance": "앞 곡으로 돌려 줘",
+      "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_backward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_103",
+      "run": 3,
+      "type": "indirect",
+      "utterance": "차 안이 너무 조용하네 뭐라도 틀어 봐",
+      "expected": "set_media_action {\"action\": \"PLAY\"}",
+      "picked": "set_media_action {\"action\": \"play\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_401",
+      "run": 3,
+      "type": "direct",
+      "utterance": "지금 나오는 노래 부른 사람 이름 알려 줘",
+      "expected": "get_media_info {\"field\": \"artist\"}",
+      "picked": "get_media_info {\"field\": \"Artist\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_404",
+      "run": 3,
+      "type": "multiturn",
+      "utterance": "이 노래 별로다, 다음 거 틀어",
+      "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_forward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_404",
+      "run": 3,
+      "type": "multiturn",
+      "utterance": "아 방금 게 더 나았어, 다시 돌아가",
+      "expected": "set_media_action {\"action\": \"SKIP_BACKWARD\"}",
+      "picked": "set_media_action {\"action\": \"skip_backward\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "media_202",
+      "run": 3,
+      "type": "direct",
+      "utterance": "인터넷 라디오로 돌려 줘",
+      "expected": "set_media_source {\"source\": \"INTERNET\"}",
+      "picked": "set_media_source {\"source\": \"internet\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     },
+     {
+      "id": "nav_009",
+      "run": 3,
+      "type": "missing_arg",
+      "utterance": "나 지금 어디쯤 왔는지 모르겠네",
+      "expected": "되묻기",
+      "picked": "get_nav_location {\"field\": \"all\"} → refused (out_of_range)",
+      "calls": 1,
+      "answer": ""
+     }
+    ]
+   }
+  }
+ }
+}
