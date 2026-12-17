@@ -11,7 +11,7 @@ license = {text = "GPL-3.0"}
 classifiers = [
     "Programming Language :: Python :: 3",
 ]
-# deep_dynamics/golf 가 실제로 import 하는 것만
+# deep_dynamics 가 실제로 import 하는 것만
 dependencies = [
     "numpy",
     "scipy",
@@ -21,4 +21,4 @@ dependencies = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["deep_dynamics", "deep_dynamics.golf"]
+include = ["deep_dynamics"]
