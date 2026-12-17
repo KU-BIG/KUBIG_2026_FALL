@@ -1,8 +1,8 @@
 """[11/25] MPPI 랩 비교 (A·B 방식) 를 P2 세계에서: "예측이 정확한 모델일수록 주행도 잘하는가".
 
-  python scripts/run_b_p2.py tune                 # MPPI 설정 고르기: λ × 잡음 9개 × 모델 4개 (시드 0)
-  python scripts/run_b_p2.py main                 # 고른 설정으로 모델 × 시드 0·1·2
-  python scripts/run_b_p2.py report               # → results/mppi_p2_<방식><계획 스텝>.md (개루프 1초 RMSE 와 나란히)
+  python scripts/run_mppi.py tune                 # MPPI 설정 고르기: λ × 잡음 9개 × 모델 4개 (시드 0)
+  python scripts/run_mppi.py main                 # 고른 설정으로 모델 × 시드 0·1·2
+  python scripts/run_mppi.py report               # → results/mppi_p2_<방식><계획 스텝>.md (개루프 1초 RMSE 와 나란히)
   [11/27] B_OFF body|fail (이탈 벌점선), B_REW vlim|term|vlim_term (B 보상 항목), [12/02] B_TRACK (새 트랙) → 결과 파일 이름에 붙음
   (환경 변수 B_MODELS="R5" 로 이 프로세스가 돌릴 모델 고르기 → 모델별로 동시에 돌릴 수 있음, 결과 results/mppi_p2_<방식><계획 스텝>_<모델>.json. B_MODE A|B (기본 A), B_N 계획 스텝 (기본 25).
    B_MAXT 로 최대 주행 시간 s)
@@ -254,11 +254,9 @@ if __name__ == "__main__":
         best, rows = chosen3()
         assert best, "tune3 가 아직 없음"
         run("main", [(R, s, best["lam"], best["noise"]) for s in (0, 1, 2) for R in RUNGS])
-    elif cmd == "fixed":  # [12/01 시험] 정한 λ·잡음으로 B_MODELS × 시드 0·1·2 (컴파일 동등성 확인용): fixed 1.0 1.0
+    elif cmd == "fixed":  # 정한 λ·잡음으로 B_MODELS × 시드 0·1·2 (새 트랙은 튜닝 없이 썬더힐 설정 고정): fixed 1.0 2.0
         run("main", [(R, s, float(sys.argv[2]), float(sys.argv[3])) for s in (0, 1, 2) for R in RUNGS])
     elif cmd == "check":  # [11/26] 팀원 11/19 A 방식 선택 설정(λ 0.3, 잡음 ×0.5)으로 시드 0 한 랩씩: 완주하는지
         run("check", [(R, 0, 0.3, 0.5) for R in RUNGS])
-    elif cmd == "one":  # 시간 재기: one R5 0.3 1.0
-        print(lap(sys.argv[2], 0, float(sys.argv[3]), float(sys.argv[4]), "probe"))
     else:
         report()

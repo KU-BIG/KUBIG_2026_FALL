@@ -3,7 +3,7 @@
   python scripts/build_new_tracks.py east          # Thunderhill East (OSM 중앙선 + USGS 고도 경사, 폭 가정)
   python scripts/build_new_tracks.py tum           # TUM 4개 (tum_raw/ 의 CSV, Norisring 제외)
   python scripts/build_new_tracks.py check_usgs    # USGS 고도로 West 경사를 다시 만들어 D7 GPS 고도 경사와 비교
-  python scripts/build_new_tracks.py plot          # → data/tracks/new_tracks.png
+  python scripts/build_new_tracks.py plot          # → results/new_tracks.png
 → data/tracks/<이름>_{center,mincurv[,raceline]}.npz, <이름>_boundary.npz, <이름>_info.json
   (thunderhill_*.npz 와 같은 키라 mppi.Track 이 그대로 읽음. 기존 thunderhill_* 파일은 건드리지 않음)
 
@@ -178,7 +178,7 @@ def check_usgs():
     r = dict(points=len(g_d), usgs_missing=n_miss, grade_rms_diff_deg=float(np.sqrt(np.mean(d ** 2))), grade_p99_absdiff_deg=float(np.percentile(np.abs(d), 99)),
              grade_corr=float(np.corrcoef(g_u, g_d)[0, 1]), z_offset_m=off, z_rms_after_offset_m=float(np.sqrt(np.mean((z_u - b["z"] - off) ** 2))),
              grade_range_d7_deg=np.degrees([g_d.min(), g_d.max()]).round(2).tolist(), grade_range_usgs_deg=np.degrees([g_u.min(), g_u.max()]).round(2).tolist())
-    json.dump(r, open(os.path.join(OUT, "usgs_check_west.json"), "w"), indent=1)
+    json.dump(r, open(os.path.join(REPO, "results", "usgs_check_west.json"), "w"), indent=1)
     print(json.dumps(r, indent=1))
 
 
@@ -258,7 +258,7 @@ def plot():
         ax.axis("off")
     fig.colorbar(sc, ax=axs, shrink=0.6, label="vref on min-curvature path (m/s)")
     fig.suptitle("Tracks: grey = boundaries, color = target speed on min-curvature path (mu 1.2)")
-    fig.savefig(os.path.join(OUT, "new_tracks.png"), dpi=110)
+    fig.savefig(os.path.join(REPO, "results", "new_tracks.png"), dpi=110)
 
 
 if __name__ == "__main__":

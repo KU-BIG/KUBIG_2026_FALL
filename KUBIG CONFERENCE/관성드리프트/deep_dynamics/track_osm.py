@@ -42,7 +42,7 @@ from .track import G, MU0, AX_ACC0, AX_DEC0, best_lap, heading_curv, normals, pr
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "data", "tracks")
-WIDTH_POINTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "thunderhill_width_points.csv")
+WIDTH_POINTS = os.path.join(OUT, "thunderhill_width_points.csv")
 WIDTH = 10.9                      # 실측 14곳 평균 (m)
 CAR_HALF = 0.9                    # Golf 폭 1.79 m 의 절반
 # D1(Spielberg 2019) 트랙 자료의 지역 좌표 기준점(ECEF). D7 위치(posE, posN)도 같은 기준이다 (OSM 선과 2 m 안으로 겹침)

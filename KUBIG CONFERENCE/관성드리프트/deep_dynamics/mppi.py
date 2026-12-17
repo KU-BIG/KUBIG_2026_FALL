@@ -42,10 +42,8 @@ OFF_TRACK_M = 0.9  # [11/19 팀 결정] 이탈 판정: 차 중심이 경계 밖�
 
 
 # [11/23 사용자 결정] B 보상 ablation: 기본 B 에 하나씩 더하는 항목. 가중치 단위 = B 의 진행 1 m 보상 (2/DT = 50)
-B_REWARDS = ("vlim", "term", "slip", "wall", "vlim_term")  # [12/02] vlim_term = ① + ② 함께
+B_REWARDS = ("vlim", "term", "vlim_term")  # [12/02] vlim_term = ① + ② 함께
 W_PROG_M = 2.0 / DT
-WALL_ZONE_M = 1.5  # 원본 iac_sim A 방식의 경계 여유
-W_WALL = 1e4  # A 방식 이탈 벌점
 LOOKAHEAD_M = 200  # ② 계획 끝에서 내다보는 거리 (중심선 1 m 간격)
 
 
@@ -122,7 +120,7 @@ class MPPI:
     def __init__(self, model, track, K=1024, N=25, sigma=SIGMA_FORCE, lam=0.3, seed=0, w=None, use_graph=True, corr=0.85,
                  u_init=F_CRUISE, mode="A", rew=None, off_margin=None):
         """rew: [11/23 B 보상 ablation] 추가 보상 항목 하나 (기본 None = 없음, A·B 원래 그대로). B_REWARDS 참고.
-        dict(kind="vlim"|"term"|"slip"|"wall", ay_max=…, a_brk=…, beta_max=…).
+        dict(kind="vlim"|"term"|"vlim_term", ay_max=…, a_brk=…).
         off_margin: [11/27 ablation] 이탈 벌점선 = 경계에서 이만큼 안쪽 (m). None = 방식 기본 (A 1.5, B 0.9 = 차체가 경계에 닿기 시작).
         −OFF_TRACK_M (−0.9) = 실제 이탈 판정(episode)과 같은 선 (차 중심이 경계 밖 0.9 m = 차 전체가 밖)."""
         self.corr = corr
@@ -171,17 +169,15 @@ class MPPI:
         hist = self.bhist
         s, P, ix, up = self.bs, self.bP, self.bix, self.bup
         cost = torch.zeros(K, device=DEV)
-        noff = torch.zeros(K, device=DEV)  # [11/29 진단] 후보별 이탈 벌점 받은 스텝 수 (비용에는 안 씀)
         step = self._step_c if self._step_c is not None else self._step
         for k in range(N):
-            u, hist, s, P, ix, cost, noff = step(U[:, k], hist, s, P, ix, up, cost, noff, k == N - 1)
+            u, hist, s, P, ix, cost = step(U[:, k], hist, s, P, ix, up, cost, k == N - 1)
             U[:, k] = u
             up = u
         self.bUc.copy_(U)  # 속도별 힘 상한까지 적용한 조작 (가중 평균에 씀)
         self.bcost.copy_(cost)
-        self.boff.copy_(noff)
 
-    def _step(self, Uk, hist, s, P, ix, up, cost, noff, last):
+    def _step(self, Uk, hist, s, P, ix, up, cost, last):
         """후보 굴리기 한 스텝 ([12/01] _rollout 반복문 몸통을 그대로 옮김, 계산 순서 같음). MPPI_COMPILE=step 이면 이 함수를 컴파일."""
         # 힘 상한: 지금 굴리는 상태의 vx 로 구동력 표 보간 (엔진은 빠를수록 낼 수 있는 힘이 작음)
         j = torch.clamp(torch.searchsorted(self.cap_v, s[:, 0].contiguous()), 1, len(self.cap_v) - 1)
@@ -200,14 +196,13 @@ class MPPI:
         epsi = wrap(P[:, 2] - self.tr.psi[ix])
         half = torch.where(ey > 0, self.tr.wl[ix], self.tr.wr[ix])
         off = (ey.abs() > half - self.off_margin).float()
-        noff = noff + off
         du = u - up
         if self.rew:
             cost = cost + self._extra(s_next, ey, half, ix, last)
         cost = cost + (self.w["ey"] * ey ** 2 + self.w["epsi"] * epsi ** 2 + self.w["v"] * (s_next[:, 0] - self.tr.vref[ix]) ** 2
                        + self.w["du_d"] * du[:, 1] ** 2 + self.w["du_t"] * du[:, 0] ** 2 + self.w["off"] * off + self.w["bad"] * bad.float()
                        + self.w["slow"] * torch.relu(6.0 - s_next[:, 0]) ** 2 - self.w["prog"] * dprog.float())
-        return u, h[:, 1:], s_next, P, ix, cost, noff
+        return u, h[:, 1:], s_next, P, ix, cost
 
     def _extra(self, s, ey, half, ix, last):
         """[11/23] B 보상 ablation 항목 (모두 '진행 1 m 보상 = W_PROG_M' 단위로 미리 정한 가중치, 결과로 맞추지 않음)."""
@@ -218,14 +213,7 @@ class MPPI:
         if kind == "vlim_term":  # [12/02] ① + ②
             c = W_PROG_M * torch.relu(s[:, 0] - self.vlim[ix]) ** 2
             return c + W_PROG_M * torch.relu(s[:, 0] - self.vfeas[ix]) ** 2 if last else c
-        if kind == "term":  # ② 계획 끝에서 앞 200 m 코너까지 최대 제동으로 못 줄이는 속도
-            return W_PROG_M * torch.relu(s[:, 0] - self.vlim[ix]) ** 2 if last else z
-        if kind == "slip":  # ③ 옆 미끄럼각이 데이터 99% 를 넘음: 0.01 rad 초과 = 진행 1 m
-            beta = torch.atan2(s[:, 1].abs(), s[:, 0].clamp(min=0.5))
-            return W_PROG_M * (torch.relu(beta - self.rew["beta_max"]) / 0.01) ** 2
-        # ④ 경계 연속 벌점: 이탈 벌점선(half − off_margin) 1.5 m 안쪽부터 0 → 그 선에서 1e4 (A 방식 이탈 벌점)
-        d = ey.abs() - (half - self.off_margin - WALL_ZONE_M)
-        return W_WALL * (torch.relu(d) / WALL_ZONE_M) ** 2
+        return W_PROG_M * torch.relu(s[:, 0] - self.vlim[ix]) ** 2 if last else z  # ② 계획 끝에서 앞 200 m 코너까지 최대 제동으로 못 줄이는 속도
 
     def _setup(self, nf):
         K, N = self.K, self.N
@@ -245,7 +233,6 @@ class MPPI:
         self.bix = torch.zeros(K, dtype=torch.long, device=DEV)
         self.bup = torch.zeros(K, 2, device=DEV)
         self.bcost = torch.zeros(K, device=DEV)
-        self.boff = torch.zeros(K, device=DEV)
         self.graph = None
         if DEV.type == "cuda" and self.use_graph:
             st = torch.cuda.Stream()
@@ -290,11 +277,6 @@ class MPPI:
         c = cost - cost.min()
         lam = self.lam * (c.median() + 1e-6)
         wts = torch.softmax(-c / lam, 0)
-        if getattr(self, "stats", None) is not None:  # [11/29 진단] 가중 폭 λ·중앙값 가설: 기본 꺼짐 (stats=None), 계산 결과에는 영향 없음
-            pen = self.boff > 0
-            self.stats.append(dict(pen_frac=float(pen.float().mean()), c_median=float(c.median()), lam_eff=float(lam),
-                                   w_pen=float(wts[pen].sum()), ess=float(1.0 / (wts ** 2).sum()),
-                                   best_pen=bool(pen[int(torch.argmin(cost))]), nominal_pen=bool(pen[0])))
         self.U = (wts[:, None, None] * U).sum(0)
         u0 = self.U[0].clone()
         # 조향 변화율 제한 (0.5 rad/s → 스텝당 0.02 rad)

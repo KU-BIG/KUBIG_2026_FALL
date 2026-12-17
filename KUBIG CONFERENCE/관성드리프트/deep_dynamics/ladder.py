@@ -4,9 +4,7 @@
 차량이나 데이터가 바뀌면 VehicleConfig 하나만 바꿔 끼우면 됨 (configs.py 참고).
 
 상태 s = [vx, vy, r]            (m/s, m/s, rad/s)  vx 앞(+), vy 왼쪽(+), r 반시계(+)
-입력 u = [lon, delta, bank]     lon  : 종방향 입력. cfg.lon_input 에 따라 뜻이 다름
-                                        "pedal" → 스로틀/브레이크 비율 (-1~1, 브레이크는 음수)
-                                        "force" → 앞바퀴 종방향 힘 Fxf (N, 제동은 음수)
+입력 u = [lon, delta, bank]     lon  : 앞바퀴 종방향 힘 Fxf (N, 제동은 음수)
                                 delta: 앞바퀴 조향각 (rad)
                                 bank : 노면 횡경사 (rad). 없으면 0 으로 채움
 모델 입력 hist (B, H, 6) = 과거 H 시점의 [vx, vy, r, lon, delta, bank], 오래된 것 → 최근 것.
@@ -22,8 +20,7 @@
   R6 블랙박스       : MLP(이력) → 다음 상태 자체
 
 원본: src/iac_lib.py (AV-21), src/rv_lib.py (Revs Corvette). 두 파일의 모델 부분을 설정만 빼서 합친 것.
-pedal 모드에서 원본과 같은 출력을 내는지 tests/check_same_as_repo.py 로 확인함.
-"force" 모드(썬더힐 GTI용)는 이 파일에서 새로 넣은 부분이고, 식은 Stanford 데이터 생성 코드
+[12/17] 페달 입력 방식(AV-21 용)은 삭제. 종방향 입력은 앞바퀴 힘 하나이고, 식은 Stanford 데이터 생성 코드
 (Model_Learning/data_preprocessing/data_generation_functions.py)의 힘 배분을 따름.
 """
 import math
@@ -45,8 +42,7 @@ class VehicleConfig:
     phys: list                  # [(이름, 초기값, 하한, 상한), ...]  물리 계수와 Physics Guard 범위
     dt: float = 0.04            # 한 스텝 시간 (s)
     hist: int = 8               # 모델이 보는 과거 시점 수 H
-    lon_input: str = "pedal"    # "pedal" 또는 "force"
-    brake_front_share: float = 0.66  # force 모드: 제동력 중 앞바퀴 몫 (Stanford b_bias)
+    brake_front_share: float = 0.66  # 제동력 중 앞바퀴 몫 (Stanford b_bias)
     axle_fmax0: tuple = (6000.0, 7000.0)  # R3 앞·뒤 타이어 최대 힘 초기값 (N)
     nsub: int = 4               # 한 스텝을 몇 번에 나눠 적분할지
     note: str = ""
@@ -65,10 +61,6 @@ class VehicleConfig:
 
     def check(self):
         need = {"Bf", "Cf", "Df", "Ef", "Br", "Cr", "Dr", "Er", "Cr0", "Cr2", "Iz", "kb", "ds"}
-        if self.lon_input == "pedal":
-            need |= {"Cm1", "Cm2", "Cb"}
-        elif self.lon_input != "force":
-            raise ValueError("lon_input 은 'pedal' 또는 'force'")
         miss = need - set(self.pnames)
         if miss:
             raise ValueError(f"{self.name}: phys 에 없는 계수 {sorted(miss)}")
@@ -116,24 +108,16 @@ def slips(cfg, vx, vy, r, delta):
 def deriv(cfg, vx, vy, r, lon, delta, bank, Ffy, Fry, P, grade=None):
     """자전거 모델 미분. Ffy, Fry: 앞·뒤 타이어 횡력 (N). grade: 노면 경사 rad (None 이면 평지, [11/19])."""
     m, lf, lr = cfg.m, cfg.lf, cfg.lr
-    if cfg.lon_input == "pedal":
-        # 원본(iac_lib.frx, bike_deriv)과 같은 식. 구동·제동·저항을 합친 Fx 가 차체 진행 방향으로 작용
-        tp, tn = lon.clamp(min=0), lon.clamp(max=0)
-        Fx = (P["Cm1"] - P["Cm2"] * vx) * tp + P["Cb"] * tn - P["Cr0"] - P["Cr2"] * vx * vx
-        dvx = (Fx - Ffy * torch.sin(delta)) / m + vy * r
-        dvy = (Fry + Ffy * torch.cos(delta)) / m - vx * r + P["kb"] * G * torch.sin(bank)
-        dr = (Ffy * lf * torch.cos(delta) - Fry * lr) / P["Iz"]
-    else:
-        # force 모드: lon = 앞바퀴 종방향 힘 Fxf (바퀴 방향). 구동은 앞바퀴만(GTI 전륜),
-        # 제동은 Fxf 가 전체의 brake_front_share 몫이라 보고 뒤바퀴 몫을 계산 (Stanford 데이터 생성 코드와 같은 배분)
-        bb = cfg.brake_front_share
-        Fxf = lon
-        Fxr = torch.where(lon < 0, lon * (1.0 - bb) / bb, torch.zeros_like(lon))
-        res = P["Cr0"] + P["Cr2"] * vx * vx
-        c, s = torch.cos(delta), torch.sin(delta)
-        dvx = (Fxf * c - Ffy * s + Fxr - res) / m + vy * r
-        dvy = (Fry + Ffy * c + Fxf * s) / m - vx * r + P["kb"] * G * torch.sin(bank)
-        dr = (lf * (Ffy * c + Fxf * s) - lr * Fry) / P["Iz"]
+    # lon = 앞바퀴 종방향 힘 Fxf (바퀴 방향). 구동은 앞바퀴만(전륜),
+    # 제동은 Fxf 가 전체의 brake_front_share 몫이라 보고 뒤바퀴 몫을 계산 (Stanford 데이터 생성 코드와 같은 배분)
+    bb = cfg.brake_front_share
+    Fxf = lon
+    Fxr = torch.where(lon < 0, lon * (1.0 - bb) / bb, torch.zeros_like(lon))
+    res = P["Cr0"] + P["Cr2"] * vx * vx
+    c, s = torch.cos(delta), torch.sin(delta)
+    dvx = (Fxf * c - Ffy * s + Fxr - res) / m + vy * r
+    dvy = (Fry + Ffy * c + Fxf * s) / m - vx * r + P["kb"] * G * torch.sin(bank)
+    dr = (lf * (Ffy * c + Fxf * s) - lr * Fry) / P["Iz"]
     if grade is not None:  # [11/19] 경사 중력 성분 (오르막 +)
         dvx = dvx - G * torch.sin(grade)
     return dvx, dvy, dr

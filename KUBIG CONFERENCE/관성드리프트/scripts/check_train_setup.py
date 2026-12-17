@@ -11,7 +11,6 @@
   6. 이탈 기준 0.9 m (학습과 무관, MPPI 단계용)
 """
 import argparse
-import hashlib
 import json
 import os
 import sys
@@ -28,7 +27,6 @@ from deep_dynamics.configs import ALL, road_of  # noqa: E402
 
 TEAM_SPLIT = dict(val=["2023-11_4", "2023-11_7", "2023-11_8"], test=["2023-10_1", "2023-11_1", "2023-11_5"])
 # 11/19 에 만든 트랙 지도 (우리가 MPPI·P2 검증에 쓴 것). Colab 에서도 이 파일을 올려 쓴다 (OSM 을 다시 받으면 바뀔 수 있음)
-BOUNDARY_MD5 = "0e3cabca84b489124312efed3490b770"
 
 ok_all = True
 
@@ -75,8 +73,6 @@ def main():
     path = os.path.normpath(D.TRACK_MAP)
     check("트랙 지도 있음", os.path.exists(path), path)
     if os.path.exists(path):
-        md5 = hashlib.md5(open(path, "rb").read()).hexdigest()
-        check("트랙 지도 = 11/19 OSM 지도", md5 == BOUNDARY_MD5, md5)
         info = json.load(open(path.replace("_boundary.npz", "_info.json"), encoding="utf-8"))
         check("트랙 방식 osm", info.get("method") == "osm", info.get("method"))
     segs = [sg for n in sp["train"] for sg in D.load_run(n, road=road_of(cfg))]

@@ -1,47 +1,11 @@
 """차량별 설정. 모델 구조는 ladder.py 하나이고, 차가 바뀌면 여기 값만 바뀜.
 
-AV21_IAC         : 11/12 IAC 실험에 쓴 값 그대로 (참조용)
-GTI_THUNDERHILL  : 썬더힐 Stanford VW GTI 용 초안 (참조용. 제원 추정 검증에 알려진 값으로 씀)
 GOLF_THUNDERHILL : 본 실험 차량. [11/27] 차량 값(질량·축거·앞 제동 몫·저항 초기값)은 vehicle.py 한 곳에서 읽는다 (11/20 제원)
 """
 from dataclasses import replace
 
 from . import vehicle as V
 from .ladder import VehicleConfig
-
-# ------------------------------------------------------------ IAC AV-21 (Deep Dynamics 공개 데이터)
-# 제원: DD 설정 파일 deep_dynamics_iac.yaml. 범위: DD iac 설정을 바탕으로 넓히고 Cb·kb·ds 추가
-AV21_IAC = VehicleConfig(
-    name="AV21_IAC", m=790.0, lf=1.248, lr=1.7328, dt=0.04, hist=8, lon_input="pedal",
-    axle_fmax0=(6000.0, 7000.0),
-    phys=[  # 이름, 초기값, 하한, 상한
-        ("Bf", 12.0, 5.0, 30.0), ("Cf", 1.3, 0.5, 2.0), ("Df", 5000.0, 100.0, 12000.0), ("Ef", -0.5, -2.0, 0.0),
-        ("Br", 12.0, 5.0, 30.0), ("Cr", 1.3, 0.5, 2.0), ("Dr", 6000.0, 100.0, 12000.0), ("Er", -0.5, -2.0, 0.0),
-        ("Cm1", 6000.0, 100.0, 15000.0), ("Cm2", 20.0, 0.0, 200.0), ("Cb", 8000.0, 100.0, 20000.0),
-        ("Cr0", 200.0, 0.0, 2000.0), ("Cr2", 0.5, 0.0, 3.0), ("Iz", 1000.0, 500.0, 2000.0),
-        ("kb", 0.0, -1.5, 1.5),   # 뱅크 중력 성분 이득: dvy += kb * g * sin(bank)
-        ("ds", 0.0, -3.0, 3.0)],  # 측정 vy 위치 보정 (m): vy_측정 = vy_무게중심 + ds * r
-    note="lon = 스로틀/100, 브레이크 눌리면 -브레이크압/2757.9. bank = LVMS roll 열(1초 평활), Putnam 0",
-)
-
-# ------------------------------------------------------------ Stanford VW GTI "Niki" (Thunderhill) — 초안
-# 제원: Stanford learning_params.py / vehicles.py (m 1776.2, a 1.194, b 1.437, Izz 2763.49,
-#       코너링 강성 Cf 150 kN/rad, Cr 170 kN/rad, 굴림저항 255 N, 공기저항 0.3638 N/(m/s)^2, 제동 앞 몫 0.66)
-# 초기값: 정적 축하중 앞 9517 N, 뒤 7909 N (μ=1 이면 최대 횡력) → Df 9500, Dr 7900.
-#         B 는 B·C·D 가 Stanford 코너링 강성과 맞게: 12.1·1.3·9500 ≈ 150 k, 16.5·1.3·7900 ≈ 170 k
-# 범위: D 상한 25 kN (μ 약 2.6 까지 허용), Iz 1000~5000. 정해진 값 아님 — 학습해 보고 범위 끝에 붙으면 조정
-# 데이터에 페달이 없고 앞바퀴 힘 fxf(N)가 있어서 lon_input="force"
-GTI_THUNDERHILL = VehicleConfig(
-    name="GTI_THUNDERHILL", m=1776.2, lf=1.194, lr=1.437, dt=0.04, hist=8, lon_input="force",
-    brake_front_share=0.66, axle_fmax0=(9500.0, 7900.0),
-    phys=[
-        ("Bf", 12.1, 3.0, 30.0), ("Cf", 1.3, 0.5, 2.0), ("Df", 9500.0, 100.0, 25000.0), ("Ef", -0.5, -2.0, 0.0),
-        ("Br", 16.5, 3.0, 30.0), ("Cr", 1.3, 0.5, 2.0), ("Dr", 7900.0, 100.0, 25000.0), ("Er", -0.5, -2.0, 0.0),
-        ("Cr0", 255.0, 0.0, 2000.0), ("Cr2", 0.3638, 0.0, 3.0), ("Iz", 2763.49, 1000.0, 5000.0),
-        ("kb", 0.0, -1.5, 1.5),   # 썬더힐 데이터에는 경사 열이 없어 bank=0 → 효과 없음 (형식 유지)
-        ("ds", 0.0, -1.0, 1.0)],
-    note="초안. lon = fxf (N). dt 0.04 는 100 Hz 를 4개마다 뽑는다는 가정 (thunderhill_data.py)",
-)
 
 # ------------------------------------------------------------ VW Golf (Stanford hh613qz0317, Thunderhill West) — 본 실험
 # 제원 (vehicle.py 에 값, 근거는 아래): 11/18 estimate_specs 추정
@@ -55,7 +19,7 @@ GTI_THUNDERHILL = VehicleConfig(
 # 앞 제동 몫 0.75 [변경 11/19, 이전 0.658]: 20개 파일, 속도 > 5 m/s·네 바퀴 제동력 합 ≥ 2 kN 표본의 중앙값 0.749
 #   (파일별 0.744~0.754). 이전 0.658 은 정차 중(앞뒤 압력이 같음) 표본이 섞인 값이었다 (문서 5-5). lon = Fxf = 0.699·구동력 − 앞 제동력 (N), golf/data.py
 GOLF_THUNDERHILL = VehicleConfig(
-    name="GOLF_THUNDERHILL", m=V.MASS, lf=V.LF, lr=V.LR, dt=0.04, hist=8, lon_input="force",
+    name="GOLF_THUNDERHILL", m=V.MASS, lf=V.LF, lr=V.LR, dt=0.04, hist=8,
     brake_front_share=V.BRAKE_FRONT, axle_fmax0=(10750.0, 6870.0),
     phys=[
         ("Bf", 6.1, 2.0, 30.0), ("Cf", 1.3, 0.5, 2.0), ("Df", 10750.0, 100.0, 25000.0), ("Ef", -0.5, -2.0, 0.0),
@@ -72,7 +36,7 @@ GOLF_THUNDERHILL = VehicleConfig(
 GOLF_THUNDERHILL_G = replace(GOLF_THUNDERHILL, name="GOLF_THUNDERHILL_G", use_grade=True,
                              note=GOLF_THUNDERHILL.note + " + 경사 채널 (use_grade, bank=0)")
 
-ALL = {c.name: c for c in (AV21_IAC, GTI_THUNDERHILL, GOLF_THUNDERHILL, GOLF_THUNDERHILL_G)}
+ALL = {c.name: c for c in (GOLF_THUNDERHILL, GOLF_THUNDERHILL_G)}
 
 
 def road_of(cfg):
