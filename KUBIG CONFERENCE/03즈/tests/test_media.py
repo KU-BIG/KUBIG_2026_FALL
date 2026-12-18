@@ -65,11 +65,15 @@ def test_set_media_source(state: VehicleState, source: str):
     assert result["state_after"] == {SOURCE_PATH: source}
 
 
-def test_get_media_info(state: VehicleState):
-    result = get_media_info(state, "track")
+def test_get_media_info_returns_album_artist_and_track_together(state: VehicleState):
+    result = get_media_info(state)
 
     assert result["status"] == "ok"
-    assert result["state_after"] == {"Vehicle.Cabin.Infotainment.Media.Played.Track": "Demo Track"}
+    assert result["state_after"] == {
+        "Vehicle.Cabin.Infotainment.Media.Played.Album": "Vehicle Demo",
+        "Vehicle.Cabin.Infotainment.Media.Played.Artist": "KUBIG",
+        "Vehicle.Cabin.Infotainment.Media.Played.Track": "Demo Track",
+    }
 
 
 @pytest.mark.parametrize(
@@ -78,7 +82,7 @@ def test_get_media_info(state: VehicleState):
         (set_media_action, ("PLAY",)),
         (set_media_volume, (40,)),
         (set_media_source, ("FM",)),
-        (get_media_info, ("track",)),
+        (get_media_info, ()),
     ],
 )
 def test_media_tools_require_power(state: VehicleState, tool, args):

@@ -1,6 +1,6 @@
 {"id": "media_001", "utt": "음악 그만 틀어", "expected": {"tool": "set_media_action", "args": {"action": "STOP"}}, "type": "direct"}
 {"id": "media_002", "utt": "FM 라디오로 바꿔줘", "expected": {"tool": "set_media_source", "args": {"source": "FM"}}, "type": "direct"}
-{"id": "media_003", "utt": "지금 나오는 곡 제목 알려줘", "expected": {"tool": "get_media_info", "args": {"field": "track"}}, "type": "direct"}
+{"id": "media_003", "utt": "지금 나오는 곡 제목 알려줘", "expected": {"tool": "get_media_info", "args": {}}, "type": "direct"}
 {"id": "media_004", "utt": "이 노래 말고 다음 거 듣자", "expected": {"tool": "set_media_action", "args": {"action": "SKIP_FORWARD"}}, "type": "indirect"}
 {"id": "media_005", "utt": "음악 볼륨 좀 올려줘", "expected": {"tool": "set_media_volume", "args": {"value": 60}}, "type": "indirect"}
 {"id": "media_006", "utt": "음악 볼륨을 바꿔줘", "expected": {"ask": true}, "type": "missing_arg"}

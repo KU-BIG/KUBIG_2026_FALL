@@ -35,7 +35,7 @@ DESTINATION_SCHEMA = SCHEMAS["set_nav_destination"]
 
 MUTE_PATH = MUTE_SCHEMA["vss"]
 VOLUME_PATH = VOLUME_SCHEMA["vss"]
-LOCATION_FIELDS = LOCATION_SCHEMA["vss"]
+LOCATION_PATHS = list(LOCATION_SCHEMA["vss"].values())
 DESTINATION_LAT_PATH = DESTINATION_SCHEMA["vss"]["latitude"]
 DESTINATION_LON_PATH = DESTINATION_SCHEMA["vss"]["longitude"]
 
@@ -77,15 +77,12 @@ def set_nav_volume(state: VehicleState, value: int) -> dict:
     return ok(state, {VOLUME_PATH: value})
 
 
-def get_nav_location(state: VehicleState, field: str) -> dict:
-    """Read the vehicle's current location coordinate (latitude or longitude).
+def get_nav_location(state: VehicleState) -> dict:
+    """Read the vehicle's current location (latitude and longitude).
     Use for questions about where the car is now. Not for setting a destination."""
-    if field not in LOCATION_FIELDS:
-        return err("out_of_range", f"field must be one of {sorted(LOCATION_FIELDS)}")
     if error := _check_preconditions(state, LOCATION_SCHEMA):
         return error
-    key = LOCATION_FIELDS[field]
-    return ok(state, {key: state.get(key)})
+    return ok(state, {path: state.get(path) for path in LOCATION_PATHS})
 
 
 def set_nav_destination(state: VehicleState, place_name: str) -> dict:

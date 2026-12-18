@@ -276,6 +276,39 @@ def test_unknown_tool_is_reported_before_the_precondition():
     assert harness.say("뭔가 해줘")["trace"]["code"] == "unknown_tool"
 
 
+# 인자 없이 여러 값을 한 번에 읽는 조회 도구
+READ_TOOLS = [
+    name
+    for name, spec in SPECS.items()
+    if isinstance(spec["vss"], dict) and not spec["parameters"]["properties"]
+]
+
+
+@pytest.mark.parametrize("name", READ_TOOLS)
+def test_read_tool_without_arguments_answers_with_every_value(name: str):
+    paths = list(SPECS[name]["vss"].values())
+    harness = Harness([tool_call(name, {})])
+
+    result = harness.say("그거 알려줘")
+
+    assert result["trace"]["outcome"] == "executed"
+    assert harness.calls == [(name, {})]
+    assert result["tool_result"]["state_after"] == {path: harness.state.get(path) for path in paths}
+    assert len(paths) > 1
+    for path in paths:  # 응답 문장에 읽은 값이 모두 들어간다
+        assert f"{path.rsplit('.', 1)[-1]} {harness.state.get(path)}" in result["final_answer"]
+
+
+@pytest.mark.parametrize("name", READ_TOOLS)
+def test_read_tool_refuses_an_argument_it_no_longer_takes(name: str):
+    harness = Harness([tool_call(name, {"field": next(iter(SPECS[name]["vss"]))})])
+
+    result = harness.say("그거 알려줘")
+
+    assert (result["trace"]["outcome"], result["trace"]["code"]) == ("refused", "out_of_range")
+    assert harness.calls == []
+
+
 def test_no_tool_call_answers_without_tools():
     harness = Harness([AIMessage("오늘 날씨 좋네요.")])
 

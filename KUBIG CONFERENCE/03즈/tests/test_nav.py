@@ -62,17 +62,14 @@ def test_set_nav_volume_rejects_out_of_range(state: VehicleState, value):
 
 
 # get_nav_location
-def test_get_nav_location(state: VehicleState):
-    result = get_nav_location(state, "latitude")
+def test_get_nav_location_returns_latitude_and_longitude_together(state: VehicleState):
+    result = get_nav_location(state)
 
     assert result["status"] == "ok"
-    assert result["state_after"] == {"Vehicle.CurrentLocation.Latitude": 37.5665}
-
-
-def test_get_nav_location_rejects_unknown_field(state: VehicleState):
-    result = get_nav_location(state, "altitude")
-
-    assert result["code"] == "out_of_range"
+    assert result["state_after"] == {
+        "Vehicle.CurrentLocation.Latitude": 37.5665,
+        "Vehicle.CurrentLocation.Longitude": 126.978,
+    }
 
 
 # set_nav_destination
@@ -132,7 +129,7 @@ def test_get_nav_location_works_without_power(state: VehicleState):
     # get_nav_location 은 precondition 이 없다 (온톨로지 정의)
     state.set("Vehicle.LowVoltageSystemState", "OFF")
 
-    result = get_nav_location(state, "longitude")
+    result = get_nav_location(state)
 
     assert result["status"] == "ok"
 

@@ -26,7 +26,7 @@ INFO_SCHEMA = SCHEMAS["get_media_info"]
 ACTION_PATH = ACTION_SCHEMA["vss"]
 VOLUME_PATH = VOLUME_SCHEMA["vss"]
 SOURCE_PATH = SOURCE_SCHEMA["vss"]
-INFO_FIELDS = INFO_SCHEMA["vss"]
+INFO_PATHS = list(INFO_SCHEMA["vss"].values())
 
 ACTIONS = frozenset(ACTION_SCHEMA["parameters"]["properties"]["action"]["enum"])
 SOURCES = frozenset(SOURCE_SCHEMA["parameters"]["properties"]["source"]["enum"])
@@ -76,15 +76,12 @@ def set_media_source(state: VehicleState, source: str) -> dict:
     return ok(state, {SOURCE_PATH: source})
 
 
-def get_media_info(state: VehicleState, field: str) -> dict:
-    """Read the album, artist, or track of the media currently playing.
+def get_media_info(state: VehicleState) -> dict:
+    """Read the album, artist, and track of the media currently playing.
     Use for media information, not for changing playback."""
-    if field not in INFO_FIELDS:
-        return err("out_of_range", f"field must be one of {sorted(INFO_FIELDS)}")
     if error := _check_preconditions(state, INFO_SCHEMA):
         return error
-    key = INFO_FIELDS[field]
-    return ok(state, {key: state.get(key)})
+    return ok(state, {path: state.get(path) for path in INFO_PATHS})
 
 
 # 도구 이름 → 구현. tools/server.py 가 tools.json 의 도구를 여기서 찾아 등록한다
