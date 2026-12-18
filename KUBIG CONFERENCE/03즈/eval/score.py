@@ -275,7 +275,9 @@ def _turn_stats(records: list[dict]) -> dict:
 
     selected       모델이 도구를 고른 턴 (코드 개입의 분모)
     stopped        그중 코드가 실행하지 않은 턴. reasons 에 사유별로, 기타는 other_codes 에 코드별로
+    corrected      그중 코드가 인자 값을 고친 턴 (허용값의 대소문자). 고친 뒤 실행한다
     text_asked     도구 없이 글로 되물은 턴 (text_turns: 도구를 고르지 않은 턴)
+    text_tool_call 도구를 고르지 않은 턴 중 도구 호출을 글로 쓴 턴. 실행하지 않는다
     """
     turns = [turn for record in records for turn in record.get("turn_results") or []]
     selected = [turn for turn in turns if turn.get("selected_tool")]
@@ -296,8 +298,10 @@ def _turn_stats(records: list[dict]) -> dict:
         "stopped": len(stopped),
         "reasons": {name: reasons[name] for name in (*INTERVENTIONS, "기타")},
         "other_codes": dict(other),
+        "corrected": sum(bool(turn.get("corrected_args")) for turn in selected),
         "text_turns": len(text_turns),
         "text_asked": sum(turn.get("outcome") == "asked" for turn in text_turns),
+        "text_tool_call": sum(bool(turn.get("text_tool_call")) for turn in text_turns),
         "token_turns": len(tokens),
         "input_tokens_mean": sum(tokens) / len(tokens) if tokens else None,
         "input_tokens_max": max(tokens, default=None),
@@ -453,6 +457,7 @@ def _condition_lines(meta: dict) -> list[str]:
         loaded = local.get("loaded") or {}
         lines.append(
             f"- 양자화: {meta.get('quantization') or '-'}, 컨텍스트 길이: {meta.get('num_ctx')}, "
+            f"출력 길이 한도: {meta.get('num_predict') or '-'}, "
             f"thinking: {think}, 모델 파일: {_gigabytes(local.get('size_bytes'))}"
         )
         if loaded:
@@ -546,7 +551,8 @@ def _intervention_table(stats: dict, multi_call_turns: int, note: str | None = N
     lines = [
         "## 코드가 개입한 호출",
         "",
-        "모델이 도구를 골랐는데 코드가 실행하지 않은 턴이다. 멀티턴 문항은 턴마다 센다.",
+        "모델이 도구를 골랐는데 코드가 실행하지 않았거나 값을 고쳐서 실행한 턴이다. "
+        "멀티턴 문항은 턴마다 센다.",
         *([note] if note else []),
         "",
     ]
@@ -567,6 +573,10 @@ def _intervention_table(stats: dict, multi_call_turns: int, note: str | None = N
             detail = ", ".join(f"{code} {n}" for code, n in other)
         label = f"{name} ({detail})" if detail else name
         lines.append(f"| {label} | {count} | {_ratio(count, selected)} |")
+    lines.append(
+        f"| 코드가 값을 고쳐 실행한 턴 (허용값의 대소문자) | {stats['corrected']} "
+        f"| {_ratio(stats['corrected'], selected)} |"
+    )
     lines += [
         "",
         "| 항목 | 턴 수 | 비율 |",
@@ -576,6 +586,8 @@ def _intervention_table(stats: dict, multi_call_turns: int, note: str | None = N
         f"| {_ratio(stats['text_turns'], turns)} |",
         f"| 그중 도구 없이 글로 되물은 턴 | {stats['text_asked']} "
         f"| {_ratio(stats['text_asked'], turns)} |",
+        f"| 그중 도구 호출을 글로 쓴 턴 (실행하지 않음) | {stats['text_tool_call']} "
+        f"| {_ratio(stats['text_tool_call'], turns)} |",
         f"| 도구 호출을 2개 이상 낸 턴 (첫 번째만 실행) | {multi_call_turns} "
         f"| {_ratio(multi_call_turns, turns)} |",
         "",

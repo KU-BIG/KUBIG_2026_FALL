@@ -16,7 +16,13 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.tools import StructuredTool
 from pydantic import Field
 
-from agent.graph import build_graph, load_tool_specs, model_tool_schemas, normalize_tool_result
+from agent.graph import (
+    _is_question,
+    build_graph,
+    load_tool_specs,
+    model_tool_schemas,
+    normalize_tool_result,
+)
 from agent.llm import tool_bind_options
 from agent.prompts import DOMAIN_LABELS, ERROR_MESSAGES
 from sim.state import VehicleState, err
@@ -64,6 +70,14 @@ SPEED_LIMIT = next(
 POWER_TOOL = pick(
     lambda s: (
         s["domain"] == "hvac" and has_required("boolean")(s) and "power_on" in s["precondition"]
+    )
+)
+# 필수 인자 하나가 허용값(enum) 문자열인 도구 (대소문자만 다른 값)
+ENUM_TOOL = pick(
+    lambda s: (
+        len(s["parameters"]["required"]) == 1
+        and s["precondition"] == ["power_on"]
+        and "enum" in s["parameters"]["properties"][s["parameters"]["required"][0]]
     )
 )
 
@@ -326,6 +340,127 @@ def test_text_that_asks_the_user_counts_as_asked(reply: str):
     harness = Harness([AIMessage(reply)])
 
     assert harness.say("길 안내")["trace"]["outcome"] == "asked"
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        # 물음표
+        "몇 도로 맞출까요?",
+        "어느 쪽을 말씀하시는 건가요？",
+        "지금은 꺼져 있습니다. 켜 드릴까요?",
+        # 물음표 없이 값을 청하는 문장 ("주세요" 와 그 활용형)
+        "원하시는 값을 알려주시면 그대로 설정해 드리겠습니다.",
+        "바꾸려면 세기를 알려주셔야 합니다.",
+        "어느 좌석인지 말씀해 주십시오.",
+        "원하시는 곳을 골라 주시겠어요",
+        "목적지를 입력해 주시기 바랍니다.",
+        # 끝인사가 붙어도 앞 문장이 되묻기면 되묻기다
+        "몇 도로 맞출까요? 다른 도움이 필요하시면 말씀해 주세요.",
+        # 다른 것을 고르라는 되묻기는 끝인사가 아니다
+        "지금은 라디오입니다. 다른 소스로 바꾸려면 어떤 소스인지 말씀해 주세요.",
+        "켜거나 또는 끌지 말씀해 주세요.",
+        "온도를 더 올릴까요?",
+    ],
+)
+def test_asking_sentences_are_questions(reply: str):
+    assert _is_question(reply)
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        "그 기능은 지원하지 않습니다.",
+        "네, 좋은 하루 보내세요!",
+        # 값을 받지 못했다고 말할 뿐 청하지 않는다
+        "이름을 알려주시지 않아 설정할 수 없습니다.",
+        # 못 한다고 답한 뒤의 끝인사
+        "죄송하지만 그 기능은 없습니다. 다른 도움이 필요하신가요?",
+        "그건 제가 할 수 없는 일이에요. 더 도와드릴 일이 있을까요?",
+        "지원하지 않는 기능입니다. 다른 요청이 있으시면 말씀해 주세요.",
+        "확인할 수 없습니다. 추가로 궁금한 점이 있으신가요?",
+        "알 수 없습니다.\n또 필요한 것이 있으면 알려주세요.",
+    ],
+)
+def test_refusals_and_closing_offers_are_not_questions(reply: str):
+    assert not _is_question(reply)
+
+
+def test_closing_offer_after_a_refusal_is_recorded_as_no_tool():
+    harness = Harness([AIMessage("죄송하지만 그 기능은 없습니다. 다른 도움이 필요하신가요?")])
+
+    result = harness.say("노래 좋다")
+
+    assert (result["trace"]["outcome"], result["ask"]) == ("no_tool", None)
+
+
+def test_value_request_without_a_question_mark_is_recorded_as_asked():
+    reply = "원하시는 값을 알려주시면 그대로 설정해 드리겠습니다."
+    harness = Harness([AIMessage(reply)])
+
+    result = harness.say("그거 좀 바꿔줘")
+
+    assert (result["trace"]["outcome"], result["ask"]) == ("asked", reply)
+    assert harness.calls == []
+
+
+def test_enum_value_in_another_case_runs_with_the_canonical_value():
+    arg, rule = required_rule(ENUM_TOOL)
+    option = rule["enum"][0]
+    written = option.swapcase()
+    assert written not in rule["enum"]
+    harness = Harness([tool_call(ENUM_TOOL, {arg: written}), AIMessage("네.")])
+
+    result = harness.say("그거 해줘")
+
+    assert result["trace"]["outcome"] == "executed"
+    assert harness.calls == [(ENUM_TOOL, {arg: option})]  # 정식 값으로 실행
+    assert result["tool_call"]["args"] == {arg: option}
+    # 모델이 낸 값과 바꾼 값을 둘 다 남긴다
+    assert result["corrected_args"] == [{"arg": arg, "from": written, "to": option}]
+    assert result["tool_calls"] == [{"name": ENUM_TOOL, "args": {arg: written}}]
+    assert harness.say("고마워")["corrected_args"] == []  # 앞 턴의 기록이 남지 않는다
+
+
+def test_exact_enum_value_is_not_recorded_as_corrected():
+    arg, rule = required_rule(ENUM_TOOL)
+    harness = Harness([tool_call(ENUM_TOOL, {arg: rule["enum"][0]})])
+
+    result = harness.say("그거 해줘")
+
+    assert (result["trace"]["outcome"], result["corrected_args"]) == ("executed", [])
+
+
+def test_enum_value_that_differs_by_more_than_case_is_still_refused():
+    arg, rule = required_rule(ENUM_TOOL)
+    harness = Harness([tool_call(ENUM_TOOL, {arg: rule["enum"][0].swapcase() + "s"})])
+
+    result = harness.say("그거 해줘")
+
+    assert (result["trace"]["outcome"], result["trace"]["code"]) == ("refused", "out_of_range")
+    assert result["corrected_args"] == []
+    assert harness.calls == []
+
+
+@pytest.mark.parametrize(
+    "written", ["{name}{{{arg}:null}}", '{name}({{"{arg}": 3}})', "{name} {{}}"]
+)
+def test_tool_call_written_as_text_is_marked_and_not_run(written: str):
+    arg, _ = required_rule(RANGE_TOOL)
+    harness = Harness([AIMessage(written.format(name=RANGE_TOOL, arg=arg)), AIMessage("네.")])
+
+    result = harness.say("그거 좀 바꿔줘")
+
+    assert result["text_tool_call"] == RANGE_TOOL
+    assert (result["tool_call"], result["trace"]["outcome"]) == (None, "no_tool")
+    assert harness.calls == []
+    assert harness.say("고마워")["text_tool_call"] is None  # 앞 턴의 기록이 남지 않는다
+
+
+def test_plain_text_that_mentions_a_tool_name_is_not_a_written_tool_call():
+    harness = Harness([AIMessage(f"{RANGE_TOOL} 도구로는 할 수 없는 일입니다.")])
+
+    assert harness.say("그거 좀")["text_tool_call"] is None
 
 
 def test_answer_after_ask_runs_the_same_tool_in_same_thread():

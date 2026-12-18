@@ -92,7 +92,10 @@ async def run_case(graph, case: dict, thread_id: str | None = None, on_event=Non
     on_event 유무와 관계없이 같다.
 
     기록의 turn_results 는 턴별 [{turn, utterance, selected_tool, selected_args, executed_tool,
-    outcome, code, tool_calls, input_tokens, output_tokens, final_answer}].
+    outcome, code, tool_calls, corrected_args, text_tool_call, input_tokens, output_tokens,
+    final_answer}].
+    corrected_args 는 코드가 고쳐서 실행한 인자 [{arg, from, to}] (허용값의 대소문자),
+    text_tool_call 은 모델이 도구 호출을 글로 쓴 경우 그 도구 이름이다 (실행하지 않는다).
     input_tokens · output_tokens 는 그 턴의 모델 응답이 알려 준 토큰 수다. 사용량을 주지 않는
     모델이면 None. actual 은 마지막 턴의 결과다.
 
@@ -163,6 +166,10 @@ def _turn_result(turn: int, utterance: str, result: dict) -> dict:
         "code": trace["code"],
         # 모델이 한 턴에 낸 도구 호출 전부. 2개 이상이어도 실행된 것은 첫 번째뿐이다
         "tool_calls": result.get("tool_calls") or [],
+        # 코드가 정식 값으로 고친 인자. from 이 모델이 낸 값, to 가 실행에 쓴 값이다
+        "corrected_args": result.get("corrected_args") or [],
+        # 모델이 도구 호출을 글로 썼으면 그 도구 이름. 실행되지 않았다
+        "text_tool_call": result.get("text_tool_call"),
         "input_tokens": usage.get("input_tokens"),
         "output_tokens": usage.get("output_tokens"),
         "final_answer": result.get("final_answer", ""),

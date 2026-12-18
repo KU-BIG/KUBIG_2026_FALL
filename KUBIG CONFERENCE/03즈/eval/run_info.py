@@ -1,4 +1,5 @@
-"""실행 조건 기록: 모델 정보(태그, 양자화 등급, 컨텍스트 길이, thinking 여부)와 장비 사양.
+"""실행 조건 기록: 모델 정보(태그, 양자화 등급, 컨텍스트 길이, 출력 길이 한도, thinking 여부)와
+장비 사양.
 
 run_eval.py 가 .meta.json 에 넣는다. 리포트 필수 항목(모델 태그·양자화, 장비)을 손으로 옮겨 적다가
 빠뜨리거나 틀리지 않게 하려는 것이다. 알아낼 수 없는 값은 None 으로 남기고 실행은 멈추지 않는다.
@@ -82,11 +83,18 @@ def model_info(model_id: str) -> dict:
     model_tag     provider 를 뗀 모델 이름 (Ollama 면 태그, 예: qwen3.5:4b)
     quantization  양자화 등급 (예: Q4_K_M). Ollama 가 아니거나 알 수 없으면 None
     num_ctx       요청한 컨텍스트 길이. Ollama 가 아니면 None
+    num_predict   요청한 출력 길이 한도(토큰). Ollama 가 아니면 None
     think         thinking 사용 여부. None 이면 모델 기본값 (Ollama 가 아니면 설정하지 않음)
     ollama        Ollama 일 때만: 버전, 파라미터 수, 모델 파일 크기, digest
     """
     provider, _, tag = model_id.partition(":")
-    info: dict = {"model_tag": tag, "quantization": None, "num_ctx": None, "think": None}
+    info: dict = {
+        "model_tag": tag,
+        "quantization": None,
+        "num_ctx": None,
+        "num_predict": None,
+        "think": None,
+    }
     if provider != "ollama":
         return info
     settings = ollama_settings()
@@ -95,6 +103,7 @@ def model_info(model_id: str) -> dict:
     return info | {
         "quantization": details.get("quantization_level"),
         "num_ctx": settings["num_ctx"],
+        "num_predict": settings["num_predict"],
         "think": settings["think"],
         "ollama": {
             "version": (_ollama_api("/api/version") or {}).get("version"),

@@ -49,7 +49,13 @@
 
 `actual.tool`은 실제로 실행된 도구(`trace.executed_tool`)다. 검증에서 막혔거나 되물었으면 null.
 모델이 고른 도구는 `trace.selected_tool`, 결과는 `trace.outcome`(executed | asked | refused | no_tool)에 따로 남는다. 실행 중 예외가 난 건은 기록의 `outcome`이 `error`가 된다.
-되물었는지(`ask`)는 `outcome == asked`로 본다. 필수 인자가 빠져 코드가 되물은 경우와, 모델이 도구 없이 질문으로 답한 경우(`selected_tool`이 null) 둘 다 포함한다.
+되물었는지(`ask`)는 `outcome == asked`로 본다. 필수 인자가 빠져 코드가 되물은 경우와, 모델이 도구 없이 되묻는 글로 답한 경우(`selected_tool`이 null) 둘 다 포함한다.
+
+모델이 도구 없이 쓴 글이 되묻기인지는 `agent/graph.py`의 `_is_question`이 문장 단위로 본다.
+
+- 물음표가 있는 문장, "주세요"와 그 활용형으로 값을 청하는 문장("알려주시면 설정해 드리겠습니다", "알려주셔야 합니다")이 하나라도 있으면 되묻기다. 물음표가 없어도 된다
+- 다른 도움이 필요한지 묻는 끝인사("다른 도움이 필요하신가요?", "다른 요청이 있으시면 말씀해 주세요")는 세지 않는다. 못 한다고 답한 뒤 끝인사만 붙인 글은 되묻기가 아니다
+- 값이 없다고 말할 뿐 청하지 않는 글("정보가 부족합니다")은 되묻기가 아니다
 
 핵심 지표는 **정답률(`task_success`)** 하나다. `tool_acc`와 `arg_acc`는 정답률이 왜 그렇게 나왔는지 설명하는 세부 지표다.
 
@@ -89,7 +95,7 @@
 
 ### 코드가 개입한 호출
 
-모델이 도구를 골랐는데 코드가 실행하지 않은 턴을 사유별로 센다. 건별 기록의 `turn_results`를 쓰므로 멀티턴 문항은 턴마다 센다. 분모는 모델이 도구를 고른 턴 수다.
+모델이 도구를 골랐는데 코드가 실행하지 않은 턴을 사유별로 세고, 코드가 값을 고쳐서 실행한 턴을 따로 센다. 건별 기록의 `turn_results`를 쓰므로 멀티턴 문항은 턴마다 센다. 분모는 모델이 도구를 고른 턴 수다.
 
 | 사유 | 코드 | 뜻 |
 |------|------|----|
@@ -98,7 +104,9 @@
 | 값 누락 | `missing_arg` | 필수 값이 빠져 코드가 되물음. 되묻기가 정답인 문항에서는 정상 동작이다 |
 | 기타 | 그 밖의 코드 | 코드 이름과 건수를 함께 보여 준다 (예: `not_found`) |
 
-같은 절의 두 번째 표는 전체 턴을 분모로, 모델이 도구를 고르지 않은 턴 수, 그중 도구 없이 글로 되물은 턴 수, 도구 호출을 2개 이상 낸 턴 수를 보여 준다. `turn_results`가 없는 옛 기록은 `-`로 나온다.
+표의 마지막 줄 "코드가 값을 고쳐 실행한 턴"은 허용값(enum)을 대소문자만 다르게 낸 호출이다(`play` → `PLAY`). 코드가 정식 값으로 바꿔 실행하므로 실행하지 않은 턴에는 들어가지 않는다. 대소문자 말고 다른 것이 다르면 지금처럼 `out_of_range`로 거절한다.
+
+같은 절의 두 번째 표는 전체 턴을 분모로, 모델이 도구를 고르지 않은 턴 수, 그중 도구 없이 글로 되물은 턴 수, 그중 도구 호출을 글로 쓴 턴 수(`set_nav_volume{value:null}` 꼴. 실행하지 않는다), 도구 호출을 2개 이상 낸 턴 수를 보여 준다. `turn_results`가 없는 옛 기록은 `-`로 나온다.
 
 ### 요약 읽는 순서
 
@@ -122,13 +130,15 @@ uv run python eval/score.py eval/runs/<결과>.jsonl            # 채점
 
 - `--model`은 `provider:model` (`openai` | `google` | `ollama`). 생략하면 `.env`의 `LLM_PROVIDER`, `LLM_MODEL`
 - `run_eval.py`는 `eval/runs/<시각>_<모델>.jsonl`(건별 기록)과 `.meta.json`(모델, 평가셋, 반복 횟수, 커밋 해시)을 남긴다. `eval/runs/`는 커밋하지 않는다
-- `.meta.json`에는 리포트 필수 항목인 실행 조건도 들어간다: `model_tag`(모델 태그), `quantization`(양자화 등급), `num_ctx`(컨텍스트 길이), `think`(thinking 여부. null이면 모델 기본값), `hardware`(OS, CPU, RAM, GPU). Ollama 모델이면 `ollama`에 버전, 모델 파일 크기, digest와 실행 직후의 메모리 사용량·GPU에 올라간 비율·실제 적용된 컨텍스트 길이(`loaded`)가 남는다. 클라우드 모델은 `quantization`, `num_ctx`, `think`가 null이다. `score.py` 요약의 맨 위에도 같은 내용이 나온다
-- Ollama 모델은 thinking을 끄고 컨텍스트 길이 8,192로 부른다. `.env`의 `OLLAMA_THINK`(`false` | `true` | `default`), `OLLAMA_NUM_CTX`로 바꾼다
+- `.meta.json`에는 리포트 필수 항목인 실행 조건도 들어간다: `model_tag`(모델 태그), `quantization`(양자화 등급), `num_ctx`(컨텍스트 길이), `num_predict`(출력 길이 한도), `think`(thinking 여부. null이면 모델 기본값), `hardware`(OS, CPU, RAM, GPU). Ollama 모델이면 `ollama`에 버전, 모델 파일 크기, digest와 실행 직후의 메모리 사용량·GPU에 올라간 비율·실제 적용된 컨텍스트 길이(`loaded`)가 남는다. 클라우드 모델은 `quantization`, `num_ctx`, `num_predict`, `think`가 null이다. `score.py` 요약의 맨 위에도 같은 내용이 나온다
+- Ollama 모델은 thinking을 끄고 컨텍스트 길이 8,192, 출력 길이 한도 256토큰으로 부른다. `.env`의 `OLLAMA_THINK`(`false` | `true` | `default`), `OLLAMA_NUM_CTX`, `OLLAMA_NUM_PREDICT`로 바꾼다. 출력 길이 한도는 출력이 끝나지 않는 턴을 막으려는 것이고, 한도에 닿으면 출력이 거기서 잘린다. thinking을 켜면 추론도 한도 안에서 나오므로 값을 키운다
 - `score.py`는 건별 채점표를 `reports/data/<결과>.csv`에 쓰고 요약을 마크다운으로 출력한다. `--md <경로>`를 주면 파일로도 쓴다. 채점표의 끝에 `verdict`(판정)와 `input_tokens_max`(그 건의 턴 중 가장 큰 입력 토큰 수)가 있다
 - 도구는 MCP 서버에 in-process로 붙어 부르고, 건마다 시뮬레이터를 초기화한 뒤 그 건의 `state`를 덮어쓴다
 - 문항이 잘못된 건(`state`에 없는 키, `utt`와 `turns`가 둘 다 없음)은 그 건만 `error`로 기록하고 나머지는 계속 실행한다
 - 건별 기록의 `turn_results`에 턴마다 고른 도구, 실행된 도구, `outcome`, 모델이 낸 도구 호출 전부(`tool_calls`)가 남는다. 호출이 2개 이상이어도 실행은 첫 번째만 한다. OpenAI 모델은 한 번에 하나만 호출하도록 설정(`parallel_tool_calls=False`)해서 붙이므로 1개만 나오고, 그 설정이 없는 모델(Ollama 등)에서는 여러 개가 기록될 수 있다. `actual`은 마지막 턴의 결과다
 - `turn_results`에는 턴마다 모델 응답이 알려 준 `input_tokens`, `output_tokens`도 남는다. 사용량을 주지 않는 모델이면 null
+- `turn_results`의 `corrected_args`는 코드가 고쳐서 실행한 인자 `[{arg, from, to}]`다. `from`이 모델이 낸 값, `to`가 실행에 쓴 정식 값이다(허용값의 대소문자). `selected_args`와 `actual.args`에는 고친 값이, `tool_calls`에는 모델이 낸 값이 그대로 남는다. 채점은 고친 값으로 한다
+- `turn_results`의 `text_tool_call`은 모델이 도구 호출을 글로 쓴 턴에서 그 도구 이름이다(`도구이름{...}`, `도구이름(...)` 꼴). 표시만 하고 실행하지 않으며 `outcome`은 글 답변과 같게 남는다
 - 건별 기록에는 전체 상태 스냅샷이 들어간다: `state_initial`(첫 턴 전), `state_before`(마지막 턴 직전), `state_after`(마지막 턴 뒤)
 - 다른 코드에서 부를 때는 `eval.run_eval.run_case`(한 건 실행, `on_event`로 노드별 진행을 받을 수 있음)와 `eval.score.score_record`(한 건 채점)를 쓴다
 

@@ -24,7 +24,7 @@ GIGABYTE = 10**9
 
 @pytest.fixture(autouse=True)
 def clean_env(monkeypatch):
-    for name in ("OLLAMA_THINK", "OLLAMA_NUM_CTX", "OLLAMA_HOST"):
+    for name in ("OLLAMA_THINK", "OLLAMA_NUM_CTX", "OLLAMA_NUM_PREDICT", "OLLAMA_HOST"):
         monkeypatch.delenv(name, raising=False)
 
 
@@ -49,7 +49,7 @@ def fake_ollama(monkeypatch, loaded: bool = True) -> list[tuple]:
 
 
 def test_ollama_settings_default_to_thinking_off_and_8192():
-    assert ollama_settings() == {"think": False, "num_ctx": 8192}
+    assert ollama_settings() == {"think": False, "num_ctx": 8192, "num_predict": 256}
     assert DEFAULT_OLLAMA_NUM_CTX == 8192
 
 
@@ -70,9 +70,16 @@ def test_ollama_num_ctx_is_read_from_env(monkeypatch):
     assert ollama_settings()["num_ctx"] == 4096
 
 
+def test_ollama_num_predict_is_read_from_env(monkeypatch):
+    monkeypatch.setenv("OLLAMA_NUM_PREDICT", "512")
+
+    assert ollama_settings()["num_predict"] == 512
+
+
 @pytest.mark.parametrize(
     ("name", "value"),
-    [("OLLAMA_THINK", "maybe"), ("OLLAMA_NUM_CTX", "8k"), ("OLLAMA_NUM_CTX", "0")],
+    [("OLLAMA_THINK", "maybe"), ("OLLAMA_NUM_CTX", "8k"), ("OLLAMA_NUM_CTX", "0")]
+    + [("OLLAMA_NUM_PREDICT", "-1"), ("OLLAMA_NUM_PREDICT", "0")],
 )
 def test_bad_ollama_settings_stop_with_a_message(monkeypatch, name, value):
     monkeypatch.setenv(name, value)
@@ -97,16 +104,18 @@ def test_make_llm_passes_thinking_and_context_length_to_chat_ollama(monkeypatch)
         "base_url": "http://box:11434",
         "reasoning": False,
         "num_ctx": 2048,
+        "num_predict": 256,
     }
 
 
 def test_installed_chat_ollama_accepts_the_settings():
-    """설치된 langchain-ollama 가 reasoning, num_ctx 를 받는지. 없으면 건너뛴다."""
+    """설치된 langchain-ollama 가 reasoning, num_ctx, num_predict 를 받는지. 없으면 건너뛴다."""
     pytest.importorskip("langchain_ollama")
 
     llm = make_llm(f"ollama:{TAG}")
 
     assert (llm.reasoning, llm.num_ctx, llm.temperature) == (False, 8192, 0)
+    assert llm.num_predict == 256
 
 
 def test_model_info_for_ollama_has_tag_quantization_context_and_thinking(monkeypatch):
@@ -119,6 +128,7 @@ def test_model_info_for_ollama_has_tag_quantization_context_and_thinking(monkeyp
         "model_tag": TAG,
         "quantization": "Q4_K_M",
         "num_ctx": 8192,
+        "num_predict": 256,
         "think": None,
         "ollama": {
             "version": "9.9.9",
@@ -139,6 +149,7 @@ def test_model_info_for_a_cloud_model_leaves_local_fields_empty(monkeypatch):
         "model_tag": "gpt-4o-mini",
         "quantization": None,
         "num_ctx": None,
+        "num_predict": None,
         "think": None,
     }
     assert calls == []
@@ -221,6 +232,7 @@ def test_run_eval_meta_records_model_conditions_and_hardware(tmp_path, monkeypat
     meta = json.loads(out.with_suffix(".meta.json").read_text(encoding="utf-8"))
     assert (meta["model"], meta["model_tag"]) == (f"ollama:{TAG}", TAG)
     assert (meta["quantization"], meta["num_ctx"], meta["think"]) == ("Q4_K_M", 8192, False)
+    assert meta["num_predict"] == 256
     assert meta["ollama"]["loaded"]["gpu_percent"] == 100
     assert meta["hardware"] == hardware
 
@@ -230,6 +242,7 @@ def test_score_summary_shows_local_conditions_and_hardware():
         "model": f"ollama:{TAG}",
         "quantization": "Q4_K_M",
         "num_ctx": 8192,
+        "num_predict": 256,
         "think": False,
         "ollama": {
             "size_bytes": 3 * GIGABYTE,
@@ -245,7 +258,11 @@ def test_score_summary_shows_local_conditions_and_hardware():
 
     text = "\n".join(_meta_lines(meta))
 
-    assert "- 양자화: Q4_K_M, 컨텍스트 길이: 8192, thinking: 끔, 모델 파일: 3.0GB" in text
+    conditions = "- 양자화: Q4_K_M, 컨텍스트 길이: 8192, 출력 길이 한도: 256, thinking: 끔"
+    assert f"{conditions}, 모델 파일: 3.0GB" in text
+    # 출력 길이 한도를 남기지 않은 옛 기록은 "-" 로 보인다
+    del meta["num_predict"]
+    assert "출력 길이 한도: -," in "\n".join(_meta_lines(meta))
     assert "- 메모리 사용: 4.0GB (GPU 100%), 적용된 컨텍스트 길이: 8192" in text
     assert "- 장비: Test CPU / RAM 8.0GB / GPU Test GPU 10240MB / TestOS" in text
 

@@ -11,13 +11,17 @@ ontology/generated/tools.json 에서 읽고, 도구 이름을 코드에 쓰지 �
                (agent.llm.tool_bind_options). 없는 모델은 여러 개를 내도 첫 번째만 쓴다.
                모델에게 보여주는 도구 정의는 tools.json 에서 만들되 필수 인자에 null 을 허용한다
                (모델은 모르는 값을 null 로 넘기고, validate 가 누락으로 잡아 되묻는다).
-               도구 없이 질문으로 답하면 모델이 직접 되물은 것으로 보고 outcome=asked
+               도구 없이 되묻는 문장으로 답하면 모델이 직접 되물은 것으로 보고 outcome=asked
+               (판정 기준은 _is_question). 도구 호출을 글로 써서 답한 경우(도구이름{...})는
+               실행하지 않고 text_tool_call 에 표시만 한다
   validate     모델 없이 tools.json 만으로 검사. 순서대로
                (a) 모르는 도구 → unknown_tool
                (b) precondition 위반 → sim.state 가 주는 코드 (engine_off, unsafe_while_driving).
                    어차피 실행할 수 없는 요청이면 값이 빠져 있어도 되묻지 않고 바로 거절한다
                (c) required 인자 누락 → 그 인자의 ask_prompt 로 되묻기 (missing_arg)
-               (d) enum 밖, min/max 밖, 타입 불일치, 스키마에 없는 인자 → out_of_range
+               (d) enum 밖, min/max 밖, 타입 불일치, 스키마에 없는 인자 → out_of_range.
+                   enum 값이 대소문자만 다르면(play ↔ PLAY) 정식 값으로 바꿔 통과시키고
+                   corrected_args 에 모델이 낸 값과 바꾼 값을 남긴다
                precondition 은 tools.json 에 도구별로 고정돼 있어 인자 없이 확인할 수 있다.
                인자 값에 따라 달라지는 조건(주행 중 잠금 해제)은 도구 함수가 본다
   execute      tools_by_name[name].ainvoke(args). 결과를 {status, code, state_after} 로 정규화.
@@ -40,6 +44,10 @@ ontology/generated/tools.json 에서 읽고, 도구 이름을 코드에 쓰지 �
                  2개 이상이어도 실행에는 첫 번째(tool_call)만 쓴다
   usage          이번 턴 모델 응답의 토큰 사용량 {input_tokens, output_tokens}. 기록용이다.
                  사용량을 주지 않는 모델이면 None
+  corrected_args validate 가 고친 인자 [{arg, from, to}]. 기록용이다. from 은 모델이 낸 값,
+                 to 는 실행에 쓴 정식 값. 고친 것이 없으면 빈 목록
+  text_tool_call 도구 호출 없이 온 글이 "도구이름{...}" 꼴이면 그 도구 이름. 기록용이다.
+                 실행하지 않는다. 아니면 None
   tool_result    검증 실패 또는 실행 결과 {status, code, state_after}
   ask            되묻는 문장. 없으면 None
   final_answer   사용자에게 보여줄 한 문장
@@ -54,6 +62,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import uuid
 from collections.abc import Sequence
 from pathlib import Path
@@ -90,6 +99,8 @@ class AgentState(TypedDict, total=False):
     tool_call: dict[str, Any] | None
     tool_calls: list[dict[str, Any]]
     usage: dict[str, Any] | None
+    corrected_args: list[dict[str, Any]]
+    text_tool_call: str | None
     tool_result: dict[str, Any] | None
     ask: str | None
     final_answer: str
@@ -124,9 +135,17 @@ def _usage(reply: Any) -> dict | None:
 def _check_value(name: str, value: Any, rule: dict) -> tuple[Any, str | None]:
     """값 하나를 스키마 속성과 대조. (정리된 값, 에러 메시지 또는 None)"""
     if "enum" in rule:
-        if value not in rule["enum"]:
-            return value, f"{name} must be one of {rule['enum']}"
-        return value, None
+        if value in rule["enum"]:
+            return value, None
+        if isinstance(value, str):  # 대소문자만 다르면 정식 값으로 바꾼다 (play → PLAY)
+            same = [
+                option
+                for option in rule["enum"]
+                if isinstance(option, str) and option.lower() == value.lower()
+            ]
+            if len(same) == 1:
+                return same[0], None
+        return value, f"{name} must be one of {rule['enum']}"
     kind = rule["type"]
     if kind == "integer" and isinstance(value, float) and value.is_integer():
         value = int(value)  # 22.0 처럼 정수인 실수는 받아 준다
@@ -196,9 +215,37 @@ def model_tool_schemas(tools: Sequence[BaseTool], specs: dict[str, dict]) -> lis
     return schemas
 
 
+# 문장을 나누는 자리. 마침표·물음표·느낌표 뒤의 공백, 또는 줄바꿈
+_SENTENCE_END = re.compile(r"(?<=[.?!？。])\s+|\n+")
+# 사용자에게 해 달라고 청하는 말. "주세요" 와 그 활용형 (알려주시면, 말씀해 주셔야, 선택해 주십시오)
+_REQUEST = re.compile(r"주(?:세요|십시오|시면|셔야|시겠|실래|시기\s*바랍|시길\s*바랍)")
+# 끝인사. 지금 요청이 아니라 다른 도움이 더 필요한지 묻는 말 (다른 도움이 필요하신가요?)
+_CLOSING_OFFER = re.compile(
+    r"(?:다른|추가|그\s?밖|그\s?외|(?<![가-힣])(?:또|더)(?=\s))[^.?!？。]*?"
+    r"(?:도움|도와|요청|문의|질문|궁금|필요한\s?(?:것|게|거|사항|점|부분))"
+)
+
+
 def _is_question(text: str) -> bool:
-    """도구 없이 온 답이 사용자에게 되묻는 문장인지. 물음표나 "주세요" 가 있으면 그렇게 본다."""
-    return any(mark in text for mark in ("?", "？", "주세요"))
+    """도구 없이 온 답이 사용자에게 되묻는 문장인지. 문장 단위로 본다.
+
+    물음표가 있거나 "주세요" 꼴로 청하는 문장(알려주시면, 말씀해 주세요)이 하나라도 있으면
+    되묻기다. 물음표가 없어도 값을 알려 달라는 문장은 되묻기로 본다. 단, 다른 도움이 필요한지
+    묻는 끝인사(다른 도움이 필요하신가요?)는 지금 요청을 되묻는 것이 아니므로 세지 않는다.
+    """
+    for sentence in _SENTENCE_END.split(text):
+        asks = "?" in sentence or "？" in sentence or _REQUEST.search(sentence)
+        if asks and not _CLOSING_OFFER.search(sentence):
+            return True
+    return False
+
+
+def _text_tool_call(text: str, names: Sequence[str]) -> str | None:
+    """글 답변이 도구 호출을 글로 쓴 것이면 그 도구 이름. "도구이름{...}", "도구이름(...)" 꼴."""
+    for name in names:
+        if re.search(rf"(?<![A-Za-z0-9_]){re.escape(name)}\s*[{{(]", text):
+            return name
+    return None
 
 
 def _format_value(value: Any) -> str:
@@ -242,12 +289,13 @@ def build_graph(
         calls = getattr(reply, "tool_calls", None) or []
         emitted = [{"name": c["name"], "args": dict(c.get("args") or {})} for c in calls]
         update: dict = {"tool_result": None, "ask": None, "final_answer": "", "tool_calls": emitted}
-        update["usage"] = _usage(reply)
+        update |= {"usage": _usage(reply), "corrected_args": [], "text_tool_call": None}
         if not calls:
             text = (reply.content if isinstance(reply.content, str) else "").strip()
-            asked = _is_question(text)  # 도구 없이 질문으로 답했으면 모델이 직접 되물은 것
+            asked = _is_question(text)  # 도구 없이 되묻는 문장으로 답했으면 모델이 직접 되물은 것
             return update | {
                 "tool_call": None,
+                "text_tool_call": _text_tool_call(text, list(specs)),
                 "ask": text if asked else None,
                 "final_answer": text,
                 "trace": _trace(None, None, "asked" if asked else "no_tool", None),
@@ -282,7 +330,7 @@ def build_graph(
                     "tool_result": _error("missing_arg", f"{required} is required"),
                     "trace": _trace(name, None, "asked", "missing_arg"),
                 }
-        cleaned = {}
+        cleaned, corrected = {}, []
         for arg, value in args.items():
             if value is None and arg not in spec["parameters"]["required"]:
                 continue  # 선택 인자를 null 로 준 것은 생략으로 본다
@@ -291,7 +339,13 @@ def build_graph(
             cleaned[arg], problem = _check_value(arg, value, properties[arg])
             if problem:
                 return _refuse(name, _error("out_of_range", problem))
-        return {"tool_call": call | {"args": cleaned}, "tool_result": None}
+            if "enum" in properties[arg] and cleaned[arg] != value:
+                corrected.append({"arg": arg, "from": value, "to": cleaned[arg]})
+        return {
+            "tool_call": call | {"args": cleaned},
+            "tool_result": None,
+            "corrected_args": corrected,
+        }
 
     async def execute(state: AgentState) -> dict:
         call = state["tool_call"]

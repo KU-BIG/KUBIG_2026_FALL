@@ -31,7 +31,14 @@ from tests.test_eval import (
     UNSAFE_SELECTED,
     fake_record,
 )
-from tests.test_graph import POWER_TOOL, RANGE_TOOL, SPEED_TOOL, ScriptedChatModel, required_rule
+from tests.test_graph import (
+    ENUM_TOOL,
+    POWER_TOOL,
+    RANGE_TOOL,
+    SPEED_TOOL,
+    ScriptedChatModel,
+    required_rule,
+)
 
 ARG, RULE = required_rule(RANGE_TOOL)
 DIRECT_CASE, MULTITURN_CASE = CASES[0], CASES[5]
@@ -210,6 +217,64 @@ def test_turns_stopped_by_code_are_counted_by_reason():
     assert "| 기타 (not_found 2, 코드 없음 1) | 3 | 30.0% |" in table
     assert "| 전체 턴 (분모) | 13 | - |" in table
     assert "| 그중 도구 없이 글로 되물은 턴 | 1 | 7.7% |" in table
+
+
+def test_corrected_values_and_written_tool_calls_are_counted():
+    fixed = [{"arg": "a", "from": "play", "to": "PLAY"}]
+    turns = [
+        turn(RANGE_TOOL, "executed", corrected_args=fixed),
+        turn(RANGE_TOOL, "executed", corrected_args=[]),
+        turn(RANGE_TOOL, "executed"),  # 이 칸이 없는 옛 기록
+        turn(RANGE_TOOL, "refused", "out_of_range"),
+        turn(None, "no_tool", text_tool_call=RANGE_TOOL),
+        turn(None, "no_tool", text_tool_call=None),
+        turn(None, "asked"),
+    ]
+    records = [fake_record(DIRECT_CASE, "no_tool", turn_results=turns)]
+    rows = [score_record(record) for record in records]
+
+    summary = summarize(records, rows)
+
+    stats = summary["turn_stats"]
+    assert (stats["selected"], stats["stopped"], stats["corrected"]) == (4, 1, 1)
+    assert (stats["text_turns"], stats["text_asked"], stats["text_tool_call"]) == (3, 1, 1)
+    table = to_markdown("t", summary, rows).split("## 코드가 개입한 호출")[1].split("## ")[0]
+    assert "| 코드가 값을 고쳐 실행한 턴 (허용값의 대소문자) | 1 | 25.0% |" in table
+    assert "| 그중 도구 호출을 글로 쓴 턴 (실행하지 않음) | 1 | 14.3% |" in table
+    # 반복 실행은 전 회차를 더한다
+    repeated = [record | {"run": run} for run in (1, 2) for record in records]
+    total = summarize_repeats(repeated, [score_record(record) for record in repeated])
+    assert (total["turn_stats"]["corrected"], total["turn_stats"]["text_tool_call"]) == (2, 2)
+
+
+def test_case_corrected_call_is_recorded_and_scored_as_correct():
+    arg, rule = required_rule(ENUM_TOOL)
+    option = rule["enum"][0]
+    case = {"id": "media_901", "utt": "그거 해줘", "type": "direct", "file": "t.jsonl"}
+    case["expected"] = {"tool": ENUM_TOOL, "args": {arg: option}}
+    reply = AIMessage(
+        "", tool_calls=[{"name": ENUM_TOOL, "args": {arg: option.swapcase()}, "id": "call_1"}]
+    )
+
+    record = asyncio.run(run_cases(ScriptedChatModel(responses=[reply]), [case]))[0]
+
+    fixed = [{"arg": arg, "from": option.swapcase(), "to": option}]
+    assert record["turn_results"][0]["corrected_args"] == fixed
+    assert record["turn_results"][0]["tool_calls"][0]["args"] == {arg: option.swapcase()}
+    assert record["actual"]["args"] == {arg: option}
+    row = score_record(record)
+    assert (row["task_ok"], row["verdict"]) == (True, "정답")
+
+
+def test_written_tool_call_is_recorded_in_the_turn():
+    case = NO_TOOL_CASE | {"file": "t.jsonl"}
+    reply = AIMessage(f"{RANGE_TOOL}{{{ARG}:null}}")
+
+    record = asyncio.run(run_cases(ScriptedChatModel(responses=[reply]), [case]))[0]
+
+    assert record["turn_results"][0]["text_tool_call"] == RANGE_TOOL
+    assert record["turn_results"][0]["corrected_args"] == []
+    assert record["actual"]["outcome"] == "no_tool"
 
 
 def test_records_without_turn_results_show_a_dash():
