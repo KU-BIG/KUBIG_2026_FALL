@@ -17,7 +17,26 @@ CPJUMP1에서 U2OS 세포를 48시간 동안 화합물에 노출한 두 plate를
 | 입력 이미지, 대조군·실험 조건 확인 | [실험 정보 대조](evaluation_design/expanded_manifest/ASSAY_REVIEW.md) · [입력 440개 검증](evaluation_design/expanded_manifest/acquisition_validation.json) |
 | CellFlux 생성 재현 | [실행 절차](evaluation_design/expanded_manifest/BC_HANDOFF.md) · [모델 설정](evaluation_design/expanded_manifest/run_records/remaining_model_config.json) · [실행 기록](evaluation_design/expanded_manifest/run_records/remaining384_run.json) |
 | 생성 결과 점검 | [파일럿 검토](evaluation_design/expanded_manifest/PILOT16_REVIEW.md) · [전체 생성 결과 요약](evaluation_design/expanded_manifest/generation_summary.json) |
+| 핵 형태 평가 | [B파트 분석 방법과 결과](#b파트-핵-형태-평가) |
 | FID·KID 계산 및 그림 | [C 분석 안내](analysis/part_c/README.md) · [화합물별 점수](analysis/part_c/results/condition_scores.csv) |
+
+## B파트 핵 형태 평가
+
+B파트는 CellProfiler로 DNA 채널의 핵을 분할해 핵 면적, 길쭉함(`Eccentricity`), 원형도(`FormFactor`)를 측정했습니다. 파일럿에서 저신호 이미지의 배경이 핵으로 검출되는 사례를 확인해 검출 밝기 하한을 0.02로 조정했습니다. 검출된 핵이 없는 이미지는 형태 측정에서 제외했습니다. 핵 면적을 측정할 수 있었던 이미지는 실제 처리군 390/400장, 생성군 382/400장이었습니다.
+
+화합물 10개와 plate 2개를 조합한 20개 조건을 비교했습니다. 실제 처리군은 well별 핵 면적 중앙값을 집계해 같은 plate의 DMSO 대조군과 비교했습니다. 생성군은 각 생성 이미지와 입력 DMSO 이미지의 핵 면적 중앙값 차이를 구한 뒤 조건별로 평균했습니다.
+
+| 핵 특징 | 변화 방향이 일치한 조건 | 생성 변화 폭이 실제보다 작은 조건 |
+| --- | ---: | ---: |
+| 면적 | 15/20 | 16/20 |
+| 길쭉함 | 16/20 | 10/20 |
+| 원형도 | 12/20 | 15/20 |
+
+- **Ganetespib**은 두 plate에서 세 핵 특징의 변화 방향이 모두 일치했습니다.
+- **Epothilone-b**는 두 plate에서 핵 면적 증가 방향을 재현했지만, 실제 증가량 81.1 및 77.7 px²에 비해 생성 증가량은 5.7 및 3.4 px²였습니다.
+- 세포질과 미토콘드리아 채널도 검토했습니다. 세포질 분할은 안정적인 측정이 어려웠으며, 미토콘드리아의 핵 주변 형광 분석은 배경과 이웃 세포의 신호가 섞일 수 있어 최종 평가는 핵 특징으로 한정했습니다. 실제 반응이 0에 가까운 조건은 변화 방향의 일치 여부를 해석하기 어렵습니다.
+
+[B파트 최종 보고서](https://cellflux-b-morphology-report.feistyburr2.chatgpt.site/)
 
 ## 해석 범위
 
