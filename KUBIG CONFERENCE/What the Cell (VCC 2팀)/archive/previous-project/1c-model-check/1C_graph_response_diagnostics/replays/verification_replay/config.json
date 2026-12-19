@@ -1,1 +1,0 @@
-{"seeds":[20261126,20261127,20261128],"condition":"D","targets":["A","C","D"],"source_run":"1C_additional_diagnostics/results/matched_budget_v1","reaggregation_atol":0.00001,"reaggregation_rtol":0.000001,"no_path_cell_atol":0.000001,"jacobian_nonedge_atol":0.0000001,"ratio_epsilon":1e-12,"timeout_seconds":180}

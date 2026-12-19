@@ -1,1 +1,0 @@
-java -jar SynTReN.jar

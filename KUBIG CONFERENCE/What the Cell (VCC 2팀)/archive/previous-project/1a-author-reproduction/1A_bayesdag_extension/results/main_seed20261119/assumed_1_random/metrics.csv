@@ -1,4 +1,0 @@
-branch,assumed_alpha,strategy,round,selected,n_rows,non_target_response_rmse,zero_change_rmse
-assumed_1_random,1.0,random,0,,128,0.39883150142919727,0.3989009000749194
-assumed_1_random,1.0,random,1,D,160,0.39811785522862814,0.3989009000749194
-assumed_1_random,1.0,random,2,C,192,0.3989049549339186,0.3989009000749194

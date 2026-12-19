@@ -1,5 +1,0 @@
-cache/
-__pycache__/
-
-# Keep primary curve samples; identical replay samples can be regenerated.
-replays/**/seed_*_curve_samples.npz

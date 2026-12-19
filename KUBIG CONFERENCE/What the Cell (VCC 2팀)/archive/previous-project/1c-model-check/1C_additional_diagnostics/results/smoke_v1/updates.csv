@@ -1,5 +1,0 @@
-seed,condition,rows,epochs,minibatches,p_updates,weight_updates,helper_updates,initial_digest,prefix512_digest,seconds,posterior_p_updates,posterior_weight_updates,posterior_helper_updates,posterior_rows_per_update
-9011,A,128,2,8,9,9,8,76d0e5c16c99bfa629bf80e49eca7fae7f73f52d98fba5ffa12774324ce89b9e,,1.4507452909601852,2,2,0,128
-9011,B,128,2,8,9,9,8,76d0e5c16c99bfa629bf80e49eca7fae7f73f52d98fba5ffa12774324ce89b9e,,0.489132915972732,2,2,0,128
-9011,C,224,2,14,15,15,14,76d0e5c16c99bfa629bf80e49eca7fae7f73f52d98fba5ffa12774324ce89b9e,,0.77680395799689,2,2,0,224
-9011,D,224,2,14,15,15,14,76d0e5c16c99bfa629bf80e49eca7fae7f73f52d98fba5ffa12774324ce89b9e,,0.7263867919100448,2,2,0,224

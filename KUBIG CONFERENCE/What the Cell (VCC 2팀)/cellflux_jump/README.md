@@ -1,4 +1,34 @@
-# CellFlux + JUMP 초기 구성
+# CellFlux + JUMP 연구 방법 및 재현 안내
+
+CPJUMP1에서 U2OS 세포를 48시간 동안 화합물에 노출한 두 plate를 사용했습니다. 강한 반응 후보 5개와 약한 반응 후보 5개를 탐색적으로 고르고, 동일한 DMSO 대조군에서 공개 CellFlux 모델로 이미지를 생성했습니다. [조건 목록](evaluation_design/expanded_manifest/condition_summary.csv) · [실험 정보 검증](evaluation_design/expanded_manifest/ASSAY_REVIEW.md)
+
+## 분석 데이터 열기
+
+1. [데이터 사용 안내](evaluation_design/expanded_manifest/BC_HANDOFF.md)에 따라 팀에서 제공하는 이미지 ZIP을 받습니다.
+2. 압축을 풀고 `analysis_image_manifest.csv`의 `image_path`를 읽습니다. 경로는 압축을 푼 폴더를 기준으로 합니다.
+3. 실제 처리군과 생성 이미지를 화합물·plate 단위로 비교합니다. 생성의 입력 대조군은 `control_sample_id`로 연결합니다.
+
+전달 세트는 **실제 처리군 400장, 대조군 40장, 생성 이미지 400장**입니다. 각 배열은 96×96×5 HWC uint8이며, 840개 이미지의 경로와 해시를 검증했습니다. [분석용 목록](evaluation_design/expanded_manifest/analysis_image_manifest.csv) · [전달 파일 검증](evaluation_design/expanded_manifest/handoff_validation.json)
+
+## 실행을 재현하거나 기록 보기
+
+| 작업 | 확인할 기록 |
+| --- | --- |
+| 입력 이미지, 대조군·실험 조건 확인 | [실험 정보 대조](evaluation_design/expanded_manifest/ASSAY_REVIEW.md) · [입력 440개 검증](evaluation_design/expanded_manifest/acquisition_validation.json) |
+| CellFlux 생성 재현 | [실행 절차](evaluation_design/expanded_manifest/BC_HANDOFF.md) · [모델 설정](evaluation_design/expanded_manifest/run_records/remaining_model_config.json) · [실행 기록](evaluation_design/expanded_manifest/run_records/remaining384_run.json) |
+| 생성 결과 점검 | [파일럿 검토](evaluation_design/expanded_manifest/PILOT16_REVIEW.md) · [전체 생성 결과 요약](evaluation_design/expanded_manifest/generation_summary.json) |
+| FID·KID 계산 및 그림 | [C 분석 안내](analysis/part_c/README.md) · [화합물별 점수](analysis/part_c/results/condition_scores.csv) |
+
+## 해석 범위
+
+- 생성과 실제 이미지는 같은 화합물·plate에서 비교한 별개의 세포 이미지입니다. 동일 입력 대조군에 여러 화합물 조건을 적용했으므로 생성 seed를 독립적인 생물학적 반복으로 세지 않습니다.
+- 실제 처리군은 배포 데이터의 test 271장과 train 129장을 사용했습니다. 배포 split에 같은 well이 포함될 수 있어 탐색적 평가로 해석합니다.
+- 평균 픽셀값이 5 미만인 생성 55장은 목록에 표시해 보관했습니다. FID·KID 결과를 형태 변화나 세포 분할 결과와 함께 해석할 때 조건별 표본 수와 제외 기준을 확인합니다.
+
+<details>
+<summary>초기 구성 및 메타데이터 점검 기록</summary>
+
+아래는 초기 환경 구성과 공식 데이터 점검 당시의 작업 기록입니다.
 
 확인일: 2026-11-30. 범위: JUMP 데이터 구성 확인, CellFlux 생성 파이프라인 조사, 평가 데이터 검증과 재현 환경 준비.
 **모델 생성, 학습, FID/KID 계산은 실행하지 않았다.**
@@ -220,3 +250,5 @@ SAMPLE_KEY의 train/test 교집합 0. 메타데이터 점검 정상 종료.
 ## 12장 파일럿 실행 준비
 
 처리군 10장과 DMSO 2장으로 실행 준비 및 가중치 로드 검증을 완료했다. 실제 GPU 생성은 아직 실행하지 않았다. 실행 방법과 한계는 [pilot_runtime/README.md](pilot_runtime/README.md)를 참고한다.
+
+</details>

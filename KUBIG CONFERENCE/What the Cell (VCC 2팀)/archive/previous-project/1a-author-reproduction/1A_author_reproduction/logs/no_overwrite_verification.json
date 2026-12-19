@@ -1,5 +1,0 @@
-{
-  "rejected_existing_run": true,
-  "existing_logs_and_metrics_unchanged": true,
-  "message": "Output or log name already exists; choose a new --name. Existing files preserved.\n"
-}

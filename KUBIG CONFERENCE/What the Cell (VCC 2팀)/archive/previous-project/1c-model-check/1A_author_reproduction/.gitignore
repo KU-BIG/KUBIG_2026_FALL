@@ -1,9 +1,0 @@
-__pycache__/
-.venv/
-results/mplconfig/
-
-.venv-incomplete/
-results/cache/
-
-# Large checkpoints remain local; regenerate them with the recorded seed.
-results/**/checkpoint.pkl

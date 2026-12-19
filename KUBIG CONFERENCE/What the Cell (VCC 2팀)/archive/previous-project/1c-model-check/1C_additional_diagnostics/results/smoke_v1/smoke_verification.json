@@ -1,7 +1,0 @@
-{
-  "passed": true,
-  "loader_4_and_7": true,
-  "masked_likelihood_matches": true,
-  "actual_nonzero_target_retained": true,
-  "B_evaluation_truth_not_generated": true
-}
