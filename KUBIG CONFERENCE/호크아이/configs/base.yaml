@@ -25,7 +25,7 @@ epochs: 20                     # T10, early stopping 없음
 batch_size: 512                # T12, gradient accumulation 금지
 batch_size_val: 128            # T11, val 평가 batch
 lr_head: 1.0e-4                # T4
-backbone_lr: null              # T5, T6. LR sweep 후 확정값 기입 (3e-6 / 1e-5 / 3e-5 중)
+backbone_lr: 3.0e-5            # T5′, 2026-12-19 LR sweep (decision_log). sweep {3e-6, 1e-5, 3e-5} 중 val MRR 최고
 weight_decay: 5.0e-4           # T8, bias·LayerNorm 제외
 adam_betas: [0.9, 0.999]       # T3
 adam_eps: 1.0e-8               # T3
