@@ -22,6 +22,7 @@ from agent.graph import (
     load_tool_specs,
     model_tool_schemas,
     normalize_tool_result,
+    read_only_paths,
 )
 from agent.llm import tool_bind_options
 from agent.prompts import DOMAIN_LABELS, ERROR_MESSAGES
@@ -307,6 +308,49 @@ def test_read_tool_refuses_an_argument_it_no_longer_takes(name: str):
 
     assert (result["trace"]["outcome"], result["trace"]["code"]) == ("refused", "out_of_range")
     assert harness.calls == []
+
+
+def test_read_only_paths_are_the_signals_only_read_tools_use():
+    specs = {
+        "get_thing": {"name": "get_thing", "vss": {"a": "Car.Info.A", "b": "Car.Zone.Front.B"}},
+        "set_b": {"name": "set_b", "vss": "Car.Zone.{zone}.B"},  # 설정 도구도 쓰는 신호
+        "set_c": {"name": "set_c", "vss": {"x": "Car.C.X"}},
+        "set_nothing": {"name": "set_nothing", "vss": None},
+    }
+
+    assert read_only_paths(specs) == {"Car.Info.A"}
+
+
+def test_prompt_state_leaves_out_signals_only_read_tools_use():
+    harness = Harness([AIMessage("네.")])
+    hidden = read_only_paths(SPECS)
+    read_paths = {path for name in READ_TOOLS for path in SPECS[name]["vss"].values()}
+    assert hidden and hidden <= read_paths
+
+    harness.say("안녕")
+
+    prompt = harness.model.seen[0][0].content
+    state = harness.state.snapshot()
+    for key, value in state.items():
+        assert (f'"{key}"' in prompt) == (key not in hidden), key
+        if key in hidden and isinstance(value, str):
+            assert value not in prompt  # 값도 보이지 않는다
+    # 실행 조건에 쓰는 신호와 설정 도구가 쓰는 신호는 그대로 보인다
+    assert f'"{POWER}"' in prompt and f'"{SPEED}"' in prompt
+    assert f'"{SPECS[RANGE_TOOL]["vss"]}"' in prompt
+
+
+def test_read_tool_is_still_refused_by_its_precondition():
+    """프롬프트에서 뺀 신호도 검증과 실행에는 전체 상태를 쓴다."""
+    name = next(name for name in READ_TOOLS if "power_on" in SPECS[name]["precondition"])
+    harness = Harness([tool_call(name, {})])
+    harness.state.set(POWER, "OFF")
+
+    result = harness.say("그거 알려줘")
+
+    assert (result["trace"]["outcome"], result["trace"]["code"]) == ("refused", "engine_off")
+    assert harness.calls == []
+    assert set(result["vehicle_state"]) == set(harness.state.snapshot())  # 상태 자체는 그대로
 
 
 def test_no_tool_call_answers_without_tools():

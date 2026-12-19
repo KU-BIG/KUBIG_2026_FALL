@@ -7,6 +7,8 @@ ontology/generated/tools.json 에서 읽고, 도구 이름을 코드에 쓰지 �
 노드
   tool_select  llm.bind_tools(...) 로 모델을 1회 호출. 최근 메시지 10개와
                현재 차량 상태가 들어간 시스템 프롬프트를 넘긴다. 첫 번째 tool_call 만 쓴다.
+               프롬프트의 차량 상태에는 조회 도구(get_)만 읽는 신호를 넣지 않는다
+               (read_only_paths). 그 값은 도구를 불러야 알 수 있다
                한 번에 도구 하나만 부르게 하는 설정이 있는 모델(OpenAI)은 그 설정을 켠다
                (agent.llm.tool_bind_options). 없는 모델은 여러 개를 내도 첫 번째만 쓴다.
                모델에게 보여주는 도구 정의는 tools.json 에서 만들되 필수 인자에 null 을 허용한다
@@ -226,6 +228,34 @@ _CLOSING_OFFER = re.compile(
 )
 
 
+def read_only_paths(specs: dict[str, dict]) -> set[str]:
+    """조회 도구(get_)만 읽는 신호의 VSS 경로. 프롬프트에 넣는 차량 상태에서 뺀다.
+
+    프롬프트에 값이 보이면 모델이 조회 도구를 부르지 않고 글로 답하고, 그러면 실행 조건
+    (시동 꺼짐 등)도 확인되지 않는다. 설정 도구(set_)가 쓰는 신호는 상대 변화 계산에 필요하므로
+    남긴다. 실행 조건에 쓰는 신호(시동, 속도)는 어느 조회 도구의 vss 에도 없어서 그대로 남는다.
+    """
+
+    def paths(spec: dict) -> list[str]:
+        vss = spec.get("vss")
+        if vss is None:
+            return []
+        return list(vss.values()) if isinstance(vss, dict) else [vss]
+
+    def is_read(spec: dict) -> bool:
+        return spec["name"].startswith("get_")  # _success_sentence 와 같은 기준
+
+    # 설정 도구의 경로는 {zone} 같은 자리표시자가 있는 템플릿일 수 있다
+    written = [
+        re.compile(re.sub(r"\\\{\w+\\\}", ".+", re.escape(path)))
+        for spec in specs.values()
+        if not is_read(spec)
+        for path in paths(spec)
+    ]
+    read = {path for spec in specs.values() if is_read(spec) for path in paths(spec)}
+    return {path for path in read if not any(pattern.fullmatch(path) for pattern in written)}
+
+
 def _is_question(text: str) -> bool:
     """도구 없이 온 답이 사용자에게 되묻는 문장인지. 문장 단위로 본다.
 
@@ -281,9 +311,11 @@ def build_graph(
     specs = specs if specs is not None else load_tool_specs()
     tools_by_name = {tool.name: tool for tool in tools}
     model = llm.bind_tools(model_tool_schemas(tools, specs), **tool_bind_options(llm))
+    hidden = read_only_paths(specs)
 
     async def tool_select(state: AgentState) -> dict:
-        vehicle_state = json.dumps(state.get("vehicle_state", {}), ensure_ascii=False, indent=1)
+        shown = {k: v for k, v in state.get("vehicle_state", {}).items() if k not in hidden}
+        vehicle_state = json.dumps(shown, ensure_ascii=False, indent=1)
         system = SystemMessage(SYSTEM.format(vehicle_state=vehicle_state))
         reply = await model.ainvoke([system, *_recent(state["messages"])])
         calls = getattr(reply, "tool_calls", None) or []

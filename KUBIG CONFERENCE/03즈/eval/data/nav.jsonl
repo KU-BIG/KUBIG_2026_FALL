@@ -14,7 +14,7 @@
 {"id": "nav_014", "turns": ["길안내 소리 좀 줄여줘", "아니 그냥 아예 꺼"], "expected": {"tool": "set_nav_mute", "args": {"state": "MUTED"}}, "type": "multiturn"}
 {"id": "nav_015", "turns": ["안내 음성 꺼줘", "아 역시 다시 켜"], "expected": {"tool": "set_nav_mute", "args": {"state": "UNMUTED"}}, "type": "multiturn"}
 {"id": "nav_016", "turns": ["내비 볼륨 최대로 해줘", "너무 크다 반으로 해"], "expected": {"tool": "set_nav_volume", "args": {"value": 50}}, "type": "multiturn"}
-{"id": "nav_017", "turns": ["지금 위도 알려줘", "경도는?"], "expected": {"tool": "get_nav_location", "args": {}}, "type": "multiturn"}
+{"id": "nav_017", "turns": ["지금 위도 알려줘", "목소리가 너무 크다, 30으로 줄여 줘"], "expected": {"tool": "set_nav_volume", "args": {"value": 30}, "state": {"Vehicle.Cabin.Infotainment.Navigation.Volume": 30}}, "type": "multiturn"}
 {"id": "nav_018", "utt": "내비 화면 좀 밝게 해줘", "expected": {"tool": null}, "type": "no_tool"}
 {"id": "nav_019", "utt": "오늘 길 왜 이렇게 막히냐", "expected": {"tool": null}, "type": "no_tool"}
 {"id": "nav_020", "utt": "다음 휴게소까지 얼마나 남았어", "expected": {"tool": null}, "type": "no_tool"}
