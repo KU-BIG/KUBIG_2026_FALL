@@ -13,12 +13,25 @@ TRAIN = REPO / "configs" / "train"
 BASE = yaml.safe_load((REPO / "configs" / "base.yaml").read_text(encoding="utf-8"))
 
 DEPTH_GT0_MAIN = sorted(p.name for p in TRAIN.glob("exp*.yaml"))   # exp1 x3, exp2 x2, exp3 x3
+FIXED_BACKBONE_LR = 3.0e-5   # base.yaml value fixed after the LR sweep (decision_log 2026-12-19)
 
 
 @pytest.fixture
 def paths_file(tmp_path) -> Path:
     p = tmp_path / "paths.yaml"
     p.write_text(yaml.safe_dump({k: f"D:/g2s_local/{k}" for k in PATH_KEYS}), encoding="utf-8")
+    return p
+
+
+@pytest.fixture
+def null_base(tmp_path) -> Path:
+    """Copy of the real base.yaml with only backbone_lr set back to null.
+
+    The real base has a fixed LR since decision_log 2026-12-19, but the null rules
+    (decision_log 2026-11-10) still exist in g2s.config and must stay tested.
+    """
+    p = tmp_path / "base_null_lr.yaml"
+    p.write_text(yaml.safe_dump({**BASE, "backbone_lr": None}), encoding="utf-8")
     return p
 
 
@@ -50,18 +63,27 @@ def test_main_configs_count():
 
 
 @pytest.mark.parametrize("name", DEPTH_GT0_MAIN)
-def test_depth_gt0_requires_backbone_lr(name, paths_file):
-    assert BASE["backbone_lr"] is None   # rule only meaningful while LR is not fixed yet
+def test_depth_gt0_requires_backbone_lr(name, paths_file, null_base):
     with pytest.raises(ValueError, match="backbone_lr"):
-        load_config(TRAIN / name, paths_file, seed=427)
+        load_config(TRAIN / name, paths_file, seed=427, base_path=null_base)
 
 
-def test_debug_fills_backbone_lr(paths_file):
-    cfg = load_config(TRAIN / "exp2_separate_g4s4.yaml", paths_file, seed=427, debug=True)
+@pytest.mark.parametrize("name", DEPTH_GT0_MAIN)
+def test_main_configs_use_fixed_backbone_lr(name, paths_file):
+    cfg = load_config(TRAIN / name, paths_file, seed=427)
+    assert cfg.mode == "run"
+    assert cfg.backbone_lr == FIXED_BACKBONE_LR                 # decision_log 2026-12-19
+
+
+def test_debug_fills_backbone_lr(paths_file, null_base):
+    run = TRAIN / "exp2_separate_g4s4.yaml"
+    cfg = load_config(run, paths_file, seed=427, debug=True, base_path=null_base)
     assert cfg.backbone_lr == DEBUG_BACKBONE_LR == 1e-5
     assert cfg.run_name.startswith("debug_")
     with pytest.raises(ValueError, match="backbone_lr"):
-        load_config(TRAIN / "exp2_separate_g4s4.yaml", paths_file, seed=427, debug=False)
+        load_config(run, paths_file, seed=427, debug=False, base_path=null_base)
+    # a fixed base LR is not replaced (decision_log 2026-12-19)
+    assert load_config(run, paths_file, seed=427, debug=True).backbone_lr == FIXED_BACKBONE_LR
 
 
 @pytest.mark.parametrize("data,match", [
@@ -125,9 +147,12 @@ def test_with_runtime(paths_file):
         cfg.with_runtime(seed=1)
 
 
-def test_pilot_mode(paths_file):
-    cfg = load_config(TRAIN / "exp2_separate_g4s4.yaml", paths_file, seed=427, pilot=True)
-    assert cfg.backbone_lr == DEBUG_BACKBONE_LR                 # null filled
+def test_pilot_mode(paths_file, null_base):
+    run = TRAIN / "exp2_separate_g4s4.yaml"
+    filled = load_config(run, paths_file, seed=427, pilot=True, base_path=null_base)
+    assert filled.backbone_lr == DEBUG_BACKBONE_LR              # null filled
+    cfg = load_config(run, paths_file, seed=427, pilot=True)
+    assert cfg.backbone_lr == FIXED_BACKBONE_LR                 # fixed base LR kept (decision_log 2026-12-19)
     assert cfg.run_name == "pilot_exp2_separate_g4s4_seed427"
     assert cfg.mode == "pilot" and cfg.debug is False
     for k in ("batch_size", "batch_size_val", "epochs", "num_workers"):

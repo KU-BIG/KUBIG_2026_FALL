@@ -42,7 +42,7 @@ def test_base_has_all_keys(base):
 
 def test_base_fixed_values(base):
     assert base["allow_override"] == ["backbone_lr"]
-    assert base["backbone_lr"] is None
+    assert base["backbone_lr"] == 3.0e-5   # fixed after the LR sweep (decision_log 2026-12-19)
     assert base["temperature"] == 0.07
     assert base["train_projection"] is False
 
