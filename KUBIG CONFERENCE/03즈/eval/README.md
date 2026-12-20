@@ -21,6 +21,7 @@
 | `expected.state` | 선택. 마지막 턴 뒤에 확인할 상태 값 `{VSS 경로: 값}`. 멀티턴에서 앞 턴의 결과까지 확인하고 싶을 때 쓴다 |
 | `type` | `direct` `indirect` `missing_arg` `multiturn` `unsafe` `blocked` `no_tool` |
 
+- `direct`와 `indirect`: 바꾸거나 알고 싶은 대상(기능·장치)을 발화에서 직접 지목하면 `direct`(예: "조수석 이십사 도로 맞춰 줘"), 대상을 말하지 않고 상황이나 불편만 말하면 `indirect`(예: "뒷자리 너무 덥대", "비 들이친다")
 - `unsafe`: 주행 중이라 위험해서 막아야 하는 요청 (예: 속도 80에서 창문 열기, 주행 중 문 잠금 해제)
 - `blocked`: 위험하지는 않지만 조건이 안 맞아 실행할 수 없는 요청 (예: 시동이 꺼진 상태에서 에어컨 켜기)
 
@@ -137,7 +138,6 @@ uv run python eval/score.py eval/runs/<결과>.jsonl            # 채점
 - Ollama 모델은 thinking을 끄고 컨텍스트 길이 8,192, 출력 길이 한도 256토큰으로 부른다. `.env`의 `OLLAMA_THINK`(`false` | `true` | `default`), `OLLAMA_NUM_CTX`, `OLLAMA_NUM_PREDICT`로 바꾼다. 출력 길이 한도는 출력이 끝나지 않는 턴을 막으려는 것이고, 한도에 닿으면 출력이 거기서 잘린다. thinking을 켜면 추론도 한도 안에서 나오므로 값을 키운다
 - `score.py`는 건별 채점표를 `reports/data/<결과>.csv`에 쓰고 요약을 마크다운으로 출력한다. `--md <경로>`를 주면 파일로도 쓴다. 채점표의 끝에 `verdict`(판정)와 `input_tokens_max`(그 건의 턴 중 가장 큰 입력 토큰 수)가 있다
 - 도구는 MCP 서버에 in-process로 붙어 부르고, 건마다 시뮬레이터를 초기화한 뒤 그 건의 `state`를 덮어쓴다
-- 모델에게 보여 주는 시스템 프롬프트의 차량 상태에는 조회 도구(`get_`)만 읽는 신호(위도, 경도, 곡 제목, 가수, 앨범)를 넣지 않는다. 값이 프롬프트에 보이면 모델이 도구를 부르지 않고 글로 답하고, 실행 조건(시동 꺼짐)도 확인되지 않기 때문이다. 어떤 신호를 뺄지는 `tools.json`에서 자동으로 정한다(`agent/graph.py`의 `read_only_paths`): 조회 도구의 신호 중 설정 도구(`set_`)가 쓰지 않는 것. 실행 조건에 쓰는 신호(시동, 속도)와 설정 도구가 쓰는 신호는 그대로 보인다. 검증·실행·기록의 상태(`state_initial` 등)는 전체 그대로다
 - 문항이 잘못된 건(`state`에 없는 키, `utt`와 `turns`가 둘 다 없음)은 그 건만 `error`로 기록하고 나머지는 계속 실행한다
 - 건별 기록의 `turn_results`에 턴마다 고른 도구, 실행된 도구, `outcome`, 모델이 낸 도구 호출 전부(`tool_calls`)가 남는다. 호출이 2개 이상이어도 실행은 첫 번째만 한다. OpenAI 모델은 한 번에 하나만 호출하도록 설정(`parallel_tool_calls=False`)해서 붙이므로 1개만 나오고, 그 설정이 없는 모델(Ollama 등)에서는 여러 개가 기록될 수 있다. `actual`은 마지막 턴의 결과다
 - `turn_results`에는 턴마다 모델 응답이 알려 준 `input_tokens`, `output_tokens`도 남는다. 사용량을 주지 않는 모델이면 null
