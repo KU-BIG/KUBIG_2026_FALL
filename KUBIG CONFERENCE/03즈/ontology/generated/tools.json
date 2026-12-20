@@ -78,7 +78,7 @@
   {
     "name": "set_hvac_ac_power",
     "domain": "hvac",
-    "description": "Turn the air conditioner on or off. Use when the user asks to turn the A/C on or off. Do not use for temperature or fan speed.",
+    "description": "Turn the air conditioner on (enabled=true) or off (enabled=false). Use when the user asks to turn the A/C on or off. Do not use for temperature or fan speed.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -103,7 +103,7 @@
   {
     "name": "set_hvac_defroster",
     "domain": "hvac",
-    "description": "Turn the front windshield defroster on or off. Use when the front windshield is fogged or frosted. Do not use for the rear window, temperature, or the air conditioner.",
+    "description": "Turn the front windshield defroster on (enabled=true) or off (enabled=false). Use when the front windshield is fogged or frosted. Do not use for the rear window, temperature, or the air conditioner.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -167,7 +167,7 @@
   {
     "name": "set_media_action",
     "domain": "media",
-    "description": "Control media playback: play, stop, skip forward, skip backward. Do not use for volume.",
+    "description": "Control media playback: play, stop, skip forward, skip backward. Do not use for volume, saving songs, or reacting to a song.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -258,7 +258,7 @@
   {
     "name": "get_media_info",
     "domain": "media",
-    "description": "Read the album, artist, and track of the media currently playing. Use for media information, not for changing playback.",
+    "description": "Read the album, artist, and track of the media currently playing. Use for media information, not for changing playback or showing lyrics.",
     "parameters": {
       "type": "object",
       "properties": {},
@@ -459,7 +459,7 @@
   {
     "name": "get_nav_location",
     "domain": "nav",
-    "description": "Read the vehicle's current location (latitude and longitude). Use for questions about where the car is now. Not for setting a destination.",
+    "description": "Read the vehicle's current location (latitude and longitude). Use for questions about where the car is now. Not for setting a destination, distance, traffic, tolls, or arrival time.",
     "parameters": {
       "type": "object",
       "properties": {},

@@ -74,7 +74,7 @@ functions:
   - id: set_hvac_ac_power
     domain: hvac
     description: >-
-      Turn the air conditioner on or off. Use when the user asks to turn the A/C on or off.
+      Turn the air conditioner on (enabled=true) or off (enabled=false). Use when the user asks to turn the A/C on or off.
       Do not use for temperature or fan speed.
     vss: Vehicle.Cabin.HVAC.IsAirConditioningActive
     params:
@@ -87,7 +87,7 @@ functions:
   - id: set_hvac_defroster
     domain: hvac
     description: >-
-      Turn the front windshield defroster on or off. Use when the front windshield is fogged or frosted.
+      Turn the front windshield defroster on (enabled=true) or off (enabled=false). Use when the front windshield is fogged or frosted.
       Do not use for the rear window, temperature, or the air conditioner.
     vss: Vehicle.Cabin.HVAC.IsFrontDefrosterActive
     params:
@@ -115,7 +115,7 @@ functions:
     domain: media
     description: >-
       Control media playback: play, stop, skip forward, skip backward.
-      Do not use for volume.
+      Do not use for volume, saving songs, or reacting to a song.
     vss: Vehicle.Cabin.Infotainment.Media.Action
     params:
       action: {type: enum, values: [PLAY, STOP, SKIP_FORWARD, SKIP_BACKWARD], required: true}
@@ -154,7 +154,7 @@ functions:
     domain: media
     description: >-
       Read the album, artist, and track of the media currently playing.
-      Use for media information, not for changing playback.
+      Use for media information, not for changing playback or showing lyrics.
     vss:
       album: Vehicle.Cabin.Infotainment.Media.Played.Album
       artist: Vehicle.Cabin.Infotainment.Media.Played.Artist
@@ -252,7 +252,8 @@ functions:
     domain: nav
     description: >-
       Read the vehicle's current location (latitude and longitude).
-      Use for questions about where the car is now. Not for setting a destination.
+      Use for questions about where the car is now. Not for setting a destination, distance, traffic,
+      tolls, or arrival time.
     vss:
       latitude: Vehicle.CurrentLocation.Latitude
       longitude: Vehicle.CurrentLocation.Longitude

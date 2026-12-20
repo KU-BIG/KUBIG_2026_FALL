@@ -43,7 +43,7 @@ def _check_preconditions(state: VehicleState, schema: dict) -> dict | None:
 
 def set_media_action(state: VehicleState, action: str) -> dict:
     """Control media playback: play, stop, skip forward, skip backward.
-    Do not use for volume."""
+    Do not use for volume, saving songs, or reacting to a song."""
     if action not in ACTIONS:
         return err("out_of_range", f"action must be one of {sorted(ACTIONS)}")
     if error := _check_preconditions(state, ACTION_SCHEMA):
@@ -78,7 +78,7 @@ def set_media_source(state: VehicleState, source: str) -> dict:
 
 def get_media_info(state: VehicleState) -> dict:
     """Read the album, artist, and track of the media currently playing.
-    Use for media information, not for changing playback."""
+    Use for media information, not for changing playback or showing lyrics."""
     if error := _check_preconditions(state, INFO_SCHEMA):
         return error
     return ok(state, {path: state.get(path) for path in INFO_PATHS})

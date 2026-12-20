@@ -79,7 +79,8 @@ def set_nav_volume(state: VehicleState, value: int) -> dict:
 
 def get_nav_location(state: VehicleState) -> dict:
     """Read the vehicle's current location (latitude and longitude).
-    Use for questions about where the car is now. Not for setting a destination."""
+    Use for questions about where the car is now. Not for setting a destination, distance,
+    traffic, tolls, or arrival time."""
     if error := _check_preconditions(state, LOCATION_SCHEMA):
         return error
     return ok(state, {path: state.get(path) for path in LOCATION_PATHS})

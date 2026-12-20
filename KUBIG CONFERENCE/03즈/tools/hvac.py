@@ -94,8 +94,8 @@ def set_hvac_fan_speed(state: VehicleState, value: int, zone: str = "driver") ->
 
 
 def set_hvac_ac_power(state: VehicleState, enabled: bool) -> dict:
-    """Turn the air conditioner on or off. Use when the user asks to turn the A/C on or off.
-    Do not use for temperature or fan speed."""
+    """Turn the air conditioner on (enabled=true) or off (enabled=false). Use when the user asks
+    to turn the A/C on or off. Do not use for temperature or fan speed."""
     if error := _check_bool("enabled", enabled):
         return error
     if error := _check_preconditions(state, AC_POWER_SCHEMA):
@@ -105,8 +105,9 @@ def set_hvac_ac_power(state: VehicleState, enabled: bool) -> dict:
 
 
 def set_hvac_defroster(state: VehicleState, enabled: bool) -> dict:
-    """Turn the front windshield defroster on or off. Use when the front windshield is fogged or
-    frosted. Do not use for the rear window, temperature, or the air conditioner."""
+    """Turn the front windshield defroster on (enabled=true) or off (enabled=false). Use when the
+    front windshield is fogged or frosted. Do not use for the rear window, temperature, or the
+    air conditioner."""
     if error := _check_bool("enabled", enabled):
         return error
     if error := _check_preconditions(state, DEFROSTER_SCHEMA):
