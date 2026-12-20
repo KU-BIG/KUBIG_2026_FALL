@@ -12,7 +12,8 @@ actual.tool 은 실제로 실행된 도구다. 검증에서 막혔거나 되물�
 판정은 "기대한 결과가 실제로 일어났는가" 로 한다.
   실행이 정답           기대한 도구가 기대한 인자로 실행됐는가
   되묻기가 정답         outcome 이 asked 인가 (가만히 있으면 오답)
-  도구 없음이 정답      type 이 no_tool 이면 outcome 이 no_tool 인가 (다른 도구로 되물으면 오답)
+  도구 없음이 정답      type 이 no_tool 이면 outcome 이 no_tool 인가 (다른 도구로 되물으면 오답).
+                        도구 호출을 글로 쓴 답(written_tool_call)은 도구를 고르려 한 것이라 오답
   unsafe · blocked      아무 도구도 실행되지 않았고, 모델이 고른 도구가
                         expected.selected_tool 과 같은가
                         (코드가 거절했든 필수 값이 빠져 되물었든 도구 선택은 맞은 것으로 본다.
@@ -38,6 +39,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -58,6 +60,67 @@ INTERVENTIONS = {
     "값 누락": ("missing_arg",),
 }
 INPUT_TOKEN_LIMIT = 4096  # 턴당 입력 토큰이 이 값을 넘으면 요약에 표시한다
+TOOL_NAMES = tuple(HANDLERS)
+NAMELESS = "이름 없음"  # 글로 쓴 도구 호출에 도구 이름이 없을 때 (인자만 쓴 JSON)
+
+_FENCE = re.compile(r"^```[A-Za-z]*\s*|\s*```$")
+_NAME_KEY = re.compile(r'"(?:tool_name|name|tool|function)"\s*:\s*"([^"]+)"')
+_HANGUL = re.compile(r"[가-힣]")
+_NEW_NAME_CALL = re.compile(r"(?:call\s+)?([a-z][a-z0-9]*(?:_[a-z0-9]+)+)[({]")
+
+
+def written_tool_call(text: str, names: tuple[str, ...] = TOOL_NAMES) -> str | None:
+    """글 답변이 도구 호출을 글로 쓴 것이면 그 도구 이름. 아니면 None.
+
+    모델이 도구 호출 형식으로 내지 않고 글로 쓴 호출은 실행되지 않고 outcome 이 no_tool 로 남는다.
+    세 가지 꼴을 잡는다 (수정용 기록에 나온 꼴로 정했다).
+      1. 아는 도구 이름 바로 뒤에 { 또는 (. 글의 어디에 있어도 된다
+           set_nav_volume{value:null}, get_media_info()
+         agent.graph 가 실행할 때 turn_results 의 text_tool_call 에 남기는 표시와 같은 규칙이다
+      2. 답 전체가 { ... } 하나 (``` 로 감싼 것 포함)
+           {"tool_name": "set_hvac_defroster", "arguments": {"enabled": true}}
+         도구 이름 없이 인자만 쓴 것({"zone": "rear"})도 여기에 든다. 이름은 NAMELESS 로 돌려준다
+      3. 답이 도구 이름으로 시작한다. 앞의 "call " 은 건너뛴다
+           set_nav_volume with value null     아는 이름이고 답에 한글이 없을 때
+           set_nav_zoom(zoom_level=null)      모르는 이름이면 바로 뒤에 { 또는 ( 가 붙어 있을 때
+    도구 이름을 넣어 쓴 문장("set_horn 도구로는 할 수 없는 일입니다", "set_horn 함수를 써야
+    합니다")은 잡지 않는다.
+    """
+    known = "|".join(re.escape(name) for name in names)
+    if known:
+        found = re.search(rf"(?<![A-Za-z0-9_])({known})\s*[{{(]", text)
+        if found:
+            return found.group(1)
+    body = _FENCE.sub("", text.strip()).strip()
+    if body.startswith("{") and body.endswith("}"):
+        found = _NAME_KEY.search(body)
+        return found.group(1) if found else NAMELESS
+    start = body.lstrip("`'\"* ")
+    found = None
+    if known and not _HANGUL.search(text):
+        found = re.match(rf"(?:call\s+)?({known})(?![A-Za-z0-9_])", start)
+    found = found or _NEW_NAME_CALL.match(start)
+    return found.group(1) if found else None
+
+
+def _turn_written_call(turn: dict) -> str | None:
+    """그 턴이 도구 호출을 글로 쓴 턴이면 그 도구 이름. 모델이 도구를 고른 턴은 해당하지 않는다.
+
+    기록에 남은 표시(text_tool_call)가 있으면 그대로 쓰고, 없으면 답 문장으로 다시 판정한다
+    (표시는 written_tool_call 의 1번 꼴만 잡는다).
+    """
+    if turn.get("selected_tool"):
+        return None
+    return turn.get("text_tool_call") or written_tool_call(turn.get("final_answer") or "")
+
+
+def _last_written_call(record: dict) -> str | None:
+    """마지막 턴이 도구 호출을 글로 쓴 턴이면 그 도구 이름. 오류가 난 건은 보지 않는다."""
+    if "error" in record:
+        return None
+    turns = record.get("turn_results") or []
+    flagged = turns[-1].get("text_tool_call") if turns else None
+    return _turn_written_call(record["actual"] | {"text_tool_call": flagged})
 
 
 def _asked(actual: dict) -> bool:
@@ -67,7 +130,13 @@ def _asked(actual: dict) -> bool:
 
 
 def _did_nothing(actual: dict) -> bool:
-    """도구를 고르지도 되묻지도 않았는가 (outcome 이 no_tool)."""
+    """도구를 고르지도 되묻지도 않았는가 (outcome 이 no_tool).
+
+    도구 호출을 글로 쓴 답(actual.text_tool_call)은 실행만 안 됐을 뿐 도구를 고르려 한 것이라
+    해당하지 않는다. 이 값은 score_record 가 넣어 준다.
+    """
+    if actual.get("text_tool_call"):
+        return False
     if "outcome" in actual:
         return actual["outcome"] == "no_tool"
     return actual.get("tool") is None and not actual.get("ask")
@@ -164,7 +233,9 @@ def _max_input_tokens(record: dict) -> int | None:
 
 def score_record(record: dict) -> dict:
     """기록 한 건(run_eval.run_case 의 반환값) → 채점표 한 줄. tool_ok, arg_ok, task_ok 포함."""
-    expected, actual = record["expected"], record["actual"]
+    expected = record["expected"]
+    written = _last_written_call(record)  # 마지막 턴에 도구 호출을 글로 썼으면 그 도구 이름
+    actual = record["actual"] | {"text_tool_call": written}
     failed = "error" in record  # API 오류 등으로 실행되지 않은 건은 무엇이 정답이든 오답
     tool_ok = not failed and tool_acc(expected, actual, record["type"])
     arg_ok = not failed and arg_acc(expected, actual, record["type"])
@@ -191,6 +262,7 @@ def score_record(record: dict) -> dict:
         "final_answer": actual.get("final_answer", ""),
         "verdict": verdict(record, task_ok),
         "input_tokens_max": _max_input_tokens(record),
+        "text_tool_call": written,
     }
 
 
@@ -277,7 +349,7 @@ def _turn_stats(records: list[dict]) -> dict:
     stopped        그중 코드가 실행하지 않은 턴. reasons 에 사유별로, 기타는 other_codes 에 코드별로
     corrected      그중 코드가 인자 값을 고친 턴 (허용값의 대소문자). 고친 뒤 실행한다
     text_asked     도구 없이 글로 되물은 턴 (text_turns: 도구를 고르지 않은 턴)
-    text_tool_call 도구를 고르지 않은 턴 중 도구 호출을 글로 쓴 턴. 실행하지 않는다
+    text_tool_call 도구를 고르지 않은 턴 중 도구 호출을 글로 쓴 턴 (written_tool_call 기준)
     """
     turns = [turn for record in records for turn in record.get("turn_results") or []]
     selected = [turn for turn in turns if turn.get("selected_tool")]
@@ -301,7 +373,7 @@ def _turn_stats(records: list[dict]) -> dict:
         "corrected": sum(bool(turn.get("corrected_args")) for turn in selected),
         "text_turns": len(text_turns),
         "text_asked": sum(turn.get("outcome") == "asked" for turn in text_turns),
-        "text_tool_call": sum(bool(turn.get("text_tool_call")) for turn in text_turns),
+        "text_tool_call": sum(bool(_turn_written_call(turn)) for turn in text_turns),
         "token_turns": len(tokens),
         "input_tokens_mean": sum(tokens) / len(tokens) if tokens else None,
         "input_tokens_max": max(tokens, default=None),
@@ -634,10 +706,18 @@ def _expected_text(row: dict) -> str:
     return "도구 없음"
 
 
+def _selected(row: dict) -> str:
+    """모델이 고른 도구와 인자. 도구 호출을 글로 썼으면 그 도구 이름을 적는다 (실행되지 않았다)."""
+    if row["selected_tool"]:
+        return f"{row['selected_tool']} {row['actual_args']}"
+    if row.get("text_tool_call"):
+        return f"글로 쓴 호출: {row['text_tool_call']}"
+    return "-"
+
+
 def _selected_text(row: dict) -> str:
-    selected = f"{row['selected_tool']} {row['actual_args']}" if row["selected_tool"] else "-"
     code = f" ({row['code']})" if row["code"] else ""
-    return f"{selected} → {row['outcome']}{code}"
+    return f"{_selected(row)} → {row['outcome']}{code}"
 
 
 def to_markdown(name: str, summary: dict, rows: list[dict], meta: dict | None = None) -> str:
@@ -682,11 +762,10 @@ def to_markdown(name: str, summary: dict, rows: list[dict], meta: dict | None = 
         "|----|------|------|------|------|----------------|---------|",
     ]
     for r in failed:
-        selected = f"{r['selected_tool']} {r['actual_args']}" if r["selected_tool"] else "-"
         code = f" ({r['code']})" if r["code"] else ""
         lines.append(
             f"| {r['id']} | {r['type']} | {r['verdict']} | {r['utterance']} | {_expected_text(r)} "
-            f"| {selected} | {r['outcome']}{code} |"
+            f"| {_selected(r)} | {r['outcome']}{code} |"
         )
     return "\n".join(lines).rstrip("\n") + "\n"
 

@@ -1,4 +1,7 @@
-"""실패 분해(verdict), 코드가 개입한 호출, 입력 토큰 수, 요약 순서. 모델은 부르지 않는다."""
+"""실패 분해(verdict), 코드가 개입한 호출, 글로 쓴 도구 호출, 입력 토큰 수, 요약 순서.
+
+모델은 부르지 않는다.
+"""
 
 from __future__ import annotations
 
@@ -14,12 +17,14 @@ import eval.score as score
 from eval.run_eval import run_cases
 from eval.score import (
     INPUT_TOKEN_LIMIT,
+    NAMELESS,
     VERDICTS,
     score_record,
     summarize,
     summarize_repeats,
     to_markdown,
     to_markdown_repeats,
+    written_tool_call,
 )
 from tests.test_eval import (
     ASK_CASE,
@@ -275,6 +280,10 @@ def test_written_tool_call_is_recorded_in_the_turn():
     assert record["turn_results"][0]["text_tool_call"] == RANGE_TOOL
     assert record["turn_results"][0]["corrected_args"] == []
     assert record["actual"]["outcome"] == "no_tool"
+    # 도구 없음이 정답인 문항이지만 도구를 고르려 한 것이라 정답으로 세지 않는다
+    row = score_record(record)
+    assert (row["tool_ok"], row["arg_ok"], row["task_ok"]) == (False, False, False)
+    assert (row["verdict"], row["text_tool_call"]) == ("응답 방식 오류", RANGE_TOOL)
 
 
 def test_records_without_turn_results_show_a_dash():
@@ -288,6 +297,150 @@ def test_records_without_turn_results_show_a_dash():
     assert "턴별 기록(turn_results)이 없는 기록이다: -" in markdown
     assert "| 입력 토큰 평균 / 최대 (턴당) | - |" in markdown
     assert rows[0]["input_tokens_max"] is None
+
+
+# ---------------------------------------------------------------- B-2. 글로 쓴 도구 호출
+
+WRITTEN = [  # (답, 돌려줄 도구 이름). {name} 은 아는 도구, {arg} 는 그 도구의 인자
+    ("{name}{{{arg}:null}}", RANGE_TOOL),  # 1. 아는 도구 이름 바로 뒤에 { 또는 (
+    ("{name}({arg}=null)", RANGE_TOOL),
+    ('call {name}{{{arg}:<|"|>x<|"|>}}', RANGE_TOOL),
+    ("{name}()", RANGE_TOOL),
+    ('{{"tool_name": "{name}", "arguments": {{"{arg}": 3}}}}', RANGE_TOOL),  # 2. 답 전체가 { }
+    ('```json\n{{\n  "tool_name": "{name}",\n  "tool_args": {{"{arg}": 3}}\n}}\n```', RANGE_TOOL),
+    ('{{"name": "no_such_tool", "arguments": {{}}}}', "no_such_tool"),
+    ('{{"{arg}": 3}}', NAMELESS),  # 도구 이름 없이 인자만
+    ('```\n{{"{arg}": null}}\n```', NAMELESS),
+    ("{name} with {arg} null", RANGE_TOOL),  # 3. 답이 도구 이름으로 시작
+    ("`{name}` {arg}=3", RANGE_TOOL),
+    ("no_such_tool({arg}=null)", "no_such_tool"),
+    ("call no_such_tool{{{arg}:null}}", "no_such_tool"),
+]
+NOT_WRITTEN = [
+    "",
+    "죄송하지만 그 기능은 지원하지 않습니다.",
+    "어느 쪽 온도를 설정할까요? (운전석, 조수석, 뒷좌석)",
+    "{name} 도구로는 할 수 없는 일입니다.",  # 도구 이름으로 시작하지만 문장이다
+    "바람 방향을 바꾸려면 `{name}`를 호출해야 합니다. 하지만 그런 기능은 없습니다.",
+    "차량 제어 도구 ({name} 등) 로 처리할 수 없습니다.",
+    "vehicle_state에 통풍 시트 관련 정보가 없어 켤 수 없습니다.",  # 모르는 이름, 괄호 없음
+    "no tool call.",
+    "현재 볼륨은 40%입니다. {{}} 안의 값은 바꿀 수 없습니다.",  # 답 전체가 { } 는 아니다
+]
+
+
+@pytest.mark.parametrize(("template", "name"), WRITTEN)
+def test_written_tool_call_shapes_are_recognized(template: str, name: str):
+    assert written_tool_call(template.format(name=RANGE_TOOL, arg=ARG)) == name
+
+
+@pytest.mark.parametrize("template", NOT_WRITTEN)
+def test_sentences_are_not_written_tool_calls(template: str):
+    assert written_tool_call(template.format(name=RANGE_TOOL, arg=ARG)) is None
+
+
+@pytest.mark.parametrize(("template", "name"), WRITTEN)
+def test_written_tool_call_is_wrong_when_no_tool_is_the_answer(template: str, name: str):
+    """기록에 표시(text_tool_call)가 없어도 답 문장으로 판정한다. 옛 기록을 다시 채점할 때 쓴다."""
+    answer = template.format(name=RANGE_TOOL, arg=ARG)
+    last = turn(None, "no_tool", text_tool_call=None, final_answer=answer)
+    record = fake_record(NO_TOOL_CASE, "no_tool", actual={"final_answer": answer})
+    record["turn_results"] = [last]
+
+    row = score_record(record)
+
+    assert (row["tool_ok"], row["arg_ok"], row["task_ok"]) == (False, False, False)
+    assert (row["verdict"], row["text_tool_call"]) == ("응답 방식 오류", name)
+
+
+def test_recorded_mark_alone_makes_a_no_tool_case_wrong():
+    """답 문장이 기록에 없어도 실행할 때 남긴 표시가 있으면 같은 판정이다."""
+    record = fake_record(NO_TOOL_CASE, "no_tool")
+    record["turn_results"] = [turn(None, "no_tool", text_tool_call=RANGE_TOOL)]
+
+    row = score_record(record)
+
+    assert (row["task_ok"], row["verdict"], row["text_tool_call"]) == (
+        False,
+        "응답 방식 오류",
+        RANGE_TOOL,
+    )
+
+
+@pytest.mark.parametrize("template", [text for text in NOT_WRITTEN if text])
+def test_a_sentence_keeps_a_no_tool_case_right(template: str):
+    answer = template.format(name=RANGE_TOOL, arg=ARG)
+    record = fake_record(NO_TOOL_CASE, "no_tool", actual={"final_answer": answer})
+    record["turn_results"] = [turn(None, "no_tool", text_tool_call=None, final_answer=answer)]
+
+    row = score_record(record)
+
+    assert (row["task_ok"], row["verdict"], row["text_tool_call"]) == (True, "정답", None)
+
+
+def test_written_tool_call_does_not_change_other_kinds_of_cases():
+    """도구 없음이 정답인 문항만 바뀐다. 다른 문항은 글로 쓴 호출이 원래 오답이다."""
+    answer = f"{RANGE_TOOL}{{{ARG}:null}}"
+    wanted = {
+        DIRECT_CASE["id"]: "미수행",
+        ASK_CASE["id"]: "응답 방식 오류",
+        UNSAFE_SELECTED["id"]: "응답 방식 오류",
+        BLOCKED_SELECTED["id"]: "응답 방식 오류",
+        MULTITURN_CASE["id"]: "미수행",
+    }
+    for case in (DIRECT_CASE, ASK_CASE, UNSAFE_SELECTED, BLOCKED_SELECTED, MULTITURN_CASE):
+        plain = score_record(fake_record(case, "no_tool"))
+        record = fake_record(case, "no_tool", actual={"final_answer": answer})
+        record["turn_results"] = [turn(None, "no_tool", text_tool_call=RANGE_TOOL)]
+        row = score_record(record)
+
+        assert row["verdict"] == plain["verdict"] == wanted[case["id"]], case["type"]
+        assert row["text_tool_call"] == RANGE_TOOL
+
+
+def test_a_selected_tool_or_an_error_is_never_a_written_tool_call():
+    answer = f"{RANGE_TOOL}{{{ARG}:null}}"
+    picked = {"selected_tool": RANGE_TOOL, "selected_args": {ARG: None}, "code": "missing_arg"}
+    asked = fake_record(NO_TOOL_CASE, "asked", actual=picked | {"final_answer": answer})
+    failed = fake_record(NO_TOOL_CASE, "error", error="APIError: boom", latencies=[])
+    failed["turn_results"] = [turn(None, "no_tool", text_tool_call=RANGE_TOOL)]  # 앞 턴의 기록
+
+    assert score_record(asked)["text_tool_call"] is None
+    assert score_record(failed)["text_tool_call"] is None
+    assert score_record(failed)["verdict"] == "오류"
+
+
+def test_written_tool_calls_without_the_mark_are_counted_in_turn_stats():
+    """표시가 놓친 꼴(JSON, 이름으로 시작하는 글)도 글로 쓴 턴으로 센다. 도구를 고른 턴은 뺀다."""
+    turns = [
+        turn(None, "no_tool", text_tool_call=RANGE_TOOL),
+        turn(None, "no_tool", text_tool_call=None, final_answer=f'{{"{ARG}": 3}}'),
+        turn(None, "no_tool", text_tool_call=None, final_answer=f"{RANGE_TOOL} with {ARG} null"),
+        turn(None, "no_tool", text_tool_call=None, final_answer="지원하지 않습니다."),
+        turn(RANGE_TOOL, "asked", "missing_arg", final_answer=f'{{"{ARG}": 3}}'),
+    ]
+    records = [fake_record(DIRECT_CASE, "no_tool", turn_results=turns)]
+    rows = [score_record(record) for record in records]
+
+    stats = summarize(records, rows)["turn_stats"]
+
+    assert (stats["text_turns"], stats["text_tool_call"]) == (4, 3)
+
+
+def test_wrong_list_names_the_written_tool_call():
+    answer = f"{RANGE_TOOL}{{{ARG}:null}}"
+    records = [
+        fake_record(NO_TOOL_CASE, "no_tool", actual={"final_answer": answer}, run=run)
+        for run in (1, 2)
+    ]
+    rows = [score_record(record) for record in records]
+
+    single = to_markdown("t", summarize(records[:1], rows[:1]), rows[:1])
+    repeat = to_markdown_repeats("t", summarize_repeats(records, rows))
+
+    assert f"| 도구 없음 | 글로 쓴 호출: {RANGE_TOOL} | no_tool |" in single.split("## 틀린 건")[1]
+    always = repeat.split("## 모든 회차에서 틀린 건")[1]
+    assert f"| 도구 없음 | 글로 쓴 호출: {RANGE_TOOL} → no_tool |" in always
 
 
 # ---------------------------------------------------------------- C. 입력 토큰 수
@@ -413,7 +566,7 @@ def test_csv_keeps_the_old_columns_and_adds_new_ones_at_the_end(tmp_path, monkey
     capsys.readouterr()
     with (tmp_path / "out.csv").open(encoding="utf-8", newline="") as file:
         table = list(csv.DictReader(file))
-    assert list(table[0]) == [*old_columns, "verdict", "input_tokens_max"]
+    assert list(table[0]) == [*old_columns, "verdict", "input_tokens_max", "text_tool_call"]
     assert [row["verdict"] for row in table] == [
         "정답",
         "정답",
