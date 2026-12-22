@@ -240,8 +240,8 @@ manifest 생성과 학습 Dataset의 구현은 후속 단계입니다.
 ```bash
 python scripts/run_train.py --config configs/train/exp2_separate_g4s4.yaml --seed 427   # --debug: 짧은 확인 실행
 python scripts/run_eval.py --run exp2_separate_g4s4_seed427 --split val                # test는 test_targets.yaml에 있는 run만
-python scripts/run_analysis.py --config configs/analysis/complementarity_main.yaml
-python scripts/add_result.py --run exp2_separate_g4s4_seed427
+python scripts/run_analysis.py --config configs/analysis/stats_exp2val.yaml --device cpu   # split: test 설정은 runs가 모두 test_targets.yaml에 있어야 실행됨. --force: 같은 태그 결과를 지우고 다시 씀
+python scripts/add_result.py --run exp2_separate_g4s4_seed427 --owner <이름>             # 학습 후 1회, test 평가 후 1회 (빈 칸만 채움)
 ```
 
 모든 실행 명령은 `--paths`(기본 `configs/paths.yaml`)를 받고, `run_train`·`run_eval`·`run_analysis`는 `--device {auto,cpu,cuda}`(기본 auto)를 받습니다.
