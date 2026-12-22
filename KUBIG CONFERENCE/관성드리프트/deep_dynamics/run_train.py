@@ -1,4 +1,4 @@
-"""R1–R6 한 단 학습 (docs/experiment_plan_golf.md 6-3절).
+"""R1–R6 한 단 학습.
 
   python -m deep_dynamics.run_train R4 --seed 0 --roll 25              # main (1초 손실)
   python -m deep_dynamics.run_train R4 --seed 0 --roll 1               # ablation: 1스텝 손실

@@ -5,7 +5,7 @@
   질량·축거·무게 몫: 11/18 estimate_specs (직진 구간 2단계 회귀, 앞 무게 몫 0.61 가정). 추정 코드는 git 이력 (shinyoung, 74f4104 이전)
   구동 효율 0.699, 바퀴 반지름 0.319 m, 감속비: 11/19 추정 (2개 파일)
   앞 제동 몫 0.75: 20개 파일 중앙값 0.749
-  지연: fit_delays.py 11/19 (브레이크 순수 35 ms + 1차 20 ms, 엔진 0). 조향 지연 0 (docs/exp_1125_p2_validation.md 4절)
+  지연: fit_delays.py 11/19 (브레이크 순수 35 ms + 1차 20 ms, 엔진 0). 조향 지연 0
   구동력 상한: 속도 구간별 데이터 상위 1% (효율 0.699 포함, shinyoung drive_force_limit.py 출력)
 """
 import math

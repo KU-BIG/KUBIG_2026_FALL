@@ -1,6 +1,6 @@
 """Golf (Stanford hh613qz0317, Thunderhill West) 데이터 → 사다리 모델 입력.
 
-docs/experiment_plan_golf.md 5-6절, 6-2절을 그대로 구현한다.
+처리 순서:
   1. CSV 읽기 (200 Hz, '#' 머리 2줄)
   2. 앞바퀴 종방향 힘 Fxf (N) 계산
        실측 감속비 = 엔진 회전 속도 ÷ 앞바퀴 평균 회전 속도 → 가장 가까운 기어 값으로 맞춤

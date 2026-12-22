@@ -4,7 +4,7 @@
   - roll=1  → 논문식 1스텝 학습
     roll=K  → 기록된 입력으로 K 스텝 굴리며 매 스텝 오차 (k 번째 스텝 오차는 1/k 가중). 우리 실험의 "1초 손실"은 K=25 (dt 0.04)
   - Adam, 전역 물리 계수(GlobalPhys.raw, AxleNet.logf)는 학습률 3배, 기울기 노름 10 자름
-  - [변경 11/18] 모든 모델·손실에 같은 규칙 (docs/experiment_plan_golf.md 4-2절):
+  - [변경 11/18] 모든 모델·손실에 같은 규칙:
       학습률: 검증 손실이 PLATEAU_PATIENCE 에폭 동안 상대 IMPROVE_TOL 이상 안 나아지면 절반 (ReduceLROnPlateau)
       조기 종료: 검증 손실이 STOP_PATIENCE 에폭 동안 안 나아지면 멈춤. 최대 MAX_EPOCHS
       검증 손실이 가장 낮았던 에폭의 모델을 돌려줌

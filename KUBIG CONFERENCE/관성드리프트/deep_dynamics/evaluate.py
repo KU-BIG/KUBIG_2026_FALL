@@ -1,4 +1,4 @@
-"""학습한 R1–R6 평가 (docs/experiment_plan_golf.md 11절, 개루프·모델 진단·학습 곡선).
+"""학습한 R1–R6 평가 (개루프·모델 진단·학습 곡선).
 
 11/12 의 iac_eval.py(개루프), iac_sensitivity.py(조작 민감도), iac_coeffs.py(R4 계수) 를 Golf 데이터에 맞춰 합친 것.
   개루프 : 시험 파일 3개, 시작점 5스텝(0.2 s) 간격, 기록된 입력으로 25스텝 굴림.

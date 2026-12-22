@@ -5,7 +5,6 @@ build/
 *.pkl
 
 # Golf 실험 (11/19): 재현 가능한 결과는 커밋하지 않는다 — 모델·로그·평가·중간 계산값·실행 상태.
-# 다시 만드는 순서: docs/old_ver/golf_results_phase1.md 10절, docs/old_ver/golf_results_phase2.md 10절
 results/
 # 회의용 영상
 docs/videos/

@@ -1,4 +1,4 @@
-"""P2 세계 검증: 모델 없는 운전자 폐루프 (docs/exp_1125_p2_validation.md). [11/27] P2 전용 (st·다물체 단계 삭제).
+"""P2 세계 검증: 모델 없는 운전자 폐루프. [11/27] P2 전용 (st·다물체 단계 삭제).
 
   python scripts/validate_sim.py closed_free p2   # 시뮬레이터 경사 vu (그 랩의 Vu/속력), 조향 속도 한계 없음 (11/27 팀 원본으로 결정)
   python scripts/validate_sim.py report                             # json → validation.md
@@ -52,7 +52,7 @@ def lap_info(run=None):
 
 def recorded_track(info=None):
     """기록 주행선 트랙 + 기록 속도(랩 info, 기본은 2023-10_8 가장 빠른 랩)를 위치별로 + 위치별 경사.
-    시뮬레이터 경사 = 그 랩의 Vu/속력 위치별 평균 (shinyoung 원본, 11/27 사용자 결정으로 유지; OSM 과 비교한 결과는 docs/code_map.md 2절)."""
+    시뮬레이터 경사 = 그 랩의 Vu/속력 위치별 평균 (shinyoung 원본, 11/27 사용자 결정으로 유지)."""
     from deep_dynamics import mppi
     import torch
     info = info or lap_info()
@@ -216,7 +216,7 @@ def stage_closed_free(res):
 
 def stage_report(res):
     """closed_free_* 결과를 모두 → validation.md (설정별 한 절)."""
-    L = ["# P2 세계 검증 — 모델 없는 운전자 (docs/exp_1125_p2_validation.md)", ""]
+    L = ["# P2 세계 검증 — 모델 없는 운전자", ""]
     for key in sorted(k for k in res if k.startswith("closed_free_")):
         c = res[key]
         L += [f"## {key} (세계 {c['world']}, 시뮬레이터 경사 {c.get('grade', 'vu')}, 조향 속도 한계 {c.get('steer_rate') or '없음'}, "

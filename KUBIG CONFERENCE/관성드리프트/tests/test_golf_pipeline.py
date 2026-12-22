@@ -1,4 +1,4 @@
-"""Golf 로더·트랙 계산 점검 (docs/experiment_plan_golf.md 검증 항목). Golf CSV 가 있어야 돌아간다."""
+"""Golf 로더·트랙 계산 점검. Golf CSV 가 있어야 돌아간다."""
 import os
 
 import numpy as np
