@@ -12,6 +12,11 @@ MEM_HIGH="${MEM_HIGH:-4500M}"
 SWAP_MAX="${SWAP_MAX:-2G}"
 LOG="$(cd "$(dirname "$0")/.." && pwd)/results/memory.log"
 mkdir -p "$(dirname "$LOG")"
+# [12/22] systemd 가 없는 곳 (Docker 컨테이너 등) 에서는 메모리 제한 없이 그대로 실행한다. systemd 가 있으면 아래 기존 동작 그대로.
+if ! systemd-run --user --scope -q true 2>/dev/null; then
+    echo "limited.sh: systemd-run 을 쓸 수 없어 메모리 제한 없이 실행합니다" >&2
+    exec "$@"
+fi
 exec systemd-run --user --scope -q -p MemoryMax="$MEM_MAX" -p MemoryHigh="$MEM_HIGH" -p MemorySwapMax="$SWAP_MAX" \
     bash -c '
         CG=/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)
