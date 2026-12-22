@@ -35,7 +35,7 @@ RE = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(RE)
 
 CPU = torch.device("cpu")
-LOG_NAME = re.compile(r"run_eval_(val|test|r0)_\d{8}-\d{6}(_\d+)?\.log")
+LOG_NAME = re.compile(r"run_eval_(val|test|r0|korea)_\d{8}-\d{6}(_\d+)?\.log")
 
 
 # ---------------------------------------------------------------- fixtures / helpers
@@ -103,7 +103,12 @@ def synthetic(c, device=CPU):
     (["--split", "test", "--run", "x", "--checkpoint", "w.pth"], "--checkpoint is only for --split r0"),
     (["--split", "r0"], "--checkpoint is required"),
     (["--split", "r0", "--checkpoint", "w.pth", "--run", "x"], "--run is not used"),
-    (["--split", "korea", "--run", "x"], "not implemented yet"),
+    (["--split", "korea"], "exactly one of --run"),
+    (["--split", "korea", "--run", "x", "--checkpoint", "w.pth"], "exactly one of --run"),
+    (["--split", "korea", "--run", "x", "--batch-size", "0"], "--batch-size must be >= 1"),
+    (["--split", "korea", "--run", "x", "--num-workers", "-1"], "--num-workers >= 0"),
+    (["--split", "test", "--run", "x", "--batch-size", "8"], "only for --split korea"),
+    (["--split", "r0", "--checkpoint", "w.pth", "--num-workers", "2"], "only for --split korea"),
     (["--run", "x"], "--split"),
 ])
 def test_parse_args_errors(argv, msg, capsys):
@@ -117,6 +122,11 @@ def test_parse_args_ok():
     assert (a.split, a.run, a.checkpoint, a.device, a.paths) == ("r0", None, "w.pth", "auto", "configs/paths.yaml")
     b = RE.parse_args(["--split", "val", "--run", "r", "--device", "cpu", "--paths", "p.yaml"])
     assert (b.split, b.run, b.checkpoint, b.device) == ("val", "r", None, "cpu")
+    assert (a.batch_size, a.num_workers, b.batch_size, b.num_workers) == (None, None, None, None)
+    k = RE.parse_args(["--split", "korea", "--run", "r"])
+    assert (k.run, k.checkpoint, k.batch_size, k.num_workers) == ("r", None, 16, 0)
+    k = RE.parse_args(["--split", "korea", "--checkpoint", "w.pth", "--batch-size", "4", "--num-workers", "2"])
+    assert (k.run, k.checkpoint, k.batch_size, k.num_workers) == (None, "w.pth", 4, 2)
 
 
 # ---------------------------------------------------------------- 2 device
@@ -328,3 +338,228 @@ def test_r0_refused_when_results_exist(paths, tmp_path, monkeypatch):
 def test_no_force_option():
     with pytest.raises(SystemExit):
         RE.parse_args(["--split", "test", "--run", "x", "--force"])
+    with pytest.raises(SystemExit):
+        RE.parse_args(["--split", "korea", "--run", "x", "--force"])
+
+
+# ================================================================ korea (small fake images only)
+KOREA_GROUND = {101: 3, 102: 4, 103: 3, 104: 3}         # landmark -> ground photos
+KOREA_N_DIS = 8
+KOREA_SIZE = 336
+
+
+def _img_path(root: Path, folder: str, img_id: str, ext: str) -> Path:
+    return root / folder / img_id[0] / img_id[1] / img_id[2] / f"{img_id}{ext}"
+
+
+def write_korea(root: Path, ground=None, n_dis: int = KOREA_N_DIS, sat_per_lm=None, size=KOREA_SIZE,
+                seed: int = 0) -> Path:
+    """Official layout with tiny solid-color images (distinct colors) and the 3 official CSVs."""
+    import numpy as np
+    import pandas as pd
+    from PIL import Image
+
+    ground = KOREA_GROUND if ground is None else ground
+    sat_per_lm = sat_per_lm or {}
+    rng = np.random.default_rng(seed)
+
+    def save(folder, img_id, ext, sz=size):
+        p = _img_path(root, folder, img_id, ext)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        Image.fromarray(np.full((sz, sz, 3), rng.integers(0, 256, 3), dtype=np.uint8)).save(p)
+        return img_id
+
+    qg = [{"landmark_id": lid, "images": " ".join(save("query/ground", f"kg{lid}{j}", ".jpg") for j in range(n))}
+          for lid, n in ground.items()]
+    qs = [{"landmark_id": lid, "images": " ".join(save("query/satellite", f"ks{lid}{j}", ".png")
+                                                  for j in range(sat_per_lm.get(lid, 1)))}
+          for lid in ground if sat_per_lm.get(lid, 1) > 0]
+    ix = [{"images": save("index/satellite", f"kd{i:03d}", ".png"), "lat": 37.5, "lon": 127.0, "year": 2024}
+          for i in range(n_dis)]
+    pd.DataFrame(qg).to_csv(root / "query" / "mml_query_ground.csv", index=False)
+    pd.DataFrame(qs, columns=["landmark_id", "images"]).to_csv(root / "query" / "mml_query_satellite.csv", index=False)
+    (root / "index" / "satellite").mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(ix, columns=["images", "lat", "lon", "year"]).to_csv(root / "index" / "mml_index_satellite.csv",
+                                                                       index=False)
+    return root
+
+
+@pytest.fixture
+def small_transforms(monkeypatch):
+    """Official get_transforms -> resize to the tiny CLIP size (the real transform makes 336x336)."""
+    import mmlandmarks.data as mml_data
+    import torch.nn.functional as F
+
+    def tf(image):
+        x = torch.from_numpy(image).permute(2, 0, 1).float()[None] / 255          # [1, 3, H, W]
+        return {"image": F.interpolate(x, size=(IMG, IMG), mode="bilinear", align_corners=False)[0]}
+    monkeypatch.setattr(mml_data, "get_transforms", lambda *a, **k: (tf, tf))
+
+
+def korea_root(paths: Path) -> Path:
+    return Path(yaml.safe_load(paths.read_text(encoding="utf-8"))["korea_data_root"])
+
+
+def korea_argv(paths, *extra) -> list[str]:
+    return ["--split", "korea", *extra, "--paths", str(paths), "--device", "cpu", "--batch-size", "4"]
+
+
+# ---------------------------------------------------------------- K1 data check
+def test_korea_check_passes(tmp_path, small_transforms):
+    q, g, summary = E._korea_loaders(write_korea(tmp_path / "k"), "x", 4, 0)
+    assert summary == {"n_landmarks": 4, "n_query": 13, "n_gallery": 12, "n_distractors": 8}
+    assert (q.batch_size, q.num_workers, g.batch_size) == (4, 0, 4)
+
+
+def _drop(root, folder, img_id, ext):
+    _img_path(root, folder, img_id, ext).unlink()
+
+
+def _resize(root, folder, img_id, ext):
+    from PIL import Image
+    Image.new("RGB", (336, 300)).save(_img_path(root, folder, img_id, ext))
+
+
+def _dup_index(root, *_):
+    import pandas as pd
+    p = root / "index" / "mml_index_satellite.csv"
+    df = pd.read_csv(p)
+    df.loc[1, "images"] = "ks1010"                      # same id as the landmark 101 positive
+    _img_path(root, "index/satellite", "ks1010", ".png").parent.mkdir(parents=True, exist_ok=True)
+    import shutil
+    shutil.copy(_img_path(root, "query/satellite", "ks1010", ".png"), _img_path(root, "index/satellite", "ks1010", ".png"))
+    df.to_csv(p, index=False)
+
+
+def _orphan_sat(root, *_):
+    import pandas as pd
+    p = root / "query" / "mml_query_satellite.csv"
+    df = pd.read_csv(p)
+    df.loc[len(df)] = [999, "ks1010"]
+    df.to_csv(p, index=False)
+
+
+@pytest.mark.parametrize("make,mutate,match", [
+    (dict(sat_per_lm={102: 0}), None, "landmark 102: 0 satellite positives"),
+    (dict(sat_per_lm={102: 2}), None, "landmark 102: 2 satellite positives"),
+    (dict(ground={101: 3, 102: 2}), None, "landmark 102: 2 ground photos"),
+    (dict(n_dis=2), None, "gallery has 6 images, fewer than 10"),
+    (dict(size=224), None, "224x224 (need 336x336)"),
+    ({}, (_drop, "query/ground", "kg1031", ".jpg"), "missing file"),
+    ({}, (_resize, "index/satellite", "kd003", ".png"), "336x300 (need 336x336)"),
+    ({}, (_dup_index,), "gallery satellite: 1 duplicate image ids"),
+    ({}, (_orphan_sat,), "landmark 999: satellite positive but no ground query"),
+])
+def test_korea_check_rejects(tmp_path, small_transforms, make, mutate, match):
+    root = write_korea(tmp_path / "k", **make)
+    if mutate:
+        mutate[0](root, *mutate[1:])
+    with pytest.raises(ValueError, match="Korea data check failed") as e:
+        E._korea_loaders(root, "x", 4, 0)
+    assert match in str(e.value)
+
+
+def test_korea_layout_missing(tmp_path):
+    root = write_korea(tmp_path / "k")
+    (root / "index" / "mml_index_satellite.csv").unlink()
+    with pytest.raises(FileNotFoundError, match="mml_index_satellite.csv"):
+        E._korea_loaders(root, "x", 4, 0)
+
+
+def test_korea_precision():
+    assert E.korea_precision(CPU, "bf16") == "fp32"
+    assert E.korea_precision(torch.device("cuda"), "bf16") == "bf16"
+    assert E.korea_precision(torch.device("cuda"), "fp32") == "fp32"
+
+
+# ---------------------------------------------------------------- K2 --run end to end + refusal
+@pytest.mark.filterwarnings("ignore:.*CUDA is not available")
+def test_korea_run_end_to_end(cfg, paths, tiny_build, small_transforms, monkeypatch):
+    run_dir = Path(cfg.output_dir) / cfg.run_name
+    writer = RunWriter(T.prepare_run_dir(cfg))
+    writer.write_config(cfg.to_dict())
+    T.train(cfg, CPU, synthetic(cfg), eval_fn=E.evaluate_val, writer=writer)
+    write_korea(korea_root(paths))
+    assert cfg.precision == "bf16"                                     # stored bf16 -> fp32 on CPU
+
+    res = RE.main(korea_argv(paths, "--run", cfg.run_name))
+    assert sorted(p.name for p in (run_dir / "test_korea").iterdir()) == TEST_FILES
+    assert not (run_dir / "test").exists()
+    assert res["korea_n_landmarks"] == 4 and res["korea_chance_R1"] == pytest.approx(25.0)
+    assert res["precision"] == "fp32" and res["n_rank_mismatch"] == 0
+    assert {"Recall@1", "Recall@5", "Recall@10", "mAP", "full_R@1", "full_R@10"} <= set(res)
+    ranks = pd_read(run_dir / "test_korea" / "ranks.csv")
+    assert len(ranks) == 13 and set(ranks["landmark_id"]) == set(KOREA_GROUND)
+    assert (ranks["rank_full"] >= ranks["rank_official"]).all() and ranks["rank_official"].max() <= 4
+    text = only_log(run_dir)
+    assert "test_korea precision: fp32 (device cpu, checkpoint precision bf16)" in text
+    assert "test_korea A (Korea landmarks only, official): Recall@1=" in text and "random R@1 = 100/N = 25.00%" in text
+    assert "N=4 landmarks" in text
+    assert "test_korea C' (gallery incl. 8 distractors): full_R@1=" in text
+    assert "WARNING" in text and "not restricted by test_targets.yaml" in text and "is not listed" in text
+    assert "batch_size=4 num_workers=0" in text
+
+    before = (run_dir / "test_korea" / "metrics_official.json").read_text(encoding="utf-8")
+    with pytest.raises(FileExistsError) as e:                          # evaluated once, no --force
+        RE.main(korea_argv(paths, "--run", cfg.run_name))
+    assert "test_korea results already exist" in str(e.value)
+    assert str(run_dir / "test_korea" / "metrics_official.json") in str(e.value)
+    assert (run_dir / "test_korea" / "metrics_official.json").read_text(encoding="utf-8") == before
+
+
+def pd_read(p: Path):
+    import pandas as pd
+    return pd.read_csv(p, dtype={"query_image_id": str, "top10_gallery_ids": str})
+
+
+def test_korea_bad_data_refused_before_loading(cfg, paths, small_transforms, monkeypatch):
+    import g2s.checkpoint as g2s_checkpoint
+    run_dir = make_run(cfg)
+    (run_dir / "ckpt_best.pt").write_bytes(b"")
+    write_korea(korea_root(paths), ground={101: 3, 102: 1})
+    monkeypatch.setattr(g2s_checkpoint, "load_checkpoint", lambda *a, **k: pytest.fail("checkpoint loaded"))
+    with pytest.raises(ValueError, match="landmark 102: 1 ground photos"):
+        RE.main(korea_argv(paths, "--run", cfg.run_name))
+    assert not (run_dir / "test_korea").exists()
+    assert "run_eval failed (split=korea)" in only_log(run_dir)
+
+
+def test_korea_missing_ckpt(cfg, paths):
+    run_dir = make_run(cfg)
+    with pytest.raises(FileNotFoundError, match="checkpoint not found"):
+        RE.main(korea_argv(paths, "--run", cfg.run_name))
+    assert not (run_dir / "test_korea").exists()
+
+
+# ---------------------------------------------------------------- K3 --checkpoint (official weights)
+@pytest.mark.filterwarnings("ignore:.*CUDA is not available")
+def test_korea_official_end_to_end(paths, tmp_path, small_transforms, monkeypatch):
+    from mmlandmarks.models.encoders import CLIPModel
+    from mmlandmarks.models.mml_clip import MmlCLIP
+    monkeypatch.setattr(CLIPModel, "from_pretrained", staticmethod(_fake_pretrained_clip))
+    torch.manual_seed(6)
+    official = MmlCLIP("tiny-official", output_dim=512).eval()
+    ckpt = save_ckpt(tmp_path, {"state_dict": official.state_dict(), "epoch": 3})
+    monkeypatch.setattr(E, "TEST_TARGETS", write_targets(tmp_path, []))   # not needed for korea
+    monkeypatch.setattr(E, "_pretrained_vision", lambda *a, **k: pretrained_vision())
+    write_korea(korea_root(paths))
+
+    res = RE.main(korea_argv(paths, "--checkpoint", str(ckpt)))
+    r0_dir = Path(yaml.safe_load(paths.read_text(encoding="utf-8"))["output_dir"]) / "R0_official"
+    assert sorted(p.name for p in (r0_dir / "test_korea").iterdir()) == TEST_FILES
+    assert not (r0_dir / "test").exists()
+    assert "r0_load_meta" not in res and "r0_delta_Recall@1" not in res
+    assert res["precision"] == "fp32" and res["korea_n_landmarks"] == 4
+    text = only_log(r0_dir)
+    meta = json.loads(next(l for l in text.splitlines() if "R0 load meta: " in l).split("R0 load meta: ", 1)[1])
+    assert meta["sha256"] == hashlib.sha256(ckpt.read_bytes()).hexdigest()
+    assert "test_korea precision: fp32 (device cpu, checkpoint precision bf16)" in text
+    assert "run R0_official is not listed" in text
+
+    with pytest.raises(FileExistsError, match="test_korea results already exist"):
+        RE.main(korea_argv(paths, "--checkpoint", str(ckpt)))
+
+
+def test_korea_official_missing_checkpoint(paths, tmp_path):
+    with pytest.raises(FileNotFoundError, match="official checkpoint not found"):
+        RE.main(korea_argv(paths, "--checkpoint", str(tmp_path / "none.pth")))
