@@ -6,3 +6,10 @@
 #   checkpoint는 경로가 아니라 파일 이름. 경로는 --checkpoint로만 넘긴다 (H10)
 targets:
   - {run: R0_official, checkpoint: weights_best.pth}
+  - {run: e0_shared_g0s0_seed427, checkpoint: ckpt_best.pt}
+  - {run: e0_shared_g0s0_seed428, checkpoint: ckpt_best.pt}
+  - {run: e0_shared_g0s0_seed429, checkpoint: ckpt_best.pt}
+  - {run: exp2_separate_g4s4_seed427, checkpoint: ckpt_best.pt}
+  - {run: exp2_separate_g4s4_seed428, checkpoint: ckpt_best.pt}
+  - {run: exp2_separate_g4s4_seed429, checkpoint: ckpt_best.pt}
+  - {run: exp2_separate_g2s2_seed427, checkpoint: ckpt_best.pt}
