@@ -481,19 +481,27 @@ def _test_target_ckpt(run_dir: Path, checkpoint: str, targets_path: str | Path) 
     return path
 
 
-def _official_test_loaders(cfg: Any, backbone: str | None = None) -> tuple[DataLoader, DataLoader]:
+def _official_test_loaders(
+    cfg: Any,
+    backbone: str | None = None,
+    root: str | Path | None = None,
+    batch_size: int = TEST_BATCH,
+    num_workers: int | None = None,
+) -> tuple[DataLoader, DataLoader]:
     """Official G2S query / gallery sets with the official val transforms (exp2 design §11-2).
-    ``backbone`` (default ``cfg.backbone``) selects the transform normalization."""
+    ``backbone`` (default ``cfg.backbone``) selects the transform normalization. ``root``
+    (default ``cfg.data_root``), ``batch_size`` (default 512) and ``num_workers`` (default
+    ``cfg.num_workers``, else 8) exist for the Korea evaluation; test / R0 use the defaults."""
     from mmlandmarks.data import MMLandmarksIndexSet, MMLandmarksQuerySet, get_transforms
 
-    root = cfg.data_root
+    root = cfg.data_root if root is None else root
     val_tf, _ = get_transforms(backbone or cfg.backbone, TEST_IMG_SIZE, split="val")
     q = MMLandmarksQuerySet(f"{root}/query/ground", f"{root}/query/mml_query_ground.csv", val_tf)
     gal = MMLandmarksIndexSet(f"{root}/index/satellite", f"{root}/index/mml_index_satellite.csv",
                               f"{root}/query/satellite", f"{root}/query/mml_query_satellite.csv", val_tf)
-    nw = int(getattr(cfg, "num_workers", 8))
-    return (DataLoader(q, TEST_BATCH, shuffle=False, num_workers=nw),
-            DataLoader(gal, TEST_BATCH, shuffle=False, num_workers=nw))
+    nw = int(getattr(cfg, "num_workers", 8)) if num_workers is None else int(num_workers)
+    return (DataLoader(q, batch_size, shuffle=False, num_workers=nw),
+            DataLoader(gal, batch_size, shuffle=False, num_workers=nw))
 
 
 def evaluate_test(
@@ -729,4 +737,181 @@ def evaluate_r0(
         logger.info("R0 within ±%.1f pp: %s", R0_TOL, msg)
     else:
         logger.warning("R0 outside ±%.1f pp: %s", R0_TOL, msg)
+    return res
+
+
+# ---------------------------------------------------------------- Korea zero-shot evaluation
+# Korea data uses the official folder / CSV layout under paths.yaml korea_data_root
+# (decision_log 2026-11-09: "형식은 MMLandmarks query/index CSV와 동일"); index/satellite holds
+# Korean distractors. Results go to <run_dir>/test_korea/ in the test/ format (repo guide §2).
+KOREA_SPLIT = "test_korea"
+KOREA_MIN_GROUND = 3                                  # ground photos per landmark, at least
+KOREA_MAX_ERRORS = 30                                 # problems listed in one error message
+R0_KOREA_STORED_PRECISION = "bf16"                    # the precision evaluate_r0 uses
+_KOREA_LAYOUT = ("query/ground", "query/satellite", "index/satellite", "query/mml_query_ground.csv",
+                 "query/mml_query_satellite.csv", "index/mml_index_satellite.csv")
+
+
+def korea_precision(device: torch.device, stored: str) -> str:
+    """``"fp32"`` unless ``device`` is CUDA; on CUDA the checkpoint's stored precision.
+    (bf16 autocast on a laptop CPU is slow and not what the checkpoint was evaluated with.)"""
+    return stored if device.type == "cuda" else "fp32"
+
+
+def check_korea_data(
+    q_ds: Any,
+    g_ds: Any,
+    min_ground: int = KOREA_MIN_GROUND,
+    image_size: tuple[int, int] = TEST_IMG_SIZE,
+    min_gallery: int = TOPK_GALLERY,
+) -> dict[str, int]:
+    """Check the Korea query / gallery sets as the official datasets read them
+    (``.images`` paths, ``.sample_ids`` labels; gallery positives = labels != -1).
+
+    Every query landmark needs exactly 1 satellite positive and >= ``min_ground`` ground photos;
+    no satellite positive without ground queries; landmark_id -1 is reserved for distractors.
+    Image ids (file stems) are unique within the query set and within the gallery; every file
+    exists and is ``image_size``; the gallery has >= ``min_gallery`` images. All problems are
+    collected and raised as one ``ValueError``.
+
+    Returns ``n_landmarks``, ``n_query``, ``n_gallery``, ``n_distractors``.
+    """
+    from collections import Counter
+
+    from PIL import Image
+
+    errors: list[str] = []
+    q_labels = [int(v) for v in q_ds.sample_ids]
+    g_labels = [int(v) for v in g_ds.sample_ids]
+    n_ground = Counter(q_labels)
+    n_sat = Counter(v for v in g_labels if v != -1)
+    if not q_labels:
+        errors.append("query ground set is empty")
+    if -1 in n_ground:
+        errors.append(f"{n_ground[-1]} query ground images use landmark_id -1 (reserved for distractors)")
+    for lid in sorted(set(n_ground) - {-1}):
+        if n_sat.get(lid, 0) != 1:
+            errors.append(f"landmark {lid}: {n_sat.get(lid, 0)} satellite positives (need exactly 1)")
+        if n_ground[lid] < min_ground:
+            errors.append(f"landmark {lid}: {n_ground[lid]} ground photos (need >= {min_ground})")
+    for lid in sorted(set(n_sat) - set(n_ground)):
+        errors.append(f"landmark {lid}: satellite positive but no ground query")
+    for name, ds in (("query ground", q_ds), ("gallery satellite", g_ds)):
+        dup = sorted(k for k, c in Counter(_image_id(p) for p in ds.images).items() if c > 1)
+        if dup:
+            errors.append(f"{name}: {len(dup)} duplicate image ids, e.g. {dup[:5]}")
+    if len(g_ds) < min_gallery:
+        errors.append(f"gallery has {len(g_ds)} images, fewer than {min_gallery}")
+    want = (int(image_size[1]), int(image_size[0]))      # PIL size is (width, height)
+    for p in list(q_ds.images) + list(g_ds.images):
+        if not Path(p).is_file():
+            errors.append(f"missing file: {p}")
+            continue
+        try:
+            with Image.open(p) as im:
+                size = im.size
+        except OSError as e:
+            errors.append(f"unreadable image {p}: {e}")
+            continue
+        if tuple(size) != want:
+            errors.append(f"{p}: {size[0]}x{size[1]} (need {want[0]}x{want[1]})")
+    if errors:
+        shown = errors[:KOREA_MAX_ERRORS]
+        more = f"\n  ... and {len(errors) - len(shown)} more" if len(errors) > len(shown) else ""
+        raise ValueError(f"Korea data check failed ({len(errors)} problems):\n  - " + "\n  - ".join(shown) + more)
+    return {"n_landmarks": len(n_ground), "n_query": len(q_labels), "n_gallery": len(g_labels),
+            "n_distractors": g_labels.count(-1)}
+
+
+def _korea_loaders(
+    data_root: str | Path, backbone: str, batch_size: int, num_workers: int,
+) -> tuple[DataLoader, DataLoader, dict[str, int]]:
+    """Official loaders on ``data_root`` (same code as test, no count check) + ``check_korea_data``."""
+    if not data_root:
+        raise ValueError("korea_data_root is empty in the paths file")
+    root = Path(data_root)
+    missing = [str(root / p) for p in _KOREA_LAYOUT if not (root / p).exists()]
+    if missing:
+        raise FileNotFoundError(f"Korea data layout incomplete under {root}; missing: {missing}")
+    q_loader, g_loader = _official_test_loaders(
+        SimpleNamespace(), backbone=backbone, root=root.as_posix(), batch_size=batch_size, num_workers=num_workers)
+    summary = check_korea_data(q_loader.dataset, g_loader.dataset)
+    logger.info("Korea data check passed (%s): %d landmarks, %d ground queries, gallery %d (%d distractors)",
+                root, summary["n_landmarks"], summary["n_query"], summary["n_gallery"], summary["n_distractors"])
+    return q_loader, g_loader, summary
+
+
+def _run_korea(
+    model: nn.Module, stored_precision: str, out_dir: Path, q_loader: DataLoader, g_loader: DataLoader,
+    summary: dict[str, int], device: torch.device,
+) -> dict[str, Any]:
+    precision = korea_precision(device, stored_precision)
+    logger.info("test_korea precision: %s (device %s, checkpoint precision %s)", precision, device, stored_precision)
+    model = model.to(device).eval()
+    res: dict[str, Any] = dict(_run_official_test(
+        model, q_loader, g_loader, RunWriter(out_dir), device, precision=precision,
+        expected_counts=None, split=KOREA_SPLIT))
+    n = summary["n_landmarks"]
+    chance = 100.0 / n                                    # A has one positive among N satellites
+    res.update(korea_n_landmarks=n, korea_chance_R1=chance, korea_n_query=summary["n_query"],
+               korea_n_distractors=summary["n_distractors"], precision=precision)
+    logger.info("test_korea A (Korea landmarks only, official): Recall@1=%.2f Recall@5=%.2f Recall@10=%.2f "
+                "mAP=%.2f | N=%d landmarks, random R@1 = 100/N = %.2f%%",
+                res["Recall@1"], res["Recall@5"], res["Recall@10"], res["mAP"], n, chance)
+    logger.info("test_korea C' (gallery incl. %d distractors): full_R@1=%.2f full_R@10=%.2f",
+                summary["n_distractors"], res["full_R@1"], res["full_R@10"])
+    return res
+
+
+def evaluate_korea_run(
+    run_dir: str | Path,
+    cfg: Any,
+    device: torch.device,
+    data_root: str | Path,
+    batch_size: int,
+    num_workers: int,
+) -> dict[str, Any]:
+    """Korea zero-shot evaluation of a run's ``ckpt_best.pt`` -> ``<run_dir>/test_korea/``.
+
+    Not restricted by ``test_targets.yaml`` (team decision pending; the caller logs a warning).
+    Data is checked (``check_korea_data``) before the checkpoint is loaded. ``cfg`` needs
+    ``backbone``, optional ``hf_cache``. Precision: ``korea_precision`` with the checkpoint's
+    stored precision (default bf16). Writes the 5 test-format files via ``_run_official_test``
+    (split ``test_korea``, no count check) and returns its dict plus ``korea_n_landmarks``,
+    ``korea_chance_R1`` (100 / N), ``korea_n_query``, ``korea_n_distractors``, ``precision``.
+    """
+    from g2s.checkpoint import load_checkpoint
+
+    run_dir = Path(run_dir)
+    ckpt = run_dir / CKPT_FILES["best"]
+    if not ckpt.is_file():
+        raise FileNotFoundError(f"checkpoint not found: {ckpt}")
+    q_loader, g_loader, summary = _korea_loaders(data_root, cfg.backbone, batch_size, num_workers)
+    model, meta = load_checkpoint(ckpt, hf_cache=getattr(cfg, "hf_cache", None))
+    stored = dict(meta.get("config", {})).get("precision", "bf16")
+    return _run_korea(model, stored, run_dir, q_loader, g_loader, summary, device)
+
+
+def evaluate_korea_official(
+    ckpt_path: str | Path,
+    cfg: Any,
+    device: torch.device,
+    data_root: str | Path,
+    batch_size: int,
+    num_workers: int,
+    vision_fn: Any = None,
+) -> dict[str, Any]:
+    """Korea zero-shot evaluation of the official pretrained checkpoint ->
+    ``<cfg.output_dir>/R0_official/test_korea/``. Loaded with ``load_official_checkpoint`` like R0;
+    stored precision bf16 (as ``evaluate_r0``), so fp32 on CPU. Not restricted by
+    ``test_targets.yaml``. Returns ``evaluate_korea_run``'s keys plus ``r0_load_meta``."""
+    ckpt_path = Path(ckpt_path)
+    q_loader, g_loader, summary = _korea_loaders(data_root, OFFICIAL_BACKBONE, batch_size, num_workers)
+    model, meta = load_official_checkpoint(
+        ckpt_path, OFFICIAL_BACKBONE, hf_cache=getattr(cfg, "hf_cache", None),
+        revision=getattr(cfg, "backbone_revision", None), vision_fn=vision_fn)
+    out_dir = Path(cfg.output_dir) / R0_TARGET_RUN
+    out_dir.mkdir(parents=True, exist_ok=True)
+    res = _run_korea(model, R0_KOREA_STORED_PRECISION, out_dir, q_loader, g_loader, summary, device)
+    res["r0_load_meta"] = meta
     return res

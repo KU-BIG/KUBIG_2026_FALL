@@ -1,14 +1,18 @@
-"""Evaluate a run: python scripts/run_eval.py --run <run_name> --split {val,test} | --split r0 --checkpoint <file>.
+"""Evaluate a run: python scripts/run_eval.py --run <run_name> --split {val,test,korea} | --split {r0,korea} --checkpoint <file>.
 
 - val:  rebuild val/ (embeddings, ranks) from ckpt_best.pt; existing val/ is overwritten with a warning
 - test: official G2S test for runs in configs/test_targets.yaml (protocol A4, H8); refused if
         test/metrics_official.json already exists
 - r0:   official pretrained checkpoint (R0) -> <output_dir>/R0_official/test/; needs R0_official in
         test_targets.yaml; refused if results already exist
-- korea: not implemented yet (after 11/22)
+- korea: Korea zero-shot eval on paths.yaml korea_data_root (official layout) -> <run_dir>/test_korea/
+        with --run (ckpt_best.pt) or <output_dir>/R0_official/test_korea/ with --checkpoint (official
+        weights); exactly one of the two. Data is checked first; refused if results already exist.
+        Not restricted by test_targets.yaml (team decision pending; a warning is logged).
+        --batch-size / --num-workers (korea only) default small for a laptop CPU.
 
 Every run writes a log file to <run_dir>/logs/ (R0: <output_dir>/R0_official/logs/).
-There is no option to overwrite test / R0 results. Logic lives in g2s.evaluate.
+There is no option to overwrite test / R0 / korea results. Logic lives in g2s.evaluate.
 Spec: repo guide §4-4; exp2 design §11; decision_log 2026-11-17."""
 from __future__ import annotations
 
@@ -35,19 +39,34 @@ from g2s.config import DEFAULT_BASE, PATH_KEYS, Config  # noqa: E402
 
 logger = logging.getLogger("run_eval")
 LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s: %(message)s"     # same as g2s.train.setup_logging
+KOREA_BATCH_DEFAULT = 16        # laptop CPU; test / r0 keep the fixed TEST_BATCH
+KOREA_WORKERS_DEFAULT = 0       # no worker processes (Windows spawn cost, low RAM)
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--split", required=True, choices=["val", "test", "r0", "korea"])
-    parser.add_argument("--run", default=None, help="run name, e.g. exp2_separate_g4s4_seed427 (val / test)")
-    parser.add_argument("--checkpoint", default=None, help="official pretrained checkpoint file (r0 only)")
+    parser.add_argument("--run", default=None, help="run name, e.g. exp2_separate_g4s4_seed427 (val / test / korea)")
+    parser.add_argument("--checkpoint", default=None, help="official pretrained checkpoint file (r0 / korea)")
     parser.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto",
                         help="auto = cuda if available else cpu")
     parser.add_argument("--paths", default="configs/paths.yaml", help="path keys file (H10)")
+    parser.add_argument("--batch-size", type=int, default=None,
+                        help=f"DataLoader batch (korea only, default {KOREA_BATCH_DEFAULT})")
+    parser.add_argument("--num-workers", type=int, default=None,
+                        help=f"DataLoader workers (korea only, default {KOREA_WORKERS_DEFAULT})")
     args = parser.parse_args(argv)
-    if args.split == "korea":
-        parser.error("--split korea is not implemented yet (Korea data evaluation is after 11/22)")
+    if args.split != "korea":
+        if args.batch_size is not None or args.num_workers is not None:
+            parser.error("--batch-size / --num-workers are only for --split korea")
+    else:
+        if (args.run is None) == (args.checkpoint is None):
+            parser.error("--split korea needs exactly one of --run (ckpt_best.pt) or --checkpoint (official weights)")
+        args.batch_size = KOREA_BATCH_DEFAULT if args.batch_size is None else args.batch_size
+        args.num_workers = KOREA_WORKERS_DEFAULT if args.num_workers is None else args.num_workers
+        if args.batch_size < 1 or args.num_workers < 0:
+            parser.error("--batch-size must be >= 1 and --num-workers >= 0")
+        return args
     if args.split in ("val", "test"):
         if not args.run:
             parser.error(f"--run is required for --split {args.split}")
@@ -96,11 +115,11 @@ def r0_config(paths: dict[str, Any], base_path: str | Path = DEFAULT_BASE) -> Si
 
 
 def refuse_if_evaluated(test_dir: Path) -> None:
-    """test / R0 is evaluated once: refuse when ``metrics_official.json`` already exists."""
+    """test / R0 / test_korea is evaluated once: refuse when ``metrics_official.json`` already exists."""
     done = test_dir / METRICS_OFFICIAL_FILE
     if done.exists():
         raise FileExistsError(
-            f"test results already exist, refusing to evaluate again (test is evaluated once; "
+            f"{test_dir.name} results already exist, refusing to evaluate again (test is evaluated once; "
             f"protocol A4, H8). Existing result: {done}. 다시 평가하려면 팀과 상의 후 기존 폴더({test_dir})를 "
             f"직접 다른 곳으로 옮기세요.")
 
@@ -156,13 +175,36 @@ def _run_r0(ckpt: Path, paths: dict[str, Any], device: torch.device) -> dict[str
     return res
 
 
+def _warn_korea_targets(run_name: str) -> None:
+    try:
+        evaluate._listed_targets(run_name, evaluate.TEST_TARGETS)
+        listed = "listed"
+    except ValueError:
+        listed = "not listed"
+    logger.warning("test_korea is not restricted by %s (team decision pending); run %s is %s there",
+                   evaluate.TEST_TARGETS.name, run_name, listed)
+
+
+def _run_korea(args: argparse.Namespace, run_dir: Path, paths: dict[str, Any], device: torch.device) -> dict[str, Any]:
+    _warn_korea_targets(run_dir.name)
+    logger.info("korea_data_root=%s batch_size=%d num_workers=%d",
+                paths["korea_data_root"], args.batch_size, args.num_workers)
+    if args.run is not None:
+        return evaluate.evaluate_korea_run(run_dir, run_config(run_dir, paths), device, paths["korea_data_root"],
+                                           args.batch_size, args.num_workers)
+    res = dict(evaluate.evaluate_korea_official(Path(args.checkpoint), r0_config(paths), device,
+                                                paths["korea_data_root"], args.batch_size, args.num_workers))
+    logger.info("R0 load meta: %s", json.dumps(res.pop("r0_load_meta", None), sort_keys=True, default=str))
+    return res
+
+
 def main(argv: list[str] | None = None) -> dict[str, Any]:
     args = parse_args(argv)
     train_lib.setup_logging()
     device = resolve_device(args.device)
     paths = read_paths(args.paths)
     output_dir = Path(paths["output_dir"])
-    if args.split == "r0":
+    if args.checkpoint is not None:                    # r0, or korea with the official weights
         run_dir = output_dir / evaluate.R0_TARGET_RUN
         ckpt = Path(args.checkpoint)
         if not ckpt.is_file():
@@ -182,9 +224,12 @@ def main(argv: list[str] | None = None) -> dict[str, Any]:
                 refuse_if_evaluated(run_dir / "test")
                 res = evaluate.evaluate_test(run_dir, run_config(run_dir, paths), device,
                                              targets_path=evaluate.TEST_TARGETS)
-            else:
+            elif args.split == "r0":
                 refuse_if_evaluated(run_dir / "test")
                 res = _run_r0(ckpt, paths, device)
+            else:
+                refuse_if_evaluated(run_dir / evaluate.KOREA_SPLIT)
+                res = _run_korea(args, run_dir, paths, device)
             logger.info("run_eval result: %s", json.dumps(res, sort_keys=True, default=str))
         except Exception:
             logger.exception("run_eval failed (split=%s)", args.split)
