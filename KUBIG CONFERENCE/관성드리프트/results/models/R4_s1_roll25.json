@@ -1,0 +1,170 @@
+{
+ "tag": "R4_s1_roll25",
+ "rung": "R4",
+ "seed": 1,
+ "roll": 25,
+ "vmin": 0.5,
+ "max_epochs": 300,
+ "lr": 0.001,
+ "cfg": "GOLF_THUNDERHILL_G",
+ "n_train": 43142,
+ "n_val": 8108,
+ "hist": [
+  [
+   0,
+   24.588674306869507,
+   NaN,
+   0.001
+  ],
+  [
+   1,
+   NaN,
+   NaN,
+   0.001
+  ],
+  [
+   2,
+   NaN,
+   NaN,
+   0.001
+  ],
+  [
+   3,
+   NaN,
+   NaN,
+   0.001
+  ],
+  [
+   4,
+   NaN,
+   NaN,
+   0.001
+  ],
+  [
+   5,
+   NaN,
+   NaN,
+   0.001
+  ],
+  [
+   6,
+   NaN,
+   NaN,
+   0.001
+  ],
+  [
+   7,
+   NaN,
+   NaN,
+   0.001
+  ],
+  [
+   8,
+   NaN,
+   NaN,
+   0.001
+  ],
+  [
+   9,
+   NaN,
+   NaN,
+   0.001
+  ],
+  [
+   10,
+   NaN,
+   NaN,
+   0.001
+  ],
+  [
+   11,
+   NaN,
+   NaN,
+   0.0005
+  ],
+  [
+   12,
+   NaN,
+   NaN,
+   0.0005
+  ],
+  [
+   13,
+   NaN,
+   NaN,
+   0.0005
+  ],
+  [
+   14,
+   NaN,
+   NaN,
+   0.0005
+  ],
+  [
+   15,
+   NaN,
+   NaN,
+   0.0005
+  ],
+  [
+   16,
+   NaN,
+   NaN,
+   0.0005
+  ],
+  [
+   17,
+   NaN,
+   NaN,
+   0.0005
+  ],
+  [
+   18,
+   NaN,
+   NaN,
+   0.0005
+  ],
+  [
+   19,
+   NaN,
+   NaN,
+   0.0005
+  ],
+  [
+   20,
+   NaN,
+   NaN,
+   0.0005
+  ],
+  [
+   21,
+   NaN,
+   NaN,
+   0.0005
+  ],
+  [
+   22,
+   NaN,
+   NaN,
+   0.00025
+  ],
+  [
+   23,
+   NaN,
+   NaN,
+   0.00025
+  ],
+  [
+   24,
+   NaN,
+   NaN,
+   0.00025
+  ]
+ ],
+ "best_val": Infinity,
+ "best_epoch": -1,
+ "ref_epoch": -1,
+ "stop_epoch": 24,
+ "stop_reason": "no_improvement_no_finite_val",
+ "sec": 174.6871600151062
+}
