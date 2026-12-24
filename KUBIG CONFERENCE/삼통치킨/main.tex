@@ -1,0 +1,252 @@
+% ADD 2026 Track 2 System Description -- Team KUBIG
+% Uses the ICASSP 2027 template (spconf.sty). Place this file next to spconf.sty.
+\documentclass{article}
+\usepackage{spconf,amsmath,amssymb,graphicx,booktabs,multirow}
+\emergencystretch=2em
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+
+\def\x{{\mathbf x}}
+\def\L{{\cal L}}
+
+\title{A Shortcut-Aware Two-Stage Framework for Explainable Audio Deepfake Detection: The KUBIG System for ADD 2026}
+
+\name{Yoohan Park, Minsol Seo, Seoyoung Ahn \thanks{Team KUBIG. Codabench: youan1024.}}
+\address{Korea University, Seoul, Republic of Korea}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report describes the KUBIG submission to Track 2 (Explainable Audio Deepfake Detection) of the ADD 2026 Challenge, which requires both real/fake audio classification and structured acoustic evidence. Exploratory analysis showed that simple recording-level statistics achieved 99.9\% balanced accuracy on the original development set, suggesting shortcut cues that may not generalize to unseen conditions. To improve robustness, we applied acoustic degradations and developed a two-stage pipeline that separates deepfake detection from evidence generation. For detection, we trained a residual CNN on constant-Q transform (CQT) features using OC-Softmax loss with clean and augmented audio. We further explored score-based threshold calibration strategies using development-set scores. For evidence generation, we fine-tuned MOSS-Audio-8B-Instruct with LoRA to produce structured acoustic explanations conditioned on the detector's predicted label. Our final system achieved a score of 64.40 on the evaluation leaderboard.
+\end{abstract}
+
+\begin{keywords}
+audio deepfake detection, explainable AI, shortcut learning, OC-Softmax, audio language model
+\end{keywords}
+
+%==============================================================
+\section{Introduction}
+\label{sec:intro}
+
+Track~2 (Explainable Audio Deepfake Detection) of the ADD~2026 Challenge~\cite{add2026} requires systems to classify audio as real or fake and provide structured acoustic evidence across five categories: {\small\texttt{<Spectral>}, \texttt{<Prosody>}, \texttt{<Pronunciation>}, \texttt{<Noise>}, and \texttt{<OtherAnomalies>}}. The official evaluation uses a class-balanced, detection-gated BERTScore~\cite{zhang2020bertscore}, which credits evidence similarity only when the predicted label is correct. Thus, accurate detection is critical to overall performance.
+
+The official baseline fine-tunes Qwen2.5-Omni-7B~\cite{xu2025qwen25omni} to jointly generate classification decisions and acoustic explanations. However, our exploratory analysis showed that simple recording-level statistics achieved 99.9\% balanced accuracy on the original development set, suggesting the presence of dataset-specific shortcut cues that may not generalize to unseen acoustic conditions. To improve robustness, we adopt a two-stage pipeline that decouples deepfake detection from evidence generation, enabling independent optimization of the detector.
+
+Our main contributions are as follows:
+\begin{enumerate}
+\setlength\itemsep{0pt}
+\item \textbf{Detector--evidence decoupling:} We separate classification from evidence generation and fine-tune MOSS-Audio-8B-Instruct~\cite{yang2026mossaudio} with low-rank adaptation (LoRA) to generate structured acoustic evidence conditioned on the detector's predicted label.
+\item \textbf{OC-Softmax-based detection:} We train a residual CNN on constant-Q transform (CQT) features using OC-Softmax loss, incorporating clean and acoustically degraded audio to improve robustness against shortcut cues.
+\item \textbf{Decision threshold selection:} We compare maximum-margin midpoint, Otsu thresholding, and K-means clustering on development-set scores to select an operating threshold.
+\end{enumerate}
+
+%==============================================================
+\section{Dataset and Exploratory Analysis}
+\label{sec:data}
+
+\subsection{Dataset}
+The training set contains 8,600 utterances (4,300 real and 4,300 fake), while the development set contains 2,000 utterances (1,000 real and 1,000 fake). All audio files are provided as 16\,kHz, mono, 16-bit PCM. The metadata include only file IDs, labels, and rationales, without information about the generation methods or attack types. The median utterance duration is 3.0\,s, with 83\% of utterances shorter than 4\,s, motivating our choice of a 3-s analysis window.
+
+\subsection{Shortcut Analysis}
+We identified strong dataset shortcuts using gradient-boosted trees trained on simple recording statistics, including loudness, quantisation levels, silence, and length patterns. Their combination achieved 99.9\% balanced accuracy on Dev (Table~\ref{tab:shortcut}).
+
+To assess their influence, we constructed modified Dev sets using RMS normalization (S1), VAD trimming (S2), requantization (S3), and noise padding (S4). The statistics-only classifier dropped to near-chance performance under S2 (50.0\%) and S4 (50.5\%), suggesting its reliance on these cues. These findings highlight the limitations of relying solely on in-domain Dev accuracy.
+
+\begin{table}[t]
+\centering
+\caption{Balanced accuracy of a statistics-only classifier on the original Dev set (left) and shortcut-removing stress conditions (right).}
+\label{tab:shortcut}
+\vspace{4pt}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}[t]{@{}lr@{}}
+\toprule
+Statistic & Bal.\ acc. \\
+\midrule
+Quantisation levels & 0.941 \\
+Loudness & 0.908 \\
+Leading/trailing silence & 0.894 \\
+Length unit (200 samples) & 0.888 \\
+Duration & 0.718 \\
+Bandwidth & 0.606 \\
+\textbf{Combined} & \textbf{0.999} \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}[t]{@{}lr@{}}
+\toprule
+Cond. & Bal.\ acc. \\
+\midrule
+S0 Dev & 99.9 \\
+S1 RMS & 96.2 \\
+S2 VAD & 50.0 \\
+S3 Requant. & 93.3 \\
+S4 Pad & 50.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evidence Analysis}
+A class-level oracle selecting a fixed Train rationale per class achieved a Dev BERTScore of 0.899, compared with 0.890 for random same-class retrieval and 0.874 for opposite-class retrieval. A sample-level oracle selecting the best-matching Train rationale achieved 0.911, modestly exceeding the baseline score of 0.903. These results suggest limited room for improving evidence similarity.
+
+%==============================================================
+\section{Detector}
+\label{sec:detector}
+
+\begingroup
+\setlength{\intextsep}{2pt}
+\begin{table}[h!]
+\centering
+\caption{Submitted detectors and evaluation leaderboard scores.}
+\label{tab:history}
+\vspace{4pt}
+\small
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llr@{}}
+\toprule
+ID & Detector & Score \\
+\midrule
+D006 & AASIST~\cite{jung2022aasist} + augmentation & 55.10 \\
+D008 & Log-Mel CNN + Mean Teacher~\cite{tarvainen2017mean} & 59.02 \\
+D015 & CQT CNN + OC-Softmax + calibration & 62.12 \\
+D016 & D015 + final threshold & \textbf{64.40} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\endgroup
+
+\subsection{Architecture and Objective}
+Early AASIST experiments revealed a calibration issue: under Gaussian noise, balanced accuracy dropped to 71.25\% despite an EER of 0.50\%, suggesting a score shift rather than reduced class separability. Table~\ref{tab:history} summarizes subsequent submissions; because multiple components changed simultaneously, the gains cannot be attributed to individual design choices.
+
+We extract CQT features~\cite{brown1991cqt} (192 bins, 24 bins/octave, 31.25\,Hz minimum frequency, 160-sample hop), followed by log compression and per-utterance mean--variance normalization. CQT is motivated by Müller et al.~\cite{muller2022generalize}, who reported a 37\% average relative EER reduction over Mel features using CQT or log spectrograms under controlled conditions. The D008 backbone consists of a $5{\times}5$ convolutional stem (1$\to$32 channels), seven residual blocks (32, 64, 64, 128, 128, 256, 256 channels), stride-2 downsampling at the first 64-, 128-, and 256-channel blocks, global average pooling, and a 256-dimensional projection with LayerNorm and SiLU (Fig.~\ref{fig:arch}).
+
+We replace the linear classifier with OC-Softmax~\cite{zhang2021ocsoftmax}, using cosine similarity between the embedding ($h$) and a learnable real-speech prototype ($w$) to encourage compact bona fide embeddings. Given $s=\cos(h,w)$, the class-specific losses are
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=1.6mm,
+  b/.style={draw, rounded corners=1pt, font=\scriptsize, minimum width=40mm, minimum height=4.2mm, inner sep=1pt, align=center},
+  v/.style={draw, rounded corners=1pt, font=\scriptsize, minimum width=17mm, minimum height=4.2mm, inner sep=1pt, align=center},
+  arr/.style={-{Stealth[length=1.2mm]}}]
+\node[v] (seg) {3-s segment};
+\node[v, below=3mm of seg, xshift=-10mm] (cl) {Clean view};
+\node[v, below=3mm of seg, xshift=10mm] (dg) {Degraded view};
+\node[b, below=3mm of cl, xshift=10mm] (cqt) {Fixed CQT (192 bins) + log + norm.};
+\node[b, below=of cqt] (stem) {Conv $5{\times}5$, 32 ch};
+\node[b, below=of stem] (res) {7 residual blocks (32$\to$256 ch)};
+\node[b, below=of res] (pool) {GAP $\to$ Linear 256 + LN + SiLU};
+\node[b, below=of pool] (cos) {Cosine to real prototype $\to$ OC-Softmax};
+\draw[arr] (seg) -- (cl); \draw[arr] (seg) -- (dg);
+\draw[arr] (cl) -- (cl |- cqt.north); \draw[arr] (dg) -- (dg |- cqt.north);
+\draw[arr] (cqt) -- (stem); \draw[arr] (stem) -- (res); \draw[arr] (res) -- (pool); \draw[arr] (pool) -- (cos);
+\node[font=\scriptsize, right=1mm of res, align=left] {shared\\weights};
+\end{tikzpicture}
+\caption{D016 detector architecture and paired-view training.}
+\label{fig:arch}
+\end{figure}
+
+\begin{equation}
+\L_{\mathrm{real}}=\operatorname{softplus}(\alpha(m_r-s)),\;
+\L_{\mathrm{fake}}=\operatorname{softplus}(\alpha(s-m_f)),
+\end{equation}
+with $\alpha=20$, $m_r=0.9$ and $m_f=0.2$.
+
+\subsection{Training Strategy}
+For each utterance, we sample a 3-s segment and construct paired clean and degraded views, both sharing the network weights and label. The training objective is
+\[
+\mathcal{L}=\frac{1}{2}\left[\mathcal{L}_{\mathrm{OC}}(x_{\mathrm{clean}},y)+\mathcal{L}_{\mathrm{OC}}(x_{\mathrm{deg}},y)\right].
+\]
+
+The clean view undergoes LUFS normalization and low-level TPDF dithering. For the degraded view, we apply a synthetic room impulse response (RT60: 0.15--0.40\,s; DRR: 8--18\,dB) with probability 0.1, followed by RMS matching, LUFS normalization, and TPDF dithering. Otherwise, we use the degradation chain in Table~\ref{tab:aug}. All room impulse responses are synthesized without external audio data.
+
+We train using AdamW (learning rate $2{\times}10^{-4}$, weight decay $10^{-4}$), cosine annealing, and a batch size of 16 for up to 30 epochs with early stopping, with the best checkpoint selected at epoch 17. At inference, cosine scores are averaged across up to five uniformly spaced 3-s windows.
+
+\begin{table}[t]
+\centering
+\caption{Degradation chain (applied with probability 0.9).}
+\label{tab:aug}
+\vspace{4pt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Transformation & Prob. & Target \\
+\midrule
+Random trim & 0.60 & silence, length unit \\
+Leading/trailing noise padding & 0.55 & silence, length unit \\
+Resampling via 8/10/12/14\,kHz & 0.55 & bandwidth \\
+Random EQ & 0.55 & channel \\
+Mean/DC removal & 0.50 & channel \\
+DC offset & 0.35 & channel \\
+Requantisation & 0.35 & quantisation \\
+Clipping/limiting & 0.25 & channel \\
+Polarity inversion & 0.20 & channel \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Threshold Calibration}
+On clean Dev, real and fake scores are fully separated, leaving a wide range of thresholds with identical accuracy. Motivated by the score shifts observed in early AASIST experiments, we calibrated the threshold using Dev data only.
+
+We considered three criteria: the maximum-margin midpoint between the highest fake and lowest real scores on clean Dev (0.4454), and Otsu's method~\cite{otsu1979threshold} (0.4053) and two-means clustering (0.4115). The latter two were applied without labels to pooled scores from six stress-Dev conditions. Based on the resulting range, we selected a threshold near its midpoint ($t=0.4253$), predicting real when $s\ge t$. The final system achieved a leaderboard score of 64.40.
+
+%==============================================================
+\section{Evidence Generator}
+\label{sec:evidence}
+
+We fine-tune MOSS-Audio-8B-Instruct, a publicly available pretrained checkpoint from the Hugging Face Hub (\texttt{OpenMOSS-Team/MOSS-Audio-8B-Instruct}), using LoRA~\cite{hu2022lora} (rank 32, $\alpha=64$, one epoch, learning rate $2{\times}10^{-4}$, cosine schedule with warm-up) on the official Train set. At inference, the detector's predicted label fills \texttt{<Decision>} and conditions the generation of the five evidence sections. Conditioning on the detector's decision improves the Dev BERTScore from 0.90312 to 0.90383.
+
+%==============================================================
+\newpage
+\section{Conclusion and Limitations}
+\label{sec:conclusion}
+
+We presented a two-stage system for explainable audio deepfake detection, combining a CQT-based OC-Softmax detector with label-conditioned evidence generation. Motivated by the strong shortcut cues found in the development set, we trained the detector with paired clean and degraded audio. Compared with our initial AASIST-based submission, the final system changes the backbone and input features, adopts OC-Softmax, and extends augmentation with synthetic room impulse responses. Together with threshold calibration, these changes raised the leaderboard score from 55.10 to 64.40, with the final threshold adjustment alone accounting for an increase from 62.12 to 64.40.
+
+Despite near-perfect Dev accuracy, evaluation performance indicates limited generalization to unseen conditions. The lack of evaluation labels and attack metadata prevents detailed failure analysis, while the absence of component-wise ablations limits attribution of performance gains.
+
+%==============================================================
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0pt}
+
+\bibitem{add2026}
+ADD 2026: The Third Audio Deep Synthesis Detection Challenge, \texttt{http://addchallenge.cn/add2026}, 2026.
+
+\bibitem{zhang2020bertscore}
+T.~Zhang, V.~Kishore, F.~Wu, K.~Q. Weinberger, and Y.~Artzi, ``BERTScore: Evaluating text generation with BERT,'' in \emph{Proc. ICLR}, 2020.
+
+\bibitem{xu2025qwen25omni}
+J.~Xu \emph{et al.}, ``Qwen2.5-Omni technical report,'' \emph{arXiv:2503.20215}, 2025.
+
+\bibitem{yang2026mossaudio}
+C.~Yang \emph{et al.}, ``MOSS-Audio technical report,'' \emph{arXiv:2606.01802}, 2026.
+
+\bibitem{jung2022aasist}
+J.-w. Jung \emph{et al.}, ``AASIST: Audio anti-spoofing using integrated spectro-temporal graph attention networks,'' in \emph{Proc. ICASSP}, 2022, pp. 6367--6371.
+
+\bibitem{tarvainen2017mean}
+A.~Tarvainen and H.~Valpola, ``Mean teachers are better role models: Weight-averaged consistency targets improve semi-supervised deep learning results,'' in \emph{Proc. NeurIPS}, 2017.
+
+\bibitem{brown1991cqt}
+J.~C. Brown, ``Calculation of a constant Q spectral transform,'' \emph{J. Acoust. Soc. Am.}, vol. 89, no. 1, pp. 425--434, 1991.
+
+\bibitem{muller2022generalize}
+N. Müller, P.~Czempin, F.~Dieckmann, A.~Froghyar, and K.~Böttinger, ``Does audio deepfake detection generalize?,'' in \emph{Proc. Interspeech}, 2022, pp. 2783--2787.
+
+\bibitem{zhang2021ocsoftmax}
+Y.~Zhang, F.~Jiang, and Z.~Duan, ``One-class learning towards synthetic voice spoofing detection,'' \emph{IEEE Signal Process. Lett.}, vol. 28, pp. 937--941, 2021.
+
+\bibitem{otsu1979threshold}
+N.~Otsu, ``A threshold selection method from gray-level histograms,'' \emph{IEEE Trans. Syst., Man, Cybern.}, vol. 9, no. 1, pp. 62--66, 1979.
+
+\bibitem{hu2022lora}
+E.~J. Hu \emph{et al.}, ``LoRA: Low-rank adaptation of large language models,'' in \emph{Proc. ICLR}, 2022.
+
+\end{thebibliography}
+
+\end{document}
