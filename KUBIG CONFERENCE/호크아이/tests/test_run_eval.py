@@ -207,7 +207,7 @@ def test_test_refused_for_unlisted_run(cfg, paths, tmp_path, monkeypatch):
 
 
 def test_script_exit_code_nonzero(cfg, paths, tmp_path):
-    """Real process: a refused test exits non-zero (the real test_targets.yaml lists no regular run)."""
+    """Real process: a refused test exits non-zero (this debug LR-sweep run is not in the real test_targets.yaml)."""
     import subprocess
     import sys
     run_dir = make_run(cfg)

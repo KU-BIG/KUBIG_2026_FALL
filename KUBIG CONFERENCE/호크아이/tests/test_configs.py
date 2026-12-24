@@ -72,10 +72,23 @@ def test_train_config_matches_name(path, base):
         assert float(cfg["backbone_lr"]) == float(lr_part[len("_lr"):])
 
 
-def test_test_targets_only_r0():
-    # only R0 is a test target until the team fixes the run list (A4, R0 approved at 11/26 meeting)
-    assert _load(CONFIGS / "test_targets.yaml")["targets"] == [
-        {"run": "R0_official", "checkpoint": "weights_best.pth"}]
+def test_test_targets_rules():
+    # test targets fixed by the team (protocol A4, H8): R0 + runs named <train config>_seed{427,428,429}
+    targets = _load(CONFIGS / "test_targets.yaml")["targets"]
+    names = [t["run"] for t in targets]
+    assert len(names) == len(set(names)), "a run is listed twice"
+    by_run = {t["run"]: t for t in targets}
+    assert by_run["R0_official"]["checkpoint"] == "weights_best.pth"
+    stems = {p.stem for p in TRAIN_FILES}
+    seed_name = re.compile(r"^(.+)_seed(427|428|429)$")
+    for name in names:
+        if name == "R0_official":
+            continue
+        assert by_run[name]["checkpoint"] == "ckpt_best.pt", name
+        m = seed_name.match(name)
+        assert m and m.group(1) in stems, f"not <train config>_seed<427|428|429>: {name}"
+        # LR sweep runs not selected (3e-6, 1e-5) are never tested (protocol A4)
+        assert not name.startswith(("lrsweep_shared_g4s4_lr3e-6_", "lrsweep_shared_g4s4_lr1e-5_")), name
 
 
 def test_paths_example_keys():
