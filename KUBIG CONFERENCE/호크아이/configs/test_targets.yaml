@@ -13,3 +13,19 @@ targets:
   - {run: exp2_separate_g4s4_seed428, checkpoint: ckpt_best.pt}
   - {run: exp2_separate_g4s4_seed429, checkpoint: ckpt_best.pt}
   - {run: exp2_separate_g2s2_seed427, checkpoint: ckpt_best.pt}
+    # 실험 1. SH-L2는 실행 전 등록, 나머지는 test 실행 후 사후 등록 (2026-12-24)
+  - {run: exp1_shared_g2s2_seed427, checkpoint: ckpt_best.pt}
+  - {run: lrsweep_shared_g4s4_lr3e-5_seed427, checkpoint: ckpt_best.pt}
+  - {run: exp1_shared_g4s4_seed428, checkpoint: ckpt_best.pt}
+  - {run: exp1_shared_g4s4_seed429, checkpoint: ckpt_best.pt}
+  - {run: exp1_shared_g8s8_seed427, checkpoint: ckpt_best.pt}
+  - {run: exp1_shared_g8s8_seed428, checkpoint: ckpt_best.pt}
+  - {run: exp1_shared_g8s8_seed429, checkpoint: ckpt_best.pt}
+  # 실험 3. 사후 등록
+  - {run: exp3_separate_g2s4_seed427, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g2s4_seed428, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g2s4_seed429, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g4s2_seed427, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g4s2_seed428, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g4s2_seed429, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g0s4_seed427, checkpoint: ckpt_best.pt}
