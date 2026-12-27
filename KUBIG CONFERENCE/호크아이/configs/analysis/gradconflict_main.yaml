@@ -1,0 +1,24 @@
+# shared branch의 Ground·Satellite 경로 gradient cos (exp2 분석 A2). g2s/analysis/gradconflict.py
+# probe는 shared이고 g_depth > 0인 run에만 있다
+# split: val — 학습 기록·val·체크포인트만 읽는다. test 결과는 읽지 않는다 (H8). CPU에서 돌아간다
+# 구조(tower, g_depth, s_depth)와 seed는 각 run의 config.yaml에서 읽는다 (run 이름으로 추측하지 않음)
+# 분석 결과로 학습 설정이나 test 대상을 바꾸지 않는다 (H8)
+analysis: gradconflict
+tag: main
+split: val
+runs:
+  - exp1_shared_g2s2_seed427
+  - lrsweep_shared_g4s4_lr3e-5_seed427   # SH-L4 seed 427 = LR sweep에서 고른 run (decision_log 2026-12-19)
+  - exp1_shared_g4s4_seed428
+  - exp1_shared_g4s4_seed429
+  - exp1_shared_g8s8_seed427
+  - exp1_shared_g8s8_seed428
+  - exp1_shared_g8s8_seed429
+options:
+  groups:                               # 묶음 이름 = 그림 색 (g2s/analysis/plots.py GROUP_COLORS)
+    - name: SH-L2
+      runs: [exp1_shared_g2s2_seed427]
+    - name: SH-L4
+      runs: [lrsweep_shared_g4s4_lr3e-5_seed427, exp1_shared_g4s4_seed428, exp1_shared_g4s4_seed429]
+    - name: SH-L8
+      runs: [exp1_shared_g8s8_seed427, exp1_shared_g8s8_seed428, exp1_shared_g8s8_seed429]

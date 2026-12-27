@@ -1,0 +1,52 @@
+# 과적합 곡선과 RS 규칙 (exp2 분석 A3). g2s/analysis/overfit.py. log_epoch.csv와 meta.json만 읽는다
+# split: val — 학습 기록·val·체크포인트만 읽는다. test 결과는 읽지 않는다 (H8). CPU에서 돌아간다
+# 구조(tower, g_depth, s_depth)와 seed는 각 run의 config.yaml에서 읽는다 (run 이름으로 추측하지 않음)
+# 분석 결과로 학습 설정이나 test 대상을 바꾸지 않는다 (H8)
+analysis: overfit
+tag: main
+split: val
+runs:
+  - e0_shared_g0s0_seed427
+  - e0_shared_g0s0_seed428
+  - e0_shared_g0s0_seed429
+  - exp1_shared_g2s2_seed427
+  - lrsweep_shared_g4s4_lr3e-5_seed427   # SH-L4 seed 427 = LR sweep에서 고른 run (decision_log 2026-12-19)
+  - exp1_shared_g4s4_seed428
+  - exp1_shared_g4s4_seed429
+  - exp1_shared_g8s8_seed427
+  - exp1_shared_g8s8_seed428
+  - exp1_shared_g8s8_seed429
+  - exp2_separate_g2s2_seed427
+  - exp2_separate_g4s4_seed427
+  - exp2_separate_g4s4_seed428
+  - exp2_separate_g4s4_seed429
+  - exp3_separate_g2s4_seed427
+  - exp3_separate_g2s4_seed428
+  - exp3_separate_g2s4_seed429
+  - exp3_separate_g4s2_seed427
+  - exp3_separate_g4s2_seed428
+  - exp3_separate_g4s2_seed429
+  - exp3_separate_g0s4_seed427
+options:
+  groups:                               # 묶음 이름 = 그림 색 (g2s/analysis/plots.py GROUP_COLORS)
+    - name: E0
+      runs: [e0_shared_g0s0_seed427, e0_shared_g0s0_seed428, e0_shared_g0s0_seed429]
+    - name: SH-L2
+      runs: [exp1_shared_g2s2_seed427]
+    - name: SH-L4
+      runs: [lrsweep_shared_g4s4_lr3e-5_seed427, exp1_shared_g4s4_seed428, exp1_shared_g4s4_seed429]
+    - name: SH-L8
+      runs: [exp1_shared_g8s8_seed427, exp1_shared_g8s8_seed428, exp1_shared_g8s8_seed429]
+    - name: SP-L2
+      runs: [exp2_separate_g2s2_seed427]
+    - name: SP-L4
+      runs: [exp2_separate_g4s4_seed427, exp2_separate_g4s4_seed428, exp2_separate_g4s4_seed429]
+    - name: G2S4
+      runs: [exp3_separate_g2s4_seed427, exp3_separate_g2s4_seed428, exp3_separate_g2s4_seed429]
+    - name: G4S2
+      runs: [exp3_separate_g4s2_seed427, exp3_separate_g4s2_seed428, exp3_separate_g4s2_seed429]
+    - name: G0S4
+      runs: [exp3_separate_g0s4_seed427]
+  rs_rule:                              # exp2 §12 A3. 두 묶음 모두 seed 427·428·429
+    sp: SP-L4
+    sh: SH-L4

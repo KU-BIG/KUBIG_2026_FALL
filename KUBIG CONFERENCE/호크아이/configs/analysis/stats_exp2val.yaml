@@ -1,6 +1,7 @@
 # 실험 2 비교의 3 seed 판정(탐색적 판정 규칙, protocol A3)과 landmark bootstrap. g2s/analysis/stats.py
 # split: val  — 동작 확인과 참고용. 판정에는 test를 쓴다 (stats_exp2.yaml)
 # 비교 묶음은 아래 options에서 정한다. seed는 각 run의 config.yaml에서 읽는다 (run 이름으로 추측하지 않음)
+# stats_exp2.yaml과 stats_exp2val.yaml은 tag와 split만 다르다
 analysis: stats
 tag: exp2val
 split: val
@@ -11,11 +12,13 @@ runs:
   - lrsweep_shared_g4s4_lr3e-5_seed427     # SH-L4 seed 427 = LR sweep에서 고른 run (decision_log 2026-12-19)
   - exp1_shared_g4s4_seed428
   - exp1_shared_g4s4_seed429
+  - exp1_shared_g8s8_seed427
+  - exp1_shared_g8s8_seed428
+  - exp1_shared_g8s8_seed429
   - exp2_separate_g4s4_seed427
   - exp2_separate_g4s4_seed428
   - exp2_separate_g4s4_seed429
   - exp2_separate_g2s2_seed427
-  # SH-L2 (exp1_shared_g2s2_seed427)·SH-L8 (exp1_shared_g8s8_seed427)은 run이 끝나면 추가
 options:
   n_boot: 10000
   boot_seed: 0
@@ -36,3 +39,6 @@ options:
     - name: spl2_vs_e0                    # seed 427만, 경향(trend_only)
       a: [exp2_separate_g2s2_seed427]
       b: [e0_shared_g0s0_seed427]
+    - name: shl8_vs_spl4                  # 예산 비슷 ② (exp2 §3-2). 3 seed 판정
+      a: [exp1_shared_g8s8_seed427, exp1_shared_g8s8_seed428, exp1_shared_g8s8_seed429]
+      b: [exp2_separate_g4s4_seed427, exp2_separate_g4s4_seed428, exp2_separate_g4s4_seed429]

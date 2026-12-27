@@ -38,7 +38,7 @@ logger = logging.getLogger("run_analysis")
 
 ALLOWED_KEYS = ("analysis", "tag", "split", "runs", "options")
 REQUIRED_KEYS = ("analysis", "tag", "split", "runs")
-ANALYSES = ("stats", "drift", "cka", "complementarity", "geometry", "explain")
+ANALYSES = ("stats", "drift", "gradconflict", "overfit", "cka", "complementarity", "geometry", "explain")
 GATED_SPLITS = ("test",)          # test_korea: decided when the Korea evaluation is implemented
 TAG_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")   # no "..", "/", "\" (tag is a folder name)
 

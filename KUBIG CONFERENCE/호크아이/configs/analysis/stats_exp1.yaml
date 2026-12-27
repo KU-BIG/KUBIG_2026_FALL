@@ -1,0 +1,34 @@
+# 실험 1 비교의 3 seed 판정(탐색적 판정 규칙, protocol A3)과 landmark bootstrap. g2s/analysis/stats.py
+# split: test  — test_targets.yaml에 runs가 모두 고정된 뒤에만 실행된다 (protocol A4, H8)
+# 비교 묶음은 아래 options에서 정한다. seed는 각 run의 config.yaml에서 읽는다 (run 이름으로 추측하지 않음)
+analysis: stats
+tag: exp1
+split: test
+runs:
+  - e0_shared_g0s0_seed427
+  - e0_shared_g0s0_seed428
+  - e0_shared_g0s0_seed429
+  - exp1_shared_g2s2_seed427
+  - lrsweep_shared_g4s4_lr3e-5_seed427     # SH-L4 seed 427 = LR sweep에서 고른 run (decision_log 2026-12-19)
+  - exp1_shared_g4s4_seed428
+  - exp1_shared_g4s4_seed429
+  - exp1_shared_g8s8_seed427
+  - exp1_shared_g8s8_seed428
+  - exp1_shared_g8s8_seed429
+options:
+  n_boot: 10000
+  boot_seed: 0
+  e0_runs: [e0_shared_g0s0_seed427, e0_shared_g0s0_seed428, e0_shared_g0s0_seed429]
+  comparisons:                            # delta = a - b (pp). 양수면 a가 높음
+    - name: shl8_vs_shl4                  # depth 비교 (3 seed)
+      a: [exp1_shared_g8s8_seed427, exp1_shared_g8s8_seed428, exp1_shared_g8s8_seed429]
+      b: [lrsweep_shared_g4s4_lr3e-5_seed427, exp1_shared_g4s4_seed428, exp1_shared_g4s4_seed429]
+    - name: shl8_vs_e0                    # 기준점 대비 (3 seed)
+      a: [exp1_shared_g8s8_seed427, exp1_shared_g8s8_seed428, exp1_shared_g8s8_seed429]
+      b: [e0_shared_g0s0_seed427, e0_shared_g0s0_seed428, e0_shared_g0s0_seed429]
+    - name: shl4_vs_e0                    # 기준점 대비 (3 seed)
+      a: [lrsweep_shared_g4s4_lr3e-5_seed427, exp1_shared_g4s4_seed428, exp1_shared_g4s4_seed429]
+      b: [e0_shared_g0s0_seed427, e0_shared_g0s0_seed428, e0_shared_g0s0_seed429]
+    - name: shl4_vs_shl2                  # seed 427만, 경향(trend_only)
+      a: [lrsweep_shared_g4s4_lr3e-5_seed427]
+      b: [exp1_shared_g2s2_seed427]
