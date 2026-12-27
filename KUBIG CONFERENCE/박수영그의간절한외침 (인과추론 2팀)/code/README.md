@@ -21,10 +21,10 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| [diagnostics.py](diagnostics.py) | 실험군(15~18억)·대조군(12~15억) 진단: 비슷한가 / 대책 전 평행한가 / 대안 비교 / 수요 이동. |
+| [diagnostics.py](diagnostics.py) | 실험군(15\~18억)·대조군(12\~15억) 진단: 비슷한가 / 대책 전 평행한가 / 대안 비교 / 수요 이동. |
 | [experiments.py](experiments.py) | 대조군 설계 비교 실험: A(같은 단지 다른 평형), B(같은 동·평형 다른 단지), C1(다른 동네 비슷한 가격대), C2(다른 동네 같은 평형·연식), D(추세가 가장 비슷한 짝). |
 | [explore_basics.py](explore_basics.py) | 집값 구성 요소 탐색 (2019년, 서울, 해제 제외): 면적·층·단지/연식. |
-| [explore_trends.py](explore_trends.py) | 대책 전(2018Q1~2019Q4) 상승률 흐름이 집단끼리 나란한가. 같은 단지·평형의 시간 변화만 사용(단위 고정효과 + 층 통제). |
+| [explore_trends.py](explore_trends.py) | 대책 전(2018Q1\~2019Q4) 상승률 흐름이 집단끼리 나란한가. 같은 단지·평형의 시간 변화만 사용(단위 고정효과 + 층 통제). |
 | [run_B2.py](run_B2.py) | B2: kb/B2_사전기록.md의 규칙대로 B를 다듬은 버전. 대책 전 진단만 출력. |
 | [verify.py](verify.py) | 실험 코드 검증: ① 분류 점검 ② 가짜 효과 심기 ③ 집단 뒤섞기. |
 | [walkthrough.py](walkthrough.py) | 그림의 점 하나(2020Q2)를 손계산으로 재현: 단위별 분기 평균 → 단위별 변화 → 칸별 이중차분 → 칸 평균. |
@@ -50,7 +50,7 @@
 | 파일 | 하는 일 |
 |---|---|
 | [blank_test.py](blank_test.py) | 예측 모델(M4)이 틀린 이유: 빈칸이 통째로 비어서인가, 재료(집 평균 가격) 때문인가. |
-| [cf_predict.py](cf_predict.py) | 반사실 예측 실험: 모델 사다리(M0~M4)로 실험 집의 '대책이 없었다면' 가격을 예측. |
+| [cf_predict.py](cf_predict.py) | 반사실 예측 실험: 모델 사다리(M0\~M4)로 실험 집의 '대책이 없었다면' 가격을 예측. |
 | [hole_test.py](hole_test.py) | 흩어진 구멍 시험과 오차의 금액. |
 | [r2_rmse.py](r2_rmse.py) | 같은 시험을 R², RMSE, MSE로 채점. |
 
@@ -64,11 +64,11 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| [area_mix.py](area_mix.py) | 대책이 금지하지 않은 9~15억 집: 강남·서초구와 나머지 구의 흐름 차이. |
+| [area_mix.py](area_mix.py) | 대책이 금지하지 않은 9\~15억 집: 강남·서초구와 나머지 구의 흐름 차이. |
 | [cross15.py](cross15.py) | 15억 선을 넘나든 집: 달마다 KB 시세로 다시 나눈 불연속 비교. |
 | [cross15_explore.py](cross15_explore.py) | 넘나든 집: 결과를 본 뒤에 한 탐색(판정에 쓰지 않음). |
 | [cross_rules.py](cross_rules.py) | 15억을 넘은 집을 다루는 세 방법, 그리고 집단 나누는 기준만 바꾼 선행 연구식 비교. |
-| [doubt3_far_control.py](doubt3_far_control.py) | 의심 3: 15억을 넘을 수 없는 9~12억을 비교 상대로. 가격과 거래량. |
+| [doubt3_far_control.py](doubt3_far_control.py) | 의심 3: 15억을 넘을 수 없는 9\~12억을 비교 상대로. 가격과 거래량. |
 | [fixed_groups.py](fixed_groups.py) | 단계 2 (1차 확인): 집단을 대책 전 실거래가로 고정. |
 | [regroup_side.py](regroup_side.py) | 거래될 때 가격으로 나누는 기준을 실험군과 대조군에 한쪽씩만 적용. |
 | [replicate.py](replicate.py) | 임현묵 논문 표 23·26·27 재현. 집단 = 각 거래의 실거래가(논문 방식). |
@@ -80,11 +80,11 @@
 | [scm.py](scm.py) | 통제집단합성법 (kb/SCM_사전기록.md 설계대로). |
 | [scm_check.py](scm_check.py) | 통제집단합성법 결과 정리용 점검 두 가지 + 그림. |
 | [scm_donors.py](scm_donors.py) | 재료(묶는 방법)를 바꿔 본다. |
-| [scm_example_plot.py](scm_example_plot.py) | 통제집단합성법 설명용 그림: 서초구·강남구 15~20억 지수(실제)와 가짜 쌍둥이. 2019.11 = 100. |
+| [scm_example_plot.py](scm_example_plot.py) | 통제집단합성법 설명용 그림: 서초구·강남구 15\~20억 지수(실제)와 가짜 쌍둥이. 2019.11 = 100. |
 | [scm_overfit.py](scm_overfit.py) | 통제집단합성법 과적합 점검: 앞 2·3·4년으로만 비율을 정하고, 남은 대책 전 기간에서도 쌍둥이가 맞는지 본다. |
 | [scm_real.py](scm_real.py) | 실거래가 통제집단합성법 + 과적합 방지 장치(합성 이중차분법, 책 9.8). |
 | [scm_tune.py](scm_tune.py) | 제약(벌점) 정도 고르기: 2017·2018로 고르고 2019로 시험. |
-| [scm_vs_did.py](scm_vs_did.py) | 맞히기 시험 (KB 시세): 2015~2018년만 보고 2019년을 맞힌다. 이중차분법(같은 칸) vs 통제집단합성법. |
+| [scm_vs_did.py](scm_vs_did.py) | 맞히기 시험 (KB 시세): 2015\~2018년만 보고 2019년을 맞힌다. 이중차분법(같은 칸) vs 통제집단합성법. |
 | [scm_vs_did_real.py](scm_vs_did_real.py) | −3.5 대 −4.9: 실거래, 같은 실험 집(B2 260개)에 대조군만 바꿔 비교. |
 
 ## 성향점수와 메타러너
@@ -100,7 +100,7 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| [doubt12_ladder.py](doubt12_ladder.py) | 의심 12: 거리 사다리. 옆(N) / 같은 구 다른 동(F1) / 먼 구(F2)의 9~15억을 같은 평형·같은 1억대 칸 안에서 비교. |
+| [doubt12_ladder.py](doubt12_ladder.py) | 의심 12: 거리 사다리. 옆(N) / 같은 구 다른 동(F1) / 먼 구(F2)의 9\~15억을 같은 평형·같은 1억대 칸 안에서 비교. |
 | [doubt1_scale.py](doubt1_scale.py) | 의심 1: 집값은 금액으로 오르나, 비율로 오르나? 대책 전 KB 시세만 사용. |
 | [doubt2_spread.py](doubt2_spread.py) | 의심 2: 뷰·인테리어·흥정처럼 측정 못 하는 것이 값을 얼마나 벌리나? |
 | [doubt4_composition.py](doubt4_composition.py) | 의심 4(급매·저층)와 2-b(한강뷰 유행) 시험. |
@@ -108,21 +108,21 @@
 | [doubt7_covid.py](doubt7_covid.py) | 의심 7 (코로나): 두 달 구간마다 비싼 집 - 덜 비싼 집 격차. |
 | [doubt7b_covid_dates.py](doubt7b_covid_dates.py) | 의심 7b (코로나): 31번 환자(2020.2.18) 전후로 다시 자르기. |
 | [doubt9_anticipation.py](doubt9_anticipation.py) | 의심 9: 미리 움직였나? |
-| [fetch_trades_hist.py](fetch_trades_hist.py) | 국토부 아파트 매매 실거래 2006~2017 수집 (의심 5용). raw_old/에 저장해 기존 raw/와 섞이지 않게 한다. |
+| [fetch_trades_hist.py](fetch_trades_hist.py) | 국토부 아파트 매매 실거래 2006\~2017 수집 (의심 5용). raw_old/에 저장해 기존 raw/와 섞이지 않게 한다. |
 | [placebo_B2.py](placebo_B2.py) | B2 규칙 그대로, 문턱만 옮긴 가짜 문턱 시험. |
 | [shuffle200.py](shuffle200.py) | 실험군과 대조군의 이름을 200번 섞기. |
-| [placebo_fixed.py](placebo_fixed.py) | 가짜 시점 검정: 1년 앞으로 옮겨 같은 절차 반복. 배정 = 2018.01~11 평균가, 기준 = 2018Q4, 창 = 2019Q3까지(실제 대책 전). |
+| [placebo_fixed.py](placebo_fixed.py) | 가짜 시점 검정: 1년 앞으로 옮겨 같은 절차 반복. 배정 = 2018.01\~11 평균가, 기준 = 2018Q4, 창 = 2019Q3까지(실제 대책 전). |
 
 ## 대출 금지만의 효과를 떼어 낼 수 있을까
 
 | 파일 | 하는 일 |
 |---|---|
 | [band_raw.py](band_raw.py) | 1억 단위 줄마다 실제 상승률 그대로 (9억대 대비 아님). 표본은 의심 8과 같다. 서술용. |
-| [build_2223.py](build_2223.py) | 해제(2022.12.1) 분석용 데이터 준비: raw_new/(2022~2023 실거래) + kb/raw_2223/(KB 시세) → kb/panel_2223.csv, kb/series_2223.csv |
-| [curve.py](curve.py) | 가격 구간별 효과 곡선: 같은 동·평형(7단계) 칸 안에서 각 KB 2019.11 가격 구간을 기준 구간(9~12억)과 비교. |
+| [build_2223.py](build_2223.py) | 해제(2022.12.1) 분석용 데이터 준비: raw_new/(2022\~2023 실거래) + kb/raw_2223/(KB 시세) → kb/panel_2223.csv, kb/series_2223.csv |
+| [curve.py](curve.py) | 가격 구간별 효과 곡선: 같은 동·평형(7단계) 칸 안에서 각 KB 2019.11 가격 구간을 기준 구간(9\~12억)과 비교. |
 | [doubt13_lift.py](doubt13_lift.py) | 의심 13: 2022.12.1 15억 대출 금지 해제. |
 | [doubt8_bands.py](doubt8_bands.py) | 의심 8: 1억 단위 줄마다 대책 전 반년 -> 후 반년 상승률(9억대 대비). 15억에서 계단이 있나. |
-| [growth_5y.py](growth_5y.py) | 가격대별 반년 상승률, 2017 상반기~2021 하반기 (실거래, 집 고정효과·층 보정). 표본·분류는 의심 8과 같다(2019.11 KB 시세). 서술용. |
+| [growth_5y.py](growth_5y.py) | 가격대별 반년 상승률, 2017 상반기\~2021 하반기 (실거래, 집 고정효과·층 보정). 표본·분류는 의심 8과 같다(2019.11 KB 시세). 서술용. |
 | [plot_curve.py](plot_curve.py) | 가격대별 효과 곡선 그림 |
 | [plot_growth_5y.py](plot_growth_5y.py) | 가격대별 반년 상승률 그림. 자료: kb/가격대별_반년상승률.csv (growth_5y.py) |
 | [step15_exposure.py](step15_exposure.py) | 15억 계단 시험: 비탈(β) + 노출(γ). |
