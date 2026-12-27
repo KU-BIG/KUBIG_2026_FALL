@@ -4,7 +4,11 @@
 
 - 대출 금지가 원인이라면 효과가 15억에서 뚝 끊겨야 합니다. 1억 단위로 나눠 보니 끊기지 않고, 비쌀수록 조금씩 덜 오르는 비탈에 가까웠습니다.
 - 가짜 선을 12억과 18억에 그어도 −2.6 안팎이 나왔습니다.
-- 14억대 집의 절반이 반년 안에 15억을 넘어서, "번진 계단"인지 "원래 비탈"인지 나눌 수 없었습니다.
+- 15억에서 끊기지 않은 이유는 두 가지로 봅니다.
+  1. 같은 날 9억 초과분 대출도 줄고 종부세 인상 계획도 나왔습니다. 14억 집도 대출 한도가 1억 원 줄었습니다.
+  2. 14억대 집 107곳 중 71곳(66%)이 6개월 안에 15억을 넘었습니다. 곧 대출이 막힐 집이라 사려는 사람이 미리 피했을 수 있습니다(해석).
+- 그래서 "번진 계단"인지 "원래 비탈"인지 나눌 수 없었습니다. 대출 금지의 효과가 없었다는 뜻은 아닙니다.
+- 비쌀수록 덜 오르는 정도는 대책 뒤에 가장 컸습니다. 1억 비쌀 때마다 대책 전 반년 세 번은 −0.4, −0.2, +0.1%p, 대책 뒤는 −0.8%p입니다.
 - 2022년 12월 금지가 풀렸을 때 15억 넘는 집의 거래는 54% 더 늘었습니다(범위 +17 ~ +103). 다만 같은 달 종부세 완화도 있었고, 가격은 거래가 적어 판단하지 못했습니다.
 
 **가격대별 6개월 효과** (9억 ~ 12억 집과 비교)
@@ -31,9 +35,10 @@
 - [의심8_결과](의심8_결과.md)
 - [15억계단_사전기록](15억계단_사전기록.md)
 - [15억계단_결과](15억계단_결과.md)
+- [대본7차_보강_결과](대본7차_보강_결과.md)
 - [줄별_실제상승률](줄별_실제상승률.md)
 - [해제_설계초안](해제_설계초안.md)
 - [의심13_사전기록](의심13_사전기록.md)
 - [의심13_결과](의심13_결과.md)
 
-코드: [`curve.py`](../../code/curve.py), [`plot_curve.py`](../../code/plot_curve.py), [`doubt8_bands.py`](../../code/doubt8_bands.py), [`step15_exposure.py`](../../code/step15_exposure.py), [`band_raw.py`](../../code/band_raw.py), [`growth_5y.py`](../../code/growth_5y.py), [`plot_growth_5y.py`](../../code/plot_growth_5y.py), [`doubt13_lift.py`](../../code/doubt13_lift.py), [`build_2223.py`](../../code/build_2223.py)
+코드: [`curve.py`](../../code/curve.py), [`plot_curve.py`](../../code/plot_curve.py), [`doubt8_bands.py`](../../code/doubt8_bands.py), [`step15_exposure.py`](../../code/step15_exposure.py), [`band_slope_pre.py`](../../code/band_slope_pre.py), [`band_raw.py`](../../code/band_raw.py), [`growth_5y.py`](../../code/growth_5y.py), [`plot_growth_5y.py`](../../code/plot_growth_5y.py), [`doubt13_lift.py`](../../code/doubt13_lift.py), [`build_2223.py`](../../code/build_2223.py)
