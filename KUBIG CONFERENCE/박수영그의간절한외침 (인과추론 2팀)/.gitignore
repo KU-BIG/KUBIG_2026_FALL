@@ -1,0 +1,18 @@
+# 원자료: 올리지 않는다 (KB 시세는 공개할 수 없는 자료)
+/raw*/
+/kb/
+/공유/
+*.csv
+*.xlsx
+*.zip
+*.parquet
+*.pkl
+
+# 인증키
+.data_go_kr_key
+.env
+*.key
+
+__pycache__/
+.ipynb_checkpoints/
+*.log
