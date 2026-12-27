@@ -1,6 +1,6 @@
 # 코드
 
-분석에 쓴 파이썬 파일 73개입니다. 핵심 계산만 보려면 [노트북](../노트북/이중차분법_따라가기.ipynb)이 편합니다.
+분석에 쓴 파이썬 파일 75개입니다. 핵심 계산만 보려면 [노트북](../노트북/이중차분법_따라가기.ipynb)이 편합니다.
 
 - 저장소 맨 위 폴더에서 `python code/run_B2.py`처럼 실행합니다.
 - `raw/`(국토교통부 실거래가)와 `kb/`(KB 시세) 폴더가 있어야 합니다. 받는 방법은 [데이터 안내](../데이터/README.md)에 있습니다. KB 시세가 없으면 대부분 실행되지 않습니다.
@@ -22,7 +22,7 @@
 | 파일 | 하는 일 |
 |---|---|
 | [diagnostics.py](diagnostics.py) | 실험군(15~18억)·대조군(12~15억) 진단: 비슷한가 / 대책 전 평행한가 / 대안 비교 / 수요 이동. |
-| [experiments.py](experiments.py) | 대조군 설계 비교 실험: A(같은 단지 다른 평형), B(같은 동·평형 다른 단지), C1(다른 동네 비슷한 가격대), |
+| [experiments.py](experiments.py) | 대조군 설계 비교 실험: A(같은 단지 다른 평형), B(같은 동·평형 다른 단지), C1(다른 동네 비슷한 가격대), C2(다른 동네 같은 평형·연식), D(추세가 가장 비슷한 짝). |
 | [explore_basics.py](explore_basics.py) | 집값 구성 요소 탐색 (2019년, 서울, 해제 제외): 면적·층·단지/연식. |
 | [explore_trends.py](explore_trends.py) | 대책 전(2018Q1~2019Q4) 상승률 흐름이 집단끼리 나란한가. 같은 단지·평형의 시간 변화만 사용(단위 고정효과 + 층 통제). |
 | [run_B2.py](run_B2.py) | B2: kb/B2_사전기록.md의 규칙대로 B를 다듬은 버전. 대책 전 진단만 출력. |
@@ -39,10 +39,11 @@
 | [eventstudy_plot.py](eventstudy_plot.py) | B2 이벤트 스터디 그림: 분기별 실험군-대조군 차이와 무작위 뒤섞기 범위. |
 | [leave_one_out.py](leave_one_out.py) | 구, 동, 칸을 하나씩 빼고 본 결과 다시 계산. 대조군 가격대를 바꾼 결과. |
 | [post_map.py](post_map.py) | 대책 후 지도: 대책 전 지도와 같은 묶음·같은 섞기(같은 씨앗)로 대책 뒤 가격 격차. |
-| [pretrend_map.py](pretrend_map.py) | 대책 전 나란함 지도: (A) B2 같은 동·평형 칸 안의 대책 전 흐름, (B) 칸을 얼마나 잘게 맞추느냐에 따른 흔들림, |
+| [pretrend_map.py](pretrend_map.py) | 대책 전 나란함 지도: (A) B2 같은 동·평형 칸 안의 대책 전 흐름, (B) 칸을 얼마나 잘게 맞추느냐에 따른 흔들림, (C) 구별·동별 흔들림. |
 | [pretrend_small.py](pretrend_small.py) | 대책 전 나란함: B2 안의 작은 묶음(구별, 동별, 거래 많은 칸/적은 칸). pretrend_map.py의 C를 다시 계산. |
 | [real_lines.py](real_lines.py) | 실험군의 실제 가격 흐름과, 대조군만큼 움직였을 때의 흐름. 대조군이 15억을 넘은 비율. |
 | [run_B2_trim.py](run_B2_trim.py) | 칸 점검 강건성 (kb/칸점검_사전기록.md 결정 2): 대책 전 KB 흐름이 칸 중앙값에서 10%p 넘게 벗어난 단위를 빼고 B2 재추정. |
+| [spec_curve.py](spec_curve.py) | 본 설계의 세팅을 하나씩 바꿔 6개월 효과를 다시 계산. |
 
 ## 예측 모델로 풀기
 
@@ -117,7 +118,7 @@
 | 파일 | 하는 일 |
 |---|---|
 | [band_raw.py](band_raw.py) | 1억 단위 줄마다 실제 상승률 그대로 (9억대 대비 아님). 표본은 의심 8과 같다. 서술용. |
-| [build_2223.py](build_2223.py) | 해제(2022.12.1) 분석용 데이터 준비: raw_new/(2022~2023 실거래) + kb/raw_2223/(KB 시세) → kb/panel_2223.csv,... |
+| [build_2223.py](build_2223.py) | 해제(2022.12.1) 분석용 데이터 준비: raw_new/(2022~2023 실거래) + kb/raw_2223/(KB 시세) → kb/panel_2223.csv, kb/series_2223.csv |
 | [curve.py](curve.py) | 가격 구간별 효과 곡선: 같은 동·평형(7단계) 칸 안에서 각 KB 2019.11 가격 구간을 기준 구간(9~12억)과 비교. |
 | [doubt13_lift.py](doubt13_lift.py) | 의심 13: 2022.12.1 15억 대출 금지 해제. |
 | [doubt8_bands.py](doubt8_bands.py) | 의심 8: 1억 단위 줄마다 대책 전 반년 -> 후 반년 상승률(9억대 대비). 15억에서 계단이 있나. |
@@ -132,4 +133,5 @@
 |---|---|
 | [covid_volume_bands.py](covid_volume_bands.py) | 대책 전후 두 달의 거래 건수를 다른 해와 비교 |
 | [covid_volume_counts.py](covid_volume_counts.py) | 코로나 전후 거래 건수 세기 |
+| [volume_did.py](volume_did.py) | 같은 동, 같은 평형끼리 비교한 거래량 차이. 비교하는 해를 2019년과 2018년으로 바꿔 본다. |
 | [volume_simple.py](volume_simple.py) | 거래량 단순 비교: KB 2019.11 가격대별 월 거래 건수를 대책 전 수준 = 100으로 맞춰 비교. |

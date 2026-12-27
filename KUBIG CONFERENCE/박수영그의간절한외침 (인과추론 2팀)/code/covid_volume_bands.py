@@ -1,4 +1,4 @@
-# 2019.11 KB 시세로 편을 고정하고, 대책 전후 두 달 건수를 다른 해 같은 때와 비교 (건수만, 효과 추정 아님)
+"""대책 전후 두 달의 거래 건수를 다른 해 같은 때와 비교. 집단은 2019.11 KB 시세로 고정. 건수만 세고 효과는 추정하지 않는다."""
 import pandas as pd, numpy as np, experiments as E
 P=E.P.copy(); P['date']=pd.to_datetime(P.date); print('기간',P.date.min().date(),P.date.max().date(),'단지·평형',P.kbunit.nunique(),'거래',len(P)); print('kb1911 범위',P.kb1911.min(),P.kb1911.max())
 P['b']=pd.cut(P.kb1911,[0,6,9,12,15,20,1e4],labels=['~6','6~9','9~12','12~15','15~20','20~'])

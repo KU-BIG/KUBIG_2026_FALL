@@ -1,3 +1,4 @@
+"""강남 3구 실거래를 읽어 가격대(6~9억, 9~15억, 15억 초과)를 붙이는 공통 함수."""
 import glob, pandas as pd
 def load():
     d = pd.concat([pd.read_csv(f, dtype=str) for f in sorted(glob.glob('raw/*.csv'))], ignore_index=True)

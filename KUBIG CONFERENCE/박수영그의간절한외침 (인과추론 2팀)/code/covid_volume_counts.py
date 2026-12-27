@@ -1,3 +1,4 @@
+"""코로나 전후의 거래 건수를 가격대별로 달마다, 주마다 센다(실거래 전체, 해제 거래 제외)."""
 import glob, pandas as pd, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 fs=[f for f in glob.glob('raw/*.csv') if f[-10:-6] in ('2018','2019','2020')]

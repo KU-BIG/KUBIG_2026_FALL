@@ -1,3 +1,4 @@
+"""가격대별 6개월 효과 그림. 자료: kb/curve.csv (curve.py)"""
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 R = pd.read_csv('kb/curve.csv'); LAB = list(R['구간'])

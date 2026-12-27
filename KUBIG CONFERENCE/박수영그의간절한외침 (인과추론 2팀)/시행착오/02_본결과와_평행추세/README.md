@@ -4,14 +4,25 @@
 
 - **6개월 동안 −3.50%p** (95% 범위 −4.55 ~ −2.45)
 - 대책 전 차이는 1.06으로, 이름표를 섞었을 때 우연으로 생기는 1.28 안에 듭니다.
-- 묶음이 거칠수록 효과가 커 보입니다: 서울 전체 −5.03 → 같은 구 −4.54 → 같은 동 −3.59 → 같은 동과 평형 −3.48. 나란한 것은 마지막뿐입니다.
+- 묶음이 거칠수록 효과가 커 보입니다: 서울 전체 −5.03 → 같은 구 −4.54 → 같은 동 −3.59 → 같은 동과 평형 −3.48. 나란한 것은 마지막뿐입니다. (발표의 "서울 전체로 골랐다면 −4.6"은 실험군을 본 결과의 260곳으로 똑같이 두고 대조군만 서울 전체로 바꾼 값입니다. −5.03은 비교할 집이 동네에 없던 실험군까지 들어간 값입니다.)
 - 연식까지 맞출까도 검토했습니다. 쓸 수 있는 묶음이 75개에서 55개로 줄고, 무작위로 쪼갠 것보다 나을 게 없어서 뺐습니다.
 - 평형, 연식, 동네로 만들 수 있는 조합 일곱 가지를 모두 확인했더니, 동네를 맞추지 않은 조합은 전부 탈락했습니다.
 - 대책 전 흐름이 튀는 29곳을 빼도 −3.51로 같습니다.
 - 하나씩 빼고 다시 계산해도 비슷합니다: 구 9개 −3.4 ~ −3.6, 동 37개 −3.3 ~ −3.6, 묶음 76개 −3.3 ~ −3.7. 실험군이 5곳 이상인 동 14개는 모두 음수입니다.
+- **세팅을 열여덟 가지로 바꿔도** 모두 음수이고 95% 범위가 0에 닿지 않습니다. 크기는 −2.8 ~ −4.3으로 달라집니다.
 - 2019년 4분기를 0으로 두면, 실험군은 2020년 1분기 +0.3, 2분기 +1.4였습니다. 같은 동, 같은 평형의 대조군만큼 움직였다면 +3.4, +5.3이었을 것입니다.
 
-![eventstudy_B2](eventstudy_B2.png)
+**분기별 두 집단의 차이**
+
+![분기별 차이](eventstudy_B2.png)
+
+**실제 가격과, 대조군만큼 움직였다면의 가격**
+
+![실제 두 선](실제두선.png)
+
+**세팅을 하나씩 바꿨을 때**
+
+![세팅바꾸기](세팅바꾸기.png)
 
 **그래서:** 발표의 본 결과입니다.
 
@@ -24,6 +35,8 @@
 - [대책후지도_사전기록](대책후지도_사전기록.md)
 - [대책후지도_결과](대책후지도_결과.md)
 - [조건7조합_결과](조건7조합_결과.md)
+- [세팅바꾸기_사전기록](세팅바꾸기_사전기록.md)
+- [세팅바꾸기_결과](세팅바꾸기_결과.md)
 - [대본6차_보강_결과](../05_중간에_15억을_넘은_집/대본6차_보강_결과.md) 4번
 
-코드: [`eventstudy_plot.py`](../../code/eventstudy_plot.py), [`cell_audit.py`](../../code/cell_audit.py), [`cell_check.py`](../../code/cell_check.py), [`run_B2_trim.py`](../../code/run_B2_trim.py), [`pretrend_map.py`](../../code/pretrend_map.py), [`pretrend_small.py`](../../code/pretrend_small.py), [`post_map.py`](../../code/post_map.py), [`combos7.py`](../../code/combos7.py), [`leave_one_out.py`](../../code/leave_one_out.py), [`real_lines.py`](../../code/real_lines.py)
+코드: [`eventstudy_plot.py`](../../code/eventstudy_plot.py), [`cell_audit.py`](../../code/cell_audit.py), [`cell_check.py`](../../code/cell_check.py), [`run_B2_trim.py`](../../code/run_B2_trim.py), [`pretrend_map.py`](../../code/pretrend_map.py), [`pretrend_small.py`](../../code/pretrend_small.py), [`post_map.py`](../../code/post_map.py), [`combos7.py`](../../code/combos7.py), [`leave_one_out.py`](../../code/leave_one_out.py), [`spec_curve.py`](../../code/spec_curve.py), [`real_lines.py`](../../code/real_lines.py)
