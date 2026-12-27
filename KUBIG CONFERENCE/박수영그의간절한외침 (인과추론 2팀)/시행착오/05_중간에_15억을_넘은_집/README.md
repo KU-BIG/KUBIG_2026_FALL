@@ -12,6 +12,17 @@
 - 6개월까지는 비슷하고 그 뒤로는 벌어집니다. 그래서 결론을 6개월까지만 냈습니다.
 - **틀린 예상:** 넘은 집을 빼면 효과가 작아질 줄 알았는데 그렇지 않았습니다. 6개월 안에 15억을 넘은 대조군 45곳을 보니, 79%는 대책 전 실거래가 이미 15억을 넘고 있었습니다. KB 시세가 늦게 따라온 것입니다.
 - 선행 연구처럼 거래될 때의 가격으로 나누면 1년쯤 뒤 15억 넘는 집이 더 오른 것으로 나옵니다. 나누는 기준만 대책 전 가격으로 바꾸면 그 결과가 사라집니다.
+- **고친 설명:** 처음에는 "오른 집이 실험군으로 계속 들어와서"라고 생각했습니다. 한쪽씩 바꿔 보니 원인은 대조군이었습니다. 대조군(6억 ~ 9억)의 집은 9억을 넘으면 대조군에서 빠지기 때문에, 대조군이 거의 오르지 않은 것처럼 계산됩니다.
+
+| 거래될 때 가격으로 나눈 쪽 | 2021년 4분기 차이 (%p) |
+|---|---|
+| 둘 다 | +9.1 |
+| 대조군만 | +13.6 |
+| 실험군만 | −12.3 |
+| 없음 (둘 다 대책 전 가격) | −7.1 |
+
+이 표는 선행 연구 방식(강남 3구, 6억 ~ 9억과 비교)을 따라 한 것이라 본 결과와 직접 비교하지 않습니다.
+
 - 달마다 15억 선을 넘나든 집의 거래도 봤습니다. 금지 중에만 15억 바로 위 거래가 적었지만(−12.6%), 범위에 0이 들어가서 판단하지 않았습니다.
 
 **그래서:** 대책 직전 가격으로 나누고 바꾸지 않는다는 규칙과, 6개월까지만 말한다는 원칙을 정했습니다.
@@ -25,5 +36,6 @@
 - [넘나든집_탐색](넘나든집_탐색.md)
 - [대본5차_보강_사전기록](대본5차_보강_사전기록.md)
 - [대본5차_보강_결과](대본5차_보강_결과.md)
+- [대본6차_보강_결과](대본6차_보강_결과.md)
 
-코드: [`doubt3_far_control.py`](../../code/doubt3_far_control.py), [`cross15.py`](../../code/cross15.py), [`cross15_explore.py`](../../code/cross15_explore.py), [`cross_rules.py`](../../code/cross_rules.py), [`replicate.py`](../../code/replicate.py), [`fixed_groups.py`](../../code/fixed_groups.py), [`area_mix.py`](../../code/area_mix.py)
+코드: [`doubt3_far_control.py`](../../code/doubt3_far_control.py), [`cross15.py`](../../code/cross15.py), [`cross15_explore.py`](../../code/cross15_explore.py), [`cross_rules.py`](../../code/cross_rules.py), [`replicate.py`](../../code/replicate.py), [`fixed_groups.py`](../../code/fixed_groups.py), [`area_mix.py`](../../code/area_mix.py), [`regroup_side.py`](../../code/regroup_side.py)

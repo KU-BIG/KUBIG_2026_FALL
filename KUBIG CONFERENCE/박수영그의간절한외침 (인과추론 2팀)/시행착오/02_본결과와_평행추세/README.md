@@ -8,6 +8,8 @@
 - 연식까지 맞출까도 검토했습니다. 쓸 수 있는 묶음이 75개에서 55개로 줄고, 무작위로 쪼갠 것보다 나을 게 없어서 뺐습니다.
 - 평형, 연식, 동네로 만들 수 있는 조합 일곱 가지를 모두 확인했더니, 동네를 맞추지 않은 조합은 전부 탈락했습니다.
 - 대책 전 흐름이 튀는 29곳을 빼도 −3.51로 같습니다.
+- 하나씩 빼고 다시 계산해도 비슷합니다: 구 9개 −3.4 ~ −3.6, 동 37개 −3.3 ~ −3.6, 묶음 76개 −3.3 ~ −3.7. 실험군이 5곳 이상인 동 14개는 모두 음수입니다.
+- 2019년 4분기를 0으로 두면, 실험군은 2020년 1분기 +0.3, 2분기 +1.4였습니다. 같은 동, 같은 평형의 대조군만큼 움직였다면 +3.4, +5.3이었을 것입니다.
 
 ![eventstudy_B2](eventstudy_B2.png)
 
@@ -22,5 +24,6 @@
 - [대책후지도_사전기록](대책후지도_사전기록.md)
 - [대책후지도_결과](대책후지도_결과.md)
 - [조건7조합_결과](조건7조합_결과.md)
+- [대본6차_보강_결과](../05_중간에_15억을_넘은_집/대본6차_보강_결과.md) 4번
 
-코드: [`eventstudy_plot.py`](../../code/eventstudy_plot.py), [`cell_audit.py`](../../code/cell_audit.py), [`cell_check.py`](../../code/cell_check.py), [`run_B2_trim.py`](../../code/run_B2_trim.py), [`pretrend_map.py`](../../code/pretrend_map.py), [`pretrend_small.py`](../../code/pretrend_small.py), [`post_map.py`](../../code/post_map.py), [`combos7.py`](../../code/combos7.py)
+코드: [`eventstudy_plot.py`](../../code/eventstudy_plot.py), [`cell_audit.py`](../../code/cell_audit.py), [`cell_check.py`](../../code/cell_check.py), [`run_B2_trim.py`](../../code/run_B2_trim.py), [`pretrend_map.py`](../../code/pretrend_map.py), [`pretrend_small.py`](../../code/pretrend_small.py), [`post_map.py`](../../code/post_map.py), [`combos7.py`](../../code/combos7.py), [`leave_one_out.py`](../../code/leave_one_out.py), [`real_lines.py`](../../code/real_lines.py)

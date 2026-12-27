@@ -12,6 +12,7 @@
 | 한강변 유행 아닌가 | 한강변 동네 빼기 | −3.51로 같음 |
 | 급매만 팔린 것 아닌가 | 싸게 팔린 쪽부터 비싸게 팔린 쪽까지 비교 | **기준 미달.** 의심을 닫지 못함 |
 | 수요가 대조군으로 옮겨 간 것 아닌가 | 가까운 동네와 먼 동네 비교 | 거래가 옮겨 온 흔적 없음. 가격은 **판별 불가** |
+| 15억 바로 아래로 수요가 몰린 것 아닌가 | 대조군 안에서 12억 ~ 15억과 9억 ~ 12억 비교 | 12억 ~ 15억이 더 오르지 않음 (−2.0 ± 3.1). 대조군 전체로 퍼졌는지는 알 수 없음 |
 
 코로나는 처음에 1 ~ 2월을 "코로나 전"으로 잘못 잘랐습니다. 31번 환자가 나온 2월 18일로 다시 잘라 계산했고, 처음 값은 쓰지 않습니다.
 
@@ -19,7 +20,7 @@
 
 ![의심7_코로나](의심7_코로나.png)
 
-**그래서:** 발표의 "더 확인한 것들" 표가 됐습니다.
+**그래서:** 발표의 추가 확인 1 ~ 3이 됐습니다.
 
 ## 원래 기록
 
@@ -34,5 +35,6 @@
 - [의심9_결과](의심9_결과.md)
 - [의심12_거리사다리_사전기록](의심12_거리사다리_사전기록.md)
 - [의심12_결과](의심12_결과.md)
+- [대본6차_보강_결과](../05_중간에_15억을_넘은_집/대본6차_보강_결과.md) 3번, 4번
 
-코드: [`doubt1_scale.py`](../../code/doubt1_scale.py), [`doubt2_spread.py`](../../code/doubt2_spread.py), [`doubt4_composition.py`](../../code/doubt4_composition.py), [`doubt5_rolling.py`](../../code/doubt5_rolling.py), [`doubt7_covid.py`](../../code/doubt7_covid.py), [`doubt7b_covid_dates.py`](../../code/doubt7b_covid_dates.py), [`doubt9_anticipation.py`](../../code/doubt9_anticipation.py), [`doubt12_ladder.py`](../../code/doubt12_ladder.py), [`placebo_B2.py`](../../code/placebo_B2.py), [`placebo_fixed.py`](../../code/placebo_fixed.py), [`fetch_trades_hist.py`](../../code/fetch_trades_hist.py)
+코드: [`doubt1_scale.py`](../../code/doubt1_scale.py), [`doubt2_spread.py`](../../code/doubt2_spread.py), [`doubt4_composition.py`](../../code/doubt4_composition.py), [`doubt5_rolling.py`](../../code/doubt5_rolling.py), [`doubt7_covid.py`](../../code/doubt7_covid.py), [`doubt7b_covid_dates.py`](../../code/doubt7b_covid_dates.py), [`doubt9_anticipation.py`](../../code/doubt9_anticipation.py), [`doubt12_ladder.py`](../../code/doubt12_ladder.py), [`shuffle200.py`](../../code/shuffle200.py), [`placebo_B2.py`](../../code/placebo_B2.py), [`placebo_fixed.py`](../../code/placebo_fixed.py), [`fetch_trades_hist.py`](../../code/fetch_trades_hist.py)

@@ -1,6 +1,6 @@
 # 코드
 
-분석에 쓴 파이썬 파일 68개입니다. 핵심 계산만 보려면 [노트북](../노트북/이중차분법_따라가기.ipynb)이 편합니다.
+분석에 쓴 파이썬 파일 73개입니다. 핵심 계산만 보려면 [노트북](../노트북/이중차분법_따라가기.ipynb)이 편합니다.
 
 - 저장소 맨 위 폴더에서 `python code/run_B2.py`처럼 실행합니다.
 - `raw/`(국토교통부 실거래가)와 `kb/`(KB 시세) 폴더가 있어야 합니다. 받는 방법은 [데이터 안내](../데이터/README.md)에 있습니다. KB 시세가 없으면 대부분 실행되지 않습니다.
@@ -37,9 +37,11 @@
 | [cell_check.py](cell_check.py) | 칸별 이중차분을 하나하나 보면 무엇이 보이나: 칸별 숫자의 퍼짐이 우연보다 큰가, 구별 차이가 대책 전에도 있었나. |
 | [combos7.py](combos7.py) | 조건 일곱 조합의 대책 전 나란함. |
 | [eventstudy_plot.py](eventstudy_plot.py) | B2 이벤트 스터디 그림: 분기별 실험군-대조군 차이와 무작위 뒤섞기 범위. |
+| [leave_one_out.py](leave_one_out.py) | 구, 동, 칸을 하나씩 빼고 본 결과 다시 계산. 대조군 가격대를 바꾼 결과. |
 | [post_map.py](post_map.py) | 대책 후 지도: 대책 전 지도와 같은 묶음·같은 섞기(같은 씨앗)로 대책 뒤 가격 격차. |
 | [pretrend_map.py](pretrend_map.py) | 대책 전 나란함 지도: (A) B2 같은 동·평형 칸 안의 대책 전 흐름, (B) 칸을 얼마나 잘게 맞추느냐에 따른 흔들림, |
 | [pretrend_small.py](pretrend_small.py) | 대책 전 나란함: B2 안의 작은 묶음(구별, 동별, 거래 많은 칸/적은 칸). pretrend_map.py의 C를 다시 계산. |
+| [real_lines.py](real_lines.py) | 실험군의 실제 가격 흐름과, 대조군만큼 움직였을 때의 흐름. 대조군이 15억을 넘은 비율. |
 | [run_B2_trim.py](run_B2_trim.py) | 칸 점검 강건성 (kb/칸점검_사전기록.md 결정 2): 대책 전 KB 흐름이 칸 중앙값에서 10%p 넘게 벗어난 단위를 빼고 B2 재추정. |
 
 ## 예측 모델로 풀기
@@ -49,6 +51,7 @@
 | [blank_test.py](blank_test.py) | 예측 모델(M4)이 틀린 이유: 빈칸이 통째로 비어서인가, 재료(집 평균 가격) 때문인가. |
 | [cf_predict.py](cf_predict.py) | 반사실 예측 실험: 모델 사다리(M0~M4)로 실험 집의 '대책이 없었다면' 가격을 예측. |
 | [hole_test.py](hole_test.py) | 흩어진 구멍 시험과 오차의 금액. |
+| [r2_rmse.py](r2_rmse.py) | 같은 시험을 R², RMSE, MSE로 채점. |
 
 ## 가장 비슷한 집을 찾으면 생기는 과적합
 
@@ -66,6 +69,7 @@
 | [cross_rules.py](cross_rules.py) | 15억을 넘은 집을 다루는 세 방법, 그리고 집단 나누는 기준만 바꾼 선행 연구식 비교. |
 | [doubt3_far_control.py](doubt3_far_control.py) | 의심 3: 15억을 넘을 수 없는 9~12억을 비교 상대로. 가격과 거래량. |
 | [fixed_groups.py](fixed_groups.py) | 단계 2 (1차 확인): 집단을 대책 전 실거래가로 고정. |
+| [regroup_side.py](regroup_side.py) | 거래될 때 가격으로 나누는 기준을 실험군과 대조군에 한쪽씩만 적용. |
 | [replicate.py](replicate.py) | 임현묵 논문 표 23·26·27 재현. 집단 = 각 거래의 실거래가(논문 방식). |
 
 ## 통제집단합성법
@@ -105,6 +109,7 @@
 | [doubt9_anticipation.py](doubt9_anticipation.py) | 의심 9: 미리 움직였나? |
 | [fetch_trades_hist.py](fetch_trades_hist.py) | 국토부 아파트 매매 실거래 2006~2017 수집 (의심 5용). raw_old/에 저장해 기존 raw/와 섞이지 않게 한다. |
 | [placebo_B2.py](placebo_B2.py) | B2 규칙 그대로, 문턱만 옮긴 가짜 문턱 시험. |
+| [shuffle200.py](shuffle200.py) | 실험군과 대조군의 이름을 200번 섞기. |
 | [placebo_fixed.py](placebo_fixed.py) | 가짜 시점 검정: 1년 앞으로 옮겨 같은 절차 반복. 배정 = 2018.01~11 평균가, 기준 = 2018Q4, 창 = 2019Q3까지(실제 대책 전). |
 
 ## 대출 금지만의 효과를 떼어 낼 수 있을까
