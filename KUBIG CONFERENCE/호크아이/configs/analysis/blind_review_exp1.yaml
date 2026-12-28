@@ -1,0 +1,18 @@
+# Paired full-gallery rank analysis uses the completed official Test artifacts.
+runs:
+  427:
+    L4: lrsweep_shared_g4s4_lr3e-5_seed427
+    L8: exp1_shared_g8s8_seed427
+  428:
+    L4: exp1_shared_g4s4_seed428
+    L8: exp1_shared_g8s8_seed428
+  429:
+    L4: exp1_shared_g4s4_seed429
+    L8: exp1_shared_g8s8_seed429
+
+blind_review:
+  model_seed: 427
+  sampling_seed: 427
+  samples_per_group: 10
+  groups: [L8_only, L4_only, neither_top1]
+  top_k: 5
