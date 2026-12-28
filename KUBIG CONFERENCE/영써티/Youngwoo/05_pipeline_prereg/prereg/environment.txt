@@ -1,0 +1,162 @@
+# 3b단계 실행 환경 (2026-12-15). 위치: work\.condaenv  (conda create -p, 채널 defaults, Anaconda base와 같은 빌드로 고정)
+# 실행: work\.condaenv\python.exe  (활성화 없이 직접 호출)
+# numexpr: 설치 후 'conda remove --force numexpr'로 제거 (pandas 의존성으로 딸려 옴). pipeline 은 compute.use_numexpr=False 도 유지.
+# pip 추가: finance-datareader==0.9.202 (의존성 포함, 아래 pip freeze 절)
+# 참고: work\.venv(pip 휠, OpenBLAS)는 baseline_v4를 차이 0으로 재현하지 못해(Q 부호, 1e-15) 지웠다.
+# === conda list --export ===
+# This file may be used to create an environment using:
+# $ conda create --name <env> --file <this file>
+# platform: win-64
+# created-by: conda 25.11.1
+aom=3.14.0=h1653897_0
+beautifulsoup4=4.15.0=pypi_0
+blas=1.0=mkl
+bottleneck=1.4.2=py313h540bb41_1
+bzip2=1.0.8=h2bbff1b_6
+ca-certificates=2026.11.5=h382c6e5_0
+cairo=1.18.6=h5c4e243_0
+certifi=2026.11.20=pypi_0
+charset-normalizer=3.5.3=pypi_0
+colorama=0.4.6=pypi_0
+contourpy=1.4.0=py313h90c3233_1
+cycler=0.12.1=py313haa95532_0
+dav1d=1.5.3=h4375697_1
+expat=2.10.0=hd7fb8db_0
+finance-datareader=0.9.202=pypi_0
+fontconfig=2.18.2=h1abe22e_1
+fonttools=4.68.0=py313h1c6eee0_0
+freeglut=3.8.0=hfcef157_0
+freetype=2.14.3=he7b5929_0
+graphite2=1.3.15=h781baf4_0
+harfbuzz=12.3.0=h807c389_2
+icc_rt=2022.1.0=h6049295_2
+icu=78.3=ha03e165_1
+idna=3.22=pypi_0
+intel-openmp=2025.0.0=haa95532_1164
+joblib=1.5.2=py313haa95532_0
+kiwisolver=1.5.1=py313hd7fb8db_0
+lcms2=2.19.1=h5da84a9_1
+lerc=4.1.0=hac13702_2
+libavif=1.4.2=h1a73fbf_1
+libdeflate=1.26=he974f32_0
+libexpat=2.10.0=hd7fb8db_0
+libffi=3.4.8=h42d73b9_3
+libglib=2.88.3=h4dc0f17_2
+libiconv=1.18=hc89ec93_0
+libjpeg-turbo=3.1.3=h02ab6af_0
+libkrb5=1.22.3=h3d06f0e_0
+libmpdec=4.0.1=h1c6eee0_0
+libopenjpeg=2.5.4=h1c6eee0_3
+libpng=1.6.56=h2854ad3_0
+libpq=18.7=h7c26194_0
+libtiff=4.7.2=h3f75659_1
+libwebp-base=1.6.0=hbf3958f_0
+libxml2=2.15.4=h39d8ac2_0
+libzlib=1.3.2=h1c6eee0_0
+lxml=6.2.1=pypi_0
+lz4-c=1.9.4=h1c6eee0_5
+matplotlib=3.10.6=py313haa95532_1
+matplotlib-base=3.10.6=py313h26e45b9_1
+mkl=2025.0.0=h5da7b33_930
+mkl-service=2.5.2=py313h0b37514_0
+mkl_fft=2.1.1=py313hbc2a22c_0
+mkl_random=1.3.0=py313h42c1672_0
+narwhals=2.31.0=pypi_0
+numpy=2.3.5=py313h050da96_0
+numpy-base=2.3.5=py313h1e017a8_0
+openssl=3.5.10=hbb43b14_0
+packaging=26.3=py313haa95532_0
+pandas=2.3.3=py313h42c1672_1
+patsy=1.0.1=py313haa95532_0
+pcre2=10.49=hc0f87b2_0
+pillow=13.0.0=py313hbb6c998_0
+pip=26.2.2=pyhc872135_0
+pixman=0.46.4=h0701eb8_1
+plotly=7.2.0=pypi_0
+pyparsing=3.3.3=py313haa95532_1
+pyqt=6.12.0=py313h2e010ed_0
+pyqt6-sip=13.13.0=py313h630b2a1_0
+python=3.13.9=h260b955_100_cp313
+python-dateutil=4.0.0=py313haa95532_0
+python-tzdata=2026.6=pyhd3eb1b0_0
+python_abi=3.13=5_cp313
+pytz=2026.6=py313haa95532_0
+qtbase=6.12.0=h173a519_1
+qtdeclarative=6.12.0=hcb633d5_0
+qtsvg=6.12.0=h35a0721_0
+qttools=6.12.0=had87466_0
+qtwebchannel=6.12.0=h5895b07_0
+qtwebsockets=6.12.0=he7f7b8d_0
+requests=2.34.2=pypi_0
+requests-file=3.0.1=pypi_0
+scikit-learn=1.7.2=py313h7f7e138_0
+scipy=1.16.3=py313hbd6d557_0
+setuptools=84.2.1=py313haa95532_0
+sip=6.17.0=py313h0ad0dfc_0
+soupsieve=4.1.5=pypi_0
+sqlite=3.54.1=hee5a0db_0
+statsmodels=0.14.5=py313h2cb717b_0
+tabulate=0.10.0=pypi_0
+tbb=2022.0.0=h214f63a_0
+tbb-devel=2022.0.0=h214f63a_0
+threadpoolctl=3.5.0=py313h4442805_0
+tk=8.6.15=hf199647_0
+tornado=6.6.1=py313h1c6eee0_0
+tqdm=4.70.1=pypi_0
+typing-extensions=4.16.0=pypi_0
+tzdata=2026c=he532380_0
+ucrt=10.0.22621.0=haa95532_0
+urllib3=2.8.0=pypi_0
+vc=14.42=haa95532_5
+vc14_runtime=14.44.35208=h4927774_12
+vs2015_runtime=14.44.35208=ha6b5a95_12
+wheel=0.48.0=py313haa95532_0
+xz=5.8.4=hb851c79_0
+zlib=1.3.2=h1c6eee0_0
+zstd=1.5.7=h56299aa_0
+# === pip freeze ===
+beautifulsoup4==4.15.0
+Bottleneck @ file:///C:/miniconda3/conda-bld/bottleneck_1761938102004/work
+certifi==2026.11.20
+charset-normalizer==3.5.3
+colorama==0.4.6
+contourpy @ file:///C:/Users/task_179326262048932/croot/contourpy_1793262738591/work
+cycler @ file:///C:/Users/task_176606794865467/croot/cycler_1766068048113/work
+finance-datareader==0.9.202
+fonttools @ file:///C:/Users/task_179326544209169/croot/fonttools_1793265663830/work
+idna==3.22
+joblib @ file:///C:/miniconda3/conda-bld/joblib_1757926362684/work
+kiwisolver @ file:///C:/Users/task_179446798018571/croot/kiwisolver_1794468164906/work
+lxml==6.2.1
+matplotlib==3.10.6
+mkl-service==2.5.2
+mkl_fft @ file:///C:/miniconda3/conda-bld/mkl_fft_1761592916781/work
+mkl_random @ file:///C:/miniconda3/conda-bld/mkl_random_1761593076691/work
+narwhals==2.31.0
+numpy @ file:///C:/miniconda3/conda-bld/numpy_and_numpy_base_1763980694785/work/dist/numpy-2.3.5-cp313-cp313-win_amd64.whl#sha256=242110f8490d8f1e8ed7b1fb286cc718d5e96f1ba89bee9e7f807ccf5cbe59e6
+packaging==26.3
+pandas @ file:///C:/miniconda3/conda-bld/pandas_1762332401545/work/dist/pandas-2.3.3-cp313-cp313-win_amd64.whl#sha256=9d93408ded21463dc4a0cce0d61428cd756d3f130f78ca53bfb6d1c81fedaa66
+patsy @ file:///C:/b/abs_f9h0eiedk0/croot/patsy_1738159949276/work
+pillow @ file:///C:/Users/task_179278985138124/croot/pillow_1792790183481/work
+plotly==7.2.0
+pyparsing @ file:///C:/Users/task_179319822363308/croot/pyparsing_1793198543052/work
+PyQt6==6.12.0
+PyQt6_sip @ file:///C:/Users/task_179431340956494/croot/pyqt-split_1794313582990/work/pyqt_sip
+python-dateutil @ file:///C:/Users/task_179423980209052/croot/python-dateutil_1794240174954/work
+pytz @ file:///C:/Users/task_179447912448350/croot/pytz_1794479207687/work
+requests==2.34.2
+requests-file==3.0.1
+scikit-learn @ file:///C:/miniconda3/conda-bld/scikit-learn_1758619682247/work
+scipy @ file:///C:/miniconda3/conda-bld/scipy_1762194988805/work/dist/scipy-1.16.3-cp313-cp313-win_amd64.whl#sha256=3cec51386c90cf8f9f27291f357385537f0c33b68c680a306702b0829fc58fc2
+setuptools==84.2.1
+sip @ file:///C:/Users/task_179144733753472/croot/sip_1791447448625/work
+soupsieve==4.1.5
+statsmodels @ file:///C:/b/abs_6f5u1m2ygp/croot/statsmodels_1753363817829/work
+tabulate==0.10.0
+threadpoolctl @ file:///C:/b/abs_3904pspv77/croot/threadpoolctl_1731006105881/work
+tornado @ file:///C:/Users/task_179490199530366/croot/tornado_1794902088136/work
+tqdm==4.70.1
+typing_extensions==4.16.0
+tzdata @ file:///home/task_179371895666212/croot/python-tzdata_1793719013140/work
+urllib3==2.8.0
+wheel==0.48.0
