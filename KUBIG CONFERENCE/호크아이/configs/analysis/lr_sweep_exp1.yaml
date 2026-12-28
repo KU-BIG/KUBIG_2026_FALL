@@ -1,0 +1,5 @@
+# SH-L4 validation sweep. Use the recorded full runs, not the short pilot.
+seed: 427
+epochs: 20
+steps: 620
+candidates: ["3e-6", "1e-5", "3e-5"]
