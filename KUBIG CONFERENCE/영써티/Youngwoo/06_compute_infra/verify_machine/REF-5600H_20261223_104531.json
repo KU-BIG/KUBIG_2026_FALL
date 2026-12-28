@@ -1,0 +1,63 @@
+{
+ "machine": "REF-5600H",
+ "node": "DESKTOP-AV133GO",
+ "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+ "logical_cpus": 12,
+ "os": "Windows-10-10.0.19045-SP0",
+ "python": "3.13.9",
+ "threads_ref": true,
+ "threads1": false,
+ "cbwr": "",
+ "started": "20261223_104531",
+ "tests": {
+  "returncode": 0,
+  "n": 48,
+  "passed": 48,
+  "skipped": 0,
+  "failed": 0,
+  "log": "results\\verify_machine\\REF-5600H_20261223_104531_tests.log",
+  "not_passed": []
+ },
+ "baseline_max_abs_diff": 0.0,
+ "baseline_diff_keys": {},
+ "reps_max_abs_diff": 0.0,
+ "reps": {
+  "0": {
+   "max": 0.0,
+   "n_stats": 436,
+   "n_diff": 0,
+   "worst": [],
+   "sec": 126.93249320983887
+  },
+  "17": {
+   "max": 0.0,
+   "n_stats": 436,
+   "n_diff": 0,
+   "worst": [],
+   "sec": 124.81906652450562
+  },
+  "35": {
+   "max": 0.0,
+   "n_stats": 436,
+   "n_diff": 0,
+   "worst": [],
+   "sec": 126.26229453086853
+  }
+ },
+ "threadpools": [
+  [
+   "mkl",
+   6
+  ],
+  [
+   "openmp",
+   12
+  ],
+  [
+   "openmp",
+   12
+  ]
+ ],
+ "verdict": "통과",
+ "minutes": 53.3
+}
