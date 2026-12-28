@@ -21,8 +21,6 @@ data/processed/*
 *.gguf
 *.safetensors
 *.bin
-training/checkpoints/
-training/outputs/
 
 # eval run artifacts (결과 요약은 reports/에 남긴다)
 eval/runs/

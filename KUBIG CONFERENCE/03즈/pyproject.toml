@@ -18,8 +18,6 @@ dependencies = [
 cloud = ["langchain-openai>=0.2", "langchain-anthropic>=0.2", "langchain-google-genai>=2.0"]
 # 로컬 모델 (7주차~)
 local = ["langchain-ollama>=0.2"]
-# 트레이싱 (8주차~)
-trace = ["langfuse>=2.0"]
 # 매뉴얼 RAG 도구
 rag = ["chromadb>=0.5", "pypdf>=4.0"]
 # 검수용 로컬 대시보드 (make dashboard). fastapi 는 API·SSE, uvicorn 은 실행

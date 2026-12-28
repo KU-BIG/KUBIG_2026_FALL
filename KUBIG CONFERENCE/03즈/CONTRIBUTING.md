@@ -35,7 +35,7 @@
 
 - 주차별 할 일은 전부 이슈로 만든다. 회의에서 정한 것 → 그날 밤 안에 이슈 등록
 - 제목: `[도메인] 할 일` (`[hvac] 온도·풍량 도구 스키마 작성`)
-- 라벨: `domain:hvac` `domain:media` `domain:nav` `domain:settings` / `area:agent` `area:eval` `area:sim` `area:training` / `week:3`
+- 라벨: `domain:hvac` `domain:media` `domain:nav` `domain:settings` / `area:agent` `area:eval` `area:sim` / `week:3`
 - 담당자 지정 필수. 담당자 없는 이슈는 아무도 안 한다
 
 ## 4. PR
@@ -91,7 +91,7 @@ Cursor, Claude Code, Codex, Copilot 등 뭘 쓰든 상관없다. 단:
 
 - 작업 시작 전에 도구에게 `AGENTS.md`를 읽힌다. 프로젝트 규칙과 폴더 역할이 들어 있어서 엉뚱한 곳에 파일을 만들거나 형식을 깨는 일이 줄어든다
 - AI가 만든 코드도 PR 작성자가 읽고 이해한 뒤 올린다. "AI가 짰는데 저도 잘 모르겠어요"는 리뷰 반려 사유
-- AI가 대량으로 만든 것(평가 문장, 도구 설명 등)은 PR 설명에 "합성" 표시하고, 생성 스크립트나 프롬프트를 `scripts/` 또는 `training/`에 남긴다. 재현 안 되는 합성 데이터는 안 받는다
+- AI가 대량으로 만든 것(평가 문장, 도구 설명 등)은 PR 설명에 "합성" 표시하고, 생성 스크립트나 프롬프트를 `scripts/`에 남긴다. 재현 안 되는 합성 데이터는 안 받는다
 - VSS 경로, 라이브러리 API, 모델 이름은 AI 답변을 그대로 믿지 말고 공식 문서나 실제 파일로 확인한다
 - `.env`, API 키, 원본 데이터를 AI 도구 컨텍스트에 넣지 않는다
 - 리뷰에 AI를 써도 되지만 최종 승인은 사람이 누른다

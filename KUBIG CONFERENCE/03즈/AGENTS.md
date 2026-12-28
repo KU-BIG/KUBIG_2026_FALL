@@ -12,7 +12,7 @@ AI 코딩 도구(Cursor, Claude Code, Codex, Copilot 등)가 이 레포에서 �
 
 - Python 3.11+, uv, ruff, pytest
 - LangGraph, langchain-mcp-adapters, MCP Python SDK 2.x (`mcp.server.mcpserver.MCPServer`. 1.x의 FastMCP 아님), PyYAML, Pydantic
-- 로컬 모델: Ollama. 트레이싱: Langfuse
+- 로컬 모델: Ollama
 - 차량 신호 이름: COVESA VSS 6.0
 
 ## 폴더 역할 (파일을 만들 위치)
@@ -33,7 +33,6 @@ AI 코딩 도구(Cursor, Claude Code, Codex, Copilot 등)가 이 레포에서 �
 | `eval/review/` | 대시보드에서 남긴 검수 기록·평가셋 초안 (사람별 jsonl). 커밋 대상 | 평가셋 본문 |
 | `dashboard/` | 검수용 로컬 대시보드 (`make dashboard`). 실행·채점은 `eval/`의 함수를 그대로 호출 | 실행·채점 로직 |
 | `reports/` | 실험 결과 md, csv | 코드 |
-| `training/` | LoRA 데이터 합성, 학습 스크립트·노트북 | 모델 가중치 |
 | `data/raw/` | 로컬 전용. 커밋 금지 | |
 | `tests/` | pytest | |
 | `scripts/` | 일회성 스크립트 | 재사용 모듈 |
