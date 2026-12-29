@@ -1,0 +1,11 @@
+﻿기준,상관기준,JKP팩터수,우리팩터수,공통시작,월수,빈달로제외,JKP목록
+0.8,월간_capw,6,7,1996-04-30,357,,"at_me,be_me,ret_12_1,ret_1_0,ret_60_12,turnover_126d"
+0.8,월간_base,7,8,1994-05-31,380,,"at_me,be_me,market_equity,ret_12_1,ret_1_0,ret_60_12,ret_6_1"
+0.7,월간_capw,10,11,1996-04-30,357,ivol_ff3_21d,"at_me,be_me,betabab_1260d,market_equity,ret_12_1,ret_1_0,ret_60_12,ret_6_1,sale_me,turnover_126d"
+0.7,월간_base,9,10,1996-04-30,357,,"at_me,be_me,market_equity,ret_12_1,ret_1_0,ret_60_12,ret_6_1,sale_me,turnover_126d"
+0.6,월간_capw,12,13,1996-04-30,357,ivol_ff3_21d,"at_me,be_me,betabab_1260d,market_equity,ppeinv_gr1a,ret_12_1,ret_1_0,ret_60_12,ret_6_1,sale_me,seas_2_5an,turnover_126d"
+0.6,월간_base,13,14,1996-04-30,357,ivol_ff3_21d,"at_me,at_turnover,be_me,betabab_1260d,market_equity,noa_at,ret_12_1,ret_1_0,ret_60_12,ret_6_1,sale_me,seas_2_5an,turnover_126d"
+0.5,월간_capw,19,20,1996-04-30,357,ivol_ff3_21d,"age,at_gr1,at_me,at_turnover,be_me,betabab_1260d,ebit_sale,gp_at,market_equity,ni_be,noa_at,ppeinv_gr1a,ret_12_1,ret_1_0,ret_60_12,ret_6_1,sale_me,seas_2_5an,turnover_126d"
+0.5,월간_base,17,18,1996-04-30,357,ivol_ff3_21d,"at_gr1,at_me,at_turnover,be_me,betabab_1260d,gp_at,market_equity,noa_at,ppeinv_gr1a,ret_12_1,ret_1_0,ret_60_12,ret_6_1,sale_gr1,sale_me,seas_2_5an,turnover_126d"
+0.4,월간_capw,23,24,1996-04-30,357,"f_score,ivol_ff3_21d,niq_be","age,at_gr1,at_me,at_turnover,be_me,betabab_1260d,ebit_sale,eqnpo_12m,gp_at,market_equity,ni_be,ni_me,noa_at,oaccruals_at,ppeinv_gr1a,ret_12_1,ret_1_0,ret_60_12,ret_6_1,sale_gr1,sale_me,seas_2_5an,turnover_126d"
+0.4,월간_base,22,23,1997-05-31,344,"f_score,ivol_ff3_21d,niq_be","age,at_gr1,at_me,at_turnover,be_me,betabab_1260d,capx_gr1,ebit_sale,gp_at,market_equity,ni_be,noa_at,oaccruals_at,ppeinv_gr1a,ret_12_1,ret_1_0,ret_60_12,ret_6_1,sale_gr1,sale_me,seas_2_5an,turnover_126d"
