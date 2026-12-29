@@ -1,0 +1,9 @@
+numpy
+scipy
+pandas
+scikit-learn
+soundfile
+pyloudnorm
+torch          # 04_detector_training, 02_evidence_knn/extract_emb.py (GPU 권장)
+bert-score     # 02_evidence_knn
+# ffmpeg(시스템 패키지)가 01_dev_augmentation의 코덱 변형과 aug_chain의 codec 연산에 필요해요
