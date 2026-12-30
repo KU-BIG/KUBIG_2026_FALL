@@ -1,0 +1,30 @@
+{
+  "date_local": "2026-11-22",
+  "timezone": "Asia/Seoul",
+  "notion_guide_version_read": "0.0.6",
+  "local_AGENTS_md_found": false,
+  "user_supplied_AGENTS_instructions_followed": true,
+  "initial_branch": "1a-round1",
+  "initial_worktree_clean": true,
+  "working_branch": "1a-author-reproduction",
+  "commit_push_performed": false,
+  "existing_caffeinate_pid": 96420,
+  "existing_caffeinate_command": "caffeinate -i -s -t 25200",
+  "duplicate_caffeinate_started": false,
+  "packages_installed_or_changed": true,
+  "initial_environment_import_delay": "Native stack sample showed Python module reads; same check completed successfully with CPU JAX. No environment modifications.",
+  "initial_launcher_error": "argparse REMAINDER rejected --rounds; changed to parse_known_args before first experiment began",
+  "smoke_first_attempt": {
+    "exit_code": 124,
+    "limit_seconds": 600,
+    "phase": "dependency import, no training outputs"
+  },
+  "smoke_retry_limit_seconds": 1800,
+  "package_changes_scope": "new repository-local .venv only; original and global preserved",
+  "original_environment_retry": {
+    "exit_code": -15,
+    "reason": "stopped after successful isolated-environment smoke; still importing"
+  },
+  "executed_environment": "1A_author_reproduction/.venv",
+  "source_import_probe": "180-second timeout"
+}

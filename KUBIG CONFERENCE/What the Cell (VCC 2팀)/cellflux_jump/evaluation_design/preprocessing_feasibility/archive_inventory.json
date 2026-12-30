@@ -1,0 +1,290 @@
+{
+  "url": "https://zenodo.org/records/14618599/files/IMPA_source.zip?download=1",
+  "archive_bytes": 33762690906,
+  "metadata_bytes_read": 7492,
+  "members": [
+    {
+      "name": "IMPA_sources/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/.DS_Store",
+      "bytes": 6148,
+      "compressed_bytes": 505
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/._.DS_Store",
+      "bytes": 120,
+      "compressed_bytes": 53
+    },
+    {
+      "name": "IMPA_sources/datasets/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/checkpoints/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/datasets/.DS_Store",
+      "bytes": 6148,
+      "compressed_bytes": 352
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/datasets/._.DS_Store",
+      "bytes": 120,
+      "compressed_bytes": 53
+    },
+    {
+      "name": "IMPA_sources/datasets/cpg0000_u2os_normalized_segmented_large.tar.gz",
+      "bytes": 13208876401,
+      "compressed_bytes": 13211524076
+    },
+    {
+      "name": "IMPA_sources/datasets/bbbc021_all.tar.gz",
+      "bytes": 2418094874,
+      "compressed_bytes": 2418411288
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/datasets/._bbbc021_all.tar.gz",
+      "bytes": 176,
+      "compressed_bytes": 99
+    },
+    {
+      "name": "IMPA_sources/datasets/rxrx1.zip",
+      "bytes": 318536928,
+      "compressed_bytes": 315969595
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/datasets/._rxrx1.zip",
+      "bytes": 220,
+      "compressed_bytes": 92
+    },
+    {
+      "name": "IMPA_sources/datasets/cpg0000_u2os_normalized_segmented_large_transported.tar.gz",
+      "bytes": 14312870964,
+      "compressed_bytes": 14316417115
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/datasets/._cpg0000_u2os_normalized_segmented_large_transported.tar.gz",
+      "bytes": 597,
+      "compressed_bytes": 386
+    },
+    {
+      "name": "IMPA_sources/datasets/bbbc021_six.tar.gz",
+      "bytes": 507390966,
+      "compressed_bytes": 507511665
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/datasets/._bbbc021_six.tar.gz",
+      "bytes": 176,
+      "compressed_bytes": 99
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000_batch/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/checkpoints/.DS_Store",
+      "bytes": 10244,
+      "compressed_bytes": 683
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/checkpoints/._.DS_Store",
+      "bytes": 120,
+      "compressed_bytes": 53
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_all/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_six/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/checkpoints/rxrx1_batch/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000_batch/.DS_Store",
+      "bytes": 6148,
+      "compressed_bytes": 276
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/checkpoints/cpg0000_batch/._.DS_Store",
+      "bytes": 120,
+      "compressed_bytes": 53
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000_batch/checkpoint/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_all/.DS_Store",
+      "bytes": 6148,
+      "compressed_bytes": 275
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/checkpoints/bbbc021_all/._.DS_Store",
+      "bytes": 120,
+      "compressed_bytes": 53
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_all/chekpoint/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000/.DS_Store",
+      "bytes": 6148,
+      "compressed_bytes": 276
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/checkpoints/cpg0000/._.DS_Store",
+      "bytes": 120,
+      "compressed_bytes": 53
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000/checkpoint/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_six/.DS_Store",
+      "bytes": 6148,
+      "compressed_bytes": 276
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/checkpoints/bbbc021_six/._.DS_Store",
+      "bytes": 120,
+      "compressed_bytes": 53
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_six/checkpoint/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/checkpoints/rxrx1_batch/.DS_Store",
+      "bytes": 6148,
+      "compressed_bytes": 439
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/checkpoints/rxrx1_batch/._.DS_Store",
+      "bytes": 120,
+      "compressed_bytes": 53
+    },
+    {
+      "name": "IMPA_sources/checkpoints/rxrx1_batch/checkpoint/",
+      "bytes": 0,
+      "compressed_bytes": 0
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000_batch/checkpoint/000091_optims.ckpt",
+      "bytes": 423823414,
+      "compressed_bytes": 395552553
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000_batch/checkpoint/000091_embeddings.ckpt",
+      "bytes": 5326,
+      "compressed_bytes": 4470
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000_batch/checkpoint/000091_nets.ckpt",
+      "bytes": 211896626,
+      "compressed_bytes": 198578000
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_all/chekpoint/000200_embeddings.ckpt",
+      "bytes": 361806,
+      "compressed_bytes": 7311
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_all/chekpoint/000200_optims.ckpt",
+      "bytes": 439258218,
+      "compressed_bytes": 407775156
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_all/chekpoint/000200_nets.ckpt",
+      "bytes": 219618418,
+      "compressed_bytes": 204505095
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000/checkpoint/000090_embeddings.ckpt",
+      "bytes": 2122202,
+      "compressed_bytes": 744531
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000/checkpoint/000090_nets.ckpt",
+      "bytes": 213913602,
+      "compressed_bytes": 201230320
+    },
+    {
+      "name": "IMPA_sources/checkpoints/cpg0000/checkpoint/000090_optims.ckpt",
+      "bytes": 427849482,
+      "compressed_bytes": 401221395
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_six/checkpoint/000200_embeddings.ckpt",
+      "bytes": 21838,
+      "compressed_bytes": 1356
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_six/checkpoint/000200_optims.ckpt",
+      "bytes": 424241642,
+      "compressed_bytes": 390563931
+    },
+    {
+      "name": "IMPA_sources/checkpoints/bbbc021_six/checkpoint/000200_nets.ckpt",
+      "bytes": 212110130,
+      "compressed_bytes": 197306260
+    },
+    {
+      "name": "IMPA_sources/checkpoints/rxrx1_batch/checkpoint/000100_nets.ckpt",
+      "bytes": 211889458,
+      "compressed_bytes": 198730137
+    },
+    {
+      "name": "IMPA_sources/checkpoints/rxrx1_batch/checkpoint/000100_optims.ckpt",
+      "bytes": 423803446,
+      "compressed_bytes": 396616531
+    },
+    {
+      "name": "IMPA_sources/checkpoints/rxrx1_batch/checkpoint/000100_embeddings.ckpt",
+      "bytes": 2510,
+      "compressed_bytes": 1783
+    }
+  ],
+  "code_and_preprocessing_candidates": [
+    {
+      "name": "IMPA_sources/datasets/cpg0000_u2os_normalized_segmented_large.tar.gz",
+      "bytes": 13208876401,
+      "compressed_bytes": 13211524076
+    },
+    {
+      "name": "IMPA_sources/datasets/cpg0000_u2os_normalized_segmented_large_transported.tar.gz",
+      "bytes": 14312870964,
+      "compressed_bytes": 14316417115
+    },
+    {
+      "name": "__MACOSX/IMPA_sources/datasets/._cpg0000_u2os_normalized_segmented_large_transported.tar.gz",
+      "bytes": 597,
+      "compressed_bytes": 386
+    }
+  ],
+  "nested_archives_inspected": false
+}

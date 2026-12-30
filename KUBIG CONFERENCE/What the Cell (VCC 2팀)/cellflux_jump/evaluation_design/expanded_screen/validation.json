@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "conditions": 40,
+  "matched_wells": 84,
+  "controls": 128,
+  "frozen_features": 5674,
+  "original_nine_reproduced": true,
+  "category_counts": {
+    "within_both": 27,
+    "above_both": 9,
+    "plate_discordant": 4
+  },
+  "controls_removed": 0,
+  "new_downloads": 0,
+  "generated_data_used": false,
+  "script_sha256": "fabc224afddd8e96c7015534d097dce0699d49e187ce7ecef371309e9191f08c"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "path": "data/embeddings/cpg0000_combined_embeddings.csv",
+    "url": "https://huggingface.co/suyc21/CellFlux/resolve/ac33c8d5d74b06062bb3de571ff14d47314eb27e/data/cpg0000/cpg0000_combined_embeddings.csv",
+    "sha256": "d6950ffc945700e5317fcce26869cf03c6b11924e01eec25eb5baa25e24b447f",
+    "bytes": 6160200
+  },
+  {
+    "path": "checkpoints/checkpoint.pth",
+    "url": "https://huggingface.co/suyc21/CellFlux/resolve/ac33c8d5d74b06062bb3de571ff14d47314eb27e/checkpoints/cellflux/cpg0000/checkpoint.pth",
+    "sha256": "486b4491ede0c425b7a1f14ea221891c3b66dcbb9820bb2053e6af9b939d0eb1",
+    "bytes": 901638255
+  }
+]

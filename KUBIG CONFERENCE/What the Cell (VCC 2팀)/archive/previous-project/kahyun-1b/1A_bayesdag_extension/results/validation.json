@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "checks": {
+    "alpha_zero_matches_native_control": true,
+    "full_suppression_matches_native_do_zero": true,
+    "non_descendants_unchanged_all_targets_and_alphas": true,
+    "partial_suppression_runs": true,
+    "invalid_alpha_rejected": true,
+    "observational_likelihood_exactly_matches_author": true,
+    "masked_likelihood_matches_independent_coordinate_calculation": true,
+    "author_priors_unchanged": true,
+    "all_target_terms_excluded_not_treated_as_observations": true,
+    "intervention_labels_follow_shuffled_rows": true,
+    "paper_score_has_no_direct_alpha_dependency": true,
+    "zero_alpha_response_disagreement_is_zero": true,
+    "snapshot_reload_reproduces_predictions": true,
+    "scoring_and_prediction_do_not_update_model": true,
+    "original_scm_and_model_share_scaling_definition": true,
+    "scaled_likelihood_includes_change_of_variables_jacobian": true,
+    "assumed_alpha_changes_scaled_training_likelihood": true,
+    "full_suppression_support_mismatch_rejected": true,
+    "matched_full_suppression_likelihood_excludes_only_fixed_factor": true,
+    "scaled_interventional_training_and_native_posterior_sampling_execute": true
+  }
+}

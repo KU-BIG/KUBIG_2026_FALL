@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "candidate_drugs": 9,
+  "matched_plate_wells": 18,
+  "all_broad_ids_exact": true,
+  "profiles": [
+    {
+      "plate": "BR00117011",
+      "rows": 384,
+      "control_types": {
+        "": 260,
+        "negcon": 64,
+        "poscon_diverse": 28,
+        "poscon_cp": 26,
+        "poscon_orf": 6
+      },
+      "feature_count": 5792
+    },
+    {
+      "plate": "BR00117012",
+      "rows": 384,
+      "control_types": {
+        "": 260,
+        "negcon": 64,
+        "poscon_diverse": 28,
+        "poscon_cp": 26,
+        "poscon_orf": 6
+      },
+      "feature_count": 5792
+    }
+  ],
+  "source_bytes": 14037819,
+  "response_strength_assigned": false,
+  "segmentation_tested": false
+}

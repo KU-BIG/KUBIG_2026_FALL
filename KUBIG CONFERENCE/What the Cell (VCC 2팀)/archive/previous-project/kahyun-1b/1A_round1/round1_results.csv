@@ -1,0 +1,5 @@
+arm,round,choice,added_rows,holdout_rmse
+model,0,,0,0.180795580659
+model,1,A,400,0.185923301523
+random,0,,0,0.180795580659
+random,1,C,400,0.148714010703

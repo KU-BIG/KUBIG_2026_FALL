@@ -1,0 +1,17 @@
+{
+  "seed": 9011,
+  "condition": "B",
+  "rows": 128,
+  "epochs": 2,
+  "minibatches": 8,
+  "p_updates": 9,
+  "weight_updates": 9,
+  "helper_updates": 8,
+  "initial_digest": "76d0e5c16c99bfa629bf80e49eca7fae7f73f52d98fba5ffa12774324ce89b9e",
+  "prefix512_digest": null,
+  "seconds": 0.489132915972732,
+  "posterior_p_updates": 2,
+  "posterior_weight_updates": 2,
+  "posterior_helper_updates": 0,
+  "posterior_rows_per_update": 128
+}

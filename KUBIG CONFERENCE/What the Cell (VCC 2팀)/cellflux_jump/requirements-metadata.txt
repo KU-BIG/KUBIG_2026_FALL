@@ -1,0 +1,2 @@
+# Python 3.10+ standard library only. No third-party packages needed for steps 1–2.
+# This is a metadata inspection environment, not the CellFlux model runtime.

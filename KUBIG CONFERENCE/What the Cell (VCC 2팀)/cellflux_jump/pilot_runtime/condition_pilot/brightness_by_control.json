@@ -1,0 +1,90 @@
+{
+  "run_sha256": "fd3f0f0d2c9ff52641f5f999d1a7c505438b9fd7854a2cd8de3dc757837f1921",
+  "summary": [
+    {
+      "plate": "BR00117011",
+      "channel": 0,
+      "control_mean": 9.40407986111111,
+      "generated_mean_median": 9.8896484375,
+      "real_mean_median": 22.29123263888889,
+      "generated_control_mae_median": 4.256401909722222
+    },
+    {
+      "plate": "BR00117011",
+      "channel": 1,
+      "control_mean": 10.41677517361111,
+      "generated_mean_median": 10.822157118055555,
+      "real_mean_median": 14.75314670138889,
+      "generated_control_mae_median": 4.857313368055555
+    },
+    {
+      "plate": "BR00117011",
+      "channel": 2,
+      "control_mean": 12.812825520833334,
+      "generated_mean_median": 13.103081597222221,
+      "real_mean_median": 23.98122829861111,
+      "generated_control_mae_median": 5.452039930555555
+    },
+    {
+      "plate": "BR00117011",
+      "channel": 3,
+      "control_mean": 24.770182291666668,
+      "generated_mean_median": 22.16753472222222,
+      "real_mean_median": 21.77322048611111,
+      "generated_control_mae_median": 6.152235243055555
+    },
+    {
+      "plate": "BR00117011",
+      "channel": 4,
+      "control_mean": 6.8369140625,
+      "generated_mean_median": 6.987413194444445,
+      "real_mean_median": 18.633463541666668,
+      "generated_control_mae_median": 2.7778862847222223
+    },
+    {
+      "plate": "BR00117012",
+      "channel": 0,
+      "control_mean": 60.44780815972222,
+      "generated_mean_median": 61.021701388888886,
+      "real_mean_median": 21.348307291666668,
+      "generated_control_mae_median": 12.65603298611111
+    },
+    {
+      "plate": "BR00117012",
+      "channel": 1,
+      "control_mean": 46.27625868055556,
+      "generated_mean_median": 44.897243923611114,
+      "real_mean_median": 18.51681857638889,
+      "generated_control_mae_median": 10.539496527777779
+    },
+    {
+      "plate": "BR00117012",
+      "channel": 2,
+      "control_mean": 46.132052951388886,
+      "generated_mean_median": 45.55815972222222,
+      "real_mean_median": 26.59320746527778,
+      "generated_control_mae_median": 10.30349392361111
+    },
+    {
+      "plate": "BR00117012",
+      "channel": 3,
+      "control_mean": 25.5791015625,
+      "generated_mean_median": 21.08810763888889,
+      "real_mean_median": 21.307942708333332,
+      "generated_control_mae_median": 6.944444444444445
+    },
+    {
+      "plate": "BR00117012",
+      "channel": 4,
+      "control_mean": 26.35915798611111,
+      "generated_mean_median": 26.4150390625,
+      "real_mean_median": 16.409288194444443,
+      "generated_control_mae_median": 6.179904513888889
+    }
+  ],
+  "limitations": [
+    "One control cell per plate; plate and control identity are confounded.",
+    "Real references are unpaired; brightness differences are not reconstruction errors.",
+    "This audit cannot determine the cause of brightness differences."
+  ]
+}

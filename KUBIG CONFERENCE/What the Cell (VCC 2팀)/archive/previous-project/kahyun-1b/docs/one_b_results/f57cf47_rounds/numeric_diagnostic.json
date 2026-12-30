@@ -1,0 +1,110 @@
+[
+  {
+    "round": 2,
+    "candidate": "A",
+    "original": 0.048895616084337234,
+    "recomputed": 0.048895616084337234,
+    "abs_diff": 0.0,
+    "float32_ulp_distance": 0,
+    "snapshot_binary_matches_git_blob": true,
+    "snapshot_tensor_hash_matches_fit": true,
+    "repeat_scores_exact": true,
+    "prediction_dtype": "float32"
+  },
+  {
+    "round": 2,
+    "candidate": "C",
+    "original": 0.0936785340309143,
+    "recomputed": 0.0936785340309143,
+    "abs_diff": 0.0,
+    "float32_ulp_distance": 0,
+    "snapshot_binary_matches_git_blob": true,
+    "snapshot_tensor_hash_matches_fit": true,
+    "repeat_scores_exact": true,
+    "prediction_dtype": "float32"
+  },
+  {
+    "round": 2,
+    "candidate": "D",
+    "original": 0.07233861833810806,
+    "recomputed": 0.07233861833810806,
+    "abs_diff": 0.0,
+    "float32_ulp_distance": 0,
+    "snapshot_binary_matches_git_blob": true,
+    "snapshot_tensor_hash_matches_fit": true,
+    "repeat_scores_exact": true,
+    "prediction_dtype": "float32"
+  },
+  {
+    "round": 3,
+    "candidate": "A",
+    "original": 0.08513126522302628,
+    "recomputed": 0.08513126522302628,
+    "abs_diff": 0.0,
+    "float32_ulp_distance": 0,
+    "snapshot_binary_matches_git_blob": true,
+    "snapshot_tensor_hash_matches_fit": true,
+    "repeat_scores_exact": true,
+    "prediction_dtype": "float32"
+  },
+  {
+    "round": 3,
+    "candidate": "C",
+    "original": 0.03784184530377388,
+    "recomputed": 0.03784184902906418,
+    "abs_diff": 3.725290298461914e-09,
+    "float32_ulp_distance": 1,
+    "snapshot_binary_matches_git_blob": true,
+    "snapshot_tensor_hash_matches_fit": true,
+    "repeat_scores_exact": true,
+    "prediction_dtype": "float32"
+  },
+  {
+    "round": 3,
+    "candidate": "D",
+    "original": 0.015886740759015083,
+    "recomputed": 0.015886737033724785,
+    "abs_diff": 3.725290298461914e-09,
+    "float32_ulp_distance": 2,
+    "snapshot_binary_matches_git_blob": true,
+    "snapshot_tensor_hash_matches_fit": true,
+    "repeat_scores_exact": true,
+    "prediction_dtype": "float32"
+  },
+  {
+    "round": 4,
+    "candidate": "A",
+    "original": 0.005966994911432266,
+    "recomputed": 0.005966994445770979,
+    "abs_diff": 4.656612873077393e-10,
+    "float32_ulp_distance": 1,
+    "snapshot_binary_matches_git_blob": true,
+    "snapshot_tensor_hash_matches_fit": true,
+    "repeat_scores_exact": true,
+    "prediction_dtype": "float32"
+  },
+  {
+    "round": 4,
+    "candidate": "C",
+    "original": 0.01958695612847805,
+    "recomputed": 0.01958695612847805,
+    "abs_diff": 0.0,
+    "float32_ulp_distance": 0,
+    "snapshot_binary_matches_git_blob": true,
+    "snapshot_tensor_hash_matches_fit": true,
+    "repeat_scores_exact": true,
+    "prediction_dtype": "float32"
+  },
+  {
+    "round": 4,
+    "candidate": "D",
+    "original": 0.0057027037255465984,
+    "recomputed": 0.0057027037255465984,
+    "abs_diff": 0.0,
+    "float32_ulp_distance": 0,
+    "snapshot_binary_matches_git_blob": true,
+    "snapshot_tensor_hash_matches_fit": true,
+    "repeat_scores_exact": true,
+    "prediction_dtype": "float32"
+  }
+]

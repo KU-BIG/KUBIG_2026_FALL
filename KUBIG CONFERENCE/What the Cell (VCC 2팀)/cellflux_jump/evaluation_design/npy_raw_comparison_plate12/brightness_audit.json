@@ -1,0 +1,237 @@
+{
+  "cases": [
+    {
+      "sample_key": "BR00117011_I01_5_67",
+      "metrics": [
+        {
+          "npy_channel": 0,
+          "raw_channel": 3,
+          "zero_fraction": 0.2628038194444444,
+          "saturated_fraction": 0.0,
+          "npy_p1_p50_p99": [
+            0.0,
+            10.0,
+            56.0
+          ],
+          "all_pixel_spearman": 0.9885053900380154,
+          "nonzero_nonsaturated_pixels": 6794,
+          "conditional_spearman": 0.9950757909233494
+        },
+        {
+          "npy_channel": 1,
+          "raw_channel": 4,
+          "zero_fraction": 0.244140625,
+          "saturated_fraction": 0.0,
+          "npy_p1_p50_p99": [
+            0.0,
+            8.0,
+            79.0
+          ],
+          "all_pixel_spearman": 0.9894278548829428,
+          "nonzero_nonsaturated_pixels": 6966,
+          "conditional_spearman": 0.9948709460843785
+        },
+        {
+          "npy_channel": 2,
+          "raw_channel": 2,
+          "zero_fraction": 0.1361762152777778,
+          "saturated_fraction": 0.0,
+          "npy_p1_p50_p99": [
+            0.0,
+            12.0,
+            81.0
+          ],
+          "all_pixel_spearman": 0.9922721298947037,
+          "nonzero_nonsaturated_pixels": 7961,
+          "conditional_spearman": 0.992263677170698
+        },
+        {
+          "npy_channel": 3,
+          "raw_channel": 1,
+          "zero_fraction": 0.0,
+          "saturated_fraction": 0.0,
+          "npy_p1_p50_p99": [
+            4.0,
+            7.0,
+            46.0
+          ],
+          "all_pixel_spearman": 0.9221800394677049,
+          "nonzero_nonsaturated_pixels": 9216,
+          "conditional_spearman": 0.9221800394677049
+        },
+        {
+          "npy_channel": 4,
+          "raw_channel": 5,
+          "zero_fraction": 0.3168402777777778,
+          "saturated_fraction": 0.0,
+          "npy_p1_p50_p99": [
+            0.0,
+            1.0,
+            79.0
+          ],
+          "all_pixel_spearman": 0.9579462091965427,
+          "nonzero_nonsaturated_pixels": 6296,
+          "conditional_spearman": 0.9614010942819007
+        }
+      ]
+    },
+    {
+      "sample_key": "BR00117012_I01_3_13",
+      "metrics": [
+        {
+          "npy_channel": 0,
+          "raw_channel": 3,
+          "zero_fraction": 0.0006510416666666666,
+          "saturated_fraction": 0.00021701388888888888,
+          "npy_p1_p50_p99": [
+            1.0,
+            2.0,
+            218.0
+          ],
+          "all_pixel_spearman": 0.8247667209495817,
+          "nonzero_nonsaturated_pixels": 9208,
+          "conditional_spearman": 0.8246198722253714
+        },
+        {
+          "npy_channel": 1,
+          "raw_channel": 4,
+          "zero_fraction": 0.001953125,
+          "saturated_fraction": 0.0,
+          "npy_p1_p50_p99": [
+            1.0,
+            2.0,
+            200.0
+          ],
+          "all_pixel_spearman": 0.8156095374499971,
+          "nonzero_nonsaturated_pixels": 9198,
+          "conditional_spearman": 0.8158363467422954
+        },
+        {
+          "npy_channel": 2,
+          "raw_channel": 2,
+          "zero_fraction": 0.0,
+          "saturated_fraction": 0.0,
+          "npy_p1_p50_p99": [
+            1.0,
+            3.0,
+            160.85000000000036
+          ],
+          "all_pixel_spearman": 0.9158431389193635,
+          "nonzero_nonsaturated_pixels": 9216,
+          "conditional_spearman": 0.9158431389193635
+        },
+        {
+          "npy_channel": 3,
+          "raw_channel": 1,
+          "zero_fraction": 0.22330729166666666,
+          "saturated_fraction": 0.0,
+          "npy_p1_p50_p99": [
+            0.0,
+            1.0,
+            3.0
+          ],
+          "all_pixel_spearman": 0.5187579788020098,
+          "nonzero_nonsaturated_pixels": 7158,
+          "conditional_spearman": 0.31720465942540804
+        },
+        {
+          "npy_channel": 4,
+          "raw_channel": 5,
+          "zero_fraction": 0.0,
+          "saturated_fraction": 0.0,
+          "npy_p1_p50_p99": [
+            1.0,
+            2.0,
+            173.85000000000036
+          ],
+          "all_pixel_spearman": 0.6973841620358144,
+          "nonzero_nonsaturated_pixels": 9216,
+          "conditional_spearman": 0.6973841620358144
+        }
+      ]
+    }
+  ],
+  "illumination_listing": [
+    {
+      "plate": "BR00117011",
+      "listing_url": "https://cellpainting-gallery.s3.amazonaws.com/?list-type=2&prefix=cpg0000-jump-pilot%2Fsource_4%2Fimages%2F2020_11_04_CPJUMP1%2Fillum%2FBR00117011%2F",
+      "objects": [
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumAGP.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumBrightfield.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumDNA.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumER.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumHighZBF.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumLowZBF.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumMito.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117011/BR00117011_IllumRNA.npy",
+          "bytes": 4665728
+        }
+      ],
+      "downloaded": false,
+      "equivalence_to_IMPA_flatfield_verified": false
+    },
+    {
+      "plate": "BR00117012",
+      "listing_url": "https://cellpainting-gallery.s3.amazonaws.com/?list-type=2&prefix=cpg0000-jump-pilot%2Fsource_4%2Fimages%2F2020_11_04_CPJUMP1%2Fillum%2FBR00117012%2F",
+      "objects": [
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumAGP.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumBrightfield.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumDNA.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumER.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumHighZBF.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumLowZBF.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumMito.npy",
+          "bytes": 4665728
+        },
+        {
+          "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/illum/BR00117012/BR00117012_IllumRNA.npy",
+          "bytes": 4665728
+        }
+      ],
+      "downloaded": false,
+      "equivalence_to_IMPA_flatfield_verified": false
+    }
+  ],
+  "note": "Conditional correlations select pixels using target intensity and are descriptive only; they do not establish the cause of differences or preprocessing equivalence."
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "python": "3.10.20",
+  "versions": {
+    "torch": "2.5.1+cu124",
+    "numpy": "2.1.2",
+    "flow-matching": "1.0.10",
+    "torchdiffeq": "0.2.5"
+  },
+  "solver": "heun2",
+  "schedule_points_argument": 50,
+  "time_grid_entries": 51,
+  "time_start": 0.012345679012345734,
+  "time_end": 1.0,
+  "analytic_velocity_calls": 100,
+  "analytic_solution_check": true,
+  "cuda_available": false,
+  "neural_network_forward_run": false,
+  "generation_run": false
+}

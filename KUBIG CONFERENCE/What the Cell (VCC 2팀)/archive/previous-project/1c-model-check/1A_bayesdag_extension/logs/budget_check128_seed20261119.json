@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/.venv/bin/python",
+    "-u",
+    "-B",
+    "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/scripts/run_extension.py",
+    "--name",
+    "budget_check128_seed20261119",
+    "--seed",
+    "20261119",
+    "--epochs",
+    "128",
+    "--rounds",
+    "2"
+  ],
+  "exit_code": 0,
+  "seconds": 353.86544999992475,
+  "started_at_utc": "2026-11-21T22:19:20.061189+00:00",
+  "timeout_seconds": 600,
+  "script_sha256": {
+    "audit_artifacts.py": "75b351a8127835a6556322c92132612c430c049dcaed65f86c1f9f7b0048080c",
+    "inspect_initial.py": "9dadf328cf2f6b3c02c9a1aa2da0d2b52d0e7935a265b7bbe52b5f065929453d",
+    "execute.py": "c13a59717f4ade639df0fe39bcb1eb1a106ecd1cf9bad61129e56e3513df8e74",
+    "run_extension.py": "ce0d01cb67cc1e3b6090b0c9f751635ce9a4a79791af83a588d2d745cde21cae",
+    "validate_extension.py": "24c6613d2751862009f6d02d93f9e2fa70086e7404cbe1ca965a711d0c3edde9",
+    "bayesdag_extension.py": "f3a914b67f9e611c5d5466625f822fe1db66d764af29813181db4d2a455d6ab3"
+  }
+}

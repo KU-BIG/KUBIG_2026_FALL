@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/.venv/bin/python",
+    "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1C_graph_response_diagnostics/scripts/replay.py",
+    "--name",
+    "verification_replay",
+    "--worker"
+  ],
+  "exit_code": 0,
+  "seconds": 8.058576107025146,
+  "timeout_seconds": 180,
+  "analysis_sha256": "4883d37467d112c978e6ed07288510961b7c93b71090f55187d3e2b47288e03e"
+}

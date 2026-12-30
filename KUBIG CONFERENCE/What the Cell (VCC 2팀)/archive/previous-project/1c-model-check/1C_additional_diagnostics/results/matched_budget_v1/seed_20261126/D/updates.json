@@ -1,0 +1,17 @@
+{
+  "seed": 20261126,
+  "condition": "D",
+  "rows": 224,
+  "epochs": 128,
+  "minibatches": 896,
+  "p_updates": 897,
+  "weight_updates": 897,
+  "helper_updates": 896,
+  "initial_digest": "e9646ad098730c6961e8d651eaa133c9e5ed3682413e05d740dc43cb6a2bedac",
+  "prefix512_digest": "c1e0f430de6beb3c9b063d854d254c74634e1a0de89d901718612581ef1029a9",
+  "seconds": 40.136937833041884,
+  "posterior_p_updates": 2,
+  "posterior_weight_updates": 2,
+  "posterior_helper_updates": 0,
+  "posterior_rows_per_update": 224
+}

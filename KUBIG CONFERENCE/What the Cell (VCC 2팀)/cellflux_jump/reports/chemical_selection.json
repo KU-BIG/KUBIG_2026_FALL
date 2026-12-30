@@ -1,0 +1,117 @@
+{
+  "status": "Approved technical pilot; biological evaluation subset remains provisional",
+  "purpose": "Input and generation pipeline pilot, not final biological evaluation",
+  "source_sha256": "e74e516d3189a009761b3a0bf8f0286040e99fc18cb22a60b1597a793da1618d",
+  "selection_rule": "DMSO availability; descending minimum test images per plate; descending total test images; ascending BROAD_SAMPLE",
+  "candidate_count": 40,
+  "selected": [
+    {
+      "BROAD_SAMPLE": "BRD-K91543828-001-02-0",
+      "CPD_NAME": "pentostatin",
+      "plate_count": 4,
+      "plate_well_count": 4,
+      "train_images": 490,
+      "test_images": 130,
+      "min_test_images_per_plate": 31,
+      "train_test_shared_wells": 4,
+      "same_split_plate_dmso_available": true,
+      "rank": 1,
+      "selected_for_technical_pilot": true
+    },
+    {
+      "BROAD_SAMPLE": "BRD-K37355418-236-01-6",
+      "CPD_NAME": "efaproxiral",
+      "plate_count": 4,
+      "plate_well_count": 4,
+      "train_images": 414,
+      "test_images": 128,
+      "min_test_images_per_plate": 26,
+      "train_test_shared_wells": 4,
+      "same_split_plate_dmso_available": true,
+      "rank": 2,
+      "selected_for_technical_pilot": true
+    },
+    {
+      "BROAD_SAMPLE": "BRD-K30177383-001-01-0",
+      "CPD_NAME": "dalbavancin",
+      "plate_count": 4,
+      "plate_well_count": 4,
+      "train_images": 381,
+      "test_images": 129,
+      "min_test_images_per_plate": 25,
+      "train_test_shared_wells": 4,
+      "same_split_plate_dmso_available": true,
+      "rank": 3,
+      "selected_for_technical_pilot": true
+    },
+    {
+      "BROAD_SAMPLE": "BRD-A84687895-001-03-2",
+      "CPD_NAME": "nilvadipine",
+      "plate_count": 4,
+      "plate_well_count": 4,
+      "train_images": 426,
+      "test_images": 115,
+      "min_test_images_per_plate": 25,
+      "train_test_shared_wells": 4,
+      "same_split_plate_dmso_available": true,
+      "rank": 4,
+      "selected_for_technical_pilot": true
+    },
+    {
+      "BROAD_SAMPLE": "BRD-K55966568-001-09-6",
+      "CPD_NAME": "orantinib",
+      "plate_count": 4,
+      "plate_well_count": 4,
+      "train_images": 428,
+      "test_images": 112,
+      "min_test_images_per_plate": 25,
+      "train_test_shared_wells": 4,
+      "same_split_plate_dmso_available": true,
+      "rank": 5,
+      "selected_for_technical_pilot": true
+    }
+  ],
+  "selected_test_images": 614,
+  "selected_train_images": 2139,
+  "controls": [
+    {
+      "PLATE": "BR00117010",
+      "train_images": 6451,
+      "test_images": 1561,
+      "train_wells": 64,
+      "test_wells": 64
+    },
+    {
+      "PLATE": "BR00117011",
+      "train_images": 6744,
+      "test_images": 1633,
+      "train_wells": 64,
+      "test_wells": 64
+    },
+    {
+      "PLATE": "BR00117012",
+      "train_images": 6539,
+      "test_images": 1607,
+      "train_wells": 64,
+      "test_wells": 64
+    },
+    {
+      "PLATE": "BR00117013",
+      "train_images": 6633,
+      "test_images": 1685,
+      "train_wells": 64,
+      "test_wells": 64
+    }
+  ],
+  "missing_metadata_fields": [
+    "dose",
+    "timepoint",
+    "cell_line"
+  ],
+  "cell_line_note": "U2OS from official configuration and data release, not CSV",
+  "phenotype_strength": "Unknown; image count is not effect strength",
+  "split_note": "All selected conditions share four plate/well coordinates across train and test; not held-out-well evaluation",
+  "replicate_note": "Biological replicate equivalence requires dose/timepoint/source metadata",
+  "image_validation_report": "../input_validation/validation_report.json",
+  "generation_run": false
+}

@@ -1,0 +1,14 @@
+{
+  "vendor_hashes_match_verified_original_snapshot": true,
+  "original_sources_verified_at_setup": true,
+  "source_files_checked": 83,
+  "main_and_round1_refs_preserved": true,
+  "existing_tracked_files_unchanged": true,
+  "smoke_and_main_exit_zero": true,
+  "saved_metrics_selections_data_verified": true,
+  "executed_model_and_experiment_code_unchanged": true,
+  "figures_visually_inspected": true,
+  "existing_output_and_logs_overwrite_rejected": true,
+  "commit_and_push_performed": false,
+  "main_rounds_per_method": 4
+}

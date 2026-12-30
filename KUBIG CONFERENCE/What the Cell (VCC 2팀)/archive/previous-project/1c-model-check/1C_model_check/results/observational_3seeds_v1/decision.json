@@ -1,0 +1,32 @@
+{
+  "verdict": "추가 확인 필요",
+  "macro_rmse": {
+    "bayesdag": 0.4399763058369377,
+    "rbf_ridge_dag": 0.42461201346963545,
+    "zero_change": 0.4640977135388364
+  },
+  "ratio_to_zero": 0.9480251528972892,
+  "ratio_to_regression": 1.0361843091573313,
+  "seed_wins_over_zero": 2,
+  "active_direction_accuracy": 0.6,
+  "near_zero_false_positive_rate": 0.2857142857142857,
+  "active_target_ratios": {
+    "A": 0.8516486134444111,
+    "B": 0.9579950981849759,
+    "C": 0.9333636998853418
+  },
+  "candidate_checks": {
+    "macro_vs_zero": false,
+    "macro_vs_regression": true,
+    "all_seed_wins": false,
+    "active_direction": false,
+    "near_zero_control": false,
+    "active_targets": true
+  },
+  "hold_conditions": {
+    "macro_not_better_than_zero": false,
+    "seed_failures": false,
+    "worse_than_regression": false,
+    "direction_below_half": false
+  }
+}

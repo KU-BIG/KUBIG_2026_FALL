@@ -1,0 +1,202 @@
+{
+  "formula": "uint8(255/5 * min(log(max(raw / public_illum, 1)), 5)), then round(center), crop256 and PIL bilinear resize96",
+  "rescale_interpretation": "Fixed log interval [0,5]; no per-image minmax or learned gain",
+  "trial_predeclared": true,
+  "target_fitting": false,
+  "actual_IMPA_flatfield_equivalence_verified": false,
+  "cases": [
+    {
+      "sample_key": "BR00117011_I01_5_67",
+      "source_folder": "npy_raw_comparison",
+      "metrics": [
+        {
+          "npy_channel": 0,
+          "raw_channel": 3,
+          "label": "RNA",
+          "raw_over_illum_p1_p50_p99": [
+            355.89104431152344,
+            2854.411865234375,
+            9679.177500000003
+          ],
+          "candidate_min": 255,
+          "candidate_max": 255,
+          "candidate_mean": 255.0,
+          "target_mean": 13.57237434387207,
+          "mae_0_255": 241.42762756347656,
+          "exact_pixel_fraction": 0.0,
+          "candidate_255_fraction": 1.0,
+          "spearman": null
+        },
+        {
+          "npy_channel": 1,
+          "raw_channel": 4,
+          "label": "ER",
+          "raw_over_illum_p1_p50_p99": [
+            217.07487243652344,
+            1419.4008178710938,
+            6834.121254882814
+          ],
+          "candidate_min": 255,
+          "candidate_max": 255,
+          "candidate_mean": 255.0,
+          "target_mean": 14.75314712524414,
+          "mae_0_255": 240.24685668945312,
+          "exact_pixel_fraction": 0.0,
+          "candidate_255_fraction": 1.0,
+          "spearman": null
+        },
+        {
+          "npy_channel": 2,
+          "raw_channel": 2,
+          "label": "AGP",
+          "raw_over_illum_p1_p50_p99": [
+            399.1136056518555,
+            1637.1991577148438,
+            7036.760502929688
+          ],
+          "candidate_min": 255,
+          "candidate_max": 255,
+          "candidate_mean": 255.0,
+          "target_mean": 15.467448234558105,
+          "mae_0_255": 239.5325469970703,
+          "exact_pixel_fraction": 0.0,
+          "candidate_255_fraction": 1.0,
+          "spearman": null
+        },
+        {
+          "npy_channel": 3,
+          "raw_channel": 1,
+          "label": "Mito",
+          "raw_over_illum_p1_p50_p99": [
+            495.11810302734375,
+            654.9802856445312,
+            1599.1429333496098
+          ],
+          "candidate_min": 255,
+          "candidate_max": 255,
+          "candidate_mean": 255.0,
+          "target_mean": 11.200846672058105,
+          "mae_0_255": 243.7991485595703,
+          "exact_pixel_fraction": 0.0,
+          "candidate_255_fraction": 1.0,
+          "spearman": null
+        },
+        {
+          "npy_channel": 4,
+          "raw_channel": 5,
+          "label": "DNA",
+          "raw_over_illum_p1_p50_p99": [
+            271.0,
+            451.0,
+            6250.396933593751
+          ],
+          "candidate_min": 255,
+          "candidate_max": 255,
+          "candidate_mean": 255.0,
+          "target_mean": 9.32052993774414,
+          "mae_0_255": 245.67947387695312,
+          "exact_pixel_fraction": 0.0,
+          "candidate_255_fraction": 1.0,
+          "spearman": null
+        }
+      ]
+    },
+    {
+      "sample_key": "BR00117012_I01_3_13",
+      "source_folder": "npy_raw_comparison_plate12",
+      "metrics": [
+        {
+          "npy_channel": 0,
+          "raw_channel": 3,
+          "label": "RNA",
+          "raw_over_illum_p1_p50_p99": [
+            308.6317715454102,
+            362.0133972167969,
+            4821.286445312501
+          ],
+          "candidate_min": 255,
+          "candidate_max": 255,
+          "candidate_mean": 255.0,
+          "target_mean": 21.12847137451172,
+          "mae_0_255": 233.87152099609375,
+          "exact_pixel_fraction": 0.00021701388888888888,
+          "candidate_255_fraction": 1.0,
+          "spearman": null
+        },
+        {
+          "npy_channel": 1,
+          "raw_channel": 4,
+          "label": "ER",
+          "raw_over_illum_p1_p50_p99": [
+            193.38316299438478,
+            230.97976684570312,
+            2465.5791528320324
+          ],
+          "candidate_min": 255,
+          "candidate_max": 255,
+          "candidate_mean": 255.0,
+          "target_mean": 18.51681900024414,
+          "mae_0_255": 236.48318481445312,
+          "exact_pixel_fraction": 0.0,
+          "candidate_255_fraction": 1.0,
+          "spearman": null
+        },
+        {
+          "npy_channel": 2,
+          "raw_channel": 2,
+          "label": "AGP",
+          "raw_over_illum_p1_p50_p99": [
+            387.42568572998044,
+            471.472900390625,
+            4383.707016601564
+          ],
+          "candidate_min": 255,
+          "candidate_max": 255,
+          "candidate_mean": 255.0,
+          "target_mean": 15.888020515441895,
+          "mae_0_255": 239.1119842529297,
+          "exact_pixel_fraction": 0.0,
+          "candidate_255_fraction": 1.0,
+          "spearman": null
+        },
+        {
+          "npy_channel": 3,
+          "raw_channel": 1,
+          "label": "Mito",
+          "raw_over_illum_p1_p50_p99": [
+            252.64418609619142,
+            317.7043762207031,
+            713.3372949218751
+          ],
+          "candidate_min": 255,
+          "candidate_max": 255,
+          "candidate_mean": 255.0,
+          "target_mean": 1.3093533515930176,
+          "mae_0_255": 253.69064331054688,
+          "exact_pixel_fraction": 0.0,
+          "candidate_255_fraction": 1.0,
+          "spearman": null
+        },
+        {
+          "npy_channel": 4,
+          "raw_channel": 5,
+          "label": "DNA",
+          "raw_over_illum_p1_p50_p99": [
+            248.3796629333496,
+            289.7506408691406,
+            5599.358813476563
+          ],
+          "candidate_min": 255,
+          "candidate_max": 255,
+          "candidate_mean": 255.0,
+          "target_mean": 10.77354621887207,
+          "mae_0_255": 244.22645568847656,
+          "exact_pixel_fraction": 0.0,
+          "candidate_255_fraction": 1.0,
+          "spearman": null
+        }
+      ]
+    }
+  ],
+  "asset_bytes": 46657280
+}

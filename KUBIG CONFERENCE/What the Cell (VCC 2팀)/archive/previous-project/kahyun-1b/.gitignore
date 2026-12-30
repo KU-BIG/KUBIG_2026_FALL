@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-1b/
+.superpowers/
+*.zip
+*.bundle
+results/
+*.npz
+*.egg-info/

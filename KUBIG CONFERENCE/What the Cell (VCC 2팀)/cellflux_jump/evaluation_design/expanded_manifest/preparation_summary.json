@@ -1,0 +1,49 @@
+{
+  "scope": "10 conditions, exploratory, user approved scope",
+  "status": "manifest_prepared_pending_assay_join_and_file_qc",
+  "selection_seed": "cellflux-expanded-v1",
+  "selection": "Within each condition/plate, use released test first, fill train; spread wells/sites using deterministic hash ordering. Control: one image from each of 20 distinct profile-negative-control wells per plate.",
+  "real_images": 400,
+  "control_images": 40,
+  "generation_jobs": 400,
+  "first_check_jobs": 16,
+  "first_check_real_images": 16,
+  "first_check_unique_controls": 4,
+  "selected_test_real": 271,
+  "selected_train_real": 129,
+  "existing_files": 6,
+  "missing_files": 434,
+  "conditions": [
+    "GK921",
+    "TG-02",
+    "CYT-997",
+    "ganetespib",
+    "epothilone-b",
+    "dalbavancin",
+    "efaproxiral",
+    "orantinib",
+    "vitamin-E",
+    "taladegib"
+  ],
+  "download_plan": {
+    "source": "https://zenodo.org/records/14618599/files/IMPA_source.zip?download=1",
+    "zip_member": "IMPA_sources/datasets/cpg0000_u2os_normalized_segmented_large.tar.gz",
+    "compressed_member_bytes": 13211524076,
+    "strategy": "One bounded streaming pass of this ZIP member and nested tar.gz; retain only requested NPYs. This is sequential compressed data, not 440 independent file downloads. Stop once all selected members found; amount can approach full compressed member plus bounded prefetch/metadata overhead.",
+    "retained_npy_payload_bytes": 20275200,
+    "requested_total_transfer_cap_bytes": 14000000000,
+    "requested_free_disk_bytes": 500000000,
+    "download_authorized": false,
+    "download_executed": false
+  },
+  "generation_authorized": false,
+  "limitations": [
+    "train exposure possible; no independent well/plate holdout",
+    "cell line/dose/timepoint annotation join pending",
+    "QC must be completed before generation; no claim that all metadata entries are accessible",
+    "2 plates and few treated wells; seeds/crops are not biological replicates",
+    "FID/KID and biological correlation exploratory only; B/C acceptance needed"
+  ],
+  "metadata_sha256": "e74e516d3189a009761b3a0bf8f0286040e99fc18cb22a60b1597a793da1618d",
+  "manifest_sha256": "f550225bdce31acbf5b00b916dd6d90f6db7cd2ed934829cbb404f6766dda171"
+}

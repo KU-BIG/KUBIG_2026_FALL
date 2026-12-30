@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "jobs": 30,
+  "npy_files": 180,
+  "shared_input_groups": 6,
+  "prepared_inputs_preserved": true,
+  "output_hashes_verified": true,
+  "raw_to_uint8_exact": true,
+  "unique_generated_images": 30,
+  "generation_seconds": 214.61330185299988,
+  "gpu": "NVIDIA L4",
+  "max_allocated_bytes": 936758272,
+  "run_sha256": "fd3f0f0d2c9ff52641f5f999d1a7c505438b9fd7854a2cd8de3dc757837f1921",
+  "validator_sha256": "d5f6d3d23b28f0b28bafed757df059db960fb882304ae60c73e75d747024db46",
+  "quality_evaluation_completed": false
+}

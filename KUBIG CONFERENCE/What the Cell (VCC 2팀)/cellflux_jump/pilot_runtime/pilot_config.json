@@ -1,0 +1,22 @@
+{
+  "upstream_revision": "041c4c071056896316338872145cef164b07a5fc",
+  "checkpoint_sha256": "486b4491ede0c425b7a1f14ea221891c3b66dcbb9820bb2053e6af9b939d0eb1",
+  "embedding_sha256": "d6950ffc945700e5317fcce26869cf03c6b11924e01eec25eb5baa25e24b447f",
+  "plates": [
+    "BR00117011",
+    "BR00117012"
+  ],
+  "seed": 20261130,
+  "batch_size": 1,
+  "model": "cpg0000",
+  "use_ema": true,
+  "cfg_scale": 0.2,
+  "noise_level": 1.0,
+  "use_initial": 2,
+  "ode_method": "heun2",
+  "schedule_points": 50,
+  "edm_schedule": true,
+  "expected_generated_images": 10,
+  "save_channels": 5,
+  "compute_fid": false
+}

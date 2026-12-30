@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "images": 440,
+  "real": 400,
+  "controls": 40,
+  "shape": [
+    96,
+    96,
+    5
+  ],
+  "dtype": "uint8",
+  "stored_bytes": 20331520,
+  "budget_reserved_bytes": 14687920948,
+  "missing": 0,
+  "sha256_rechecks_passed": 440,
+  "constant_channel_flags": [],
+  "duplicate_content_groups": [],
+  "assets_ignored_by_git": true,
+  "source_archive_crc_verified": false,
+  "zip_member_crc_verified": true,
+  "biological_qc_complete": false,
+  "assay_annotations_complete": false,
+  "segmentation_checked": false,
+  "generation_ready": false,
+  "gpu_used": false,
+  "note": "Integrity pass is not biological image quality approval. Constant channels are flags, not automatic exclusions."
+}

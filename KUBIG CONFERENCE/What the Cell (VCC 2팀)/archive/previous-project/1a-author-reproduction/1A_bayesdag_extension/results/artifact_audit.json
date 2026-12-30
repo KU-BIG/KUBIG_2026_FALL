@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "runs": [
+    {
+      "run": "budget_check128_seed20261119",
+      "metric_rows": 12,
+      "selections": 8,
+      "recomputed_scores_predictions_metrics": true,
+      "added_data_and_prefixes_match": true,
+      "evaluation_target_B_not_intervened_in_training": true
+    },
+    {
+      "run": "main_seed20261119",
+      "metric_rows": 12,
+      "selections": 8,
+      "recomputed_scores_predictions_metrics": true,
+      "added_data_and_prefixes_match": true,
+      "evaluation_target_B_not_intervened_in_training": true
+    },
+    {
+      "run": "repeat_seed20261120",
+      "metric_rows": 12,
+      "selections": 8,
+      "recomputed_scores_predictions_metrics": true,
+      "added_data_and_prefixes_match": true,
+      "evaluation_target_B_not_intervened_in_training": true
+    }
+  ],
+  "vendor_python_files_unchanged": 77
+}

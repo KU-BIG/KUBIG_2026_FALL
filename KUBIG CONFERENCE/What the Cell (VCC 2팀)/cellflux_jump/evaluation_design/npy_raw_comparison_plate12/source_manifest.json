@@ -1,0 +1,90 @@
+{
+  "sample_key": "BR00117012_I01_3_13",
+  "npy_path": "/teamspace/studios/this_studio/cellflux-validation/images/BR00117012/I01_3/I01_3_13.npy",
+  "npy_sha256": "c6fda7c4b73f5a43a1bb9f56974dd4f874372b8868f63ddc3ae5cabc6fda1097",
+  "raw_files": [
+    {
+      "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images/r09c01f03p01-ch1sk1fk1fl1.tiff",
+      "bytes": 1789581,
+      "channel": 1,
+      "label": "Mito",
+      "sha256": "c66092523cbd6ceee9471386bc484fff1bcdfd6910012f34affa78488d124e65"
+    },
+    {
+      "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images/r09c01f03p01-ch2sk1fk1fl1.tiff",
+      "bytes": 2217385,
+      "channel": 2,
+      "label": "AGP",
+      "sha256": "78fdb377c535b4446a781f0706d91f8717bf206e604459f730222798ea086a0d"
+    },
+    {
+      "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images/r09c01f03p01-ch3sk1fk1fl1.tiff",
+      "bytes": 2269513,
+      "channel": 3,
+      "label": "RNA",
+      "sha256": "30ce513bf87bcf38574d4dd557b6e4c14c833740e0573615abb365bf35896007"
+    },
+    {
+      "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images/r09c01f03p01-ch4sk1fk1fl1.tiff",
+      "bytes": 2103589,
+      "channel": 4,
+      "label": "ER",
+      "sha256": "a2c8decf1902b37abc545c910fea1a53c923d529c618bba00511088a650b6820"
+    },
+    {
+      "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images/r09c01f03p01-ch5sk1fk1fl1.tiff",
+      "bytes": 1969503,
+      "channel": 5,
+      "label": "DNA",
+      "sha256": "65a58145d88da803798fb74b99be114b69811617b22261801f2dbbaf5f2bac3b"
+    }
+  ],
+  "raw_total_bytes": 10349571,
+  "load_data_sha256": "a7b808765d04daefdb03c2ea929c7a4076f3a7fc8efce660c0dbdd2a180d774a",
+  "load_data_bytes": 143200,
+  "load_data_path": "load_data_csv/2020_11_04_CPJUMP1/BR00117012/load_data.csv.gz",
+  "site_row": {
+    "FileName_OrigRNA": "r09c01f03p01-ch3sk1fk1fl1.tiff",
+    "PathName_OrigRNA": "/home/ubuntu/bucket/projects/2019_07_11_JUMP-CP/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images",
+    "FileName_OrigER": "r09c01f03p01-ch4sk1fk1fl1.tiff",
+    "PathName_OrigER": "/home/ubuntu/bucket/projects/2019_07_11_JUMP-CP/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images",
+    "FileName_OrigAGP": "r09c01f03p01-ch2sk1fk1fl1.tiff",
+    "PathName_OrigAGP": "/home/ubuntu/bucket/projects/2019_07_11_JUMP-CP/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images",
+    "FileName_OrigMito": "r09c01f03p01-ch1sk1fk1fl1.tiff",
+    "PathName_OrigMito": "/home/ubuntu/bucket/projects/2019_07_11_JUMP-CP/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images",
+    "FileName_OrigBrightfield": "r09c01f03p01-ch8sk1fk1fl1.tiff",
+    "PathName_OrigBrightfield": "/home/ubuntu/bucket/projects/2019_07_11_JUMP-CP/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images",
+    "FileName_OrigHighZBF": "r09c01f03p01-ch6sk1fk1fl1.tiff",
+    "PathName_OrigHighZBF": "/home/ubuntu/bucket/projects/2019_07_11_JUMP-CP/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images",
+    "FileName_OrigLowZBF": "r09c01f03p01-ch7sk1fk1fl1.tiff",
+    "PathName_OrigLowZBF": "/home/ubuntu/bucket/projects/2019_07_11_JUMP-CP/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images",
+    "FileName_OrigDNA": "r09c01f03p01-ch5sk1fk1fl1.tiff",
+    "PathName_OrigDNA": "/home/ubuntu/bucket/projects/2019_07_11_JUMP-CP/2020_11_04_CPJUMP1/images/BR00117012__2020-11-08T14_58_34-Measurement1/Images",
+    "Metadata_Plate": "BR00117012",
+    "Metadata_Well": "I01",
+    "Metadata_Site": "3",
+    "Metadata_AbsPositionZ": "0.134654894",
+    "Metadata_AbsTime": "2020-11-08T15:00:32.807-05:00",
+    "Metadata_BinningX": "2",
+    "Metadata_BinningY": "2",
+    "Metadata_ChannelID": "5",
+    "Metadata_ChannelName": "HOECHST 33342",
+    "Metadata_Col": "1",
+    "Metadata_ExposureTime": "0.01",
+    "Metadata_FieldID": "3",
+    "Metadata_ImageResolutionX": "5.979760809567617E-07",
+    "Metadata_ImageResolutionY": "5.979760809567617E-07",
+    "Metadata_ImageSizeX": "1080",
+    "Metadata_ImageSizeY": "1080",
+    "Metadata_MainEmissionWavelength": "456",
+    "Metadata_MainExcitationWavelength": "405",
+    "Metadata_MaxIntensity": "65535",
+    "Metadata_ObjectiveMagnification": "20",
+    "Metadata_ObjectiveNA": "1",
+    "Metadata_PlaneID": "1",
+    "Metadata_PositionX": "0.000322907",
+    "Metadata_PositionY": "0.000968721",
+    "Metadata_PositionZ": "-2E-06",
+    "Metadata_Row": "9"
+  }
+}

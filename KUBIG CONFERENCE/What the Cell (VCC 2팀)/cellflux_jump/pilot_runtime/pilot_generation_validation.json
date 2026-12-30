@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "generated_images": 10,
+  "npy_files": 60,
+  "shape": [
+    96,
+    96,
+    5
+  ],
+  "all_finite": true,
+  "all_recorded_hashes_verified": true,
+  "generation_seconds_sum": 71.74405276700003,
+  "per_image_seconds": [
+    7.760400082999979,
+    7.239153016999978,
+    7.094211072000007,
+    7.159879650999983,
+    7.259835610000039,
+    7.094798482999977,
+    6.983302386000048,
+    6.9275447150000105,
+    7.183093375999988,
+    7.041834374000018
+  ],
+  "runtime_summary": {
+    "status": "complete",
+    "epoch": 79,
+    "torch_version": "2.5.1+cu124",
+    "python_version": "3.10.20",
+    "gpu": "NVIDIA L4",
+    "npy_channel_order": "unresolved; original index order preserved",
+    "input_manifest_sha256": "46c0e7a8d6731ccfe67714382bc201d00251bd3c458c8f8ec02aa4d769955569",
+    "pair_manifest_sha256": "56000ad6bfa23d88e4d33dcf19293fca0828c50ad7871ab3cae29a7cd28ded19",
+    "max_allocated_vram_bytes": 936758272,
+    "max_reserved_vram_bytes": 960495616
+  },
+  "biological_quality_evaluated": false
+}

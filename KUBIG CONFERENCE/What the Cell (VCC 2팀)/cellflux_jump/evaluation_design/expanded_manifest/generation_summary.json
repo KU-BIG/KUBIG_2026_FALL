@@ -1,0 +1,17 @@
+{
+  "jobs": 400,
+  "unique_output_hashes": 400,
+  "pilot_reused": 16,
+  "new_generated": 384,
+  "low_mean_signal_threshold": 5.0,
+  "low_mean_signal_jobs": 55,
+  "excluded_jobs": 0,
+  "files_checked": 2400,
+  "low_mean_signal_by_condition": {
+    "epothilone-b": 11,
+    "ganetespib": 13,
+    "CYT-997": 12,
+    "GK921": 9,
+    "TG-02": 10
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "manifest_validation": "passed",
+  "real_images": 400,
+  "controls": 40,
+  "jobs": 400,
+  "first_check_jobs": 16,
+  "existing_arrays_validated": [
+    {
+      "sample_id": "BR00117011_M08_7_32",
+      "role": "real",
+      "sha256": "af9be5963b58a561638ac586e457789a30335a2da8563ca60dd16bcf34179a18"
+    },
+    {
+      "sample_id": "BR00117012_M08_8_9",
+      "role": "real",
+      "sha256": "324fbf7e8d0150eab6b25afa1e8f062656d13aaf817f1cd7c4bbabfc63586905"
+    },
+    {
+      "sample_id": "BR00117011_L07_1_62",
+      "role": "real",
+      "sha256": "f077a9d5e03f1a57d5b45cb26387b11bd3edf8a515a021c3fae07c18f7d8ac5c"
+    },
+    {
+      "sample_id": "BR00117012_L07_2_26",
+      "role": "real",
+      "sha256": "e2103565d3ec89590ec3202aa7d2475d030d1875dce36f3c205555dc24f3c66d"
+    },
+    {
+      "sample_id": "BR00117011_N11_1_54",
+      "role": "real",
+      "sha256": "3f4de796c3b1f28c98795a3fddedeeb954831cf443a66268869137d0bd3fae8c"
+    },
+    {
+      "sample_id": "BR00117012_N11_4_14",
+      "role": "real",
+      "sha256": "7145a3a6fb43cd169a3c200a23470f8a4256aa81cb8962ab0e7344433d0668f3"
+    }
+  ],
+  "missing_files": 434,
+  "free_disk_bytes_at_check": 357405835264,
+  "assay_annotation_complete": false,
+  "file_qc_complete": false,
+  "generation_ready": false,
+  "network_download_performed": false,
+  "manifest_sha256": "f550225bdce31acbf5b00b916dd6d90f6db7cd2ed934829cbb404f6766dda171"
+}

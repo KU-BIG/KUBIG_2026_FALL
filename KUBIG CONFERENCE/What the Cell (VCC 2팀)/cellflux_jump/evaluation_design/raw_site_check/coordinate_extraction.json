@@ -1,0 +1,54 @@
+{
+  "url": "https://cellpainting-gallery.s3.amazonaws.com/cpg0000-jump-pilot/source_4/workspace/backend/2020_11_04_CPJUMP1/BR00117011/BR00117011.sqlite",
+  "file_bytes": 14693106688,
+  "plate": "BR00117011",
+  "well": "I17",
+  "site": 1,
+  "query_plans": [
+    [
+      [
+        3,
+        0,
+        60,
+        "SEARCH Image USING INDEX plate_well_image_idx (Metadata_Plate=? AND Metadata_Well=?)"
+      ]
+    ],
+    [
+      [
+        3,
+        0,
+        60,
+        "SEARCH Cells USING INDEX table_image_object_cells_idx (TableNumber=? AND ImageNumber=?)"
+      ]
+    ],
+    [
+      [
+        3,
+        0,
+        60,
+        "SEARCH Nuclei USING INDEX table_image_object_nuclei_idx (TableNumber=? AND ImageNumber=?)"
+      ]
+    ]
+  ],
+  "status": "passed",
+  "released_id_mapping_verified": false,
+  "well_image_count": 9,
+  "image_key": [
+    "318964662199074831938094837595693730511",
+    1873,
+    "BR00117011",
+    "I17",
+    1
+  ],
+  "counts": {
+    "Cells": 8,
+    "Nuclei": 8
+  },
+  "geometric_256_margin_counts": {
+    "Cells": 4,
+    "Nuclei": 4
+  },
+  "downloaded_bytes": 2424832,
+  "requests": 37,
+  "etag": "\"acddab773f0fad0c074c6898a29889b8-1752\""
+}

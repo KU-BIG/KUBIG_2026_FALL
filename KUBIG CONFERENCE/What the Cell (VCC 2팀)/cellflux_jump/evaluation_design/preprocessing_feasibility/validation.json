@@ -1,0 +1,9 @@
+{
+  "artifact_validation": "passed",
+  "reproduction_trial": "failed_all_channels_saturated",
+  "production_approved": false,
+  "target_fitting": false,
+  "assets_ignored_by_git": true,
+  "full_archive_downloaded": false,
+  "gpu_used": false
+}

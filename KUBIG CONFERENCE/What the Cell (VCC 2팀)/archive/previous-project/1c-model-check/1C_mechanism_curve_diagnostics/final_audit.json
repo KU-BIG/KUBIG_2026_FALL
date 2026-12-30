@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "previous_files_preserved": 1409,
+  "tracked_files_unchanged": true,
+  "recorded_sources_unchanged": true,
+  "independent_replay_identical_artifacts": [
+    "prepared/grid_lock.json",
+    "prepared/training_ranges.csv",
+    "results_v2/path_metadata.csv",
+    "results_v2/joint_parent_proxy.csv",
+    "results_v2/full_aggregate_curves.csv",
+    "results_v2/full_sample_curves.csv",
+    "results_v2/training_row_mechanisms.csv",
+    "results_v2/curve_summary.csv",
+    "results_v2/verification.json",
+    "results_v2/local_curves.csv",
+    "results_v2/training_mechanism_summary.csv",
+    "results_v2/analysis_checks.json"
+  ],
+  "phase_seconds": {
+    "prepare": 4.962853908538818,
+    "analyze": 7.11370587348938,
+    "analyze_v2": 19.196314334869385,
+    "verify_v2": 31.354300260543823,
+    "verify_v3": 10.587082147598267
+  },
+  "known_failed_attempts_preserved": [
+    "analyze",
+    "verify_v2"
+  ],
+  "plots_visually_reviewed": true,
+  "training_updates": 0,
+  "posterior_updates": 0,
+  "git_status": "?? 1C_additional_diagnostics/\n?? 1C_graph_response_diagnostics/\n?? 1C_mechanism_curve_diagnostics/\n?? 1C_model_check/\n",
+  "commit_push_notion_changes": false
+}

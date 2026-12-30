@@ -1,0 +1,15 @@
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.5.2
+matplotlib==3.9.2
+torch==2.2.2
+pyro-ppl==1.9.1
+tensorboard==2.18.0
+GitPython==3.1.43
+networkx==3.3
+tqdm==4.70.1
+tensorboard-data-server==0.7.2
+protobuf==7.36.2
+grpcio==1.85.3
+setuptools==75.1.0

@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "subsamples": 200,
+  "bootstrap": 500,
+  "channels": [
+    0,
+    1,
+    2
+  ],
+  "included": 840,
+  "feature_dimensions": 2048,
+  "low_generated": 55,
+  "counts": {
+    "real": 400,
+    "generated": 400,
+    "control": 40
+  },
+  "exclusions": 0,
+  "device": "cpu",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "torch": "2.5.1+cpu",
+    "torchvision": "0.20.1+cpu",
+    "torch-fidelity": "0.3.0"
+  }
+}

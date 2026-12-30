@@ -1,0 +1,70 @@
+{
+  "status": "data preparation complete; model runtime not tested",
+  "source_revision": "56845c7d4dc322652952783d91dae0ffef47829f",
+  "source_lock": {
+    "experiments": {
+      "url": "https://raw.githubusercontent.com/jump-cellpainting/2024_Chandrasekaran_NatureMethods_CPJUMP1/56845c7d4dc322652952783d91dae0ffef47829f/benchmark/output/experiment-metadata.tsv",
+      "sha256": "86d845dc152cbc3569072160e5881d550364dd9caf0336e5daa6adc5b63b1852",
+      "bytes": 14162
+    },
+    "platemap": {
+      "url": "https://raw.githubusercontent.com/jump-cellpainting/2024_Chandrasekaran_NatureMethods_CPJUMP1/56845c7d4dc322652952783d91dae0ffef47829f/metadata/platemaps/2020_11_04_CPJUMP1/platemap/JUMP-Target-1_compound_platemap.txt",
+      "sha256": "b22a82080fe75a761810040e5ed7f31e05a8d440c7f678030f8038e3b6932051",
+      "bytes": 10915
+    },
+    "barcodes": {
+      "url": "https://raw.githubusercontent.com/jump-cellpainting/2024_Chandrasekaran_NatureMethods_CPJUMP1/56845c7d4dc322652952783d91dae0ffef47829f/metadata/platemaps/2020_11_04_CPJUMP1/barcode_platemap.csv",
+      "sha256": "0dec37cbc9873c456d535ed53e2dd2423a15143f0204f44f7e8c44d71ca0f74c",
+      "bytes": 2146
+    },
+    "raw_channels": {
+      "url": "https://media.githubusercontent.com/media/jump-cellpainting/2024_Chandrasekaran_NatureMethods_CPJUMP1/56845c7d4dc322652952783d91dae0ffef47829f/load_data_csv/2020_11_04_CPJUMP1/BR00117010/load_data.csv.gz",
+      "sha256": "6e9c894b4d47bb1da9465c15678823400d60feb6c46aaaa4201aac502c885c65",
+      "bytes": 143155
+    }
+  },
+  "validation_report_sha256": "2de7c780c953f651229ee3a9394cb6f349659e7e354c0b8e4d153cd7c1c9ea9d",
+  "metadata_sha256": "e74e516d3189a009761b3a0bf8f0286040e99fc18cb22a60b1597a793da1618d",
+  "images": 24,
+  "treated": 20,
+  "controls": 4,
+  "pairs": 20,
+  "plate_count": 4,
+  "nominal_compound_dose_uM": 5,
+  "dose_source": "https://sites.broadinstitute.org/files/ciminilab/files/three_million_images_and_morphological.pdf",
+  "dose_source_section": "Methods / Experimental conditions / Compounds",
+  "dose_evidence_level": "study-wide nominal protocol, not well-specific measured dose",
+  "time_hours": 48,
+  "cell_type": "U2OS",
+  "cell_line": "Parental",
+  "anomaly_plates": {
+    "BR00117010": "Mitotracker",
+    "BR00117013": "Mitotracker"
+  },
+  "raw_tiff_channel_map": {
+    "RNA": 3,
+    "ER": 4,
+    "AGP": 2,
+    "Mito": 1,
+    "DNA": 5
+  },
+  "npy_channel_order": null,
+  "channel_note": "Raw TIFF channel numbers are verified. No verified TIFF-to-NPY stacking order found in inspected CellFlux/IMPA code or Zenodo description. Preserve NPY order; do not assign organelles by index.",
+  "duplicate_batch_note": "Canonical batch chosen; _DL rows agree on plate conditions and are not counted as additional replicates.",
+  "same_condition_plate_replicates": 4,
+  "independent_train_test_wells": false,
+  "clean_plate_alternative": {
+    "plates": [
+      "BR00117011",
+      "BR00117012"
+    ],
+    "treated": 10,
+    "controls": 2,
+    "status": "proposal only; no exclusions applied"
+  },
+  "generation_run": false,
+  "checkpoint_loaded": false,
+  "images_verified_now": true,
+  "loader_warning": "Test-only index is not a drop-in for the full official loader: mol2id is initialized from train rows. Build an evaluation adapter or retain valid train metadata in the next stage. Never relabel test rows as train. mol_list must preserve DMSO; add_controls remains false.",
+  "control_limitation": "One control cell per plate reused for technical checks, not enough for distributional evaluation."
+}

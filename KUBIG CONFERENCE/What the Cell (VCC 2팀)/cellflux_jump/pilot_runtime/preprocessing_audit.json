@@ -1,0 +1,86 @@
+{
+  "upstream_commit": "041c4c071056896316338872145cef164b07a5fc",
+  "scope": "Saved-input arithmetic and output conversion; not full model equivalence",
+  "checks": [
+    {
+      "sample_key": "BR00117011_I01_5_67",
+      "jitter_min": 4.553794860839844e-05,
+      "jitter_max": 0.9999922513961792,
+      "initial_noise_mean": -0.0029508909210562706,
+      "initial_noise_std": 1.0021708011627197,
+      "output_conversion_exact": true
+    },
+    {
+      "sample_key": "BR00117011_M08_7_32",
+      "jitter_min": 1.430511474609375e-05,
+      "jitter_max": 0.9999923706054688,
+      "initial_noise_mean": -0.003734889905899763,
+      "initial_noise_std": 0.9991602301597595,
+      "output_conversion_exact": true
+    },
+    {
+      "sample_key": "BR00117011_L07_1_62",
+      "jitter_min": 2.2649765014648438e-05,
+      "jitter_max": 0.9999504089355469,
+      "initial_noise_mean": -0.0009639562922529876,
+      "initial_noise_std": 1.003324031829834,
+      "output_conversion_exact": true
+    },
+    {
+      "sample_key": "BR00117011_N11_1_54",
+      "jitter_min": 0.0,
+      "jitter_max": 0.9999918937683105,
+      "initial_noise_mean": -0.0020416872575879097,
+      "initial_noise_std": 1.0023967027664185,
+      "output_conversion_exact": true
+    },
+    {
+      "sample_key": "BR00117011_P02_7_32",
+      "jitter_min": 1.1444091796875e-05,
+      "jitter_max": 0.9999904632568359,
+      "initial_noise_mean": 0.003979456145316362,
+      "initial_noise_std": 1.0015110969543457,
+      "output_conversion_exact": true
+    },
+    {
+      "sample_key": "BR00117012_I01_3_13",
+      "jitter_min": -4.76837158203125e-07,
+      "jitter_max": 0.9999961853027344,
+      "initial_noise_mean": 0.0004595481732394546,
+      "initial_noise_std": 0.9920733571052551,
+      "output_conversion_exact": true
+    },
+    {
+      "sample_key": "BR00117012_M08_8_9",
+      "jitter_min": 0.0,
+      "jitter_max": 0.9999980926513672,
+      "initial_noise_mean": -0.002237715758383274,
+      "initial_noise_std": 1.0056531429290771,
+      "output_conversion_exact": true
+    },
+    {
+      "sample_key": "BR00117012_L07_2_26",
+      "jitter_min": 1.1444091796875e-05,
+      "jitter_max": 0.9999842643737793,
+      "initial_noise_mean": 5.618573777610436e-05,
+      "initial_noise_std": 1.005497694015503,
+      "output_conversion_exact": true
+    },
+    {
+      "sample_key": "BR00117012_N11_4_14",
+      "jitter_min": 6.67572021484375e-06,
+      "jitter_max": 0.9999980926513672,
+      "initial_noise_mean": 0.003254837356507778,
+      "initial_noise_std": 1.0035403966903687,
+      "output_conversion_exact": true
+    },
+    {
+      "sample_key": "BR00117012_P02_3_10",
+      "jitter_min": 6.67572021484375e-06,
+      "jitter_max": 0.9999752044677734,
+      "initial_noise_mean": 0.003260364755988121,
+      "initial_noise_std": 0.9984999299049377,
+      "output_conversion_exact": true
+    }
+  ]
+}

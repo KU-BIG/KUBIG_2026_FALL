@@ -1,0 +1,72 @@
+[
+  {
+    "npy_channel": 0,
+    "raw_channel": 3,
+    "label_inferred": "RNA",
+    "npy_range": [
+      0,
+      255
+    ],
+    "raw_crop_range": [
+      517.9908447265625,
+      25326.658203125
+    ],
+    "spearman": 0.8247667209495819
+  },
+  {
+    "npy_channel": 1,
+    "raw_channel": 4,
+    "label_inferred": "ER",
+    "npy_range": [
+      0,
+      254
+    ],
+    "raw_crop_range": [
+      347.61407470703125,
+      14559.236328125
+    ],
+    "spearman": 0.815609537449997
+  },
+  {
+    "npy_channel": 2,
+    "raw_channel": 2,
+    "label_inferred": "AGP",
+    "npy_range": [
+      1,
+      254
+    ],
+    "raw_crop_range": [
+      666.4540405273438,
+      22917.513671875
+    ],
+    "spearman": 0.915843138919364
+  },
+  {
+    "npy_channel": 3,
+    "raw_channel": 1,
+    "label_inferred": "Mito",
+    "npy_range": [
+      0,
+      253
+    ],
+    "raw_crop_range": [
+      475.67657470703125,
+      65128.41015625
+    ],
+    "spearman": 0.5187579788020097
+  },
+  {
+    "npy_channel": 4,
+    "raw_channel": 5,
+    "label_inferred": "DNA",
+    "npy_range": [
+      1,
+      254
+    ],
+    "raw_crop_range": [
+      502.1444396972656,
+      20355.939453125
+    ],
+    "spearman": 0.6973841620358143
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "branch": "1a-author-reproduction",
+    "commit": "f57cf4781892603b2961ebc1c22b4bdd513fb3dc",
+    "tree": "34de04202bbfdb6406e0dbd50eb40bc16e2dd8f8",
+    "folder": "1a-author-reproduction"
+  },
+  {
+    "branch": "1a-round1",
+    "commit": "22159086135e110a32d03314a4f5647c5b973820",
+    "tree": "2eeadca2143176b198513ee995988fad1fddeda8",
+    "folder": "1a-round1"
+  },
+  {
+    "branch": "1c-model-check",
+    "commit": "7caa09f023d21c22418c7e191bb6fc4b01df179d",
+    "tree": "e6b254b345cee10061c58bc6b913e2bb78e67a2d",
+    "folder": "1c-model-check"
+  },
+  {
+    "branch": "1d-gnw",
+    "commit": "fda3edc46056edec3bd92c5064e80a9da3345ada",
+    "tree": "878a008bec840d6bc8bc6dd24e169087de1f3a8c",
+    "folder": "1d-gnw"
+  },
+  {
+    "branch": "kahyun/1b",
+    "commit": "9177fb78b6b033a0305fa7a665cdbd533463219b",
+    "tree": "6b7e8e280f6750dde241755813e9694519a1f0ff",
+    "folder": "kahyun-1b"
+  }
+]

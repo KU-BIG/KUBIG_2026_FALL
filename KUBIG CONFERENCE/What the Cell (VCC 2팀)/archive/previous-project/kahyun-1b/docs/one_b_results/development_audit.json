@@ -1,0 +1,13 @@
+{
+  "cases": 12,
+  "rank_order_changes": 6,
+  "selection_changes": 3,
+  "known_lower_error": 1,
+  "known_higher_error": 2,
+  "equal_error": 9,
+  "candidate_rows": 192,
+  "full_controls_equal": true,
+  "same_choice_controls_equal": true,
+  "source_sha256_verified": true,
+  "saved_data_and_evaluation_audited": false
+}

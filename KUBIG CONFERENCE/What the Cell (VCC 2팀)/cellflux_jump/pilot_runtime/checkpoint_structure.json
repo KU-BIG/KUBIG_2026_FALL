@@ -1,0 +1,29 @@
+{
+  "checkpoint_sha256": "486b4491ede0c425b7a1f14ea221891c3b66dcbb9820bb2053e6af9b939d0eb1",
+  "epoch": 79,
+  "tensor_metadata_count": 785,
+  "key_shapes": {
+    "model.input_blocks.0.0.weight": [
+      256,
+      5,
+      3,
+      3
+    ],
+    "model.mol_embed_transform.weight": [
+      512,
+      1224
+    ],
+    "model.out.2.weight": [
+      5,
+      256,
+      3,
+      3
+    ]
+  },
+  "ema_shadow_tensor_count": 392,
+  "architecture_dimension_checks": true,
+  "inspection": "closed-allowlist metadata only; storage payloads not loaded",
+  "torch_strict_load_tested": false,
+  "model_forward_tested": false,
+  "generation_run": false
+}

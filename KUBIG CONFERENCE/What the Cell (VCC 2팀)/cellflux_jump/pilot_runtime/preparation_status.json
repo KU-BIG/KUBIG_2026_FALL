@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-30",
+  "branch": "feat/cellflux-jump-setup",
+  "stage": "pilot_execution_prepared",
+  "input_images": 12,
+  "planned_outputs": 10,
+  "strict_weights_load": true,
+  "input_tests_passed": 5,
+  "generation_run": false,
+  "gpu_allocated": false
+}

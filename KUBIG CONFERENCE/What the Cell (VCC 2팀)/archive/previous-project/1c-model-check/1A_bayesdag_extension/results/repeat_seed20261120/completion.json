@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "seed": 20261120,
+  "rounds": 2,
+  "initial_recreated": true,
+  "random_control_invariant_to_assumed_alpha": true,
+  "initial_model_preserved": true,
+  "paper_performance_reproduced": false
+}

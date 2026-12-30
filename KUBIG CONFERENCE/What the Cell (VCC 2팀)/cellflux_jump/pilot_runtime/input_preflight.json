@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "images": 12,
+  "treated": 10,
+  "controls": 2,
+  "pairs": 10,
+  "conditions": 5,
+  "embedding_dimension": 1224,
+  "all_image_hashes_verified": true,
+  "all_anomalies_none": true,
+  "original_test_split_preserved": true,
+  "embedding_lookup": "direct BROAD_SAMPLE; no train-derived integer IDs",
+  "preflight_only": true,
+  "torch_strict_load_tested": false,
+  "generation_run": false,
+  "config_sha256": "08853c4bd51be370e88b48d17d37ce28ce77ff4f31d2088dc629fc0057f875f0"
+}

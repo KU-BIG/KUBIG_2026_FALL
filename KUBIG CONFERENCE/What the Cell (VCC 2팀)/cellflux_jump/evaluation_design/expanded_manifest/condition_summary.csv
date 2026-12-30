@@ -1,0 +1,11 @@
+condition,category,broad_sample,embedding_dimension,real_images,test_images,train_images,wells,plate_sites
+GK921,above_both,BRD-K38272302-001-02-7,1224,40,7,33,2,17
+TG-02,above_both,BRD-K14560436-001-01-4,1224,40,9,31,2,17
+CYT-997,above_both,BRD-K23363278-001-02-1,1224,40,10,30,4,26
+ganetespib,above_both,BRD-K38852836-001-04-9,1224,40,22,18,4,26
+epothilone-b,above_both,BRD-K68164687-001-01-6,1224,40,23,17,2,17
+dalbavancin,within_both,BRD-K30177383-001-01-0,1224,40,40,0,2,17
+efaproxiral,within_both,BRD-K37355418-236-01-6,1224,40,40,0,2,18
+orantinib,within_both,BRD-K55966568-001-09-6,1224,40,40,0,2,17
+vitamin-E,within_both,BRD-K97091514-001-11-4,1224,40,40,0,2,16
+taladegib,within_both,BRD-K50498985-001-03-3,1224,40,40,0,2,15

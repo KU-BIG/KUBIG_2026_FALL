@@ -1,0 +1,28 @@
+/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/torch/_functorch/deprecated.py:61: UserWarning: We've integrated functorch into PyTorch. As the final step of the integration, functorch.vmap is deprecated as of PyTorch 2.0 and will be deleted in a future version of PyTorch >= 2.3. Please use torch.vmap instead; see the PyTorch 2.0 release notes and/or the torch.func migration guide for more details https://pytorch.org/docs/master/func.migrating.html
+  warn_deprecated('vmap', 'torch.vmap')
+Traceback (most recent call last):
+  File "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/scripts/verify_four_round.py", line 110, in <module>
+    verify(BASE/a.name)
+  File "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_bayesdag_extension/scripts/verify_four_round.py", line 76, in verify
+    np.testing.assert_allclose(frame[cols],stored[cols],atol=1e-10,rtol=1e-10)
+  File "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1504, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 81, in inner
+    return func(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/o-eunha/Documents/ChatGPT/Conference project/KUBIG_conference_26-2/1A_author_reproduction/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 797, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=1e-10, atol=1e-10
+
+Mismatched elements: 8 / 16 (50%)
+Max absolute difference: 2.40562439e-08
+Max relative difference: 4.53301418e-08
+ x: array([[ 5.298838e-01,  5.306898e-01,  8.059740e-04,  0.000000e+00],
+       [ 6.102434e-01,  0.000000e+00, -6.102434e-01, -1.233115e+00],
+       [ 5.786211e-01,  5.786211e-01,  0.000000e+00,  0.000000e+00],
+       [ 5.458924e-01,  5.459136e-01,  2.121925e-05, -8.862601e-01]])
+ y: array([[ 5.298838e-01,  5.306898e-01,  8.059740e-04,  0.000000e+00],
+       [ 6.102434e-01,  0.000000e+00, -6.102434e-01, -1.233115e+00],
+       [ 5.786212e-01,  5.786212e-01,  0.000000e+00,  0.000000e+00],
+       [ 5.458924e-01,  5.459136e-01,  2.121925e-05, -8.862601e-01]])

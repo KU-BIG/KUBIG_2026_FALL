@@ -1,0 +1,82 @@
+{
+  "jobs": 30,
+  "control_cells": 2,
+  "drugs": 5,
+  "seeds": 3,
+  "shared_input_groups": 6,
+  "drug_pairs": 60,
+  "seed_pairs": 30,
+  "unique_real_references": 10,
+  "unique_generated_images": 30,
+  "constant_channels": 0,
+  "exact_control_copies": 0,
+  "max_raw_clipped_fraction": 0.5822482638888888,
+  "all_drug_pairs_differ_raw": true,
+  "all_drug_pairs_differ_uint8": true,
+  "channel_summary": [
+    {
+      "channel": 0,
+      "generated_mean_median": 30.237196180555554,
+      "real_mean_median": 21.81976996527778,
+      "drug_uint8_mae_median": 2.9941948784722223,
+      "drug_centered_mae_median": 3.111015366919247,
+      "drug_raw_mae_median": 0.02352821821523321,
+      "seed_uint8_mae_median": 11.197102864583332,
+      "seed_centered_mae_median": 11.225190692477755,
+      "seed_raw_mae_median": 0.0890790859993634
+    },
+    {
+      "channel": 1,
+      "generated_mean_median": 25.249837239583332,
+      "real_mean_median": 18.122938368055557,
+      "drug_uint8_mae_median": 2.7220594618055554,
+      "drug_centered_mae_median": 2.8454978142255616,
+      "drug_raw_mae_median": 0.021701353524586388,
+      "seed_uint8_mae_median": 10.29812282986111,
+      "seed_centered_mae_median": 10.408603397416481,
+      "seed_raw_mae_median": 0.0814455864879575
+    },
+    {
+      "channel": 2,
+      "generated_mean_median": 27.33078342013889,
+      "real_mean_median": 25.287217881944443,
+      "drug_uint8_mae_median": 2.718532986111111,
+      "drug_centered_mae_median": 2.9263475912588612,
+      "drug_raw_mae_median": 0.02137519416939742,
+      "seed_uint8_mae_median": 10.733072916666668,
+      "seed_centered_mae_median": 11.431046120914413,
+      "seed_raw_mae_median": 0.08423251025412999
+    },
+    {
+      "channel": 3,
+      "generated_mean_median": 21.88812934027778,
+      "real_mean_median": 21.54058159722222,
+      "drug_uint8_mae_median": 3.5014105902777777,
+      "drug_centered_mae_median": 1.507246676786446,
+      "drug_raw_mae_median": 0.02745142487452136,
+      "seed_uint8_mae_median": 6.814236111111111,
+      "seed_centered_mae_median": 5.575874858432346,
+      "seed_raw_mae_median": 0.05346134663674699
+    },
+    {
+      "channel": 4,
+      "generated_mean_median": 14.756456163194445,
+      "real_mean_median": 17.521375868055557,
+      "drug_uint8_mae_median": 1.5606011284722223,
+      "drug_centered_mae_median": 1.7765732517948858,
+      "drug_raw_mae_median": 0.012238655358954829,
+      "seed_uint8_mae_median": 7.242892795138889,
+      "seed_centered_mae_median": 7.576879348283933,
+      "seed_raw_mae_median": 0.057397779824643495
+    }
+  ],
+  "run_sha256": "fd3f0f0d2c9ff52641f5f999d1a7c505438b9fd7854a2cd8de3dc757837f1921",
+  "script_sha256": "0315483ffa9659b4b6530d29e2f81c5853b95307cc1aed15f3cd46229e6d8bf9",
+  "limitations": [
+    "Only two independent control cells; 30 outputs are not 30 biological replicates.",
+    "Real treated cells are unpaired references, not pixel ground truth.",
+    "Channel biological identities unresolved.",
+    "Distances measure model condition sensitivity, not biological correctness or generalization.",
+    "No FID/KID or significance testing."
+  ]
+}

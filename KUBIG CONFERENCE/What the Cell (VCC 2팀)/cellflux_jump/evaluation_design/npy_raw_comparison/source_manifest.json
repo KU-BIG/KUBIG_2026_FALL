@@ -1,0 +1,34 @@
+{
+  "sample_key": "BR00117011_I01_5_67",
+  "npy_path": "/teamspace/studios/this_studio/cellflux-validation/images/BR00117011/I01_5/I01_5_67.npy",
+  "npy_sha256": "318f4d2422b25965538b60a51f271327352c0ade1441c61d2a30837e8015be4f",
+  "raw_files": [
+    {
+      "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117011__2020-11-08T19_57_47-Measurement1/Images/r09c01f05p01-ch1sk1fk1fl1.tiff",
+      "bytes": 2137418,
+      "sha256": "9b85b9e457f056a81924e2f0658d6806502e895890fc05d9a87456fa3452a681"
+    },
+    {
+      "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117011__2020-11-08T19_57_47-Measurement1/Images/r09c01f05p01-ch2sk1fk1fl1.tiff",
+      "bytes": 2778768,
+      "sha256": "bb7a9dc0c491b42498e98b32aae15af9cd965cd21c0b404acc02927483251eee"
+    },
+    {
+      "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117011__2020-11-08T19_57_47-Measurement1/Images/r09c01f05p01-ch3sk1fk1fl1.tiff",
+      "bytes": 2966152,
+      "sha256": "eef02a6caaf1dea3df0fa839c4e8b14635c50489e4118f5b92a8dec993bd4090"
+    },
+    {
+      "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117011__2020-11-08T19_57_47-Measurement1/Images/r09c01f05p01-ch4sk1fk1fl1.tiff",
+      "bytes": 2821262,
+      "sha256": "63b7c380bdd3b0bc14af0d05bebbfabafc11bd92b4a097a9be43efe711537384"
+    },
+    {
+      "key": "cpg0000-jump-pilot/source_4/images/2020_11_04_CPJUMP1/images/BR00117011__2020-11-08T19_57_47-Measurement1/Images/r09c01f05p01-ch5sk1fk1fl1.tiff",
+      "bytes": 2433078,
+      "sha256": "12951e75c6b629cbbd2fddfa0f28f8b0733c1116f5f72a88187861cafdd664cb"
+    }
+  ],
+  "raw_total_bytes": 13136678,
+  "reason": "Use an already downloaded released NPY to avoid streaming the large source archive again."
+}

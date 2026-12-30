@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "jobs": 30,
+  "groups": 6,
+  "controls": 2,
+  "drug_conditions": 5,
+  "seeds": [
+    1101,
+    2202,
+    3303
+  ],
+  "group_checks": [
+    {
+      "group_id": "BR00117011_G10_6_31_seed1101",
+      "conditions": 5,
+      "all_three_tensors_identical": true
+    },
+    {
+      "group_id": "BR00117011_G10_6_31_seed2202",
+      "conditions": 5,
+      "all_three_tensors_identical": true
+    },
+    {
+      "group_id": "BR00117011_G10_6_31_seed3303",
+      "conditions": 5,
+      "all_three_tensors_identical": true
+    },
+    {
+      "group_id": "BR00117012_C03_1_23_seed1101",
+      "conditions": 5,
+      "all_three_tensors_identical": true
+    },
+    {
+      "group_id": "BR00117012_C03_1_23_seed2202",
+      "conditions": 5,
+      "all_three_tensors_identical": true
+    },
+    {
+      "group_id": "BR00117012_C03_1_23_seed3303",
+      "conditions": 5,
+      "all_three_tensors_identical": true
+    }
+  ],
+  "reverse_order_regeneration_identical": true,
+  "distinct_seeds_produce_distinct_inputs": true,
+  "generation_run": false,
+  "device": "cpu",
+  "python": "3.10.20",
+  "torch": "2.5.1+cu124",
+  "numpy": "2.1.2",
+  "unit_tests_passed": 4,
+  "preparation_script_sha256": "e72027c6f8b2be7af0cdb8bb7ec1fa7f8a333e5115b0ea40607b93b33927bac9"
+}

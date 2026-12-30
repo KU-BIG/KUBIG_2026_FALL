@@ -1,0 +1,5 @@
+﻿round,restored,rank_100,rank_50,choice_changed,original_100_path_after_first_choice_divergence,max_abs_difference_100,strict_pass,float32_diagnostic_pass,state_folder
+1,True,A > C > D,A > C > D,False,False,0.0,True,True,initial
+2,True,C > D > A,C > A > D,False,False,0.0,True,True,project_response_disagreement/round_01
+3,True,A > C > D,A > C > D,False,False,3.725290298461914e-09,False,True,project_response_disagreement/round_02
+4,True,C > A > D,C > D > A,False,False,4.656612873077393e-10,False,True,project_response_disagreement/round_03

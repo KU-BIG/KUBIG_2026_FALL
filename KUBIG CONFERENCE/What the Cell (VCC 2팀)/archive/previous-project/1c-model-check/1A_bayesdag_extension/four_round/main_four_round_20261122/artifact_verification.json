@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "metric_rows_recomputed": 10,
+  "selections_recomputed": 8,
+  "B_full_only_non_target_metric": true,
+  "B_intervention_absent_from_training": true,
+  "initial_states_equal_and_recreated": true,
+  "matched_training_and_sampling_budgets": true,
+  "fixed_prediction_random_innovations": true,
+  "same_target_occurrence_shared_samples": true,
+  "repeat_checks": [
+    {
+      "strategy": "project_response_disagreement",
+      "target": "A",
+      "occurrence": 2,
+      "new_samples": true
+    },
+    {
+      "strategy": "project_response_disagreement",
+      "target": "C",
+      "occurrence": 2,
+      "new_samples": true
+    },
+    {
+      "strategy": "random",
+      "target": "D",
+      "occurrence": 2,
+      "new_samples": true
+    },
+    {
+      "strategy": "random",
+      "target": "D",
+      "occurrence": 3,
+      "new_samples": true
+    },
+    {
+      "strategy": "random",
+      "target": "D",
+      "occurrence": 4,
+      "new_samples": true
+    }
+  ],
+  "every_training_row_and_mask_verified": true
+}
