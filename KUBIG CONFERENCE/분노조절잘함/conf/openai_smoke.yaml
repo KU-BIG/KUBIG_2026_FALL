@@ -1,0 +1,7 @@
+# Small live API run. Requires OPENAI_API_KEY in the launch directory's .env.
+defaults:
+  - config
+  - _self_
+
+backend: openai
+max_ticks: 2

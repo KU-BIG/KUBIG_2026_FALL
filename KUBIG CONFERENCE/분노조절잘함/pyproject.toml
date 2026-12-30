@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "conflict-sim"
+version = "0.1.0"
+description = "LLM agent company simulation for conflict and intervention experiments"
+requires-python = ">=3.11"
+dependencies = [
+    "hydra-core>=1.3.2,<1.4",
+    "numpy>=2,<3",
+    "pydantic>=2.10,<3",
+    "pyyaml>=6.0,<7",
+    "websockets>=15,<16",
+]
+
+[project.optional-dependencies]
+claude = [
+    "claude-agent-sdk>=0.2.140",
+    "python-dotenv>=1,<2",
+]
+llm = [
+    "openai>=1.60,<3",
+    "python-dotenv>=1,<2",
+]
+embed = ["fastembed>=0.4"]
+analysis = ["matplotlib>=3.9,<4", "scipy>=1.14,<2"]
+dashboard = ["streamlit>=1.63,<2"]
+score = [
+    # 4.x eagerly imports unsloth (NVIDIA/Intel GPUs only) and cannot load CRAFT here.
+    "convokit>=3,<4",
+    "torch>=2,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.scripts]
+conflict-sim = "conflict_sim.cli:main"
+conflict-score = "conflict_sim.score:main"
+conflict-seeds = "conflict_sim.cga:main"
+conflict-company-validate = "conflict_sim.company:main"
+conflict-company-experiment = "conflict_sim.experiment:console_main"
+conflict-probe = "conflict_sim.probe:main"
+conflict-server = "conflict_sim.server:main"
+
+[tool.hatch.build]
+exclude = [".env", ".env.*"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/conflict_sim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "craft: optional integration check using real, locally cached CRAFT weights",
+    "slow: deterministic integration smoke tests",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Analysis and artwork scripts, kept in the form that produced the published files. Real errors (F) are still checked.
+"docs/research/personal_intervention/*" = ["E501", "E731"]
+"docs/research/structural_intervention/reanalysis/**" = ["E402", "E501", "E731", "E741"]
+"docs/research/personal_intervention/reanalysis/**" = ["E402", "E501", "E731", "E741"]
+"viz/public/assets/**" = ["E501"]
