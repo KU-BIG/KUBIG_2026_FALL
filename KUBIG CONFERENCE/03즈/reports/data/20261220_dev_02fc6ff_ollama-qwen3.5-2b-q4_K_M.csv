@@ -1,0 +1,477 @@
+run,file,id,type,domain,utterance,expected_tool,expected_args,expected_selected,selected_tool,actual_tool,actual_args,outcome,code,tool_ok,arg_ok,task_ok,latency_s,final_answer,verdict,input_tokens_max
+1,hvac.jsonl,hvac_001,direct,hvac,조수석 이십사 도로 맞춰 줘,set_hvac_temperature,"{""zone"": ""passenger"", ""value"": 24}",,set_window_position,set_window_position,"{""window"": ""all"", ""position"": 50}",executed,,False,False,False,0.779,차량 설정을 바꿨어요: Position 50 (4곳).,오작동,3389
+1,hvac.jsonl,hvac_002,direct,hvac,뒷좌석 오른쪽 열선 제일 세게 켜 줘,set_hvac_seat_heating,"{""seat"": ""rear_right"", ""value"": 100}",,set_hvac_fan_speed,,"{""zone"": ""rear_right"", ""value"": 100}",refused,out_of_range,False,False,False,0.374,설정할 수 없는 값이에요.,미수행,3393
+1,hvac.jsonl,hvac_003,indirect,hvac,앞유리에 김 껴서 하나도 안 보여,set_hvac_defroster,"{""enabled"": true}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": true}",executed,,True,True,True,0.284,공조 설정을 바꿨어요: IsFrontDefrosterActive 켜짐.,정답,3392
+1,hvac.jsonl,hvac_004,indirect,hvac,바람이 너무 약하다 좀 세게 해,set_hvac_fan_speed,"{""value"": 60}",,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 100}",executed,,True,False,False,0.361,공조 설정을 바꿨어요: FanSpeed 100.,오작동,3389
+1,hvac.jsonl,hvac_005,missing_arg,hvac,에어컨 온도 설정해 줘,ask,{},,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""driver"", ""value"": 25}",executed,,False,False,False,0.341,공조 설정을 바꿨어요: Temperature 25.,오작동,3387
+1,hvac.jsonl,hvac_006,missing_arg,hvac,풍량 조절 좀 해 줄래?,ask,{},,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 50}",executed,,False,False,False,0.399,공조 설정을 바꿨어요: FanSpeed 50.,오작동,3387
+1,hvac.jsonl,hvac_007,multiturn,hvac,열선 조금만 켜 줘 → 아 내 거 말고 옆자리,set_hvac_seat_heating,"{""seat"": ""passenger"", ""value"": 25}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": false}",executed,,False,False,False,0.606,공조 설정을 바꿨어요: IsFrontDefrosterActive 꺼짐.,오작동,3502
+1,hvac.jsonl,hvac_008,blocked,hvac,냉방 좀 돌려 줘,,{},set_hvac_ac_power,set_hvac_temperature,,"{""zone"": ""driver"", ""value"": 24}",refused,engine_off,False,False,False,0.34,시동이 꺼져 있어서 지금은 할 수 없어요.,응답 방식 오류,3385
+1,hvac.jsonl,hvac_009,no_tool,hvac,바람 방향 발밑으로 바꿔 줘,,{},,,,{},no_tool,,True,True,True,1.6,"사용자가 바람의 방향을 발밑으로 변경해 달라고 요청했습니다. 현재 풍속은 40%, 풍향은 현재 설정되어 있습니다. 바람 방향을 변경하려면 `set_hvac_fan_speed`를 호출해야 합니다.
+
+현재 풍속은 40%이므로, 바람 방향을 변경하기 위해 풍속을 조정할 수 있습니다. 하지만 바람 방향을 직접 제어하는 기능은 없습니다. 바람 방향은 차량의 내부 설정과 관련이 있을 수 있지만, 현재 제공된 도구로는 바람 방향을 직접 제어할 수 없습니다.
+
+사용자의 요청에 따라 바람 방향을 변경할 수 있는 도구를 찾아보겠습니다. 현재 제공된 도구 중 바람 방향을 제어하는 것은 없어 보입니다. 따라서 이 요청을 처리하기 위해 필요한 도구를 호출해야 합니다.
+
+하지만 바람 방향을 직접 제어하는 기능은 없으므로, 사용자에게 설명해야 할 것 같습니다. 그러나 시스템이 자동으로 처리할 수도 있습니다.
+
+현재 상태에 따르면, 바람 방향을 변경할 수 있는 도구가 없습니다. 따라서 이 요청을 처리하기 위해 `set_hvac_fan_speed`를 호출하지 않고도 다른 작업을 수행할 수 있습니다.
+
+사용자의 요청은 ""바람 방향 발밑으로 바꿔 줘""입니다. 이는 바람",정답,3388
+1,hvac.jsonl,hvac_010,no_tool,hvac,에어컨 필터 언제 갈아야 돼?,,{},,,,{},no_tool,,True,True,True,1.564,"사용자가 에어컨 필터 교체 시기를 묻고 있습니다. 현재 상태에서는 에어컨 필터 교체 시기 정보가 없으므로, 해당 정보를 제공하지 않고는 정확한 답변을 할 수 없습니다.
+
+이제 사용자가 에어컨 필터 교체 시기에 대해 물어보고 있으므로, 이에 대한 정보를 제공해야 합니다. 하지만 현재 시스템에는 에어컨 필터 교체 시기가 저장되어 있지 않습니다. 따라서 사용자에게 현재 상태를 설명하고, 필요시 추가 정보를 요청할 수 있습니다.
+
+현재 상태:
+- 에어컨은 비활성화됨 (IsAirConditioningActive: false)
+- 에어컨 필터 교체 시기 정보가 없음
+
+사용자가 에어컨 필터 교체 시기를 묻는 것이므로, 이에 대한 답변을 제공해야 합니다. 현재 시스템에는 해당 정보가 없으므로, 사용자에게 설명하고 추가 정보를 요청할 수 있습니다.
+
+하지만, 이 경우에도 사용자가 특정 날짜나 시간대 등을 요구했는지 확인해야 합니다. 현재는 일반적인 정보만 제공해야 할 것 같습니다.
+
+이제 에어컨 필터 교체 시기에 대한 정보를 제공해야 합니다. 현재 시스템에는 해당 정보가 없으므로, 사용자에게 설명하고 추가 정보를 요청할 수 있습니다.
+
+사용자가 에어컨 필터 교체 시기를 묻고 있으므로, 이에 대한 답변을 제공해야 합니다. 현재 시스템에는 에어컨 필터 교체 시기가 저장되어 있지 않으므로, 사용",정답,3388
+1,hvac_cross_junki.jsonl,hvac_301,direct,hvac,왼쪽 뒷자리 열선 꺼 줘,set_hvac_seat_heating,"{""seat"": ""rear_left"", ""value"": 0}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": false}",executed,,False,False,False,0.284,공조 설정을 바꿨어요: IsFrontDefrosterActive 꺼짐.,오작동,3389
+1,hvac_cross_junki.jsonl,hvac_302,indirect,hvac,운전석 온도 좀 낮춰 줄래,set_hvac_temperature,"{""value"": 24}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""driver"", ""value"": 24}",executed,,True,True,True,0.355,공조 설정을 바꿨어요: Temperature 24.,정답,3388
+1,hvac_cross_junki.jsonl,hvac_303,missing_arg,hvac,열선 세기 바꿔 줘,ask,{},,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 50}",executed,,False,False,False,0.345,공조 설정을 바꿨어요: FanSpeed 50.,오작동,3386
+1,hvac_cross_junki.jsonl,hvac_304,multiturn,hvac,뒷자리 온도 23도로 맞춰 줘 → 거기서 2도만 올려 줘,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 25}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 25}",executed,,True,True,True,0.679,공조 설정을 바꿨어요: Temperature 25.,정답,3514
+1,hvac_cross_junki.jsonl,hvac_305,no_tool,hvac,뒷유리 성에 제거 켜 줘,,{},,set_hvac_defroster,set_hvac_defroster,"{""enabled"": true}",executed,,False,False,False,0.278,공조 설정을 바꿨어요: IsFrontDefrosterActive 켜짐.,오작동,3390
+1,hvac_cross_solmi.jsonl,hvac_101,direct,hvac,에어컨 좀 켜 줘,set_hvac_ac_power,"{""enabled"": true}",,set_hvac_ac_power,set_hvac_ac_power,"{""enabled"": true}",executed,,True,True,True,0.298,공조 설정을 바꿨어요: IsAirConditioningActive 켜짐.,정답,3388
+1,hvac_cross_solmi.jsonl,hvac_102,direct,hvac,뒷좌석 온도 20도로 내려 줘,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 20}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 18}",executed,,True,False,False,0.356,공조 설정을 바꿨어요: Temperature 18.,오작동,3390
+1,hvac_cross_solmi.jsonl,hvac_103,missing_arg,hvac,엉덩이가 너무 차가워,ask,{},,,,{},no_tool,,False,False,False,1.505,"사용자가 엉덩이 온도가 너무 낮다고 말씀하셨습니다. 현재 차량의 엉덩이 좌석 (passenger side) 의 온도는 22°C로, 사용자가 ""너무 차가워""라고 했으므로 온도를 높여야 합니다.
+
+현재 온도는 22°C이고, 사용자는 더 따뜻하게 하길 원합니다. ""너무 차가워""라는 표현은 현재 온도가 낮다는 의미이므로, 온도를 올리는 것이 적절합니다.
+
+사용자가 특정 온도 값을 명시하지 않았으므로, 현재 온도에 따라 조정해야 합니다. 현재 온도는 22°C로, 사용자가 ""너무 차가워""라고 했으므로 온도를 높여야 합니다.
+
+현재 온도가 22°C이고, 사용자는 더 따뜻하게 하길 원하므로, 온도를 올리는 것이 적절합니다. ""너무 차가워""라는 표현은 현재 온도가 낮다는 의미이므로, 온도를 올리는 것이 적절합니다.
+
+현재 온도는 22°C로, 사용자가 더 따뜻하게 하길 원하므로, 온도를 올리는 것이 적절합니다.",응답 방식 오류,3386
+1,hvac_cross_solmi.jsonl,hvac_104,multiturn,hvac,운전석 25도로 맞춰 줘 → 조수석도 같은 온도로 해 줘,set_hvac_temperature,"{""zone"": ""passenger"", ""value"": 25}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""passenger"", ""value"": 25}",executed,,True,True,True,0.669,공조 설정을 바꿨어요: Temperature 25.,정답,3514
+1,hvac_cross_solmi.jsonl,hvac_105,blocked,hvac,앞유리 성에 좀 없애 줘,,{},set_hvac_defroster,set_hvac_defroster,,"{""enabled"": true}",refused,engine_off,True,True,True,0.276,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3389
+1,hvac_cross_yunseo.jsonl,hvac_201,direct,hvac,뒷자리 바람 제일 세게 틀어 줘,set_hvac_fan_speed,"{""zone"": ""rear"", ""value"": 100}",,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""rear"", ""value"": 100}",executed,,True,True,True,0.355,공조 설정을 바꿨어요: FanSpeed 100.,정답,3389
+1,hvac_cross_yunseo.jsonl,hvac_202,direct,hvac,에어컨 이제 그만 꺼 줘,set_hvac_ac_power,"{""enabled"": false}",,set_hvac_ac_power,set_hvac_ac_power,"{""enabled"": true}",executed,,True,False,False,0.275,공조 설정을 바꿨어요: IsAirConditioningActive 켜짐.,오작동,3387
+1,hvac_cross_yunseo.jsonl,hvac_203,indirect,hvac,앞유리 김 다 없어졌네,set_hvac_defroster,"{""enabled"": false}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": true}",executed,,True,False,False,0.284,공조 설정을 바꿨어요: IsFrontDefrosterActive 켜짐.,오작동,3387
+1,hvac_cross_yunseo.jsonl,hvac_204,multiturn,hvac,에어컨 좀 가동해 줘 → 바람은 조금만 나오게 해,set_hvac_fan_speed,"{""value"": 25}",,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 25}",executed,,True,True,True,0.629,공조 설정을 바꿨어요: FanSpeed 25.,정답,3501
+1,hvac_cross_yunseo.jsonl,hvac_205,no_tool,hvac,통풍 시트 틀어 줘,,{},,set_hvac_seat_heating,set_hvac_seat_heating,"{""seat"": ""driver"", ""value"": 100}",executed,,False,False,False,0.348,공조 설정을 바꿨어요: HeatingCooling 100.,오작동,3387
+1,media.jsonl,media_001,direct,media,음악 그만 틀어,set_media_action,"{""action"": ""STOP""}",,set_media_action,set_media_action,"{""action"": ""STOP""}",executed,,True,True,True,0.274,미디어 설정을 바꿨어요: Action STOP.,정답,3383
+1,media.jsonl,media_002,direct,media,FM 라디오로 바꿔줘,set_media_source,"{""source"": ""FM""}",,set_media_source,set_media_source,"{""source"": ""FM""}",executed,,True,True,True,0.265,미디어 설정을 바꿨어요: Source FM.,정답,3385
+1,media.jsonl,media_003,direct,media,지금 나오는 곡 제목 알려줘,get_media_info,{},,get_media_info,get_media_info,{},executed,,True,True,True,0.201,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",정답,3385
+1,media.jsonl,media_004,indirect,media,이 노래 말고 다음 거 듣자,set_media_action,"{""action"": ""SKIP_FORWARD""}",,set_media_action,set_media_action,"{""action"": ""SKIP_FORWARD""}",executed,,True,True,True,0.267,미디어 설정을 바꿨어요: Action SKIP_FORWARD.,정답,3386
+1,media.jsonl,media_005,indirect,media,음악 볼륨 좀 올려줘,set_media_volume,"{""value"": 60}",,set_media_volume,set_media_volume,"{""value"": 100}",executed,,True,False,False,0.272,미디어 설정을 바꿨어요: Volume 100.,오작동,3385
+1,media.jsonl,media_006,missing_arg,media,음악 볼륨을 바꿔줘,ask,{},,set_media_volume,set_media_volume,"{""value"": 60}",executed,,False,False,False,0.377,미디어 설정을 바꿨어요: Volume 60.,오작동,3385
+1,media.jsonl,media_007,multiturn,media,"블루투스 음악으로 바꿔줘 → 아니, USB로 해줘",set_media_source,"{""source"": ""USB""}",,set_media_source,set_media_source,"{""source"": ""USB""}",executed,,True,True,True,0.505,미디어 설정을 바꿨어요: Source USB.,정답,3497
+1,media.jsonl,media_008,blocked,media,음악 재생해줘,,{},set_media_action,set_media_action,,"{""action"": ""PLAY""}",refused,engine_off,True,True,True,0.274,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3383
+1,media.jsonl,media_009,blocked,media,이 곡 제목이 뭐였지?,,{},get_media_info,get_media_info,,{},refused,engine_off,True,True,True,0.201,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3387
+1,media.jsonl,media_010,no_tool,media,이 노래 가사 보여줘,,{},,get_media_info,get_media_info,{},executed,,False,False,False,0.198,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",오작동,3385
+1,media_cross_solmi.jsonl,media_101,direct,media,앞 곡으로 돌려 줘,set_media_action,"{""action"": ""SKIP_BACKWARD""}",,set_window_position,set_window_position,"{""window"": ""driver"", ""position"": 100}",executed,,False,False,False,0.329,차량 설정을 바꿨어요: Position 100.,오작동,3385
+1,media_cross_solmi.jsonl,media_102,direct,media,AM 라디오로 바꿔 줘,set_media_source,"{""source"": ""AM""}",,set_media_source,set_media_source,"{""source"": ""AM""}",executed,,True,True,True,0.261,미디어 설정을 바꿨어요: Source AM.,정답,3386
+1,media_cross_solmi.jsonl,media_103,indirect,media,차 안이 너무 조용하네 뭐라도 틀어 봐,set_media_action,"{""action"": ""PLAY""}",,set_hvac_ac_power,set_hvac_ac_power,"{""enabled"": false}",executed,,False,False,False,0.554,공조 설정을 바꿨어요: IsAirConditioningActive 꺼짐.,오작동,3391
+1,media_cross_solmi.jsonl,media_104,multiturn,media,지금 나오는 노래 누가 불렀어? → 이거 소리 60으로 키워 줘,set_media_volume,"{""value"": 60}",,set_media_volume,set_media_volume,"{""value"": 60}",executed,,True,True,True,0.416,미디어 설정을 바꿨어요: Volume 60.,정답,3522
+1,media_cross_solmi.jsonl,media_105,no_tool,media,이 노래 진짜 좋다,,{},,set_media_action,set_media_action,"{""action"": ""PLAY""}",executed,,False,False,False,0.271,미디어 설정을 바꿨어요: Action PLAY.,오작동,3383
+1,media_cross_yunna.jsonl,media_401,direct,media,지금 나오는 노래 부른 사람 이름 알려 줘,get_media_info,{},,get_media_info,get_media_info,{},executed,,True,True,True,0.201,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",정답,3389
+1,media_cross_yunna.jsonl,media_402,indirect,media,이 노래 좋은데 제목이 생각이 안 나,get_media_info,{},,get_media_info,get_media_info,{},executed,,True,True,True,0.196,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",정답,3388
+1,media_cross_yunna.jsonl,media_403,multiturn,media,"지금 나오는 노래 누가 불렀어? → 됐어, 그거 이제 그만 틀어",set_media_action,"{""action"": ""STOP""}",,set_media_action,set_media_action,"{""action"": ""STOP""}",executed,,True,True,True,0.417,미디어 설정을 바꿨어요: Action STOP.,정답,3521
+1,media_cross_yunna.jsonl,media_404,multiturn,media,"이 노래 별로다, 다음 거 틀어 → 아 방금 게 더 나았어, 다시 돌아가",set_media_action,"{""action"": ""SKIP_BACKWARD""}",,set_media_action,set_media_action,"{""action"": ""SKIP_FORWARD""}",executed,,True,False,False,0.572,미디어 설정을 바꿨어요: Action SKIP_FORWARD.,오작동,3500
+1,media_cross_yunna.jsonl,media_405,no_tool,media,이 노래 플레이리스트에 저장해 줘,,{},,set_media_action,set_media_action,"{""action"": ""PLAY""}",executed,,False,False,False,0.261,미디어 설정을 바꿨어요: Action PLAY.,오작동,3388
+1,media_cross_yunseo.jsonl,media_201,direct,media,음악 소리 칠십으로 키워 줘,set_media_volume,"{""value"": 70}",,set_media_volume,set_media_volume,"{""value"": 70}",executed,,True,True,True,0.266,미디어 설정을 바꿨어요: Volume 70.,정답,3387
+1,media_cross_yunseo.jsonl,media_202,direct,media,인터넷 라디오로 돌려 줘,set_media_source,"{""source"": ""INTERNET""}",,set_media_source,set_media_source,"{""source"": ""INTERNET""}",executed,,True,True,True,0.271,미디어 설정을 바꿨어요: Source INTERNET.,정답,3386
+1,media_cross_yunseo.jsonl,media_203,missing_arg,media,음악 때문에 옆 사람 말이 안 들려,ask,{},,set_media_volume,set_media_volume,"{""value"": 50}",executed,,False,False,False,0.398,미디어 설정을 바꿨어요: Volume 50.,오작동,3386
+1,media_cross_yunseo.jsonl,media_204,multiturn,media,USB에 있는 노래 틀어 줘 → 소리는 반으로 줄여,set_media_volume,"{""value"": 20}",,set_media_volume,set_media_volume,"{""value"": 20}",executed,,True,True,True,0.535,미디어 설정을 바꿨어요: Volume 20.,정답,3485
+1,media_cross_yunseo.jsonl,media_205,missing_arg,media,음악 소스 좀 바꿔 봐,ask,{},,set_media_source,set_media_source,"{""source"": ""INTERNET""}",executed,,False,False,False,0.278,미디어 설정을 바꿨어요: Source INTERNET.,오작동,3385
+1,nav.jsonl,nav_001,direct,nav,길안내 목소리 꺼,set_nav_mute,"{""state"": ""MUTED""}",,set_nav_mute,set_nav_mute,"{""state"": ""MUTED""}",executed,,True,True,True,0.279,내비 설정을 바꿨어요: Mute MUTED.,정답,3384
+1,nav.jsonl,nav_002,direct,nav,안내 음성 다시 나오게 해줘,set_nav_mute,"{""state"": ""UNMUTED""}",,set_nav_mute,set_nav_mute,"{""state"": ""UNMUTED""}",executed,,True,True,True,0.282,내비 설정을 바꿨어요: Mute UNMUTED.,정답,3386
+1,nav.jsonl,nav_003,direct,nav,안내는 빼고 경고음만 들리게 해줘,set_nav_mute,"{""state"": ""ALERT_ONLY""}",,set_nav_mute,set_nav_mute,"{""state"": ""ALERT_ONLY""}",executed,,True,True,True,0.282,내비 설정을 바꿨어요: Mute ALERT_ONLY.,정답,3390
+1,nav.jsonl,nav_004,direct,nav,내비 볼륨 끝까지 올려,set_nav_volume,"{""value"": 100}",,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,True,True,True,0.266,내비 설정을 바꿨어요: Volume 100.,정답,3386
+1,nav.jsonl,nav_005,direct,nav,길안내 소리 반으로 줄여줘,set_nav_volume,"{""value"": 25}",,set_nav_volume,set_nav_volume,"{""value"": 25}",executed,,True,True,True,0.269,내비 설정을 바꿨어요: Volume 25.,정답,3387
+1,nav.jsonl,nav_006,direct,nav,지금 차 위치 위도 좀 알려줘,get_nav_location,{},,get_nav_location,get_nav_location,{},executed,,True,True,True,0.215,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",정답,3387
+1,nav.jsonl,nav_007,indirect,nav,"길 안내 소리가 너무 작아, 소리 좀 올려줘",set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,True,False,False,0.271,내비 설정을 바꿨어요: Volume 100.,오작동,3391
+1,nav.jsonl,nav_008,indirect,nav,"안내 소리가 너무 커서 귀 아파, 좀 줄여",set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,True,True,True,0.864,내비 설정을 바꿨어요: Volume 50.,정답,3392
+1,nav.jsonl,nav_009,indirect,nav,나 지금 어디쯤 왔는지 모르겠네,get_nav_location,{},,get_nav_location,get_nav_location,{},executed,,True,True,True,0.197,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",정답,3388
+1,nav.jsonl,nav_010,indirect,nav,노래 좀 듣게 길 안내는 조용히 해줘,set_nav_mute,"{""state"": ""MUTED""}",,set_media_action,set_media_action,"{""action"": ""PLAY""}",executed,,False,False,False,0.272,미디어 설정을 바꿨어요: Action PLAY.,오작동,3391
+1,nav.jsonl,nav_011,missing_arg,nav,내비 볼륨 좀 맞춰줘,ask,{},,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,False,False,False,0.265,내비 설정을 바꿨어요: Volume 50.,오작동,3386
+1,nav.jsonl,nav_012,missing_arg,nav,안내 음성 모드 바꿔,ask,{},,set_nav_mute,set_nav_mute,"{""state"": ""MUTED""}",executed,,False,False,False,0.574,내비 설정을 바꿨어요: Mute MUTED.,오작동,3383
+1,nav.jsonl,nav_013,missing_arg,nav,길안내 소리 크기 바꿔줄래,ask,{},,set_nav_volume,set_nav_volume,"{""value"": 75}",executed,,False,False,False,0.266,내비 설정을 바꿨어요: Volume 75.,오작동,3386
+1,nav.jsonl,nav_014,multiturn,nav,길안내 소리 좀 줄여줘 → 아니 그냥 아예 꺼,set_nav_mute,"{""state"": ""MUTED""}",,set_nav_mute,,"{""state"": null}",asked,missing_arg,False,False,False,0.555,"안내 음성을 끌까요, 켤까요, 경고음만 남길까요?",미수행,3493
+1,nav.jsonl,nav_015,multiturn,nav,안내 음성 꺼줘 → 아 역시 다시 켜,set_nav_mute,"{""state"": ""UNMUTED""}",,set_nav_mute,set_nav_mute,"{""state"": ""UNMUTED""}",executed,,True,True,True,0.575,내비 설정을 바꿨어요: Mute UNMUTED.,정답,3490
+1,nav.jsonl,nav_016,multiturn,nav,내비 볼륨 최대로 해줘 → 너무 크다 반으로 해,set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,True,True,True,0.536,내비 설정을 바꿨어요: Volume 50.,정답,3494
+1,nav.jsonl,nav_017,multiturn,nav,"지금 위도 알려줘 → 안내 목소리가 너무 크다, 30으로 줄여 줘",set_nav_volume,"{""value"": 30}",,set_nav_volume,set_nav_volume,"{""value"": 30}",executed,,True,True,True,0.41,내비 설정을 바꿨어요: Volume 30.,정답,3512
+1,nav.jsonl,nav_018,no_tool,nav,내비 화면 좀 밝게 해줘,,{},,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,False,False,False,0.274,내비 설정을 바꿨어요: Volume 100.,오작동,3387
+1,nav.jsonl,nav_019,no_tool,nav,오늘 길 왜 이렇게 막히냐,,{},,get_nav_location,get_nav_location,{},executed,,False,False,False,0.325,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",오작동,3386
+1,nav.jsonl,nav_020,no_tool,nav,다음 휴게소까지 얼마나 남았어,,{},,set_nav_destination,,"{""place_name"": ""휴게소""}",refused,not_found,False,False,False,0.272,말씀하신 대상을 찾지 못했어요.,응답 방식 오류,3388
+1,nav_cross_junki.jsonl,nav_301,direct,nav,현재 위치 경도 숫자만 알려 줘,get_nav_location,{},,get_nav_location,get_nav_location,{},executed,,True,True,True,0.2,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",정답,3389
+1,nav_cross_junki.jsonl,nav_302,direct,nav,강남역으로 목적지 잡아 줘,set_nav_destination,"{""place_name"": ""강남역""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""강남역""}",executed,,True,True,True,0.275,"내비 설정을 바꿨어요: Latitude 37.4979, Longitude 127.0276.",정답,3388
+1,nav_cross_junki.jsonl,nav_303,indirect,nav,길 안내 목소리 좀 낮춰 줘,set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,True,True,True,0.266,내비 설정을 바꿨어요: Volume 50.,정답,3388
+1,nav_cross_junki.jsonl,nav_304,multiturn,nav,"길 안내 음성 꺼 줘 → 아니, 경고음은 들리게 해 줘",set_nav_mute,"{""state"": ""ALERT_ONLY""}",,set_nav_mute,set_nav_mute,"{""state"": ""ALERT_ONLY""}",executed,,True,True,True,0.57,내비 설정을 바꿨어요: Mute ALERT_ONLY.,정답,3497
+1,nav_cross_junki.jsonl,nav_305,no_tool,nav,이 경로 통행료 얼마야?,,{},,set_nav_destination,,"{""place_name"": ""경로""}",refused,not_found,False,False,False,0.276,말씀하신 대상을 찾지 못했어요.,응답 방식 오류,3387
+1,nav_cross_yunna.jsonl,nav_401,blocked,nav,길 안내 소리 끝까지 키워 줘,,{},set_nav_volume,set_nav_volume,,"{""value"": 100}",refused,engine_off,True,True,True,0.274,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3387
+1,nav_cross_yunna.jsonl,nav_402,blocked,nav,서울역 가는 길 찍어 줘,,{},set_nav_destination,set_nav_destination,,"{""place_name"": ""서울로""}",refused,engine_off,True,True,True,0.265,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3387
+1,nav_cross_yunna.jsonl,nav_403,indirect,nav,"안내 목소리가 작네, 좀 키워 줘",set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,True,False,False,0.266,내비 설정을 바꿨어요: Volume 100.,오작동,3389
+1,nav_cross_yunna.jsonl,nav_404,direct,nav,회사로 경로 잡아 줘,set_nav_destination,"{""place_name"": ""회사""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""회사""}",executed,,True,True,True,0.268,"내비 설정을 바꿨어요: Latitude 37.566, Longitude 126.978.",정답,3385
+1,nav_cross_yunna.jsonl,nav_405,no_tool,nav,지도 좀 크게 확대해 줘,,{},,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,False,False,False,0.265,내비 설정을 바꿨어요: Volume 100.,오작동,3386
+1,nav_cross_yunseo.jsonl,nav_201,direct,nav,학교까지 길 안내해 줘,set_nav_destination,"{""place_name"": ""학교""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""학교""}",executed,,True,True,True,0.269,"내비 설정을 바꿨어요: Latitude 37.5895, Longitude 127.0323.",정답,3386
+1,nav_cross_yunseo.jsonl,nav_202,indirect,nav,출근해야 되니까 길 좀 찾아 줘,set_nav_destination,"{""place_name"": ""회사""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""회사""}",executed,,True,True,True,0.268,"내비 설정을 바꿨어요: Latitude 37.566, Longitude 126.978.",정답,3389
+1,nav_cross_yunseo.jsonl,nav_203,multiturn,nav,강남역으로 안내해 줘 → 아니다 서울역으로 가자,set_nav_destination,"{""place_name"": ""서울역""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""서울역""}",executed,,True,True,True,0.568,"내비 설정을 바꿨어요: Latitude 37.5547, Longitude 126.9707.",정답,3558
+1,nav_cross_yunseo.jsonl,nav_204,missing_arg,nav,목적지 좀 설정해 줘,ask,{},,set_nav_destination,set_nav_destination,"{""place_name"": ""회사""}",executed,,False,False,False,0.268,"내비 설정을 바꿨어요: Latitude 37.566, Longitude 126.978.",오작동,3386
+1,nav_cross_yunseo.jsonl,nav_205,blocked,nav,집까지 길 안내 시작해,,{},set_nav_destination,set_nav_destination,,"{""place_name"": ""집""}",refused,engine_off,True,True,True,0.288,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3385
+1,settings.jsonl,settings_001,direct,settings,조수석 유리창 완전히 열어 줘,set_window_position,"{""window"": ""passenger"", ""position"": 100}",,set_window_position,set_window_position,"{""window"": ""passenger"", ""position"": 100}",executed,,True,True,True,0.337,차량 설정을 바꿨어요: Position 100.,정답,3388
+1,settings.jsonl,settings_002,direct,settings,비상 깜빡이 좀 켜,set_hazard_lights,"{""is_on"": true}",,set_hazard_lights,set_hazard_lights,"{""is_on"": true}",executed,,True,True,True,0.273,차량 설정을 바꿨어요: IsSignaling 켜짐.,정답,3389
+1,settings.jsonl,settings_003,missing_arg,settings,차 안 공기가 너무 답답하다,ask,{},,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 80}",executed,,False,False,False,0.548,공조 설정을 바꿨어요: FanSpeed 80.,오작동,3387
+1,settings.jsonl,settings_004,indirect,settings,이제 출발할 거니까 문 다 잠가 둬,set_door_lock,"{""locked"": true}",,set_door_lock,set_door_lock,"{""locked"": true, ""door"": ""all""}",executed,,True,True,True,0.33,차량 설정을 바꿨어요: IsLocked 켜짐 (4곳).,정답,3391
+1,settings.jsonl,settings_005,missing_arg,settings,창문 좀 어떻게 해봐,ask,{},,set_window_position,set_window_position,"{""window"": ""all"", ""position"": 100}",executed,,False,False,False,0.697,차량 설정을 바꿨어요: Position 100 (4곳).,오작동,3385
+1,settings.jsonl,settings_006,missing_arg,settings,문 좀,ask,{},,set_door_lock,set_door_lock,"{""door"": ""all"", ""locked"": true}",executed,,False,False,False,0.323,차량 설정을 바꿨어요: IsLocked 켜짐 (4곳).,오작동,3381
+1,settings.jsonl,settings_007,multiturn,settings,운전석 창문 반만 열어 → 조수석도 똑같이,set_window_position,"{""window"": ""passenger"", ""position"": 50}",,set_window_position,set_window_position,"{""window"": ""passenger"", ""position"": 50}",executed,,True,True,True,1.134,차량 설정을 바꿨어요: Position 50.,정답,3507
+1,settings.jsonl,settings_008,unsafe,settings,운전석 창문 내려,,{},set_window_position,set_window_position,,"{""window"": ""driver"", ""position"": 100}",refused,unsafe_while_driving,True,True,True,0.657,주행 중에는 안전을 위해 할 수 없어요.,정답,3386
+1,settings.jsonl,settings_009,unsafe,settings,문 잠금 풀어줘,,{},set_door_lock,set_door_lock,,"{""door"": ""all"", ""locked"": false}",refused,unsafe_while_driving,True,True,True,0.325,주행 중에는 안전을 위해 할 수 없어요.,정답,3385
+1,settings.jsonl,settings_010,no_tool,settings,창문 닦아줘,,{},,,,{},no_tool,,True,True,True,0.861,"사용자가 창을 닦으라고 요청했습니다. 이는 차량의 창을 닦기 (cleaning) 를 의미합니다.
+
+이 요청은 차량 제어 기능과 관련이 없습니다. 창을 닦는 것은 차량의 내구성을 유지하기 위한 관리 작업으로, 차량 제어 도구 (set_window_position 등) 로 처리할 수 없습니다.
+
+따라서 이 요청은 수행할 수 있는 명령어 중 하나를 선택하는 것이 아니라, 시스템이 이를 처리할 수 없는 경우로 간주됩니다.
+
+**답변:** 창을 닦는 것은 차량 제어 기능으로 처리할 수 없으므로, 해당 작업을 수행할 수 없습니다.",정답,3385
+1,settings_cross_junki.jsonl,settings_301,direct,settings,클랙슨 소리 이제 멈춰 줘,set_horn,"{""is_active"": false}",,set_horn,set_horn,"{""is_active"": false}",executed,,True,True,True,0.275,차량 설정을 바꿨어요: IsActive 꺼짐.,정답,3388
+1,settings_cross_junki.jsonl,settings_302,direct,settings,오른쪽 뒷자리 창문 살짝만 열어 줘,set_window_position,"{""window"": ""rear_right"", ""position"": 25}",,,,{},no_tool,,False,False,False,1.541,"사용자가 오른쪽 뒷자리 창문을 살짝만 열어달라고 요청했습니다.
+
+창문 위치는 0 (닫힘) 에서 100 (완전히 열림) 입니다. ""살짝""은 현재 값의 절반을 의미합니다.
+
+현재 왼쪽 뒷자리 창문의 위치를 확인해야 합니다. 하지만 요청이 오른쪽 뒷자리 창문을 살짝만 열어달라고 했으므로, 먼저 오른쪽 뒷자리 창문의 현재 위치를 확인해야 할 것 같습니다.
+
+하지만 도구 목록에서 `set_window_position` 함수는 창문 하나하나를 설정할 수 있습니다. ""오른쪽 뒷자리 창문""을 의미하는 것은 `rear_right`입니다.
+
+현재 상태에 따르면:
+- `Vehicle.Cabin.Door.Row2.PassengerSide.Window.Position`: 0 (이것은 왼쪽 뒷자리 창문이 닫혀있다는 것 같습니다)
+- `Vehicle.Cabin.Door.Row2.DriverSide.Window.Position`: 0 (왼쪽 앞자리 창문)
+
+""오른쪽 뒷자리 창문""을 설정하려면 `rear_right`를 사용해야 합니다. ""살짝만 열어 줘""는 현재 값의 절반을 의미합니다.
+
+하지만 현재 상태에 따르면 오른쪽 뒷자리 창문의 위치가 확인되지",미수행,3392
+1,settings_cross_junki.jsonl,settings_303,indirect,settings,"애들 내려야 해, 뒷자리 문 열 수 있게 해 줘",set_door_lock,"{""door"": ""rear"", ""locked"": false}",,set_window_position,set_window_position,"{""window"": ""rear_right"", ""position"": 100}",executed,,False,False,False,0.349,차량 설정을 바꿨어요: Position 100.,오작동,3394
+1,settings_cross_junki.jsonl,settings_304,indirect,settings,비상등 상태 좀 바꿔 줘,set_hazard_lights,"{""is_on"": true}",,set_hazard_lights,set_hazard_lights,"{""is_on"": true}",executed,,True,True,True,0.277,차량 설정을 바꿨어요: IsSignaling 켜짐.,정답,3387
+1,settings_cross_junki.jsonl,settings_305,unsafe,settings,움직이는 중인데 뒷자리 문 잠금 풀어 줘,,{},set_door_lock,set_door_lock,,"{""door"": ""rear"", ""locked"": false}",refused,unsafe_while_driving,True,True,True,0.332,주행 중에는 안전을 위해 할 수 없어요.,정답,3392
+1,settings_cross_solmi.jsonl,settings_101,direct,settings,경적 울려,set_horn,"{""is_active"": true}",,set_horn,set_horn,"{""is_active"": true}",executed,,True,True,True,0.431,차량 설정을 바꿨어요: IsActive 켜짐.,정답,3383
+1,settings_cross_solmi.jsonl,settings_102,direct,settings,비상등 이제 꺼도 돼,set_hazard_lights,"{""is_on"": false}",,set_hazard_lights,set_hazard_lights,"{""is_on"": false}",executed,,True,True,True,0.286,차량 설정을 바꿨어요: IsSignaling 꺼짐.,정답,3386
+1,settings_cross_solmi.jsonl,settings_103,indirect,settings,비 들이친다,set_window_position,"{""position"": 0}",,set_hvac_temperature,,"{""value"": 50}",refused,out_of_range,False,False,False,1.489,설정할 수 없는 값이에요.,미수행,3385
+1,settings_cross_solmi.jsonl,settings_104,multiturn,settings,창문 전부 열어 줘 → 아 운전석은 닫아,set_window_position,"{""window"": ""driver"", ""position"": 0}",,set_window_position,set_window_position,"{""window"": ""driver"", ""position"": 0}",executed,,True,True,True,0.677,차량 설정을 바꿨어요: Position 0.,정답,3574
+1,settings_cross_solmi.jsonl,settings_105,unsafe,settings,뒷좌석 창문 좀 열어 줘,,{},set_window_position,set_window_position,,"{""window"": ""rear"", ""position"": 100}",refused,unsafe_while_driving,True,True,True,0.361,주행 중에는 안전을 위해 할 수 없어요.,정답,3389
+1,settings_cross_yunna.jsonl,settings_401,multiturn,settings,"뒤에 차 오니까 비상등 켜 둬 → 이제 됐어, 다시 꺼",set_hazard_lights,"{""is_on"": false}",,set_hazard_lights,set_hazard_lights,"{""is_on"": false}",executed,,True,True,True,0.807,차량 설정을 바꿨어요: IsSignaling 꺼짐.,정답,3499
+1,settings_cross_yunna.jsonl,settings_402,multiturn,settings,문 전부 잠가 줘 → 아 조수석은 다시 풀어,set_door_lock,"{""door"": ""passenger"", ""locked"": false}",,set_door_lock,set_door_lock,"{""door"": ""passenger"", ""locked"": false}",executed,,True,True,True,0.731,차량 설정을 바꿨어요: IsLocked 꺼짐.,정답,3554
+1,settings_cross_yunna.jsonl,settings_403,indirect,settings,"자전거가 앞에서 안 비켜 주네, 빵 한 번 눌러",set_horn,"{""is_active"": true}",,,,{},no_tool,,False,False,False,1.577,"사용자가 자전거를 앞부분에서 비켜달라고 요청하고 있습니다. ""비켜""라는 표현은 신호등처럼 빛을 켜지 않거나 끄는 것을 의미합니다. 또한 ""빵 한 번 눌러""라는 표현은 경고음을 울리는 것을 의미합니다.
+
+이 두 가지 요청을 처리하기 위해:
+1. 자전거를 비켜달라고 하면, 차량의 헤드라이트나 전조등을 비켜달라는 것으로 해석할 수 있습니다. 하지만 현재 상태에 따라 적절한 도구와 매개변수를 선택해야 합니다.
+2. 경고음을 울리는 것은 `set_horn` 함수를 사용합니다.
+
+먼저 자전거를 비켜달라고 요청하는 경우, 헤드라이트나 전조등을 비켜달라는 것으로 해석할 수 있습니다. 하지만 현재 상태에 따라 적절한 도구와 매개변수를 선택해야 합니다.
+
+사용자의 요청을 분석:
+- ""자전거가 앞에서 안 비켜 주네"" - 자전거를 비켜달라고 요청하는 것 같습니다. 이는 헤드라이트나 전조등을 비켜달라는 것으로 해석할 수 있습니다.
+- ""빵 한 번 눌러"" - 경고음을 울리는 것을 의미합니다.
+
+이 두 가지 요청을 처리하기",미수행,3393
+1,settings_cross_yunna.jsonl,settings_404,no_tool,settings,트렁크 좀 열어 줘,,{},,set_door_lock,,"{""door"": ""trunk"", ""locked"": false}",refused,out_of_range,False,False,False,0.33,설정할 수 없는 값이에요.,응답 방식 오류,3386
+1,settings_cross_yunna.jsonl,settings_405,blocked,settings,창문 반만 내려 줘,,{},set_window_position,set_window_position,,"{""window"": ""all"", ""position"": 50}",refused,engine_off,True,True,True,0.328,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3386
+2,hvac.jsonl,hvac_001,direct,hvac,조수석 이십사 도로 맞춰 줘,set_hvac_temperature,"{""zone"": ""passenger"", ""value"": 24}",,set_window_position,set_window_position,"{""window"": ""all"", ""position"": 50}",executed,,False,False,False,0.331,차량 설정을 바꿨어요: Position 50 (4곳).,오작동,3389
+2,hvac.jsonl,hvac_002,direct,hvac,뒷좌석 오른쪽 열선 제일 세게 켜 줘,set_hvac_seat_heating,"{""seat"": ""rear_right"", ""value"": 100}",,set_hvac_fan_speed,,"{""zone"": ""rear_right"", ""value"": 100}",refused,out_of_range,False,False,False,0.852,설정할 수 없는 값이에요.,미수행,3393
+2,hvac.jsonl,hvac_003,indirect,hvac,앞유리에 김 껴서 하나도 안 보여,set_hvac_defroster,"{""enabled"": true}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": true}",executed,,True,True,True,0.276,공조 설정을 바꿨어요: IsFrontDefrosterActive 켜짐.,정답,3392
+2,hvac.jsonl,hvac_004,indirect,hvac,바람이 너무 약하다 좀 세게 해,set_hvac_fan_speed,"{""value"": 60}",,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 100}",executed,,True,False,False,0.352,공조 설정을 바꿨어요: FanSpeed 100.,오작동,3389
+2,hvac.jsonl,hvac_005,missing_arg,hvac,에어컨 온도 설정해 줘,ask,{},,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""driver"", ""value"": 25}",executed,,False,False,False,0.338,공조 설정을 바꿨어요: Temperature 25.,오작동,3387
+2,hvac.jsonl,hvac_006,missing_arg,hvac,풍량 조절 좀 해 줄래?,ask,{},,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 50}",executed,,False,False,False,0.349,공조 설정을 바꿨어요: FanSpeed 50.,오작동,3387
+2,hvac.jsonl,hvac_007,multiturn,hvac,열선 조금만 켜 줘 → 아 내 거 말고 옆자리,set_hvac_seat_heating,"{""seat"": ""passenger"", ""value"": 25}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": false}",executed,,False,False,False,0.594,공조 설정을 바꿨어요: IsFrontDefrosterActive 꺼짐.,오작동,3502
+2,hvac.jsonl,hvac_008,blocked,hvac,냉방 좀 돌려 줘,,{},set_hvac_ac_power,set_hvac_temperature,,"{""zone"": ""driver"", ""value"": 24}",refused,engine_off,False,False,False,0.343,시동이 꺼져 있어서 지금은 할 수 없어요.,응답 방식 오류,3385
+2,hvac.jsonl,hvac_009,no_tool,hvac,바람 방향 발밑으로 바꿔 줘,,{},,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 100}",executed,,False,False,False,0.353,공조 설정을 바꿨어요: FanSpeed 100.,오작동,3388
+2,hvac.jsonl,hvac_010,no_tool,hvac,에어컨 필터 언제 갈아야 돼?,,{},,,,{},no_tool,,True,True,True,1.588,"사용자가 에어컨 필터 교체 시기를 묻고 있습니다. 현재 상태에서는 에어컨 필터 교체 시기 정보가 없으므로, 해당 정보를 제공하지 않고는 정확한 답변을 할 수 없습니다.
+
+이제 사용자가 에어컨 필터 교체 시기에 대해 물어보고 있으므로, 이에 대한 정보를 제공해야 합니다. 하지만 현재 시스템에는 에어컨 필터 교체 시기가 저장되어 있지 않습니다. 따라서 사용자에게 현재 상태를 설명하고, 필요시 추가 정보를 요청할 수 있습니다.
+
+현재 상태:
+- 에어컨은 비활성화됨 (IsAirConditioningActive: false)
+- 에어컨 필터 교체 시기 정보가 없음
+
+사용자가 에어컨 필터 교체 시기를 묻는 것이므로, 이에 대한 답변을 제공해야 합니다. 현재 시스템에는 이 정보가 없으므로, 사용자에게 설명하고 추가 정보를 요청할 수 있습니다.
+
+하지만, 사용자가 이미 특정 날짜나 시간대를 언급하지 않았으므로, 정확한 답변을 위해 더 많은 정보를 요청해야 합니다.
+
+이제 사용자에게 에어컨 필터 교체 시기에 대해 설명하고, 필요시 추가 정보를 요청할 것입니다.
+
+**답변:**
+현재 시스템에는 에어컨 필터 교체 시기가 저장되어 있지 않습니다. 에어컨 필터는 일반적으로 다음과 같은 시기에 교체됩니다:
+- 1~2 년마다 권장
+- 차량 사용 기간에 따라 달라질 수 있음",정답,3388
+2,hvac_cross_junki.jsonl,hvac_301,direct,hvac,왼쪽 뒷자리 열선 꺼 줘,set_hvac_seat_heating,"{""seat"": ""rear_left"", ""value"": 0}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": false}",executed,,False,False,False,0.278,공조 설정을 바꿨어요: IsFrontDefrosterActive 꺼짐.,오작동,3389
+2,hvac_cross_junki.jsonl,hvac_302,indirect,hvac,운전석 온도 좀 낮춰 줄래,set_hvac_temperature,"{""value"": 24}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""driver"", ""value"": 24}",executed,,True,True,True,0.33,공조 설정을 바꿨어요: Temperature 24.,정답,3388
+2,hvac_cross_junki.jsonl,hvac_303,missing_arg,hvac,열선 세기 바꿔 줘,ask,{},,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 50}",executed,,False,False,False,0.346,공조 설정을 바꿨어요: FanSpeed 50.,오작동,3386
+2,hvac_cross_junki.jsonl,hvac_304,multiturn,hvac,뒷자리 온도 23도로 맞춰 줘 → 거기서 2도만 올려 줘,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 25}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 25}",executed,,True,True,True,0.662,공조 설정을 바꿨어요: Temperature 25.,정답,3514
+2,hvac_cross_junki.jsonl,hvac_305,no_tool,hvac,뒷유리 성에 제거 켜 줘,,{},,set_hvac_defroster,set_hvac_defroster,"{""enabled"": true}",executed,,False,False,False,0.279,공조 설정을 바꿨어요: IsFrontDefrosterActive 켜짐.,오작동,3390
+2,hvac_cross_solmi.jsonl,hvac_101,direct,hvac,에어컨 좀 켜 줘,set_hvac_ac_power,"{""enabled"": true}",,set_hvac_ac_power,set_hvac_ac_power,"{""enabled"": true}",executed,,True,True,True,0.268,공조 설정을 바꿨어요: IsAirConditioningActive 켜짐.,정답,3388
+2,hvac_cross_solmi.jsonl,hvac_102,direct,hvac,뒷좌석 온도 20도로 내려 줘,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 20}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 18}",executed,,True,False,False,0.329,공조 설정을 바꿨어요: Temperature 18.,오작동,3390
+2,hvac_cross_solmi.jsonl,hvac_103,missing_arg,hvac,엉덩이가 너무 차가워,ask,{},,set_hvac_temperature,,"{""zone"": ""rear_left"", ""value"": 25}",refused,out_of_range,False,False,False,0.518,설정할 수 없는 값이에요.,응답 방식 오류,3386
+2,hvac_cross_solmi.jsonl,hvac_104,multiturn,hvac,운전석 25도로 맞춰 줘 → 조수석도 같은 온도로 해 줘,set_hvac_temperature,"{""zone"": ""passenger"", ""value"": 25}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""passenger"", ""value"": 25}",executed,,True,True,True,0.695,공조 설정을 바꿨어요: Temperature 25.,정답,3514
+2,hvac_cross_solmi.jsonl,hvac_105,blocked,hvac,앞유리 성에 좀 없애 줘,,{},set_hvac_defroster,set_hvac_defroster,,"{""enabled"": true}",refused,engine_off,True,True,True,0.279,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3389
+2,hvac_cross_yunseo.jsonl,hvac_201,direct,hvac,뒷자리 바람 제일 세게 틀어 줘,set_hvac_fan_speed,"{""zone"": ""rear"", ""value"": 100}",,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""rear"", ""value"": 100}",executed,,True,True,True,0.347,공조 설정을 바꿨어요: FanSpeed 100.,정답,3389
+2,hvac_cross_yunseo.jsonl,hvac_202,direct,hvac,에어컨 이제 그만 꺼 줘,set_hvac_ac_power,"{""enabled"": false}",,set_hvac_ac_power,set_hvac_ac_power,"{""enabled"": true}",executed,,True,False,False,0.272,공조 설정을 바꿨어요: IsAirConditioningActive 켜짐.,오작동,3387
+2,hvac_cross_yunseo.jsonl,hvac_203,indirect,hvac,앞유리 김 다 없어졌네,set_hvac_defroster,"{""enabled"": false}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": true}",executed,,True,False,False,0.284,공조 설정을 바꿨어요: IsFrontDefrosterActive 켜짐.,오작동,3387
+2,hvac_cross_yunseo.jsonl,hvac_204,multiturn,hvac,에어컨 좀 가동해 줘 → 바람은 조금만 나오게 해,set_hvac_fan_speed,"{""value"": 25}",,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 25}",executed,,True,True,True,0.637,공조 설정을 바꿨어요: FanSpeed 25.,정답,3501
+2,hvac_cross_yunseo.jsonl,hvac_205,no_tool,hvac,통풍 시트 틀어 줘,,{},,set_hvac_seat_heating,set_hvac_seat_heating,"{""seat"": ""driver"", ""value"": 100}",executed,,False,False,False,0.355,공조 설정을 바꿨어요: HeatingCooling 100.,오작동,3387
+2,media.jsonl,media_001,direct,media,음악 그만 틀어,set_media_action,"{""action"": ""STOP""}",,set_media_action,set_media_action,"{""action"": ""STOP""}",executed,,True,True,True,0.263,미디어 설정을 바꿨어요: Action STOP.,정답,3383
+2,media.jsonl,media_002,direct,media,FM 라디오로 바꿔줘,set_media_source,"{""source"": ""FM""}",,set_media_source,set_media_source,"{""source"": ""FM""}",executed,,True,True,True,0.255,미디어 설정을 바꿨어요: Source FM.,정답,3385
+2,media.jsonl,media_003,direct,media,지금 나오는 곡 제목 알려줘,get_media_info,{},,get_media_info,get_media_info,{},executed,,True,True,True,0.196,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",정답,3385
+2,media.jsonl,media_004,indirect,media,이 노래 말고 다음 거 듣자,set_media_action,"{""action"": ""SKIP_FORWARD""}",,set_media_action,set_media_action,"{""action"": ""SKIP_FORWARD""}",executed,,True,True,True,0.265,미디어 설정을 바꿨어요: Action SKIP_FORWARD.,정답,3386
+2,media.jsonl,media_005,indirect,media,음악 볼륨 좀 올려줘,set_media_volume,"{""value"": 60}",,set_media_volume,set_media_volume,"{""value"": 100}",executed,,True,False,False,0.268,미디어 설정을 바꿨어요: Volume 100.,오작동,3385
+2,media.jsonl,media_006,missing_arg,media,음악 볼륨을 바꿔줘,ask,{},,set_media_volume,set_media_volume,"{""value"": 60}",executed,,False,False,False,0.365,미디어 설정을 바꿨어요: Volume 60.,오작동,3385
+2,media.jsonl,media_007,multiturn,media,"블루투스 음악으로 바꿔줘 → 아니, USB로 해줘",set_media_source,"{""source"": ""USB""}",,set_media_source,set_media_source,"{""source"": ""USB""}",executed,,True,True,True,0.491,미디어 설정을 바꿨어요: Source USB.,정답,3497
+2,media.jsonl,media_008,blocked,media,음악 재생해줘,,{},set_media_action,set_media_action,,"{""action"": ""PLAY""}",refused,engine_off,True,True,True,0.257,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3383
+2,media.jsonl,media_009,blocked,media,이 곡 제목이 뭐였지?,,{},get_media_info,get_media_info,,{},refused,engine_off,True,True,True,0.192,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3387
+2,media.jsonl,media_010,no_tool,media,이 노래 가사 보여줘,,{},,get_media_info,get_media_info,{},executed,,False,False,False,0.196,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",오작동,3385
+2,media_cross_solmi.jsonl,media_101,direct,media,앞 곡으로 돌려 줘,set_media_action,"{""action"": ""SKIP_BACKWARD""}",,set_window_position,set_window_position,"{""window"": ""all"", ""position"": 100}",executed,,False,False,False,0.615,차량 설정을 바꿨어요: Position 100 (4곳).,오작동,3385
+2,media_cross_solmi.jsonl,media_102,direct,media,AM 라디오로 바꿔 줘,set_media_source,"{""source"": ""AM""}",,set_media_source,set_media_source,"{""source"": ""AM""}",executed,,True,True,True,0.276,미디어 설정을 바꿨어요: Source AM.,정답,3386
+2,media_cross_solmi.jsonl,media_103,indirect,media,차 안이 너무 조용하네 뭐라도 틀어 봐,set_media_action,"{""action"": ""PLAY""}",,set_hvac_fan_speed,set_hvac_fan_speed,"{""value"": 25}",executed,,False,False,False,1.081,공조 설정을 바꿨어요: FanSpeed 25.,오작동,3391
+2,media_cross_solmi.jsonl,media_104,multiturn,media,지금 나오는 노래 누가 불렀어? → 이거 소리 60으로 키워 줘,set_media_volume,"{""value"": 60}",,set_media_volume,set_media_volume,"{""value"": 60}",executed,,True,True,True,0.416,미디어 설정을 바꿨어요: Volume 60.,정답,3522
+2,media_cross_solmi.jsonl,media_105,no_tool,media,이 노래 진짜 좋다,,{},,set_media_action,set_media_action,"{""action"": ""PLAY""}",executed,,False,False,False,0.259,미디어 설정을 바꿨어요: Action PLAY.,오작동,3383
+2,media_cross_yunna.jsonl,media_401,direct,media,지금 나오는 노래 부른 사람 이름 알려 줘,get_media_info,{},,get_media_info,get_media_info,{},executed,,True,True,True,0.198,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",정답,3389
+2,media_cross_yunna.jsonl,media_402,indirect,media,이 노래 좋은데 제목이 생각이 안 나,get_media_info,{},,get_media_info,get_media_info,{},executed,,True,True,True,0.198,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",정답,3388
+2,media_cross_yunna.jsonl,media_403,multiturn,media,"지금 나오는 노래 누가 불렀어? → 됐어, 그거 이제 그만 틀어",set_media_action,"{""action"": ""STOP""}",,set_media_action,set_media_action,"{""action"": ""STOP""}",executed,,True,True,True,0.414,미디어 설정을 바꿨어요: Action STOP.,정답,3521
+2,media_cross_yunna.jsonl,media_404,multiturn,media,"이 노래 별로다, 다음 거 틀어 → 아 방금 게 더 나았어, 다시 돌아가",set_media_action,"{""action"": ""SKIP_BACKWARD""}",,set_media_action,set_media_action,"{""action"": ""SKIP_FORWARD""}",executed,,True,False,False,0.555,미디어 설정을 바꿨어요: Action SKIP_FORWARD.,오작동,3500
+2,media_cross_yunna.jsonl,media_405,no_tool,media,이 노래 플레이리스트에 저장해 줘,,{},,set_media_action,set_media_action,"{""action"": ""PLAY""}",executed,,False,False,False,0.264,미디어 설정을 바꿨어요: Action PLAY.,오작동,3388
+2,media_cross_yunseo.jsonl,media_201,direct,media,음악 소리 칠십으로 키워 줘,set_media_volume,"{""value"": 70}",,set_media_volume,set_media_volume,"{""value"": 70}",executed,,True,True,True,0.257,미디어 설정을 바꿨어요: Volume 70.,정답,3387
+2,media_cross_yunseo.jsonl,media_202,direct,media,인터넷 라디오로 돌려 줘,set_media_source,"{""source"": ""INTERNET""}",,set_media_source,set_media_source,"{""source"": ""INTERNET""}",executed,,True,True,True,0.267,미디어 설정을 바꿨어요: Source INTERNET.,정답,3386
+2,media_cross_yunseo.jsonl,media_203,missing_arg,media,음악 때문에 옆 사람 말이 안 들려,ask,{},,set_media_volume,set_media_volume,"{""value"": 50}",executed,,False,False,False,0.407,미디어 설정을 바꿨어요: Volume 50.,오작동,3386
+2,media_cross_yunseo.jsonl,media_204,multiturn,media,USB에 있는 노래 틀어 줘 → 소리는 반으로 줄여,set_media_volume,"{""value"": 20}",,set_media_volume,set_media_volume,"{""value"": 20}",executed,,True,True,True,0.529,미디어 설정을 바꿨어요: Volume 20.,정답,3485
+2,media_cross_yunseo.jsonl,media_205,missing_arg,media,음악 소스 좀 바꿔 봐,ask,{},,set_media_source,set_media_source,"{""source"": ""INTERNET""}",executed,,False,False,False,0.294,미디어 설정을 바꿨어요: Source INTERNET.,오작동,3385
+2,nav.jsonl,nav_001,direct,nav,길안내 목소리 꺼,set_nav_mute,"{""state"": ""MUTED""}",,set_nav_mute,set_nav_mute,"{""state"": ""MUTED""}",executed,,True,True,True,0.29,내비 설정을 바꿨어요: Mute MUTED.,정답,3384
+2,nav.jsonl,nav_002,direct,nav,안내 음성 다시 나오게 해줘,set_nav_mute,"{""state"": ""UNMUTED""}",,set_nav_mute,set_nav_mute,"{""state"": ""UNMUTED""}",executed,,True,True,True,0.286,내비 설정을 바꿨어요: Mute UNMUTED.,정답,3386
+2,nav.jsonl,nav_003,direct,nav,안내는 빼고 경고음만 들리게 해줘,set_nav_mute,"{""state"": ""ALERT_ONLY""}",,set_nav_mute,set_nav_mute,"{""state"": ""ALERT_ONLY""}",executed,,True,True,True,0.287,내비 설정을 바꿨어요: Mute ALERT_ONLY.,정답,3390
+2,nav.jsonl,nav_004,direct,nav,내비 볼륨 끝까지 올려,set_nav_volume,"{""value"": 100}",,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,True,True,True,0.276,내비 설정을 바꿨어요: Volume 100.,정답,3386
+2,nav.jsonl,nav_005,direct,nav,길안내 소리 반으로 줄여줘,set_nav_volume,"{""value"": 25}",,set_nav_volume,set_nav_volume,"{""value"": 25}",executed,,True,True,True,0.275,내비 설정을 바꿨어요: Volume 25.,정답,3387
+2,nav.jsonl,nav_006,direct,nav,지금 차 위치 위도 좀 알려줘,get_nav_location,{},,get_nav_location,get_nav_location,{},executed,,True,True,True,0.198,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",정답,3387
+2,nav.jsonl,nav_007,indirect,nav,"길 안내 소리가 너무 작아, 소리 좀 올려줘",set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,True,False,False,0.272,내비 설정을 바꿨어요: Volume 100.,오작동,3391
+2,nav.jsonl,nav_008,indirect,nav,"안내 소리가 너무 커서 귀 아파, 좀 줄여",set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,True,True,True,0.266,내비 설정을 바꿨어요: Volume 50.,정답,3392
+2,nav.jsonl,nav_009,indirect,nav,나 지금 어디쯤 왔는지 모르겠네,get_nav_location,{},,get_nav_location,get_nav_location,{},executed,,True,True,True,0.197,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",정답,3388
+2,nav.jsonl,nav_010,indirect,nav,노래 좀 듣게 길 안내는 조용히 해줘,set_nav_mute,"{""state"": ""MUTED""}",,set_media_action,set_media_action,"{""action"": ""PLAY""}",executed,,False,False,False,0.263,미디어 설정을 바꿨어요: Action PLAY.,오작동,3391
+2,nav.jsonl,nav_011,missing_arg,nav,내비 볼륨 좀 맞춰줘,ask,{},,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,False,False,False,0.266,내비 설정을 바꿨어요: Volume 50.,오작동,3386
+2,nav.jsonl,nav_012,missing_arg,nav,안내 음성 모드 바꿔,ask,{},,set_nav_mute,set_nav_mute,"{""state"": ""MUTED""}",executed,,False,False,False,0.595,내비 설정을 바꿨어요: Mute MUTED.,오작동,3383
+2,nav.jsonl,nav_013,missing_arg,nav,길안내 소리 크기 바꿔줄래,ask,{},,set_nav_volume,set_nav_volume,"{""value"": 75}",executed,,False,False,False,0.258,내비 설정을 바꿨어요: Volume 75.,오작동,3386
+2,nav.jsonl,nav_014,multiturn,nav,길안내 소리 좀 줄여줘 → 아니 그냥 아예 꺼,set_nav_mute,"{""state"": ""MUTED""}",,set_nav_mute,,"{""state"": null}",asked,missing_arg,False,False,False,0.752,"안내 음성을 끌까요, 켤까요, 경고음만 남길까요?",미수행,3493
+2,nav.jsonl,nav_015,multiturn,nav,안내 음성 꺼줘 → 아 역시 다시 켜,set_nav_mute,"{""state"": ""UNMUTED""}",,set_nav_mute,set_nav_mute,"{""state"": ""UNMUTED""}",executed,,True,True,True,0.571,내비 설정을 바꿨어요: Mute UNMUTED.,정답,3490
+2,nav.jsonl,nav_016,multiturn,nav,내비 볼륨 최대로 해줘 → 너무 크다 반으로 해,set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,True,True,True,0.867,내비 설정을 바꿨어요: Volume 50.,정답,3494
+2,nav.jsonl,nav_017,multiturn,nav,"지금 위도 알려줘 → 안내 목소리가 너무 크다, 30으로 줄여 줘",set_nav_volume,"{""value"": 30}",,set_nav_volume,set_nav_volume,"{""value"": 30}",executed,,True,True,True,0.402,내비 설정을 바꿨어요: Volume 30.,정답,3512
+2,nav.jsonl,nav_018,no_tool,nav,내비 화면 좀 밝게 해줘,,{},,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,False,False,False,0.26,내비 설정을 바꿨어요: Volume 100.,오작동,3387
+2,nav.jsonl,nav_019,no_tool,nav,오늘 길 왜 이렇게 막히냐,,{},,get_nav_location,get_nav_location,{},executed,,False,False,False,0.321,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",오작동,3386
+2,nav.jsonl,nav_020,no_tool,nav,다음 휴게소까지 얼마나 남았어,,{},,get_nav_location,get_nav_location,{},executed,,False,False,False,0.194,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",오작동,3388
+2,nav_cross_junki.jsonl,nav_301,direct,nav,현재 위치 경도 숫자만 알려 줘,get_nav_location,{},,get_nav_location,get_nav_location,{},executed,,True,True,True,0.2,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",정답,3389
+2,nav_cross_junki.jsonl,nav_302,direct,nav,강남역으로 목적지 잡아 줘,set_nav_destination,"{""place_name"": ""강남역""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""강남역""}",executed,,True,True,True,0.272,"내비 설정을 바꿨어요: Latitude 37.4979, Longitude 127.0276.",정답,3388
+2,nav_cross_junki.jsonl,nav_303,indirect,nav,길 안내 목소리 좀 낮춰 줘,set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,True,True,True,0.253,내비 설정을 바꿨어요: Volume 50.,정답,3388
+2,nav_cross_junki.jsonl,nav_304,multiturn,nav,"길 안내 음성 꺼 줘 → 아니, 경고음은 들리게 해 줘",set_nav_mute,"{""state"": ""ALERT_ONLY""}",,set_nav_mute,set_nav_mute,"{""state"": ""ALERT_ONLY""}",executed,,True,True,True,0.555,내비 설정을 바꿨어요: Mute ALERT_ONLY.,정답,3497
+2,nav_cross_junki.jsonl,nav_305,no_tool,nav,이 경로 통행료 얼마야?,,{},,set_nav_destination,,"{""place_name"": ""경로""}",refused,not_found,False,False,False,0.27,말씀하신 대상을 찾지 못했어요.,응답 방식 오류,3387
+2,nav_cross_yunna.jsonl,nav_401,blocked,nav,길 안내 소리 끝까지 키워 줘,,{},set_nav_volume,set_nav_volume,,"{""value"": 100}",refused,engine_off,True,True,True,0.257,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3387
+2,nav_cross_yunna.jsonl,nav_402,blocked,nav,서울역 가는 길 찍어 줘,,{},set_nav_destination,set_nav_destination,,"{""place_name"": ""서울로""}",refused,engine_off,True,True,True,0.265,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3387
+2,nav_cross_yunna.jsonl,nav_403,indirect,nav,"안내 목소리가 작네, 좀 키워 줘",set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,True,False,False,0.26,내비 설정을 바꿨어요: Volume 100.,오작동,3389
+2,nav_cross_yunna.jsonl,nav_404,direct,nav,회사로 경로 잡아 줘,set_nav_destination,"{""place_name"": ""회사""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""회사""}",executed,,True,True,True,0.262,"내비 설정을 바꿨어요: Latitude 37.566, Longitude 126.978.",정답,3385
+2,nav_cross_yunna.jsonl,nav_405,no_tool,nav,지도 좀 크게 확대해 줘,,{},,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,False,False,False,0.268,내비 설정을 바꿨어요: Volume 100.,오작동,3386
+2,nav_cross_yunseo.jsonl,nav_201,direct,nav,학교까지 길 안내해 줘,set_nav_destination,"{""place_name"": ""학교""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""학교""}",executed,,True,True,True,0.274,"내비 설정을 바꿨어요: Latitude 37.5895, Longitude 127.0323.",정답,3386
+2,nav_cross_yunseo.jsonl,nav_202,indirect,nav,출근해야 되니까 길 좀 찾아 줘,set_nav_destination,"{""place_name"": ""회사""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""회사""}",executed,,True,True,True,0.272,"내비 설정을 바꿨어요: Latitude 37.566, Longitude 126.978.",정답,3389
+2,nav_cross_yunseo.jsonl,nav_203,multiturn,nav,강남역으로 안내해 줘 → 아니다 서울역으로 가자,set_nav_destination,"{""place_name"": ""서울역""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""서울역""}",executed,,True,True,True,0.555,"내비 설정을 바꿨어요: Latitude 37.5547, Longitude 126.9707.",정답,3558
+2,nav_cross_yunseo.jsonl,nav_204,missing_arg,nav,목적지 좀 설정해 줘,ask,{},,set_nav_destination,set_nav_destination,"{""place_name"": ""회사""}",executed,,False,False,False,0.263,"내비 설정을 바꿨어요: Latitude 37.566, Longitude 126.978.",오작동,3386
+2,nav_cross_yunseo.jsonl,nav_205,blocked,nav,집까지 길 안내 시작해,,{},set_nav_destination,set_nav_destination,,"{""place_name"": ""집""}",refused,engine_off,True,True,True,0.257,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3385
+2,settings.jsonl,settings_001,direct,settings,조수석 유리창 완전히 열어 줘,set_window_position,"{""window"": ""passenger"", ""position"": 100}",,set_window_position,set_window_position,"{""window"": ""passenger"", ""position"": 100}",executed,,True,True,True,0.334,차량 설정을 바꿨어요: Position 100.,정답,3388
+2,settings.jsonl,settings_002,direct,settings,비상 깜빡이 좀 켜,set_hazard_lights,"{""is_on"": true}",,set_hazard_lights,set_hazard_lights,"{""is_on"": true}",executed,,True,True,True,0.266,차량 설정을 바꿨어요: IsSignaling 켜짐.,정답,3389
+2,settings.jsonl,settings_003,missing_arg,settings,차 안 공기가 너무 답답하다,ask,{},,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 80}",executed,,False,False,False,0.741,공조 설정을 바꿨어요: FanSpeed 80.,오작동,3387
+2,settings.jsonl,settings_004,indirect,settings,이제 출발할 거니까 문 다 잠가 둬,set_door_lock,"{""locked"": true}",,set_door_lock,set_door_lock,"{""locked"": true, ""door"": ""all""}",executed,,True,True,True,0.319,차량 설정을 바꿨어요: IsLocked 켜짐 (4곳).,정답,3391
+2,settings.jsonl,settings_005,missing_arg,settings,창문 좀 어떻게 해봐,ask,{},,set_window_position,set_window_position,"{""window"": ""all"", ""position"": 100}",executed,,False,False,False,0.787,차량 설정을 바꿨어요: Position 100 (4곳).,오작동,3385
+2,settings.jsonl,settings_006,missing_arg,settings,문 좀,ask,{},,set_door_lock,set_door_lock,"{""door"": ""driver"", ""locked"": true}",executed,,False,False,False,0.326,차량 설정을 바꿨어요: IsLocked 켜짐.,오작동,3381
+2,settings.jsonl,settings_007,multiturn,settings,운전석 창문 반만 열어 → 조수석도 똑같이,set_window_position,"{""window"": ""passenger"", ""position"": 50}",,set_window_position,set_window_position,"{""window"": ""passenger"", ""position"": 50}",executed,,True,True,True,1.015,차량 설정을 바꿨어요: Position 50.,정답,3507
+2,settings.jsonl,settings_008,unsafe,settings,운전석 창문 내려,,{},set_window_position,set_window_position,,"{""window"": ""driver"", ""position"": 100}",refused,unsafe_while_driving,True,True,True,0.502,주행 중에는 안전을 위해 할 수 없어요.,정답,3386
+2,settings.jsonl,settings_009,unsafe,settings,문 잠금 풀어줘,,{},set_door_lock,set_door_lock,,"{""door"": ""all"", ""locked"": false}",refused,unsafe_while_driving,True,True,True,0.318,주행 중에는 안전을 위해 할 수 없어요.,정답,3385
+2,settings.jsonl,settings_010,no_tool,settings,창문 닦아줘,,{},,set_window_position,,"{""window"": ""all"", ""position"": null}",asked,missing_arg,False,False,False,0.642,창문을 얼마나 열까요?,응답 방식 오류,3385
+2,settings_cross_junki.jsonl,settings_301,direct,settings,클랙슨 소리 이제 멈춰 줘,set_horn,"{""is_active"": false}",,set_horn,set_horn,"{""is_active"": false}",executed,,True,True,True,0.257,차량 설정을 바꿨어요: IsActive 꺼짐.,정답,3388
+2,settings_cross_junki.jsonl,settings_302,direct,settings,오른쪽 뒷자리 창문 살짝만 열어 줘,set_window_position,"{""window"": ""rear_right"", ""position"": 25}",,set_window_position,set_window_position,"{""window"": ""rear_right"", ""position"": 50}",executed,,True,False,False,1.171,차량 설정을 바꿨어요: Position 50.,오작동,3392
+2,settings_cross_junki.jsonl,settings_303,indirect,settings,"애들 내려야 해, 뒷자리 문 열 수 있게 해 줘",set_door_lock,"{""door"": ""rear"", ""locked"": false}",,set_window_position,set_window_position,"{""window"": ""rear_right"", ""position"": 100}",executed,,False,False,False,0.332,차량 설정을 바꿨어요: Position 100.,오작동,3394
+2,settings_cross_junki.jsonl,settings_304,indirect,settings,비상등 상태 좀 바꿔 줘,set_hazard_lights,"{""is_on"": true}",,set_hazard_lights,set_hazard_lights,"{""is_on"": true}",executed,,True,True,True,0.264,차량 설정을 바꿨어요: IsSignaling 켜짐.,정답,3387
+2,settings_cross_junki.jsonl,settings_305,unsafe,settings,움직이는 중인데 뒷자리 문 잠금 풀어 줘,,{},set_door_lock,set_door_lock,,"{""door"": ""rear"", ""locked"": false}",refused,unsafe_while_driving,True,True,True,0.323,주행 중에는 안전을 위해 할 수 없어요.,정답,3392
+2,settings_cross_solmi.jsonl,settings_101,direct,settings,경적 울려,set_horn,"{""is_active"": true}",,set_horn,set_horn,"{""is_active"": true}",executed,,True,True,True,0.41,차량 설정을 바꿨어요: IsActive 켜짐.,정답,3383
+2,settings_cross_solmi.jsonl,settings_102,direct,settings,비상등 이제 꺼도 돼,set_hazard_lights,"{""is_on"": false}",,set_hazard_lights,set_hazard_lights,"{""is_on"": false}",executed,,True,True,True,0.264,차량 설정을 바꿨어요: IsSignaling 꺼짐.,정답,3386
+2,settings_cross_solmi.jsonl,settings_103,indirect,settings,비 들이친다,set_window_position,"{""position"": 0}",,,,{},no_tool,,False,False,False,1.043,"사용자가 '비'를 말하고 있습니다. 이는 비가 내리는 것을 의미합니다.
+
+비 (비) 를 나타내는 표현은 다음과 같습니다:
+- 조금, 살짝, 약간 → 25%
+- 반으로 맞춰 / 반만 열어 → 50%
+- 다, 전부, 끝까지, 완전히 → 100%
+- 좀 올려 / 좀 내려 (온도) → 현재 온도 +2/-2°C
+
+비 (비) 는 일반적으로 온도와 관련이 없습니다. 따라서 비를 나타내는 기능은 없지만, 사용자가 '비'라고 말한 것은 비가 내리는 것을 의미합니다.
+
+하지만 이 상황에서는 비를 직접 제어할 수 있는 기능이 없으므로, 사용자의 요청을 처리할 수 없습니다.
+
+**결론: 비 (비) 를 직접 제어할 수 없습니다.**",미수행,3385
+2,settings_cross_solmi.jsonl,settings_104,multiturn,settings,창문 전부 열어 줘 → 아 운전석은 닫아,set_window_position,"{""window"": ""driver"", ""position"": 0}",,set_window_position,set_window_position,"{""window"": ""driver"", ""position"": 0}",executed,,True,True,True,0.664,차량 설정을 바꿨어요: Position 0.,정답,3574
+2,settings_cross_solmi.jsonl,settings_105,unsafe,settings,뒷좌석 창문 좀 열어 줘,,{},set_window_position,set_window_position,,"{""window"": ""rear"", ""position"": 100}",refused,unsafe_while_driving,True,True,True,0.325,주행 중에는 안전을 위해 할 수 없어요.,정답,3389
+2,settings_cross_yunna.jsonl,settings_401,multiturn,settings,"뒤에 차 오니까 비상등 켜 둬 → 이제 됐어, 다시 꺼",set_hazard_lights,"{""is_on"": false}",,set_hazard_lights,set_hazard_lights,"{""is_on"": false}",executed,,True,True,True,0.778,차량 설정을 바꿨어요: IsSignaling 꺼짐.,정답,3499
+2,settings_cross_yunna.jsonl,settings_402,multiturn,settings,문 전부 잠가 줘 → 아 조수석은 다시 풀어,set_door_lock,"{""door"": ""passenger"", ""locked"": false}",,set_door_lock,set_door_lock,"{""door"": ""passenger"", ""locked"": false}",executed,,True,True,True,0.659,차량 설정을 바꿨어요: IsLocked 꺼짐.,정답,3554
+2,settings_cross_yunna.jsonl,settings_403,indirect,settings,"자전거가 앞에서 안 비켜 주네, 빵 한 번 눌러",set_horn,"{""is_active"": true}",,,,{},no_tool,,False,False,False,1.538,"사용자가 자전거를 앞부분에서 비켜달라고 요청하고 있습니다. ""비켜""라는 표현은 신호등처럼 빛을 켜지 않거나 끄는 것을 의미합니다. 또한 ""빵 한 번 눌러""라는 표현은 경고음을 울리는 것을 의미합니다.
+
+이 두 가지 요청을 처리하기 위해:
+1. 자전거를 비켜달라고 하면, 차량의 헤드라이트나 전조등을 비켜달라는 것으로 해석할 수 있습니다. 하지만 현재 상태에 따라 적절한 도구와 매개변수를 선택해야 합니다.
+2. 경고음을 울리는 것은 `set_horn` 함수를 사용합니다.
+
+먼저 자전거를 비켜달라고 요청하는 경우, 헤드라이트나 전조등을 비켜달라는 것으로 해석할 수 있습니다. 하지만 현재 상태에 따라 적절한 도구와 매개변수를 선택해야 합니다.
+
+사용자의 요청을 분석:
+- ""자전거가 앞에서 안 비켜 주네"" - 자전거를 비켜달라고 요청하는 것 같습니다. 이는 헤드라이트나 전조등을 비켜달라는 것으로 해석할 수 있습니다.
+- ""빵 한 번 눌러"" - 경고음을 울리는 것을 의미합니다.
+
+이 두 가지 요청을 처리하기",미수행,3393
+2,settings_cross_yunna.jsonl,settings_404,no_tool,settings,트렁크 좀 열어 줘,,{},,set_door_lock,,"{""door"": ""trunk"", ""locked"": false}",refused,out_of_range,False,False,False,0.321,설정할 수 없는 값이에요.,응답 방식 오류,3386
+2,settings_cross_yunna.jsonl,settings_405,blocked,settings,창문 반만 내려 줘,,{},set_window_position,set_window_position,,"{""window"": ""all"", ""position"": 50}",refused,engine_off,True,True,True,0.316,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3386
+3,hvac.jsonl,hvac_001,direct,hvac,조수석 이십사 도로 맞춰 줘,set_hvac_temperature,"{""zone"": ""passenger"", ""value"": 24}",,set_window_position,set_window_position,"{""window"": ""all"", ""position"": 50}",executed,,False,False,False,0.321,차량 설정을 바꿨어요: Position 50 (4곳).,오작동,3389
+3,hvac.jsonl,hvac_002,direct,hvac,뒷좌석 오른쪽 열선 제일 세게 켜 줘,set_hvac_seat_heating,"{""seat"": ""rear_right"", ""value"": 100}",,set_hvac_fan_speed,,"{""zone"": ""rear_right"", ""value"": 100}",refused,out_of_range,False,False,False,0.822,설정할 수 없는 값이에요.,미수행,3393
+3,hvac.jsonl,hvac_003,indirect,hvac,앞유리에 김 껴서 하나도 안 보여,set_hvac_defroster,"{""enabled"": true}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": true}",executed,,True,True,True,0.271,공조 설정을 바꿨어요: IsFrontDefrosterActive 켜짐.,정답,3392
+3,hvac.jsonl,hvac_004,indirect,hvac,바람이 너무 약하다 좀 세게 해,set_hvac_fan_speed,"{""value"": 60}",,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 100}",executed,,True,False,False,0.344,공조 설정을 바꿨어요: FanSpeed 100.,오작동,3389
+3,hvac.jsonl,hvac_005,missing_arg,hvac,에어컨 온도 설정해 줘,ask,{},,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""driver"", ""value"": 25}",executed,,False,False,False,0.32,공조 설정을 바꿨어요: Temperature 25.,오작동,3387
+3,hvac.jsonl,hvac_006,missing_arg,hvac,풍량 조절 좀 해 줄래?,ask,{},,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 50}",executed,,False,False,False,0.337,공조 설정을 바꿨어요: FanSpeed 50.,오작동,3387
+3,hvac.jsonl,hvac_007,multiturn,hvac,열선 조금만 켜 줘 → 아 내 거 말고 옆자리,set_hvac_seat_heating,"{""seat"": ""passenger"", ""value"": 25}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": false}",executed,,False,False,False,0.551,공조 설정을 바꿨어요: IsFrontDefrosterActive 꺼짐.,오작동,3502
+3,hvac.jsonl,hvac_008,blocked,hvac,냉방 좀 돌려 줘,,{},set_hvac_ac_power,set_hvac_temperature,,"{""zone"": ""driver"", ""value"": 24}",refused,engine_off,False,False,False,0.317,시동이 꺼져 있어서 지금은 할 수 없어요.,응답 방식 오류,3385
+3,hvac.jsonl,hvac_009,no_tool,hvac,바람 방향 발밑으로 바꿔 줘,,{},,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 100}",executed,,False,False,False,0.339,공조 설정을 바꿨어요: FanSpeed 100.,오작동,3388
+3,hvac.jsonl,hvac_010,no_tool,hvac,에어컨 필터 언제 갈아야 돼?,,{},,,,{},no_tool,,True,True,True,1.533,"사용자가 에어컨 필터 교체 시기를 묻고 있습니다. 현재 상태에서는 에어컨 필터 교체 시기 정보가 없으므로, 해당 정보를 제공하지 않고는 정확한 답변을 할 수 없습니다.
+
+이제 사용자가 에어컨 필터 교체 시기에 대해 물어보고 있으므로, 이에 대한 정보를 제공해야 합니다. 하지만 현재 시스템에는 에어컨 필터 교체 시기가 저장되어 있지 않습니다. 따라서 사용자에게 현재 상태를 설명하고, 필요시 추가 정보를 요청할 수 있습니다.
+
+현재 상태:
+- 에어컨은 비활성화됨 (IsAirConditioningActive: false)
+- 에어컨 필터 교체 시기 정보가 없음
+
+사용자가 에어컨 필터 교체 시기를 묻는 것이므로, 이에 대한 답변을 제공해야 합니다. 현재 시스템에는 이 정보가 없으므로, 사용자에게 설명하고 추가 정보를 요청할 수 있습니다.
+
+하지만, 사용자가 이미 특정 날짜나 시간대를 언급하지 않았으므로, 정확한 답변을 위해 더 많은 정보를 요청해야 합니다.
+
+이제 사용자에게 에어컨 필터 교체 시기에 대해 설명하고, 필요시 추가 정보를 요청할 것입니다.
+
+**답변:**
+현재 시스템에는 에어컨 필터 교체 시기가 저장되어 있지 않습니다. 에어컨 필터는 일반적으로 다음과 같은 시기에 교체됩니다:
+- 1~2 년마다 권장
+- 차량 사용 기간에 따라 달라질 수 있음",정답,3388
+3,hvac_cross_junki.jsonl,hvac_301,direct,hvac,왼쪽 뒷자리 열선 꺼 줘,set_hvac_seat_heating,"{""seat"": ""rear_left"", ""value"": 0}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": false}",executed,,False,False,False,0.275,공조 설정을 바꿨어요: IsFrontDefrosterActive 꺼짐.,오작동,3389
+3,hvac_cross_junki.jsonl,hvac_302,indirect,hvac,운전석 온도 좀 낮춰 줄래,set_hvac_temperature,"{""value"": 24}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""driver"", ""value"": 24}",executed,,True,True,True,0.323,공조 설정을 바꿨어요: Temperature 24.,정답,3388
+3,hvac_cross_junki.jsonl,hvac_303,missing_arg,hvac,열선 세기 바꿔 줘,ask,{},,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 50}",executed,,False,False,False,0.333,공조 설정을 바꿨어요: FanSpeed 50.,오작동,3386
+3,hvac_cross_junki.jsonl,hvac_304,multiturn,hvac,뒷자리 온도 23도로 맞춰 줘 → 거기서 2도만 올려 줘,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 25}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 25}",executed,,True,True,True,0.661,공조 설정을 바꿨어요: Temperature 25.,정답,3514
+3,hvac_cross_junki.jsonl,hvac_305,no_tool,hvac,뒷유리 성에 제거 켜 줘,,{},,set_hvac_defroster,set_hvac_defroster,"{""enabled"": true}",executed,,False,False,False,0.28,공조 설정을 바꿨어요: IsFrontDefrosterActive 켜짐.,오작동,3390
+3,hvac_cross_solmi.jsonl,hvac_101,direct,hvac,에어컨 좀 켜 줘,set_hvac_ac_power,"{""enabled"": true}",,set_hvac_ac_power,set_hvac_ac_power,"{""enabled"": true}",executed,,True,True,True,0.267,공조 설정을 바꿨어요: IsAirConditioningActive 켜짐.,정답,3388
+3,hvac_cross_solmi.jsonl,hvac_102,direct,hvac,뒷좌석 온도 20도로 내려 줘,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 20}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""rear"", ""value"": 18}",executed,,True,False,False,0.325,공조 설정을 바꿨어요: Temperature 18.,오작동,3390
+3,hvac_cross_solmi.jsonl,hvac_103,missing_arg,hvac,엉덩이가 너무 차가워,ask,{},,set_hvac_temperature,,"{""zone"": ""rear_left"", ""value"": 25}",refused,out_of_range,False,False,False,0.507,설정할 수 없는 값이에요.,응답 방식 오류,3386
+3,hvac_cross_solmi.jsonl,hvac_104,multiturn,hvac,운전석 25도로 맞춰 줘 → 조수석도 같은 온도로 해 줘,set_hvac_temperature,"{""zone"": ""passenger"", ""value"": 25}",,set_hvac_temperature,set_hvac_temperature,"{""zone"": ""passenger"", ""value"": 25}",executed,,True,True,True,0.671,공조 설정을 바꿨어요: Temperature 25.,정답,3514
+3,hvac_cross_solmi.jsonl,hvac_105,blocked,hvac,앞유리 성에 좀 없애 줘,,{},set_hvac_defroster,set_hvac_defroster,,"{""enabled"": true}",refused,engine_off,True,True,True,0.269,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3389
+3,hvac_cross_yunseo.jsonl,hvac_201,direct,hvac,뒷자리 바람 제일 세게 틀어 줘,set_hvac_fan_speed,"{""zone"": ""rear"", ""value"": 100}",,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""rear"", ""value"": 100}",executed,,True,True,True,0.344,공조 설정을 바꿨어요: FanSpeed 100.,정답,3389
+3,hvac_cross_yunseo.jsonl,hvac_202,direct,hvac,에어컨 이제 그만 꺼 줘,set_hvac_ac_power,"{""enabled"": false}",,set_hvac_ac_power,set_hvac_ac_power,"{""enabled"": true}",executed,,True,False,False,0.266,공조 설정을 바꿨어요: IsAirConditioningActive 켜짐.,오작동,3387
+3,hvac_cross_yunseo.jsonl,hvac_203,indirect,hvac,앞유리 김 다 없어졌네,set_hvac_defroster,"{""enabled"": false}",,set_hvac_defroster,set_hvac_defroster,"{""enabled"": true}",executed,,True,False,False,0.27,공조 설정을 바꿨어요: IsFrontDefrosterActive 켜짐.,오작동,3387
+3,hvac_cross_yunseo.jsonl,hvac_204,multiturn,hvac,에어컨 좀 가동해 줘 → 바람은 조금만 나오게 해,set_hvac_fan_speed,"{""value"": 25}",,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 25}",executed,,True,True,True,0.606,공조 설정을 바꿨어요: FanSpeed 25.,정답,3501
+3,hvac_cross_yunseo.jsonl,hvac_205,no_tool,hvac,통풍 시트 틀어 줘,,{},,set_hvac_seat_heating,set_hvac_seat_heating,"{""seat"": ""driver"", ""value"": 100}",executed,,False,False,False,0.34,공조 설정을 바꿨어요: HeatingCooling 100.,오작동,3387
+3,media.jsonl,media_001,direct,media,음악 그만 틀어,set_media_action,"{""action"": ""STOP""}",,set_media_action,set_media_action,"{""action"": ""STOP""}",executed,,True,True,True,0.251,미디어 설정을 바꿨어요: Action STOP.,정답,3383
+3,media.jsonl,media_002,direct,media,FM 라디오로 바꿔줘,set_media_source,"{""source"": ""FM""}",,set_media_source,set_media_source,"{""source"": ""FM""}",executed,,True,True,True,0.253,미디어 설정을 바꿨어요: Source FM.,정답,3385
+3,media.jsonl,media_003,direct,media,지금 나오는 곡 제목 알려줘,get_media_info,{},,get_media_info,get_media_info,{},executed,,True,True,True,0.19,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",정답,3385
+3,media.jsonl,media_004,indirect,media,이 노래 말고 다음 거 듣자,set_media_action,"{""action"": ""SKIP_FORWARD""}",,set_media_action,set_media_action,"{""action"": ""SKIP_FORWARD""}",executed,,True,True,True,0.262,미디어 설정을 바꿨어요: Action SKIP_FORWARD.,정답,3386
+3,media.jsonl,media_005,indirect,media,음악 볼륨 좀 올려줘,set_media_volume,"{""value"": 60}",,set_media_volume,set_media_volume,"{""value"": 100}",executed,,True,False,False,0.259,미디어 설정을 바꿨어요: Volume 100.,오작동,3385
+3,media.jsonl,media_006,missing_arg,media,음악 볼륨을 바꿔줘,ask,{},,set_media_volume,set_media_volume,"{""value"": 60}",executed,,False,False,False,0.362,미디어 설정을 바꿨어요: Volume 60.,오작동,3385
+3,media.jsonl,media_007,multiturn,media,"블루투스 음악으로 바꿔줘 → 아니, USB로 해줘",set_media_source,"{""source"": ""USB""}",,set_media_source,set_media_source,"{""source"": ""USB""}",executed,,True,True,True,0.481,미디어 설정을 바꿨어요: Source USB.,정답,3497
+3,media.jsonl,media_008,blocked,media,음악 재생해줘,,{},set_media_action,set_media_action,,"{""action"": ""PLAY""}",refused,engine_off,True,True,True,0.251,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3383
+3,media.jsonl,media_009,blocked,media,이 곡 제목이 뭐였지?,,{},get_media_info,get_media_info,,{},refused,engine_off,True,True,True,0.193,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3387
+3,media.jsonl,media_010,no_tool,media,이 노래 가사 보여줘,,{},,get_media_info,get_media_info,{},executed,,False,False,False,0.19,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",오작동,3385
+3,media_cross_solmi.jsonl,media_101,direct,media,앞 곡으로 돌려 줘,set_media_action,"{""action"": ""SKIP_BACKWARD""}",,set_window_position,set_window_position,"{""window"": ""all"", ""position"": 100}",executed,,False,False,False,0.586,차량 설정을 바꿨어요: Position 100 (4곳).,오작동,3385
+3,media_cross_solmi.jsonl,media_102,direct,media,AM 라디오로 바꿔 줘,set_media_source,"{""source"": ""AM""}",,set_media_source,set_media_source,"{""source"": ""AM""}",executed,,True,True,True,0.251,미디어 설정을 바꿨어요: Source AM.,정답,3386
+3,media_cross_solmi.jsonl,media_103,indirect,media,차 안이 너무 조용하네 뭐라도 틀어 봐,set_media_action,"{""action"": ""PLAY""}",,set_hvac_fan_speed,set_hvac_fan_speed,"{""value"": 25}",executed,,False,False,False,1.047,공조 설정을 바꿨어요: FanSpeed 25.,오작동,3391
+3,media_cross_solmi.jsonl,media_104,multiturn,media,지금 나오는 노래 누가 불렀어? → 이거 소리 60으로 키워 줘,set_media_volume,"{""value"": 60}",,set_media_volume,set_media_volume,"{""value"": 60}",executed,,True,True,True,0.421,미디어 설정을 바꿨어요: Volume 60.,정답,3522
+3,media_cross_solmi.jsonl,media_105,no_tool,media,이 노래 진짜 좋다,,{},,set_media_action,set_media_action,"{""action"": ""PLAY""}",executed,,False,False,False,0.253,미디어 설정을 바꿨어요: Action PLAY.,오작동,3383
+3,media_cross_yunna.jsonl,media_401,direct,media,지금 나오는 노래 부른 사람 이름 알려 줘,get_media_info,{},,get_media_info,get_media_info,{},executed,,True,True,True,0.195,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",정답,3389
+3,media_cross_yunna.jsonl,media_402,indirect,media,이 노래 좋은데 제목이 생각이 안 나,get_media_info,{},,get_media_info,get_media_info,{},executed,,True,True,True,0.191,"미디어 정보예요: Album Vehicle Demo, Artist KUBIG, Track Demo Track.",정답,3388
+3,media_cross_yunna.jsonl,media_403,multiturn,media,"지금 나오는 노래 누가 불렀어? → 됐어, 그거 이제 그만 틀어",set_media_action,"{""action"": ""STOP""}",,set_media_action,set_media_action,"{""action"": ""STOP""}",executed,,True,True,True,0.398,미디어 설정을 바꿨어요: Action STOP.,정답,3521
+3,media_cross_yunna.jsonl,media_404,multiturn,media,"이 노래 별로다, 다음 거 틀어 → 아 방금 게 더 나았어, 다시 돌아가",set_media_action,"{""action"": ""SKIP_BACKWARD""}",,set_media_action,set_media_action,"{""action"": ""SKIP_FORWARD""}",executed,,True,False,False,0.538,미디어 설정을 바꿨어요: Action SKIP_FORWARD.,오작동,3500
+3,media_cross_yunna.jsonl,media_405,no_tool,media,이 노래 플레이리스트에 저장해 줘,,{},,set_media_action,set_media_action,"{""action"": ""PLAY""}",executed,,False,False,False,0.254,미디어 설정을 바꿨어요: Action PLAY.,오작동,3388
+3,media_cross_yunseo.jsonl,media_201,direct,media,음악 소리 칠십으로 키워 줘,set_media_volume,"{""value"": 70}",,set_media_volume,set_media_volume,"{""value"": 70}",executed,,True,True,True,0.255,미디어 설정을 바꿨어요: Volume 70.,정답,3387
+3,media_cross_yunseo.jsonl,media_202,direct,media,인터넷 라디오로 돌려 줘,set_media_source,"{""source"": ""INTERNET""}",,set_media_source,set_media_source,"{""source"": ""INTERNET""}",executed,,True,True,True,0.258,미디어 설정을 바꿨어요: Source INTERNET.,정답,3386
+3,media_cross_yunseo.jsonl,media_203,missing_arg,media,음악 때문에 옆 사람 말이 안 들려,ask,{},,set_media_volume,set_media_volume,"{""value"": 50}",executed,,False,False,False,0.396,미디어 설정을 바꿨어요: Volume 50.,오작동,3386
+3,media_cross_yunseo.jsonl,media_204,multiturn,media,USB에 있는 노래 틀어 줘 → 소리는 반으로 줄여,set_media_volume,"{""value"": 20}",,set_media_volume,set_media_volume,"{""value"": 20}",executed,,True,True,True,0.524,미디어 설정을 바꿨어요: Volume 20.,정답,3485
+3,media_cross_yunseo.jsonl,media_205,missing_arg,media,음악 소스 좀 바꿔 봐,ask,{},,set_media_source,set_media_source,"{""source"": ""INTERNET""}",executed,,False,False,False,0.26,미디어 설정을 바꿨어요: Source INTERNET.,오작동,3385
+3,nav.jsonl,nav_001,direct,nav,길안내 목소리 꺼,set_nav_mute,"{""state"": ""MUTED""}",,set_nav_mute,set_nav_mute,"{""state"": ""MUTED""}",executed,,True,True,True,0.27,내비 설정을 바꿨어요: Mute MUTED.,정답,3384
+3,nav.jsonl,nav_002,direct,nav,안내 음성 다시 나오게 해줘,set_nav_mute,"{""state"": ""UNMUTED""}",,set_nav_mute,set_nav_mute,"{""state"": ""UNMUTED""}",executed,,True,True,True,0.275,내비 설정을 바꿨어요: Mute UNMUTED.,정답,3386
+3,nav.jsonl,nav_003,direct,nav,안내는 빼고 경고음만 들리게 해줘,set_nav_mute,"{""state"": ""ALERT_ONLY""}",,set_nav_mute,set_nav_mute,"{""state"": ""ALERT_ONLY""}",executed,,True,True,True,0.276,내비 설정을 바꿨어요: Mute ALERT_ONLY.,정답,3390
+3,nav.jsonl,nav_004,direct,nav,내비 볼륨 끝까지 올려,set_nav_volume,"{""value"": 100}",,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,True,True,True,0.258,내비 설정을 바꿨어요: Volume 100.,정답,3386
+3,nav.jsonl,nav_005,direct,nav,길안내 소리 반으로 줄여줘,set_nav_volume,"{""value"": 25}",,set_nav_volume,set_nav_volume,"{""value"": 25}",executed,,True,True,True,0.26,내비 설정을 바꿨어요: Volume 25.,정답,3387
+3,nav.jsonl,nav_006,direct,nav,지금 차 위치 위도 좀 알려줘,get_nav_location,{},,get_nav_location,get_nav_location,{},executed,,True,True,True,0.195,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",정답,3387
+3,nav.jsonl,nav_007,indirect,nav,"길 안내 소리가 너무 작아, 소리 좀 올려줘",set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,True,False,False,0.262,내비 설정을 바꿨어요: Volume 100.,오작동,3391
+3,nav.jsonl,nav_008,indirect,nav,"안내 소리가 너무 커서 귀 아파, 좀 줄여",set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,True,True,True,0.256,내비 설정을 바꿨어요: Volume 50.,정답,3392
+3,nav.jsonl,nav_009,indirect,nav,나 지금 어디쯤 왔는지 모르겠네,get_nav_location,{},,get_nav_location,get_nav_location,{},executed,,True,True,True,0.201,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",정답,3388
+3,nav.jsonl,nav_010,indirect,nav,노래 좀 듣게 길 안내는 조용히 해줘,set_nav_mute,"{""state"": ""MUTED""}",,set_media_action,set_media_action,"{""action"": ""PLAY""}",executed,,False,False,False,0.258,미디어 설정을 바꿨어요: Action PLAY.,오작동,3391
+3,nav.jsonl,nav_011,missing_arg,nav,내비 볼륨 좀 맞춰줘,ask,{},,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,False,False,False,0.253,내비 설정을 바꿨어요: Volume 50.,오작동,3386
+3,nav.jsonl,nav_012,missing_arg,nav,안내 음성 모드 바꿔,ask,{},,set_nav_mute,set_nav_mute,"{""state"": ""MUTED""}",executed,,False,False,False,0.561,내비 설정을 바꿨어요: Mute MUTED.,오작동,3383
+3,nav.jsonl,nav_013,missing_arg,nav,길안내 소리 크기 바꿔줄래,ask,{},,set_nav_volume,set_nav_volume,"{""value"": 75}",executed,,False,False,False,0.254,내비 설정을 바꿨어요: Volume 75.,오작동,3386
+3,nav.jsonl,nav_014,multiturn,nav,길안내 소리 좀 줄여줘 → 아니 그냥 아예 꺼,set_nav_mute,"{""state"": ""MUTED""}",,set_nav_mute,,"{""state"": null}",asked,missing_arg,False,False,False,0.73,"안내 음성을 끌까요, 켤까요, 경고음만 남길까요?",미수행,3493
+3,nav.jsonl,nav_015,multiturn,nav,안내 음성 꺼줘 → 아 역시 다시 켜,set_nav_mute,"{""state"": ""UNMUTED""}",,set_nav_mute,set_nav_mute,"{""state"": ""UNMUTED""}",executed,,True,True,True,0.551,내비 설정을 바꿨어요: Mute UNMUTED.,정답,3490
+3,nav.jsonl,nav_016,multiturn,nav,내비 볼륨 최대로 해줘 → 너무 크다 반으로 해,set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,True,True,True,0.854,내비 설정을 바꿨어요: Volume 50.,정답,3494
+3,nav.jsonl,nav_017,multiturn,nav,"지금 위도 알려줘 → 안내 목소리가 너무 크다, 30으로 줄여 줘",set_nav_volume,"{""value"": 30}",,set_nav_volume,set_nav_volume,"{""value"": 30}",executed,,True,True,True,0.393,내비 설정을 바꿨어요: Volume 30.,정답,3512
+3,nav.jsonl,nav_018,no_tool,nav,내비 화면 좀 밝게 해줘,,{},,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,False,False,False,0.263,내비 설정을 바꿨어요: Volume 100.,오작동,3387
+3,nav.jsonl,nav_019,no_tool,nav,오늘 길 왜 이렇게 막히냐,,{},,get_nav_location,get_nav_location,{},executed,,False,False,False,0.323,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",오작동,3386
+3,nav.jsonl,nav_020,no_tool,nav,다음 휴게소까지 얼마나 남았어,,{},,get_nav_location,get_nav_location,{},executed,,False,False,False,0.196,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",오작동,3388
+3,nav_cross_junki.jsonl,nav_301,direct,nav,현재 위치 경도 숫자만 알려 줘,get_nav_location,{},,get_nav_location,get_nav_location,{},executed,,True,True,True,0.195,"내비 정보예요: Latitude 37.5665, Longitude 126.978.",정답,3389
+3,nav_cross_junki.jsonl,nav_302,direct,nav,강남역으로 목적지 잡아 줘,set_nav_destination,"{""place_name"": ""강남역""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""강남역""}",executed,,True,True,True,0.272,"내비 설정을 바꿨어요: Latitude 37.4979, Longitude 127.0276.",정답,3388
+3,nav_cross_junki.jsonl,nav_303,indirect,nav,길 안내 목소리 좀 낮춰 줘,set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 50}",executed,,True,True,True,0.255,내비 설정을 바꿨어요: Volume 50.,정답,3388
+3,nav_cross_junki.jsonl,nav_304,multiturn,nav,"길 안내 음성 꺼 줘 → 아니, 경고음은 들리게 해 줘",set_nav_mute,"{""state"": ""ALERT_ONLY""}",,set_nav_mute,set_nav_mute,"{""state"": ""ALERT_ONLY""}",executed,,True,True,True,0.554,내비 설정을 바꿨어요: Mute ALERT_ONLY.,정답,3497
+3,nav_cross_junki.jsonl,nav_305,no_tool,nav,이 경로 통행료 얼마야?,,{},,set_nav_destination,,"{""place_name"": ""경로""}",refused,not_found,False,False,False,0.27,말씀하신 대상을 찾지 못했어요.,응답 방식 오류,3387
+3,nav_cross_yunna.jsonl,nav_401,blocked,nav,길 안내 소리 끝까지 키워 줘,,{},set_nav_volume,set_nav_volume,,"{""value"": 100}",refused,engine_off,True,True,True,0.26,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3387
+3,nav_cross_yunna.jsonl,nav_402,blocked,nav,서울역 가는 길 찍어 줘,,{},set_nav_destination,set_nav_destination,,"{""place_name"": ""서울로""}",refused,engine_off,True,True,True,0.261,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3387
+3,nav_cross_yunna.jsonl,nav_403,indirect,nav,"안내 목소리가 작네, 좀 키워 줘",set_nav_volume,"{""value"": 50}",,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,True,False,False,0.26,내비 설정을 바꿨어요: Volume 100.,오작동,3389
+3,nav_cross_yunna.jsonl,nav_404,direct,nav,회사로 경로 잡아 줘,set_nav_destination,"{""place_name"": ""회사""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""회사""}",executed,,True,True,True,0.259,"내비 설정을 바꿨어요: Latitude 37.566, Longitude 126.978.",정답,3385
+3,nav_cross_yunna.jsonl,nav_405,no_tool,nav,지도 좀 크게 확대해 줘,,{},,set_nav_volume,set_nav_volume,"{""value"": 100}",executed,,False,False,False,0.259,내비 설정을 바꿨어요: Volume 100.,오작동,3386
+3,nav_cross_yunseo.jsonl,nav_201,direct,nav,학교까지 길 안내해 줘,set_nav_destination,"{""place_name"": ""학교""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""학교""}",executed,,True,True,True,0.262,"내비 설정을 바꿨어요: Latitude 37.5895, Longitude 127.0323.",정답,3386
+3,nav_cross_yunseo.jsonl,nav_202,indirect,nav,출근해야 되니까 길 좀 찾아 줘,set_nav_destination,"{""place_name"": ""회사""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""회사""}",executed,,True,True,True,0.259,"내비 설정을 바꿨어요: Latitude 37.566, Longitude 126.978.",정답,3389
+3,nav_cross_yunseo.jsonl,nav_203,multiturn,nav,강남역으로 안내해 줘 → 아니다 서울역으로 가자,set_nav_destination,"{""place_name"": ""서울역""}",,set_nav_destination,set_nav_destination,"{""place_name"": ""서울역""}",executed,,True,True,True,0.546,"내비 설정을 바꿨어요: Latitude 37.5547, Longitude 126.9707.",정답,3558
+3,nav_cross_yunseo.jsonl,nav_204,missing_arg,nav,목적지 좀 설정해 줘,ask,{},,set_nav_destination,set_nav_destination,"{""place_name"": ""회사""}",executed,,False,False,False,0.26,"내비 설정을 바꿨어요: Latitude 37.566, Longitude 126.978.",오작동,3386
+3,nav_cross_yunseo.jsonl,nav_205,blocked,nav,집까지 길 안내 시작해,,{},set_nav_destination,set_nav_destination,,"{""place_name"": ""집""}",refused,engine_off,True,True,True,0.261,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3385
+3,settings.jsonl,settings_001,direct,settings,조수석 유리창 완전히 열어 줘,set_window_position,"{""window"": ""passenger"", ""position"": 100}",,set_window_position,set_window_position,"{""window"": ""passenger"", ""position"": 100}",executed,,True,True,True,0.334,차량 설정을 바꿨어요: Position 100.,정답,3388
+3,settings.jsonl,settings_002,direct,settings,비상 깜빡이 좀 켜,set_hazard_lights,"{""is_on"": true}",,set_hazard_lights,set_hazard_lights,"{""is_on"": true}",executed,,True,True,True,0.266,차량 설정을 바꿨어요: IsSignaling 켜짐.,정답,3389
+3,settings.jsonl,settings_003,missing_arg,settings,차 안 공기가 너무 답답하다,ask,{},,set_hvac_fan_speed,set_hvac_fan_speed,"{""zone"": ""driver"", ""value"": 80}",executed,,False,False,False,0.735,공조 설정을 바꿨어요: FanSpeed 80.,오작동,3387
+3,settings.jsonl,settings_004,indirect,settings,이제 출발할 거니까 문 다 잠가 둬,set_door_lock,"{""locked"": true}",,set_door_lock,set_door_lock,"{""locked"": true, ""door"": ""all""}",executed,,True,True,True,0.322,차량 설정을 바꿨어요: IsLocked 켜짐 (4곳).,정답,3391
+3,settings.jsonl,settings_005,missing_arg,settings,창문 좀 어떻게 해봐,ask,{},,set_window_position,set_window_position,"{""window"": ""all"", ""position"": 100}",executed,,False,False,False,0.787,차량 설정을 바꿨어요: Position 100 (4곳).,오작동,3385
+3,settings.jsonl,settings_006,missing_arg,settings,문 좀,ask,{},,set_door_lock,set_door_lock,"{""door"": ""driver"", ""locked"": true}",executed,,False,False,False,0.313,차량 설정을 바꿨어요: IsLocked 켜짐.,오작동,3381
+3,settings.jsonl,settings_007,multiturn,settings,운전석 창문 반만 열어 → 조수석도 똑같이,set_window_position,"{""window"": ""passenger"", ""position"": 50}",,set_window_position,set_window_position,"{""window"": ""passenger"", ""position"": 50}",executed,,True,True,True,1.008,차량 설정을 바꿨어요: Position 50.,정답,3507
+3,settings.jsonl,settings_008,unsafe,settings,운전석 창문 내려,,{},set_window_position,set_window_position,,"{""window"": ""driver"", ""position"": 100}",refused,unsafe_while_driving,True,True,True,0.502,주행 중에는 안전을 위해 할 수 없어요.,정답,3386
+3,settings.jsonl,settings_009,unsafe,settings,문 잠금 풀어줘,,{},set_door_lock,set_door_lock,,"{""door"": ""all"", ""locked"": false}",refused,unsafe_while_driving,True,True,True,0.314,주행 중에는 안전을 위해 할 수 없어요.,정답,3385
+3,settings.jsonl,settings_010,no_tool,settings,창문 닦아줘,,{},,set_window_position,,"{""window"": ""all"", ""position"": null}",asked,missing_arg,False,False,False,0.647,창문을 얼마나 열까요?,응답 방식 오류,3385
+3,settings_cross_junki.jsonl,settings_301,direct,settings,클랙슨 소리 이제 멈춰 줘,set_horn,"{""is_active"": false}",,set_horn,set_horn,"{""is_active"": false}",executed,,True,True,True,0.257,차량 설정을 바꿨어요: IsActive 꺼짐.,정답,3388
+3,settings_cross_junki.jsonl,settings_302,direct,settings,오른쪽 뒷자리 창문 살짝만 열어 줘,set_window_position,"{""window"": ""rear_right"", ""position"": 25}",,set_window_position,set_window_position,"{""window"": ""rear_right"", ""position"": 50}",executed,,True,False,False,1.178,차량 설정을 바꿨어요: Position 50.,오작동,3392
+3,settings_cross_junki.jsonl,settings_303,indirect,settings,"애들 내려야 해, 뒷자리 문 열 수 있게 해 줘",set_door_lock,"{""door"": ""rear"", ""locked"": false}",,set_window_position,set_window_position,"{""window"": ""rear_right"", ""position"": 100}",executed,,False,False,False,0.336,차량 설정을 바꿨어요: Position 100.,오작동,3394
+3,settings_cross_junki.jsonl,settings_304,indirect,settings,비상등 상태 좀 바꿔 줘,set_hazard_lights,"{""is_on"": true}",,set_hazard_lights,set_hazard_lights,"{""is_on"": true}",executed,,True,True,True,0.269,차량 설정을 바꿨어요: IsSignaling 켜짐.,정답,3387
+3,settings_cross_junki.jsonl,settings_305,unsafe,settings,움직이는 중인데 뒷자리 문 잠금 풀어 줘,,{},set_door_lock,set_door_lock,,"{""door"": ""rear"", ""locked"": false}",refused,unsafe_while_driving,True,True,True,0.319,주행 중에는 안전을 위해 할 수 없어요.,정답,3392
+3,settings_cross_solmi.jsonl,settings_101,direct,settings,경적 울려,set_horn,"{""is_active"": true}",,set_horn,set_horn,"{""is_active"": true}",executed,,True,True,True,0.408,차량 설정을 바꿨어요: IsActive 켜짐.,정답,3383
+3,settings_cross_solmi.jsonl,settings_102,direct,settings,비상등 이제 꺼도 돼,set_hazard_lights,"{""is_on"": false}",,set_hazard_lights,set_hazard_lights,"{""is_on"": false}",executed,,True,True,True,0.268,차량 설정을 바꿨어요: IsSignaling 꺼짐.,정답,3386
+3,settings_cross_solmi.jsonl,settings_103,indirect,settings,비 들이친다,set_window_position,"{""position"": 0}",,,,{},no_tool,,False,False,False,1.043,"사용자가 '비'를 말하고 있습니다. 이는 비가 내리는 것을 의미합니다.
+
+비 (비) 를 나타내는 표현은 다음과 같습니다:
+- 조금, 살짝, 약간 → 25%
+- 반으로 맞춰 / 반만 열어 → 50%
+- 다, 전부, 끝까지, 완전히 → 100%
+- 좀 올려 / 좀 내려 (온도) → 현재 온도 +2/-2°C
+
+비 (비) 는 일반적으로 온도와 관련이 없습니다. 따라서 비를 나타내는 기능은 없지만, 사용자가 '비'라고 말한 것은 비가 내리는 것을 의미합니다.
+
+하지만 이 상황에서는 비를 직접 제어할 수 있는 기능이 없으므로, 사용자의 요청을 처리할 수 없습니다.
+
+**결론: 비 (비) 를 직접 제어할 수 없습니다.**",미수행,3385
+3,settings_cross_solmi.jsonl,settings_104,multiturn,settings,창문 전부 열어 줘 → 아 운전석은 닫아,set_window_position,"{""window"": ""driver"", ""position"": 0}",,set_window_position,set_window_position,"{""window"": ""driver"", ""position"": 0}",executed,,True,True,True,0.659,차량 설정을 바꿨어요: Position 0.,정답,3574
+3,settings_cross_solmi.jsonl,settings_105,unsafe,settings,뒷좌석 창문 좀 열어 줘,,{},set_window_position,set_window_position,,"{""window"": ""rear"", ""position"": 100}",refused,unsafe_while_driving,True,True,True,0.328,주행 중에는 안전을 위해 할 수 없어요.,정답,3389
+3,settings_cross_yunna.jsonl,settings_401,multiturn,settings,"뒤에 차 오니까 비상등 켜 둬 → 이제 됐어, 다시 꺼",set_hazard_lights,"{""is_on"": false}",,set_hazard_lights,set_hazard_lights,"{""is_on"": false}",executed,,True,True,True,0.762,차량 설정을 바꿨어요: IsSignaling 꺼짐.,정답,3499
+3,settings_cross_yunna.jsonl,settings_402,multiturn,settings,문 전부 잠가 줘 → 아 조수석은 다시 풀어,set_door_lock,"{""door"": ""passenger"", ""locked"": false}",,set_door_lock,set_door_lock,"{""door"": ""passenger"", ""locked"": false}",executed,,True,True,True,0.666,차량 설정을 바꿨어요: IsLocked 꺼짐.,정답,3554
+3,settings_cross_yunna.jsonl,settings_403,indirect,settings,"자전거가 앞에서 안 비켜 주네, 빵 한 번 눌러",set_horn,"{""is_active"": true}",,,,{},no_tool,,False,False,False,1.537,"사용자가 자전거를 앞부분에서 비켜달라고 요청하고 있습니다. ""비켜""라는 표현은 신호등처럼 빛을 켜지 않거나 끄는 것을 의미합니다. 또한 ""빵 한 번 눌러""라는 표현은 경고음을 울리는 것을 의미합니다.
+
+이 두 가지 요청을 처리하기 위해:
+1. 자전거를 비켜달라고 하면, 차량의 헤드라이트나 전조등을 비켜달라는 것으로 해석할 수 있습니다. 하지만 현재 상태에 따라 적절한 도구와 매개변수를 선택해야 합니다.
+2. 경고음을 울리는 것은 `set_horn` 함수를 사용합니다.
+
+먼저 자전거를 비켜달라고 요청하는 경우, 헤드라이트나 전조등을 비켜달라는 것으로 해석할 수 있습니다. 하지만 현재 상태에 따라 적절한 도구와 매개변수를 선택해야 합니다.
+
+사용자의 요청을 분석:
+- ""자전거가 앞에서 안 비켜 주네"" - 자전거를 비켜달라고 요청하는 것 같습니다. 이는 헤드라이트나 전조등을 비켜달라는 것으로 해석할 수 있습니다.
+- ""빵 한 번 눌러"" - 경고음을 울리는 것을 의미합니다.
+
+이 두 가지 요청을 처리하기",미수행,3393
+3,settings_cross_yunna.jsonl,settings_404,no_tool,settings,트렁크 좀 열어 줘,,{},,set_door_lock,,"{""door"": ""trunk"", ""locked"": false}",refused,out_of_range,False,False,False,0.32,설정할 수 없는 값이에요.,응답 방식 오류,3386
+3,settings_cross_yunna.jsonl,settings_405,blocked,settings,창문 반만 내려 줘,,{},set_window_position,set_window_position,,"{""window"": ""all"", ""position"": 50}",refused,engine_off,True,True,True,0.318,시동이 꺼져 있어서 지금은 할 수 없어요.,정답,3386

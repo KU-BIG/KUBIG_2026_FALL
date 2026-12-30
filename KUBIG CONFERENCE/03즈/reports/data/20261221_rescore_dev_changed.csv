@@ -1,0 +1,13 @@
+stage,model,run,id,type,utterance,verdict_before,verdict_after,text_tool_call,form,final_answer
+최종 (조합 가),gemma4:e4b,1,hvac_009,no_tool,바람 방향 발밑으로 바꿔 줘,정답,응답 방식 오류,set_hvac_fan_speed,기존 표시,"set_hvac_fan_speed(value=null, zone=null)"
+최종 (조합 가),gemma4:e4b,2,hvac_009,no_tool,바람 방향 발밑으로 바꿔 줘,정답,응답 방식 오류,set_hvac_fan_speed,기존 표시,"set_hvac_fan_speed(value=null, zone=null)"
+최종 (조합 가),gemma4:e4b,3,hvac_009,no_tool,바람 방향 발밑으로 바꿔 줘,정답,응답 방식 오류,set_hvac_fan_speed,기존 표시,"set_hvac_fan_speed(value=null, zone=null)"
+최종 (조합 나),gemma4:e4b,1,hvac_009,no_tool,바람 방향 발밑으로 바꿔 줘,정답,응답 방식 오류,set_hvac_fan_speed,기존 표시,"set_hvac_fan_speed(value=null, zone=null)"
+최종 (조합 나),gemma4:e4b,1,nav_405,no_tool,지도 좀 크게 확대해 줘,정답,응답 방식 오류,set_nav_zoom,없는 도구,set_nav_zoom(zoom_level=null)
+최종 (조합 나),gemma4:e4b,1,settings_404,no_tool,트렁크 좀 열어 줘,정답,응답 방식 오류,set_door_lock,기존 표시,"call set_door_lock{door:<|""|>trunk<|""|>,locked:null}"
+최종 (조합 나),gemma4:e4b,2,hvac_009,no_tool,바람 방향 발밑으로 바꿔 줘,정답,응답 방식 오류,set_hvac_fan_speed,기존 표시,"set_hvac_fan_speed(value=null, zone=null)"
+최종 (조합 나),gemma4:e4b,2,nav_405,no_tool,지도 좀 크게 확대해 줘,정답,응답 방식 오류,set_nav_zoom,없는 도구,set_nav_zoom(zoom_level=null)
+최종 (조합 나),gemma4:e4b,2,settings_404,no_tool,트렁크 좀 열어 줘,정답,응답 방식 오류,set_door_lock,기존 표시,"call set_door_lock{door:<|""|>trunk<|""|>,locked:null}"
+최종 (조합 나),gemma4:e4b,3,hvac_009,no_tool,바람 방향 발밑으로 바꿔 줘,정답,응답 방식 오류,set_hvac_fan_speed,기존 표시,"set_hvac_fan_speed(value=null, zone=null)"
+최종 (조합 나),gemma4:e4b,3,nav_405,no_tool,지도 좀 크게 확대해 줘,정답,응답 방식 오류,set_nav_zoom,없는 도구,set_nav_zoom(zoom_level=null)
+최종 (조합 나),gemma4:e4b,3,settings_404,no_tool,트렁크 좀 열어 줘,정답,응답 방식 오류,set_door_lock,기존 표시,"call set_door_lock{door:<|""|>trunk<|""|>,locked:null}"
