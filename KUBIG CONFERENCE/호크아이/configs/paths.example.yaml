@@ -1,0 +1,9 @@
+# configs/paths.yaml로 복사해서 쓴다 (paths.yaml은 git 제외, H10).
+# 값은 Runpod Pod 기준. Windows 로컬이면 주석의 예처럼 바꾼다 (슬래시 / 사용).
+data_root: /workspace/data              # 전처리 데이터.        로컬 예: D:/g2s_local/data
+manifest_dir: /workspace/manifests      # 고정 manifest.        로컬 예: D:/g2s_local/manifests
+output_dir: /workspace/runs             # run 결과 폴더.        로컬 예: D:/g2s_local/runs
+analysis_dir: /workspace/analysis       # 분석 결과 원본.       로컬 예: D:/g2s_local/analysis
+korea_data_root: /workspace/data_korea  # 한국 평가 데이터.     로컬 예: D:/g2s_local/data_korea
+hf_cache: /workspace/cache/hf           # CLIP 가중치 캐시.     로컬 예: D:/g2s_local/cache/hf
+raw_tmp: /workspace/raw_tmp             # 원본 tar 임시 위치.   로컬 예: D:/g2s_local/raw_tmp

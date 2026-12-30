@@ -1,0 +1,31 @@
+# test 평가 대상 run 목록. 여기 없는 run은 run_eval.py --split test가 거부한다.
+# decision log 항목과 함께 팀 전원 합의로만 추가 (A4, H8)
+# 항목 형식 예:
+#   - {run: exp2_separate_g4s4_seed427, checkpoint: ckpt_best.pt}
+# R0_official: 공식 pretrained 체크포인트 (protocol R0). run_eval.py --split r0 --checkpoint <파일>이 읽는다.
+#   checkpoint는 경로가 아니라 파일 이름. 경로는 --checkpoint로만 넘긴다 (H10)
+targets:
+  - {run: R0_official, checkpoint: weights_best.pth}
+  - {run: e0_shared_g0s0_seed427, checkpoint: ckpt_best.pt}
+  - {run: e0_shared_g0s0_seed428, checkpoint: ckpt_best.pt}
+  - {run: e0_shared_g0s0_seed429, checkpoint: ckpt_best.pt}
+  - {run: exp2_separate_g4s4_seed427, checkpoint: ckpt_best.pt}
+  - {run: exp2_separate_g4s4_seed428, checkpoint: ckpt_best.pt}
+  - {run: exp2_separate_g4s4_seed429, checkpoint: ckpt_best.pt}
+  - {run: exp2_separate_g2s2_seed427, checkpoint: ckpt_best.pt}
+    # 실험 1. SH-L2는 실행 전 등록, 나머지는 test 실행 후 사후 등록 (2026-12-24)
+  - {run: exp1_shared_g2s2_seed427, checkpoint: ckpt_best.pt}
+  - {run: lrsweep_shared_g4s4_lr3e-5_seed427, checkpoint: ckpt_best.pt}
+  - {run: exp1_shared_g4s4_seed428, checkpoint: ckpt_best.pt}
+  - {run: exp1_shared_g4s4_seed429, checkpoint: ckpt_best.pt}
+  - {run: exp1_shared_g8s8_seed427, checkpoint: ckpt_best.pt}
+  - {run: exp1_shared_g8s8_seed428, checkpoint: ckpt_best.pt}
+  - {run: exp1_shared_g8s8_seed429, checkpoint: ckpt_best.pt}
+  # 실험 3. 사후 등록
+  - {run: exp3_separate_g2s4_seed427, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g2s4_seed428, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g2s4_seed429, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g4s2_seed427, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g4s2_seed428, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g4s2_seed429, checkpoint: ckpt_best.pt}
+  - {run: exp3_separate_g0s4_seed427, checkpoint: ckpt_best.pt}
